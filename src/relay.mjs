@@ -1,4 +1,4 @@
-import { localized, packs, switchLocale } from './locales.mjs'
+import { localized, packs, switchLocale, unsupportedLocale } from './locales.mjs'
 
 const hour = n => n < 12 ? n+' AM' : n === 12 ? 'noon' : (n-12)+' PM'
 export const normal = text => text.normalize('NFC').toLowerCase().replace(/[^\p{L}\p{N}]/gu,'')
@@ -26,22 +26,30 @@ function report({status,receipt:r},reference) {
 
 // One instance per socket. Never carry authority across a new connection.
 export class Relay {
+  get authenticated(){return this.#ready && !this.ended}
   ended = false
   #ready = false
-  #attempts = 0
+  #attempts
   #digits = ''
   #lookup = false
   #readback = ''
   #played = ''
   #turn
   #active
+  #reference
+  #reconnectCode
+  #reconnectFrame = ''
   #sequence=0
   #start=performance.now()
   locale='en-US'
 
-  constructor(engine,compiler,{trace=()=>{}}={}) {
+  constructor(engine,compiler,{trace=()=>{},observe=()=>{},locale='en-US',attempts={count:0},reconnectCode}={}) {
     this.engine = engine
     this.compiler = compiler
+    this.locale = locale
+    this.#reconnectCode = reconnectCode
+    this.#attempts=attempts
+    this.observe=(type,data={})=>observe({type,locale:this.locale,...data})
     this.mark=name=>trace({name,turn:this.#sequence,ms:performance.now()-this.#start})
   }
 
@@ -53,9 +61,12 @@ export class Relay {
     this.#turn?.abort()
     this.#lookup = false
     this.#readback = this.#played = this.#digits = ''
+    this.#reference=undefined
+    this.#reconnectFrame=''
   }
 
   close() {
+    if(this.#reference!==undefined)this.observe('invalidated',{revision:this.#reference})
     this.ended = true
     this.#active=undefined
     this.#reset()
@@ -76,16 +87,22 @@ export class Relay {
     if (!['interrupt','prompt','error'].includes(event.type)) return ''
     this.#sequence++
     this.mark(event.type==='prompt' ? (event.last?'transcript_final':'transcript_partial') : 'interruption_detected')
+    if(this.#reference!==undefined) this.observe('invalidated',{revision:this.#reference})
+    this.observe('turn',{reason:event.type==='prompt' && event.last ? 'final' : 'interrupt'})
     this.#reset()
     this.engine.step({type:'interrupt'})
     this.mark('cancellation_complete')
     if (event.type !== 'prompt' || event.last !== true) return ''
-    if (!this.#ready) return greeting
+    if (!this.#ready) return this.#reconnectCode ? packs[this.locale].recovery : greeting
     if (this.#active && performance.now()>=this.#active.until) this.#active=undefined
     const nextLocale=switchLocale(event.voicePrompt)
     if(nextLocale) {
       this.locale=nextLocale
-      return packs[nextLocale].example
+      return packs[nextLocale].example + (this.#active ? ' '+packs[nextLocale].pending : '')
+    }
+    if(unsupportedLocale(event.voicePrompt)) {
+      this.observe('handoff',{reason:'unsupported'})
+      return packs[this.locale].unsupported
     }
     const turn = this.#turn = new AbortController()
     const active=this.#active
@@ -99,56 +116,103 @@ export class Relay {
     }
     const allowed = ['propose','status','cancel','clarify','escalate'].includes(proposal?.type)
     const result = this.engine.step(allowed ? proposal : {type:'clarify'})
-    if (result.status !== 'proposed') return this.#report(result)
+    if (result.status !== 'proposed') {
+      this.#observeResult(result)
+      return this.#report(result)
+    }
     this.#active={site:result.site,hour:result.hour,source:proposal.source,until:performance.now()+60000}
     const message = this.locale!=='en-US' ? localized(this.locale,result) : 'Reference ' + result.revision + '. Move ' + result.site + ' from ' + hour(result.oldHour) + ' to ' + hour(result.hour)
       + ' on the demo day. To approve, enter ' + result.code.split('').join(' ') + '.'
     this.#readback = normal(message)
+    this.#reference=result.revision
+    this.observe('awaiting_approval',{revision:result.revision,site:result.site,oldHour:result.oldHour,newHour:result.hour})
     return message
   }
 
+  #observeResult({status,receipt},revision) {
+    if(receipt) this.observe(status,{revision:receipt.revision,site:receipt.site,
+      oldHour:receipt.old_hour,newHour:receipt.new_hour})
+    else if(['unknown','conflict','failed'].includes(status)) this.observe(status,revision===undefined?{}:{revision})
+    else if(status==='invalid') this.observe('rejected',{reason:'invalid',revision})
+    else if(status==='escalated') this.observe('handoff',{reason:'unsupported'})
+  }
+
+  #authenticate(pin) {
+    this.#ready=this.engine.step({type:'auth',pin}).status==='ready'
+    if(this.#ready) {
+      this.#reconnectCode=undefined
+      this.observe('authenticated')
+      return packs[this.locale].example + ' ' + packs[this.locale].lookupHelp
+    }
+    this.ended=++this.#attempts.count>=3
+    this.observe('rejected',{reason:'unauthorized'})
+    if(this.ended) return ''
+    return this.#reconnectCode ? packs[this.locale].pinRetry + ' ' + packs[this.locale].recovery : packs[this.locale].pinRetry
+  }
+
+  #recoveryKey(digit) {
+    if(digit==='#') { this.#reconnectFrame='#'; return '' }
+    if(typeof digit!=='string' || !/^\d$/.test(digit) || !this.#reconnectFrame) { this.#reconnectFrame=''; return '' }
+    this.#reconnectFrame+=digit
+    const candidate=this.#reconnectFrame.slice(1)
+    if(candidate.length<=4 && !this.#reconnectCode.startsWith(candidate)) {
+      this.#reconnectFrame=''
+      return ''
+    }
+    if(candidate.length<10) return ''
+    this.#reconnectFrame=''
+    return this.#authenticate(candidate.slice(4))
+  }
+
   #key(digit) {
+    if(!this.#ready && this.#reconnectCode) return this.#recoveryKey(digit)
     if (this.#readback || digit==='*') this.#active=undefined
     if (this.#ready && digit === '*') {
+      if(this.#reference!==undefined) this.observe('invalidated',{revision:this.#reference})
       this.#reset()
       this.engine.step({type:'cancel'})
       this.#lookup = true
-      return this.locale==='es-US'?'Marque la referencia y numeral.':this.locale==='vi-VN'?'Nhập mã tham chiếu rồi bấm thăng.':'Enter your reference, then pound.'
+      return packs[this.locale].lookup
     }
     if (this.#lookup && digit === '#') {
       const revision = Number(this.#digits)
       this.#reset()
-      return this.#report(this.engine.step({type:'status',revision}),revision)
+      const result=this.engine.step({type:'status',revision})
+      this.#observeResult(result,revision)
+      return this.#report(result,revision)
     }
     if (this.#lookup && typeof digit === 'string' && /^\d$/.test(digit) && this.#digits.length < 5) {
       this.#digits += digit
       return ''
     }
     if (this.#lookup || typeof digit !== 'string' || !/^\d$/.test(digit)) {
+      if(this.#reference!==undefined)this.observe('invalidated',{revision:this.#reference})
       this.#reset()
       this.engine.step({type:'cancel'})
-      return this.#ready ? clarify : greeting
+      return this.#ready ? packs[this.locale].example : greeting
     }
     if (this.#ready && !this.#readback) return ''
     if (this.#ready && this.#played !== this.#readback) {
+      this.observe('invalidated',{revision:this.#reference})
       this.#reset()
       this.engine.step({type:'cancel'})
-      return 'Readback incomplete. Restate the change and wait for all four digits.'
+      return packs[this.locale].readbackIncomplete
     }
     this.#digits += digit
     if (this.#digits.length < (this.#ready ? 4 : 6)) return ''
     const digits = this.#digits
+    const revision=this.#reference
     this.#reset()
     if (this.#ready) {
       this.mark('tool_start')
-      const result=this.engine.step({type:'confirm',code:digits})
+      let result
+      try { result=this.engine.step({type:'confirm',code:digits}) }
+      catch { result={status:'unknown'} }
       this.mark('tool_complete')
       if(result.status==='committed') this.mark('transaction_verified')
+      this.#observeResult(result,revision)
       return this.#report(result)
     }
-    this.#ready = this.engine.step({type:'auth',pin:digits}).status === 'ready'
-    if (this.#ready) return clarify + ' For a specific receipt, press star.'
-    this.ended = ++this.#attempts >= 3
-    return this.ended ? '' : 'PIN did not match. Please try again.'
+    return this.#authenticate(digits)
   }
 }

@@ -9,6 +9,11 @@ export const STOCK_VOICES = Object.freeze({
   quickstart: 'f786b574-daa5-4673-aa0c-cbe3e8534c02',
   skylar: 'db6b0ed5-d5d3-463d-ae85-518a07d3c2b4'
 })
+export const localizedVoices = Object.freeze({
+  en: STOCK_VOICES.skylar,
+  es: '3597a26f-80ef-4bd5-8101-9699bc764917',
+  vi: '311de63c-7fb4-4a21-b920-a006550b3c98'
+})
 export const LAB_LIMITS = Object.freeze({ credits: 10000, seconds: 30, sampleRate: 8000 })
 
 const audioLimit = LAB_LIMITS.sampleRate * LAB_LIMITS.seconds
@@ -117,7 +122,7 @@ export function createCartesiaLab({ apiKey, ttsUrl, sttUrl } = {}) {
   async function synthesize({ text, language = 'en', voice = STOCK_VOICES.quickstart, signal, onChunk } = {}) {
     if (typeof text !== 'string' || !text.trim()) throw new Error('TTS text is required')
     if (!labLanguages.has(language)) throw new Error('Unsupported lab language')
-    if (!Object.values(STOCK_VOICES).includes(voice)) throw new Error('Lab voice is not an approved stock fixture')
+    if (!Object.values(STOCK_VOICES).includes(voice) && localizedVoices[language]!==voice) throw new Error('Lab voice is not an approved stock fixture')
     const context_id = randomUUID()
     const url = endpoint('/tts/websocket', ttsUrl)
     url.searchParams.set('cartesia_version', CARTESIA_VERSION)

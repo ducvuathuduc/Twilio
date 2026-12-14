@@ -1,0 +1,60 @@
+{
+  "status": "VERIFIED SYNTHETIC FLOW",
+  "stage": "verified",
+  "writes": 1,
+  "modelCalls": 2,
+  "inputTokens": 640,
+  "outputTokens": 73,
+  "tts": "sonic-3.6-2026-08-27",
+  "stt": "ink-2",
+  "llm": "gpt-6.3-astra",
+  "toolModel": "gpt-5.4-mini-2026-03-17",
+  "usage": [
+    {
+      "model": "gpt-6.3-astra",
+      "input": 389,
+      "output": 46
+    },
+    {
+      "model": "gpt-5.4-mini-2026-03-17",
+      "input": 251,
+      "output": 27
+    }
+  ],
+  "scope": "one synthetic correction, simulated playback and DTMF, in-memory SQLite with independent readback",
+  "callerTts": {
+    "connectedMs": 600.0888,
+    "requestMs": 600.1286,
+    "firstChunkMs": 816.4642,
+    "firstDecodableMs": 816.5785,
+    "firstNonSilenceMs": 816.6035999999999,
+    "completeMs": 1077.8789
+  },
+  "sttTiming": {
+    "connectedMs": 575.3536999999999,
+    "requestMs": 575.4717,
+    "firstFinalMs": 2929.1024,
+    "finalizeSentMs": 4526.758599999999,
+    "flushMs": 4875.4282,
+    "completeMs": 4875.6811
+  },
+  "model1Ms": 1826.9621000000006,
+  "replyTts": {
+    "connectedMs": 476.6129000000001,
+    "requestMs": 476.6189999999988,
+    "firstChunkMs": 734.3163999999997,
+    "firstDecodableMs": 734.3714999999993,
+    "firstNonSilenceMs": 734.4758999999995,
+    "completeMs": 1373.0990000000002
+  },
+  "replyReadyMs": 9203.3552,
+  "model2Ms": 877.6431000000011,
+  "unchangedWest": true,
+  "recovered": true,
+  "reservation": {
+    "attempts": 3,
+    "reservedCredits": 124,
+    "creditLimit": 10000
+  },
+  "elapsedMs": 10084.124600000001
+}

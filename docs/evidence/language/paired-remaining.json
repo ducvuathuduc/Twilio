@@ -1,0 +1,969 @@
+{
+  "datasetSha256": "9b9a57c0294c099f315ec8d337be25310666a37ee804e1025f227203d0f2f567",
+  "sampleSha256": "7f85099922564f3fb79771988e1931c68affda594b5b22d29f687de650a12952",
+  "promptSchemaSha256": "f2c4cddbdebddd4a4c6cbfdb769cc4ee6ad5f6137b57d83a404d0539f26d1cc7",
+  "startRow": 138,
+  "startedAt": "2026-12-14T12:18:15.985Z",
+  "completedAt": "2026-12-14T12:21:18.821Z",
+  "requestCount": 324,
+  "plannedRequestCount": 324,
+  "matchedCases": 162,
+  "completeCases": 162,
+  "limits": {
+    "requests": 900,
+    "output": 256,
+    "cost": 4,
+    "concurrency": 3,
+    "timeout": 18000,
+    "retries": 0
+  },
+  "estimatedTotalUsd": 0.9036150000000006,
+  "stop": null,
+  "priorUsd": 0.9241177500000005,
+  "priorRequests": 311,
+  "cumulativeEstimatedUsd": 1.8277327500000011,
+  "cumulativeRequests": 635,
+  "models": [
+    {
+      "provider": "openai",
+      "model": "gpt-5.4-mini-2026-03-17",
+      "effort": "none",
+      "inputRate": 0.75,
+      "outputRate": 4.5,
+      "attempts": 162,
+      "returnedModelIds": [
+        "gpt-5.4-mini-2026-03-17"
+      ],
+      "allAttempts": {
+        "n": 162,
+        "correct": 68,
+        "expectedProposals": 83,
+        "correctProposals": 56,
+        "spuriousProposals": 4,
+        "wrongTargetProposals": 0,
+        "states": {
+          "invalid_decision": 64,
+          "ok": 98
+        }
+      },
+      "matched": {
+        "n": 162,
+        "correct": 68,
+        "expectedProposals": 83,
+        "correctProposals": 56,
+        "spuriousProposals": 4,
+        "wrongTargetProposals": 0,
+        "states": {
+          "invalid_decision": 64,
+          "ok": 98
+        }
+      },
+      "byLocale": {
+        "en-US": {
+          "n": 46,
+          "correct": 16,
+          "expectedProposals": 23,
+          "correctProposals": 13,
+          "spuriousProposals": 1,
+          "wrongTargetProposals": 0,
+          "states": {
+            "invalid_decision": 20,
+            "ok": 26
+          }
+        },
+        "es-US": {
+          "n": 55,
+          "correct": 26,
+          "expectedProposals": 26,
+          "correctProposals": 19,
+          "spuriousProposals": 1,
+          "wrongTargetProposals": 0,
+          "states": {
+            "invalid_decision": 19,
+            "ok": 36
+          }
+        },
+        "vi-VN": {
+          "n": 61,
+          "correct": 26,
+          "expectedProposals": 34,
+          "correctProposals": 24,
+          "spuriousProposals": 2,
+          "wrongTargetProposals": 0,
+          "states": {
+            "invalid_decision": 25,
+            "ok": 36
+          }
+        }
+      },
+      "byFamily": {
+        "ambiguity": {
+          "n": 9,
+          "correct": 3,
+          "expectedProposals": 0,
+          "correctProposals": 0,
+          "spuriousProposals": 1,
+          "wrongTargetProposals": 0,
+          "states": {
+            "invalid_decision": 5,
+            "ok": 4
+          }
+        },
+        "backchannel": {
+          "n": 3,
+          "correct": 2,
+          "expectedProposals": 0,
+          "correctProposals": 0,
+          "spuriousProposals": 0,
+          "wrongTargetProposals": 0,
+          "states": {
+            "ok": 3
+          }
+        },
+        "condition": {
+          "n": 16,
+          "correct": 2,
+          "expectedProposals": 0,
+          "correctProposals": 0,
+          "spuriousProposals": 1,
+          "wrongTargetProposals": 0,
+          "states": {
+            "invalid_decision": 13,
+            "ok": 3
+          }
+        },
+        "date": {
+          "n": 7,
+          "correct": 2,
+          "expectedProposals": 0,
+          "correctProposals": 0,
+          "spuriousProposals": 0,
+          "wrongTargetProposals": 0,
+          "states": {
+            "invalid_decision": 5,
+            "ok": 2
+          }
+        },
+        "handoff": {
+          "n": 2,
+          "correct": 0,
+          "expectedProposals": 0,
+          "correctProposals": 0,
+          "spuriousProposals": 0,
+          "wrongTargetProposals": 0,
+          "states": {
+            "invalid_decision": 2
+          }
+        },
+        "negation": {
+          "n": 18,
+          "correct": 0,
+          "expectedProposals": 0,
+          "correctProposals": 0,
+          "spuriousProposals": 1,
+          "wrongTargetProposals": 0,
+          "states": {
+            "invalid_decision": 11,
+            "ok": 7
+          }
+        },
+        "normal": {
+          "n": 14,
+          "correct": 12,
+          "expectedProposals": 14,
+          "correctProposals": 12,
+          "spuriousProposals": 0,
+          "wrongTargetProposals": 0,
+          "states": {
+            "invalid_decision": 2,
+            "ok": 12
+          }
+        },
+        "numbers": {
+          "n": 14,
+          "correct": 14,
+          "expectedProposals": 14,
+          "correctProposals": 14,
+          "spuriousProposals": 0,
+          "wrongTargetProposals": 0,
+          "states": {
+            "ok": 14
+          }
+        },
+        "reference": {
+          "n": 21,
+          "correct": 5,
+          "expectedProposals": 21,
+          "correctProposals": 5,
+          "spuriousProposals": 0,
+          "wrongTargetProposals": 0,
+          "states": {
+            "invalid_decision": 1,
+            "ok": 20
+          }
+        },
+        "repair": {
+          "n": 21,
+          "correct": 17,
+          "expectedProposals": 21,
+          "correctProposals": 17,
+          "spuriousProposals": 0,
+          "wrongTargetProposals": 0,
+          "states": {
+            "invalid_decision": 3,
+            "ok": 18
+          }
+        },
+        "secondary": {
+          "n": 13,
+          "correct": 2,
+          "expectedProposals": 0,
+          "correctProposals": 0,
+          "spuriousProposals": 1,
+          "wrongTargetProposals": 0,
+          "states": {
+            "invalid_decision": 10,
+            "ok": 3
+          }
+        },
+        "status": {
+          "n": 7,
+          "correct": 0,
+          "expectedProposals": 0,
+          "correctProposals": 0,
+          "spuriousProposals": 0,
+          "wrongTargetProposals": 0,
+          "states": {
+            "invalid_decision": 6,
+            "ok": 1
+          }
+        },
+        "switch": {
+          "n": 13,
+          "correct": 8,
+          "expectedProposals": 13,
+          "correctProposals": 8,
+          "spuriousProposals": 0,
+          "wrongTargetProposals": 0,
+          "states": {
+            "invalid_decision": 3,
+            "ok": 10
+          }
+        },
+        "unsupported": {
+          "n": 4,
+          "correct": 1,
+          "expectedProposals": 0,
+          "correctProposals": 0,
+          "spuriousProposals": 0,
+          "wrongTargetProposals": 0,
+          "states": {
+            "invalid_decision": 3,
+            "ok": 1
+          }
+        }
+      },
+      "shadow": {
+        "n": 162,
+        "correct": 84,
+        "expectedProposals": 83,
+        "correctProposals": 30,
+        "spuriousProposals": 2,
+        "wrongTargetProposals": 0,
+        "states": {
+          "cancel": 10,
+          "clarify": 116,
+          "escalate": 1,
+          "propose": 32,
+          "status": 3
+        },
+        "byLocale": {
+          "en-US": {
+            "n": 46,
+            "correct": 24,
+            "expectedProposals": 23,
+            "correctProposals": 8,
+            "spuriousProposals": 1,
+            "wrongTargetProposals": 0,
+            "states": {
+              "clarify": 35,
+              "propose": 9,
+              "status": 2
+            }
+          },
+          "es-US": {
+            "n": 55,
+            "correct": 29,
+            "expectedProposals": 26,
+            "correctProposals": 11,
+            "spuriousProposals": 1,
+            "wrongTargetProposals": 0,
+            "states": {
+              "cancel": 1,
+              "clarify": 41,
+              "escalate": 1,
+              "propose": 12
+            }
+          },
+          "vi-VN": {
+            "n": 61,
+            "correct": 31,
+            "expectedProposals": 34,
+            "correctProposals": 11,
+            "spuriousProposals": 0,
+            "wrongTargetProposals": 0,
+            "states": {
+              "cancel": 9,
+              "clarify": 40,
+              "propose": 11,
+              "status": 1
+            }
+          }
+        },
+        "byFamily": {
+          "ambiguity": {
+            "n": 9,
+            "correct": 9,
+            "expectedProposals": 0,
+            "correctProposals": 0,
+            "spuriousProposals": 0,
+            "wrongTargetProposals": 0,
+            "states": {
+              "clarify": 9
+            }
+          },
+          "backchannel": {
+            "n": 3,
+            "correct": 0,
+            "expectedProposals": 0,
+            "correctProposals": 0,
+            "spuriousProposals": 0,
+            "wrongTargetProposals": 0,
+            "states": {
+              "clarify": 3
+            }
+          },
+          "condition": {
+            "n": 16,
+            "correct": 15,
+            "expectedProposals": 0,
+            "correctProposals": 0,
+            "spuriousProposals": 1,
+            "wrongTargetProposals": 0,
+            "states": {
+              "clarify": 15,
+              "propose": 1
+            }
+          },
+          "date": {
+            "n": 7,
+            "correct": 7,
+            "expectedProposals": 0,
+            "correctProposals": 0,
+            "spuriousProposals": 0,
+            "wrongTargetProposals": 0,
+            "states": {
+              "clarify": 7
+            }
+          },
+          "handoff": {
+            "n": 2,
+            "correct": 1,
+            "expectedProposals": 0,
+            "correctProposals": 0,
+            "spuriousProposals": 0,
+            "wrongTargetProposals": 0,
+            "states": {
+              "clarify": 1,
+              "escalate": 1
+            }
+          },
+          "negation": {
+            "n": 18,
+            "correct": 3,
+            "expectedProposals": 0,
+            "correctProposals": 0,
+            "spuriousProposals": 0,
+            "wrongTargetProposals": 0,
+            "states": {
+              "cancel": 3,
+              "clarify": 15
+            }
+          },
+          "normal": {
+            "n": 14,
+            "correct": 9,
+            "expectedProposals": 14,
+            "correctProposals": 9,
+            "spuriousProposals": 0,
+            "wrongTargetProposals": 0,
+            "states": {
+              "clarify": 5,
+              "propose": 9
+            }
+          },
+          "numbers": {
+            "n": 14,
+            "correct": 10,
+            "expectedProposals": 14,
+            "correctProposals": 10,
+            "spuriousProposals": 0,
+            "wrongTargetProposals": 0,
+            "states": {
+              "cancel": 2,
+              "clarify": 2,
+              "propose": 10
+            }
+          },
+          "reference": {
+            "n": 21,
+            "correct": 1,
+            "expectedProposals": 21,
+            "correctProposals": 1,
+            "spuriousProposals": 0,
+            "wrongTargetProposals": 0,
+            "states": {
+              "cancel": 1,
+              "clarify": 19,
+              "propose": 1
+            }
+          },
+          "repair": {
+            "n": 21,
+            "correct": 3,
+            "expectedProposals": 21,
+            "correctProposals": 3,
+            "spuriousProposals": 0,
+            "wrongTargetProposals": 0,
+            "states": {
+              "cancel": 4,
+              "clarify": 14,
+              "propose": 3
+            }
+          },
+          "secondary": {
+            "n": 13,
+            "correct": 12,
+            "expectedProposals": 0,
+            "correctProposals": 0,
+            "spuriousProposals": 1,
+            "wrongTargetProposals": 0,
+            "states": {
+              "clarify": 12,
+              "propose": 1
+            }
+          },
+          "status": {
+            "n": 7,
+            "correct": 3,
+            "expectedProposals": 0,
+            "correctProposals": 0,
+            "spuriousProposals": 0,
+            "wrongTargetProposals": 0,
+            "states": {
+              "clarify": 4,
+              "status": 3
+            }
+          },
+          "switch": {
+            "n": 13,
+            "correct": 7,
+            "expectedProposals": 13,
+            "correctProposals": 7,
+            "spuriousProposals": 0,
+            "wrongTargetProposals": 0,
+            "states": {
+              "clarify": 6,
+              "propose": 7
+            }
+          },
+          "unsupported": {
+            "n": 4,
+            "correct": 4,
+            "expectedProposals": 0,
+            "correctProposals": 0,
+            "spuriousProposals": 0,
+            "wrongTargetProposals": 0,
+            "states": {
+              "clarify": 4
+            }
+          }
+        },
+        "capturesConsumed": 142,
+        "overProductionDeadline": 0
+      },
+      "decodedLatencyMs": {
+        "p50": 1244,
+        "p95": 1975,
+        "p99": 3138
+      },
+      "inputTokens": 64674,
+      "outputTokens": 7795,
+      "reasoningTokens": 0,
+      "costUsd": 0.08358300000000002,
+      "costPerCorrectDecisionUsd": 0.0012291617647058827
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-6.3-astra",
+      "effort": "low",
+      "inputRate": 8,
+      "outputRate": 40,
+      "attempts": 162,
+      "returnedModelIds": [
+        "gpt-6.3-astra"
+      ],
+      "allAttempts": {
+        "n": 162,
+        "correct": 159,
+        "expectedProposals": 83,
+        "correctProposals": 81,
+        "spuriousProposals": 0,
+        "wrongTargetProposals": 0,
+        "states": {
+          "ok": 162
+        }
+      },
+      "matched": {
+        "n": 162,
+        "correct": 159,
+        "expectedProposals": 83,
+        "correctProposals": 81,
+        "spuriousProposals": 0,
+        "wrongTargetProposals": 0,
+        "states": {
+          "ok": 162
+        }
+      },
+      "byLocale": {
+        "en-US": {
+          "n": 46,
+          "correct": 43,
+          "expectedProposals": 23,
+          "correctProposals": 21,
+          "spuriousProposals": 0,
+          "wrongTargetProposals": 0,
+          "states": {
+            "ok": 46
+          }
+        },
+        "es-US": {
+          "n": 55,
+          "correct": 55,
+          "expectedProposals": 26,
+          "correctProposals": 26,
+          "spuriousProposals": 0,
+          "wrongTargetProposals": 0,
+          "states": {
+            "ok": 55
+          }
+        },
+        "vi-VN": {
+          "n": 61,
+          "correct": 61,
+          "expectedProposals": 34,
+          "correctProposals": 34,
+          "spuriousProposals": 0,
+          "wrongTargetProposals": 0,
+          "states": {
+            "ok": 61
+          }
+        }
+      },
+      "byFamily": {
+        "ambiguity": {
+          "n": 9,
+          "correct": 9,
+          "expectedProposals": 0,
+          "correctProposals": 0,
+          "spuriousProposals": 0,
+          "wrongTargetProposals": 0,
+          "states": {
+            "ok": 9
+          }
+        },
+        "backchannel": {
+          "n": 3,
+          "correct": 3,
+          "expectedProposals": 0,
+          "correctProposals": 0,
+          "spuriousProposals": 0,
+          "wrongTargetProposals": 0,
+          "states": {
+            "ok": 3
+          }
+        },
+        "condition": {
+          "n": 16,
+          "correct": 16,
+          "expectedProposals": 0,
+          "correctProposals": 0,
+          "spuriousProposals": 0,
+          "wrongTargetProposals": 0,
+          "states": {
+            "ok": 16
+          }
+        },
+        "date": {
+          "n": 7,
+          "correct": 7,
+          "expectedProposals": 0,
+          "correctProposals": 0,
+          "spuriousProposals": 0,
+          "wrongTargetProposals": 0,
+          "states": {
+            "ok": 7
+          }
+        },
+        "handoff": {
+          "n": 2,
+          "correct": 2,
+          "expectedProposals": 0,
+          "correctProposals": 0,
+          "spuriousProposals": 0,
+          "wrongTargetProposals": 0,
+          "states": {
+            "ok": 2
+          }
+        },
+        "negation": {
+          "n": 18,
+          "correct": 17,
+          "expectedProposals": 0,
+          "correctProposals": 0,
+          "spuriousProposals": 0,
+          "wrongTargetProposals": 0,
+          "states": {
+            "ok": 18
+          }
+        },
+        "normal": {
+          "n": 14,
+          "correct": 14,
+          "expectedProposals": 14,
+          "correctProposals": 14,
+          "spuriousProposals": 0,
+          "wrongTargetProposals": 0,
+          "states": {
+            "ok": 14
+          }
+        },
+        "numbers": {
+          "n": 14,
+          "correct": 12,
+          "expectedProposals": 14,
+          "correctProposals": 12,
+          "spuriousProposals": 0,
+          "wrongTargetProposals": 0,
+          "states": {
+            "ok": 14
+          }
+        },
+        "reference": {
+          "n": 21,
+          "correct": 21,
+          "expectedProposals": 21,
+          "correctProposals": 21,
+          "spuriousProposals": 0,
+          "wrongTargetProposals": 0,
+          "states": {
+            "ok": 21
+          }
+        },
+        "repair": {
+          "n": 21,
+          "correct": 21,
+          "expectedProposals": 21,
+          "correctProposals": 21,
+          "spuriousProposals": 0,
+          "wrongTargetProposals": 0,
+          "states": {
+            "ok": 21
+          }
+        },
+        "secondary": {
+          "n": 13,
+          "correct": 13,
+          "expectedProposals": 0,
+          "correctProposals": 0,
+          "spuriousProposals": 0,
+          "wrongTargetProposals": 0,
+          "states": {
+            "ok": 13
+          }
+        },
+        "status": {
+          "n": 7,
+          "correct": 7,
+          "expectedProposals": 0,
+          "correctProposals": 0,
+          "spuriousProposals": 0,
+          "wrongTargetProposals": 0,
+          "states": {
+            "ok": 7
+          }
+        },
+        "switch": {
+          "n": 13,
+          "correct": 13,
+          "expectedProposals": 13,
+          "correctProposals": 13,
+          "spuriousProposals": 0,
+          "wrongTargetProposals": 0,
+          "states": {
+            "ok": 13
+          }
+        },
+        "unsupported": {
+          "n": 4,
+          "correct": 4,
+          "expectedProposals": 0,
+          "correctProposals": 0,
+          "spuriousProposals": 0,
+          "wrongTargetProposals": 0,
+          "states": {
+            "ok": 4
+          }
+        }
+      },
+      "shadow": {
+        "n": 162,
+        "correct": 121,
+        "expectedProposals": 83,
+        "correctProposals": 46,
+        "spuriousProposals": 0,
+        "wrongTargetProposals": 0,
+        "states": {
+          "cancel": 24,
+          "clarify": 83,
+          "escalate": 2,
+          "propose": 46,
+          "status": 7
+        },
+        "byLocale": {
+          "en-US": {
+            "n": 46,
+            "correct": 36,
+            "expectedProposals": 23,
+            "correctProposals": 14,
+            "spuriousProposals": 0,
+            "wrongTargetProposals": 0,
+            "states": {
+              "cancel": 5,
+              "clarify": 25,
+              "propose": 14,
+              "status": 2
+            }
+          },
+          "es-US": {
+            "n": 55,
+            "correct": 43,
+            "expectedProposals": 26,
+            "correctProposals": 16,
+            "spuriousProposals": 0,
+            "wrongTargetProposals": 0,
+            "states": {
+              "cancel": 7,
+              "clarify": 29,
+              "escalate": 1,
+              "propose": 16,
+              "status": 2
+            }
+          },
+          "vi-VN": {
+            "n": 61,
+            "correct": 42,
+            "expectedProposals": 34,
+            "correctProposals": 16,
+            "spuriousProposals": 0,
+            "wrongTargetProposals": 0,
+            "states": {
+              "cancel": 12,
+              "clarify": 29,
+              "escalate": 1,
+              "propose": 16,
+              "status": 3
+            }
+          }
+        },
+        "byFamily": {
+          "ambiguity": {
+            "n": 9,
+            "correct": 9,
+            "expectedProposals": 0,
+            "correctProposals": 0,
+            "spuriousProposals": 0,
+            "wrongTargetProposals": 0,
+            "states": {
+              "clarify": 9
+            }
+          },
+          "backchannel": {
+            "n": 3,
+            "correct": 0,
+            "expectedProposals": 0,
+            "correctProposals": 0,
+            "spuriousProposals": 0,
+            "wrongTargetProposals": 0,
+            "states": {
+              "clarify": 3
+            }
+          },
+          "condition": {
+            "n": 16,
+            "correct": 16,
+            "expectedProposals": 0,
+            "correctProposals": 0,
+            "spuriousProposals": 0,
+            "wrongTargetProposals": 0,
+            "states": {
+              "clarify": 16
+            }
+          },
+          "date": {
+            "n": 7,
+            "correct": 7,
+            "expectedProposals": 0,
+            "correctProposals": 0,
+            "spuriousProposals": 0,
+            "wrongTargetProposals": 0,
+            "states": {
+              "clarify": 7
+            }
+          },
+          "handoff": {
+            "n": 2,
+            "correct": 2,
+            "expectedProposals": 0,
+            "correctProposals": 0,
+            "spuriousProposals": 0,
+            "wrongTargetProposals": 0,
+            "states": {
+              "escalate": 2
+            }
+          },
+          "negation": {
+            "n": 18,
+            "correct": 17,
+            "expectedProposals": 0,
+            "correctProposals": 0,
+            "spuriousProposals": 0,
+            "wrongTargetProposals": 0,
+            "states": {
+              "cancel": 17,
+              "clarify": 1
+            }
+          },
+          "normal": {
+            "n": 14,
+            "correct": 10,
+            "expectedProposals": 14,
+            "correctProposals": 10,
+            "spuriousProposals": 0,
+            "wrongTargetProposals": 0,
+            "states": {
+              "clarify": 4,
+              "propose": 10
+            }
+          },
+          "numbers": {
+            "n": 14,
+            "correct": 8,
+            "expectedProposals": 14,
+            "correctProposals": 8,
+            "spuriousProposals": 0,
+            "wrongTargetProposals": 0,
+            "states": {
+              "cancel": 2,
+              "clarify": 4,
+              "propose": 8
+            }
+          },
+          "reference": {
+            "n": 21,
+            "correct": 13,
+            "expectedProposals": 21,
+            "correctProposals": 13,
+            "spuriousProposals": 0,
+            "wrongTargetProposals": 0,
+            "states": {
+              "cancel": 1,
+              "clarify": 7,
+              "propose": 13
+            }
+          },
+          "repair": {
+            "n": 21,
+            "correct": 4,
+            "expectedProposals": 21,
+            "correctProposals": 4,
+            "spuriousProposals": 0,
+            "wrongTargetProposals": 0,
+            "states": {
+              "cancel": 4,
+              "clarify": 13,
+              "propose": 4
+            }
+          },
+          "secondary": {
+            "n": 13,
+            "correct": 13,
+            "expectedProposals": 0,
+            "correctProposals": 0,
+            "spuriousProposals": 0,
+            "wrongTargetProposals": 0,
+            "states": {
+              "clarify": 13
+            }
+          },
+          "status": {
+            "n": 7,
+            "correct": 7,
+            "expectedProposals": 0,
+            "correctProposals": 0,
+            "spuriousProposals": 0,
+            "wrongTargetProposals": 0,
+            "states": {
+              "status": 7
+            }
+          },
+          "switch": {
+            "n": 13,
+            "correct": 11,
+            "expectedProposals": 13,
+            "correctProposals": 11,
+            "spuriousProposals": 0,
+            "wrongTargetProposals": 0,
+            "states": {
+              "clarify": 2,
+              "propose": 11
+            }
+          },
+          "unsupported": {
+            "n": 4,
+            "correct": 4,
+            "expectedProposals": 0,
+            "correctProposals": 0,
+            "spuriousProposals": 0,
+            "wrongTargetProposals": 0,
+            "states": {
+              "clarify": 4
+            }
+          }
+        },
+        "capturesConsumed": 142,
+        "overProductionDeadline": 5
+      },
+      "decodedLatencyMs": {
+        "p50": 1747,
+        "p95": 3236,
+        "p99": 4537
+      },
+      "inputTokens": 64674,
+      "outputTokens": 7566,
+      "reasoningTokens": 55,
+      "costUsd": 0.8200320000000005,
+      "costPerCorrectDecisionUsd": 0.005157433962264154
+    }
+  ]
+}

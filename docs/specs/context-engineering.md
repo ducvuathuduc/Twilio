@@ -6,13 +6,17 @@ Subject: context-engineering
 
 | Lớp | Nguồn và vòng đời | Có gửi model? |
 |---|---|---|
-| A · ổn định | Khả năng đề xuất đúng một đơn, giới hạn ngày demo, từ chối yêu cầu mơ hồ, strict schema và phiên bản model | Chỉ dẫn cố định ở đầu request. Không kèm danh mục tool ngoài luồng. |
+| A · ổn định | Một đơn đang có, ngày phục vụ hiện tại, ba khung giờ mẫu, schema strict và phiên bản model | [Hợp đồng dùng chung](../../src/semantics.mjs) cấp cùng prompt/schema cho runtime và bộ so model. Phần ngữ cảnh biến đổi đứng sau chỉ dẫn cố định. |
 | B · tin cậy | SID và lease do server ghép sau kiểm chữ ký. Một principal giả lập cho một sổ, PIN chỉ qua phím. Locale ban đầu en-US, zone và đơn vị do desk sở hữu. | Chỉ locale. Quyền do engine giữ. Không có danh tính hoặc tenant thật. |
 | C · làm việc | Một câu cuối tối đa 320 ký tự, state bản đề xuất trong RAM, hạn 60 giây, buffer phím và phần đã phát khớp. Lượt mới abort suy luận cũ. Câu nguồn chỉ cho tái đề nghị khi nhận phản hồi đệm. | Câu đang xét và cặp site/hour trước đó nếu có. Không gửi PIN, mã, receipt, nội dung phát lại, lịch sử hoặc ID người gọi. |
 | D · giao dịch | SQLite giữ revision, hash, version đơn và receipt. Bản nháp đang chờ và quyền không sống qua gọi lại. | Không. Tra cứu sau xác thực bằng reference chính xác. |
 | E · theo nhu cầu | Adapter đọc dòng của một site, kiểm slot và lịch sử. MCP độc lập cho operator đã phân quyền. | Không đưa mô tả công cụ, ghi chú ngoài hoặc tài liệu tùy ý vào lượt nóng. |
 
 Kết thúc hoặc hủy cuộc gọi loại quyền và ngữ cảnh tạm. Khi có lời mới, quyền cũ bị thu hồi ngay, nhưng một cặp site/hour có thể còn dùng để hiểu “đơn kia”. Câu hỏi lại, hủy, tra cứu, lỗi đề nghị và bắt đầu nhập mã đều làm mất hoặc thay ngữ cảnh. Không khôi phục lệnh theo số điện thoại. Cùng lúc có thể có nhiều socket, chỉ revision mới nhất toàn sổ được duyệt. Không chạy tác vụ ghi suy đoán.
+
+## Ranh giới streaming
+
+Runtime đang đợi Responses trả một message assistant hoàn tất, với đúng một output text JSON hợp lệ. Lượt mới hủy request cũ và kết quả đến muộn bị bỏ. Khi thử SSE sau này, có thể tích lũy delta nội bộ, nhưng cần chờ response hoàn tất và kiểm refusal hoặc incomplete trước khi dùng schema. Chỉ khi có quyết định, kiểm nghiệp vụ và soạn bản readback mới cho lớp thoại phát từng phần. Tín hiệu đã phát và phê duyệt tươi vẫn quyết định máy trạng thái, bất kể text hoặc audio đến nhanh hơn. Chưa đo lợi ích streaming của model. [Streaming Responses](https://developers.openai.com/api/docs/guides/streaming-responses) · [Structured Outputs](https://developers.openai.com/api/docs/guides/structured-outputs)
 
 ## Thí nghiệm bộ nhớ
 

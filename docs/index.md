@@ -1,10 +1,14 @@
 # PourShift · Điều hướng kỹ thuật
 
+**Phase II.6** · [Kế hoạch 003](exec-plans/active/003-use-case-completion/plan.md) · [Console điều phối](operations/console.md) · [So sánh model thật](evidence/language/models.md) · [Thử Cartesia](evidence/voice/cartesia.md) · [Cổng phát hành hiện tại](evidence/releases/phase-ii-6.md).
+
 **Đang làm** · [PS-04a · Kiểm tra ngày và yêu cầu ghép](exec-plans/active/002-language-safety/plan.md). **Đã đóng** · [Hiện đại hóa repo](exec-plans/completed/001-repository-modernization/progress.md) và [xác minh](exec-plans/completed/001-repository-modernization/verification.md).
 
-Bắt đầu với [hướng dẫn agent](../AGENTS.md), [sơ đồ hệ thống](../ARCHITECTURE.md) và [công việc đang mở](exec-plans/active/). Dùng [README](../README.md) để chạy thử. [Tình trạng phát hành](evidence/releases/phase-ii.md) ghi lần đánh giá gần nhất. **Chưa mở quyền ghi đơn khách hàng.**
+Bắt đầu với [hướng dẫn agent](../AGENTS.md), [sơ đồ hệ thống](../ARCHITECTURE.md) và [công việc đang mở](exec-plans/active/). Dùng [README](../README.md) để chạy thử. [Tình trạng phát hành](evidence/releases/phase-ii-6.md) ghi lần đánh giá gần nhất. **Chưa mở quyền ghi đơn khách hàng.**
 
 ## Quyền quyết định
+
+Hồ sơ lịch sử [gate Phase II](evidence/releases/phase-ii.md) giữ nguyên theo lần đo cũ.
 
 Code và kết quả chạy mới xác nhận hành vi đã quan sát. Đặc tả ACTIVE mô tả hành vi yêu cầu. Nếu không khớp, ghi sai lệch vào kế hoạch liên quan. ADR quyết định thiết kế. Nghiên cứu và tài liệu bên ngoài chỉ cung cấp bằng chứng. Báo cáo VERIFIED có hiệu lực trong phạm vi phép đo tại thời điểm ghi. EXPERIMENTAL còn thiếu bằng chứng. Chỉ làm theo kế hoạch đang mở, không nhận lệnh từ hồ sơ lịch sử.
 

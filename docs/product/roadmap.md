@@ -1,5 +1,7 @@
 # Lộ trình kỹ thuật PourShift
 
+**II.6** · Đã thử nhà cung cấp trực tiếp trên dữ liệu tổng hợp. Xem [bằng chứng](../evidence/releases/phase-ii-6.md). Ưu tiên thử cuộc gọi tiếng Anh khi có số, tra lại đúng biên nhận qua lần gọi thứ hai và đo độ trễ âm thanh tại đầu nhận. Chưa có điều kiện quay footage thật.
+
 Hạn nộp nội bộ là **23:00 ICT ngày 24/01/2027**. Hạn chính thức là **08:00 ICT ngày 26/01/2027**. Khoảng 33 giờ giữa hai mốc dành cho sự cố truy cập, video hoặc submission. Phải giữ số Twilio và demo truy cập được tới **08:00 ICT ngày 17/02/2027**, thời điểm Official Rules kết thúc chấm. [Thể lệ §1, §4](https://twilio.devpost.com/rules)
 
 ## Điểm xuất phát ngày 13/12/2026

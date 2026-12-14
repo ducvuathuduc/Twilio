@@ -6,19 +6,27 @@ Use `npm.cmd ci --ignore-scripts --no-audit --no-fund` in a clean Windows checko
 
 **Reschedule one ready-mix order by phone. Recover the recorded change after a dropped call.**
 
-The [current paired language probe](docs/exec-plans/active/002-language-safety/plan.md) remains red. Run `node benchmarks/language/paired.mjs` separately to reproduce the 14/24 exact pairs. A passing offline engineering suite does not imply release approval or reliable free-form voice performance.
+**Phase II.6 · Tested with real provider APIs, synthetic orders and simulated phone transport.** A [Cartesia voice journey](docs/evidence/voice/journey-ii6.json) interrupted West, approved East, checked the single receipt and recovered it on a fresh session. Playback marks and keypad events were simulated. There has been no PSTN call. The [original paired language probe](docs/exec-plans/active/002-language-safety/plan.md) remains open. Run `node benchmarks/language/paired.mjs` separately. Its legacy echo fixture measures a different boundary from [actual inference](docs/evidence/language/models.md).
 
-Track 1 candidate for the [Twilio Voice AI Hackathon](https://twilio.devpost.com/). **Local prototype.** The ledger, transaction checks, inspection tool and signed loopback transport run locally. The published phone line, live model, recorded audio test, hosted release, public repository and video are pending. No customer dispatch system is connected.
+Track 1 candidate for the [Twilio Voice AI Hackathon](https://twilio.devpost.com/). No customer dispatch system is connected. A working phone line, deployed site, live judging rehearsal and public video are pending.
 
-[View the V2 ledger](docs/evidence/releases/sample-v2.html) · [Replay results](benchmarks/RESULTS.md) · [English demo package](docs/hackathon/submission.md) · [Phase II evidence](docs/evidence/benchmarks/overview.md) · [Release blockers](docs/evidence/releases/phase-ii.md)
+[View the V2 ledger](docs/evidence/releases/sample-v2.html) · [Replay results](benchmarks/RESULTS.md) · [English demo package](docs/hackathon/submission.md) · [Phase II evidence](docs/evidence/benchmarks/overview.md) · [Release blockers](docs/evidence/releases/phase-ii-6.md)
 
-## Phase II · 14 December 2026
+## Operator and voice paths
+
+[Operator console](docs/operations/console.md) · [Model comparison](docs/evidence/language/models.md) · [90 audio pairs](docs/evidence/voice/cartesia.md) · [Release checks](docs/evidence/releases/phase-ii-6.md)
+
+Set a private `OPERATOR_TOKEN` and `OPERATOR_PORT` together to enable the optional read-only dashboard at `http://127.0.0.1:<port>/`. It shows orders, calls, change history, reference lookup and audit events. Keep it behind loopback. The login token stays in memory. Do not expose it through Caddy.
+
+Default `VOICE_TRANSPORT=relay` uses Conversation Relay. The experimental `cartesia` option connects signed bidirectional Media Streams to Sonic and Ink with the same policy and receipt logic. Use only in an approved single-call test with `CARTESIA_API_KEY`. It buffers speech to an energy endpoint and replays it to STT, so response latency can be substantial. It does not automatically switch providers. English is the demonstration language. Spanish and Vietnamese are experimental. The [current plan](docs/exec-plans/active/003-use-case-completion/plan.md) distinguishes results, remaining risks and scope.
+
+## Historical Phase II
 
 The new [voice path](docs/specs/voice-agent.md) compares bounded session state, an experimental multilingual parser and a structured model decision. The model cannot approve writes. A second local JSON adapter shares the SQLite transaction contract. An operator can retrieve scoped receipts via a local read-only MCP tool. No enterprise connector has been certified.
 
 **The language release gate failed.** On 56 fresh annotated requests, the V2.1 router matched 31 labels, suggested 8 changes in 32 cases requiring no change, and correctly recovered 3 of 8 repairs. An independent approving-caller simulation held all 32 no-write cases. A further agreement audit found five unsafe proposals in 16 fresh negatives. We then guarded trailing clauses. Those same 16 no longer caused a proposal, but they are regression examples now. [Before](benchmarks/language/audit-before.json) · [After](benchmarks/language/audit-after.json) · [Methods](docs/evidence/language/evaluation.md).
 
-Primary transport remains Twilio Conversation Relay. Cartesia Sonic and Ink have a separate [bounded streaming lab](benchmarks/cartesia.mjs). Media Streams playback is an experimental alternative, disconnected from the public webhook. The optional [blind listening kit](docs/evidence/voice/listening.md) runs locally on Windows with synthetic English speech. No participant scores, live speech provider or actual phone-call evidence are claimed.
+The original [blind listening kit](docs/evidence/voice/listening.md) uses synthetic Windows voices and has no human ratings. See the current provider measurements above.
 
 ## Reproduce the result
 
@@ -66,7 +74,7 @@ The two lab commands above make no provider calls by default. The `--live` flag 
 
 * `node benchmarks/cartesia.mjs --live` runs the [Sonic and Ink experiment](docs/specs/audio-pipeline.md) using `CARTESIA_API_KEY`. The scoped lab reserves credits before each operation, limits audio to 30 seconds per sample, and runs sequentially. Review reservations and billing before any additional batch.
 * `node benchmarks/provider-smoke.mjs --live` requires that credential and `OPENAI_API_KEY`. This smaller probe synthesizes a correction, transcribes it, asks the structured model for a proposal, synthesizes readback, then checks a second function-call interpretation. It stops on any mismatch. It runs at most two model requests with 256 output tokens each, two TTS requests and one STT request. Playback acknowledgement and keypad approval are simulated. Only an isolated in-memory synthetic order can change. It never dials a number. It reports usage without the transcript or approval digits.
-* The real provider exercises have not been completed. For the offline analogues, see [the two synthetic outcomes](tests/provider-smoke.test.mjs), [loopback tests](tests/cartesia.test.mjs) and [the evidence table](docs/evidence/releases/phase-ii.md). Rehearsal artifacts do not count as a live demo.
+* [Bounded probe result](docs/evidence/voice/provider-smoke-ii6.json) and [voice journey](benchmarks/use-cases/voice-journey.mjs) are separate experiments. Each live runner requires approval, scoped credentials, fresh accounting and a new output path where applicable. The lab budget is local to each process. Never assume that restarting a process resets the approved budget.
 
 ## Deployment runbook for an authorized operator
 
@@ -79,7 +87,7 @@ The two lab commands above make no provider calls by default. The `--live` flag 
 | `PUBLIC_ORIGIN` | Canonical public HTTPS origin, lower-case hostname with no trailing slash or path. |
 | `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN` | Owning Twilio account and webhook validation token. |
 | `DEMO_PIN` | Fresh six-digit string for this single synthetic dispatcher, shared only in authorized test instructions. |
-| `OPENAI_API_KEY` | Scoped credential with Responses API access to `gpt-5.4-mini-2026-03-17`. |
+| `OPENAI_API_KEY` | Scoped credential with Responses API access to `gpt-6.3-astra`. The separate comparison probe also needs `gpt-5.4-mini-2026-03-17`. |
 | `LEDGER_PATH` | Use `/var/lib/pourshift/pourshift.sqlite` outside the release tree. Use the same path for independent inspection. Never point the sample at a production database. |
 | `PORT` | Use 8080 to match the Caddy upstream. |
 | `STOP_CALLS` | Set to 1 to start with intake disabled. Use 0 only after performing the authorized rollout checks. |

@@ -22,6 +22,9 @@ function fixture(text) {
 test('limited cross-provider path measures both calls and records only the approved synthetic effect',async()=>{
   const report=await exercise(fixture('Keep West. Move East to one PM.'))
   assert.equal(report.status,'VERIFIED SYNTHETIC FLOW')
+  assert.equal(report.stage,'verified')
+  assert.equal(report.recovered,true)
+  assert.equal(report.unchangedWest,true)
   assert.equal(report.modelCalls,2)
   assert.equal(report.writes,1)
   assert.equal(report.inputTokens,200)
@@ -30,5 +33,6 @@ test('limited cross-provider path measures both calls and records only the appro
 test('a provider mismatch cannot reach synthetic approval',async()=>{
   const report=await exercise(fixture('Move West to noon'))
   assert.equal(report.status,'STOPPED')
+  assert.equal(report.stage,'proposal')
   assert.equal(report.writes,0)
 })

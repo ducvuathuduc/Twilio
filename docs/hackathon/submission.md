@@ -1,6 +1,6 @@
 # PourShift — demo and submission package
 
-**Preparation status:** Draft for Twilio Voice AI Hackathon, Track 1 — The Voice AI Agent. Public links, the live call and recorded footage are pending. Local event replays and a synthetic loopback test have run. All quoted dialogue is rehearsal copy. Publish factual claims only after checking the deployed release, inspecting the captured ledger, and reviewing the actual footage.
+**Preparation status** · Draft for Twilio Voice AI Hackathon Track 1. The repository is public. Live API experiments used synthetic speech, local test data and simulated call events. No PSTN footage, hosted line or YouTube video exists yet. Only publish verified footage and claims.
 
 | Evidence for this draft | Status |
 |---|---|
@@ -28,7 +28,7 @@ A dispatcher may have two concrete orders open when a jobsite changes its pour w
 PourShift lets an authenticated caller move one pending order to an available delivery slot. When the caller changes their mind, the earlier proposal loses its authority. The agent reads back the current order and time. The caller notes the reference, then enters a fresh, single-use keypad code to approve that exact proposal. If the call ends before the caller hears the result, they can call again, authenticate, and ask for the recorded status. The demo writes to a SQLite order ledger seeded with synthetic orders for a US ready-mix producer.
 
 **How we built it**  
-Twilio supplies the phone number and Conversation Relay connects the call to a Node.js 22 service via a signed webhook and secure WebSocket. The compiler handles supported requests with a grammar and can ask GPT-5.4 mini for a structured proposal. Deterministic checks cover caller authorization, the current order and slot, the current revision, readback playback and the keypad approval. SQLite saves the order change and its receipt together. A read-only CLI shows what changed.
+Twilio Conversation Relay sends events to a signed Node.js gateway. GPT-6.3 Astra proposes one structured change. Server-side checks bind approval to the current order version after readback. SQLite records the change and receipt together. A private operator console independently reads the schedule and receipt. We also built an experimental Cartesia Media Streams adapter and exercised it with real API audio and synthetic transport events.
 
 **Challenges**  
 Speech interruption and a change in business intent can happen in the same turn. We had to let the caller cut in naturally and ensure that a keypad response to the earlier draft could not authorize the replacement. We also needed a reliable status query when a call ended after a successful write but before the spoken receipt.
@@ -46,8 +46,8 @@ Validate the workflow and time-slot constraints with dispatchers, test the exper
 
 | Field | Value before submission |
 |---|---|
-| Public code repository | **[PENDING — public GitHub, GitLab or Bitbucket URL at the submitted release]** |
-| Open-source license | [MIT](../../LICENSE) in the local project. Public host detection is pending. |
+| Public code repository | [PourShift on GitHub](https://github.com/ducvuathuduc/Twilio). Pin the accepted revision before submission. |
+| Open-source license | [MIT](../../LICENSE), detected on main. |
 | Live US Twilio number | **[PENDING — tested inbound US PSTN number in +1 format]** |
 | YouTube video | **[PENDING — Public YouTube URL, working in a signed-out browser]** |
 | Private demo PIN | **[PENDING — six-digit synthetic test PIN shared via the designated judge testing instructions]** |
@@ -62,7 +62,7 @@ Provide the actual demo number along with any secondary test route. Keep test ac
 flowchart LR
     User["Caller on a real phone"] -->|"PSTN"| Voice["Twilio number and Conversation Relay"]
     Voice -->|"Signed HTTPS webhook and WSS /relay/{nonce}"| App["Node.js 22 voice adapter"]
-    App -->|"Final user turn"| Model["GPT-5.4 mini structured proposal"]
+    App -->|"Final user turn"| Model["GPT-6.3 Astra structured proposal"]
     Model -->|"Proposed order and slot"| App
     App -->|"Current proposal and keypad confirmation"| Policy["Deterministic policy and version checks"]
     Policy -->|"Order update and receipt together"| DB[("SQLite demo ledger")]
@@ -87,7 +87,7 @@ Use the synthetic demo PIN supplied in the judge testing instructions. Enter it 
 
 **Optional exploration after the guided call.** On a fresh synthetic fixture, ask for one supported order and one of the listed open times in English. Try changing your mind before approval, or ask for a time outside the listed slots and observe how the agent responds. If the agent requests clarification, restate one order and one time. Only advertise this option once the release's live test records which free-form requests were exercised. The published call flow is English. Demonstrate another language only after completing voice and transaction checks for that locale.
 
-**Without a phone.** The video shows the tested call, starting and ending order versions and a matching redacted receipt. The offline fixture reproduces the state transition and lets reviewers inspect it independently. The repository explains how to distinguish a reference-specific historical receipt from the latest recorded transaction.
+**Without a phone.** Follow the offline README demo to verify the database transition and reference lookup. The [real API experiment](../evidence/voice/journey-ii6.json) used synthetic speech and simulated transport. The public submission still needs footage of an actual phone call.
 
 ## 170-second video script and shot list
 

@@ -2,6 +2,8 @@
 
 Subject: voice-agent
 
+**II.6** · [Operator](../operations/console.md) chỉ đọc trên loopback. Đường mặc định vẫn là Relay. [Nhánh Cartesia](../../src/media-call.mjs) chỉ bật khi cấu hình rõ, không chuyển nhà cung cấp giữa cuộc gọi.
+
 **Quyết định 14/12/2026** giữ PourShift là ứng dụng, định vị kỹ thuật là runtime cho quy trình đổi lịch bằng giọng nói. Sản phẩm được đánh giá bằng đúng giao dịch và khả năng truy lại sau gián đoạn. [Giao thức nghĩa](intent-protocol.md), [Ghi sổ](transaction-protocol.md), [phương án kiến trúc](../architecture/adr/technology.md).
 
 ## Ai có quyền làm gì
@@ -14,7 +16,7 @@ flowchart LR
   App <-->|"local transaction"| DB[("One synthetic desk")]
   Inspector["Authorized operator"] -->|"read-only"| DB
   Engineering["Engineering and QA"] -->|"fixtures and reviewed release"| App
-  Cartesia["Cartesia Sonic and Ink"] <-.->|"lab only"| Lab["Media Streams experiment"]
+  Cartesia["Cartesia Sonic and Ink"] <-.->|"opt-in"| Lab["Media Streams experiment"]
 ```
 
 [AGENTS](../../AGENTS.md) và [harness](../../harness/README.md) chỉ điều phối công việc kỹ thuật. Nghiên cứu, MCP phát triển, filesystem, trình duyệt, hook hoặc SDK điều phối không phải công cụ của model cuộc gọi. Mỗi lượt có tối đa một request inference. Không có hội đồng agent trong đường phản hồi.
@@ -87,7 +89,7 @@ sequenceDiagram
 ```
 
 1. Chào bằng tiếng Anh và nói rõ đây là AI demo dùng dữ liệu mẫu. PIN chỉ nhập qua phím. Không tự động xác thực lại bằng số gọi đến. Ba lần PIN sai đóng socket. Thời hạn lease 240 giây, tối đa 16 final, bốn kết nối cho CallSid. Xem [threat model](../evidence/security/review.md).
-2. Chỉ đổi một đơn đang chờ, cùng ngày, giờ tròn 12–14. Hỏi làm rõ khi mơ hồ. Không khẳng định đã giữ slot trong thời gian chờ. Khi nghe đệm, không ghi. Có thể cấp lại bản đọc với mã khác. Đổi ngôn ngữ theo [đặc tả](multilingual.md). Chưa có âm báo tiến trình khi model chậm. Sau tối đa 3,5 giây yêu cầu model bị abort và luồng hỏi lại. Khi người gọi cần người thật, thông báo liên hệ trực tiếp, chưa có transfer.
+2. Chỉ đổi một đơn đang chờ, cùng ngày, giờ tròn 12–14. Hỏi làm rõ khi mơ hồ. Không khẳng định đã giữ slot trong thời gian chờ. Khi nghe đệm, không ghi. Có thể cấp lại bản đọc với mã khác. Đổi ngôn ngữ theo [đặc tả](multilingual.md). Chưa có âm báo tiến trình khi model chậm. Sau tối đa 5,5 giây yêu cầu model bị abort và luồng hỏi lại. Khi người gọi cần người thật, thông báo liên hệ trực tiếp, chưa có transfer.
 3. Không dùng token generated như bằng chứng phát. Khi phát đủ readback đã chuẩn hóa, người gọi bấm chính xác bốn chữ số, một lần thử, thời hạn tính từ lúc cấp. Không thu hồi việc đã commit nếu caller ngắt lời. [Kiểm tra session](../../tests/relay.test.mjs) và [phiên V2](../../tests/runtime.test.mjs).
 
 ## Gián đoạn và phục hồi
@@ -127,4 +129,4 @@ sequenceDiagram
   end
 ```
 
-Reconnection trong lease yêu cầu cùng session, gạt phím đệm đến khi lời chào mới được phát đầy đủ. Redial khởi tạo session khác. Restart làm mất leases và draft. Ưu tiên tra bằng mã cụ thể, vì “status” lấy phiếu mới nhất toàn bàn. Không retry ghi khi thiếu ACK. [Sơ đồ intent](intent-protocol.md) · [state machine transaction](transaction-protocol.md) · [chuyển ngữ](multilingual.md) · [vận hành](../operations/infrastructure.md).
+Reconnect trong lease yêu cầu đúng CallSid và sessionId cũ. Mất socket xóa quyền, nháp và phím đang nhập. Lời chào mới nêu reference của lượt gần nhất nếu có, yêu cầu nói lại lời trong lúc rớt mạng. Bỏ qua input trước khi có bằng chứng phát lời chào. Bằng chứng đó không đánh dấu hết sự kiện phát lại. Sau đó bắt buộc nhập dấu thăng, mã reconnect mới bốn chữ số và PIN. Xác thực lại trong 30 giây, tối đa 550 frame, bộ đếm PIN sai giữ theo cuộc gọi. Không có trường nhận diện replay cho từng event nên một số câu phải nhắc lại. Đóng bình thường kết thúc lease. Redial mở phiên trắng, tra bằng mã cụ thể vì “status” đọc giao dịch mới nhất toàn bàn. Restart làm mất leases. Không tự gửi lại lệnh ghi. [Kiểm tra](../../tests/recovery.test.mjs) · [Sơ đồ intent](intent-protocol.md) · [giao dịch](transaction-protocol.md) · [chuyển ngữ](multilingual.md).
