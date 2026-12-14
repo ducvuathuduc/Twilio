@@ -35,14 +35,20 @@ async function gateway(t) {
       status: 'completed', content: [{ type: 'output_text', text: JSON.stringify(candidate) }] }] }) }
   }, event => events.push(event))
   server.listen(0, '127.0.0.1')
-  server.on('upgrade', (_req,socket)=>peerClosures.push(once(socket,'close')))
+  // A dropped TCP connection may emit error before close on Windows. Wait for
+  // the actual close so a reset cannot reject teardown and leave HTTP listening.
+  server.on('upgrade', (_req,socket)=>{
+    peerClosures.push(new Promise(resolve=>socket.once('close',resolve)))
+  })
   await once(server, 'listening')
   const host = '127.0.0.1:' + server.address().port
   const reader = new DatabaseSync(path, { readOnly: true })
   t.after(async () => {
+    const shutdown = new Promise(resolve => server.close(resolve))
+    server.stopCalls()
     for (const socket of sockets) socket.terminate()
-    await Promise.all(peerClosures)
-    await new Promise(resolve => server.close(resolve))
+    server.closeAllConnections()
+    await Promise.all([shutdown,...peerClosures])
     reader.close()
     rmSync(dir, { recursive: true, force: true })
   })
@@ -61,6 +67,7 @@ async function gateway(t) {
       else queue.push(token)
     })
     await once(socket, 'open')
+    const peerClosed = peerClosures.at(-1)
     const send = message => socket.send(JSON.stringify(message))
     const hear = () => queue.length ? Promise.resolve(queue.shift()) : new Promise(resolve => listeners.push(resolve))
     send({ type: 'setup', accountSid: account, callSid: form.CallSid,
@@ -68,7 +75,11 @@ async function gateway(t) {
     return { hear, send, keys: digits => { for (const digit of digits) send({ type: 'dtmf', digit }) },
       say: voicePrompt => send({ type: 'prompt', voicePrompt, last: true }),
       played: value => send({ type: 'info', name: 'tokensPlayed', value }),
-      end: async () => { const closed = once(socket, 'close'); socket.terminate(); await closed } }
+      end: async () => {
+        const closed = once(socket, 'close')
+        socket.terminate()
+        await Promise.all([closed,peerClosed])
+      } }
   }
   return { connect, calls, events,
     orders: () => reader.prepare('SELECT site,hour,version FROM orders ORDER BY site').all().map(Object.values),
