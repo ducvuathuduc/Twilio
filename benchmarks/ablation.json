@@ -1,0 +1,32 @@
+{
+  "scope": "Offline probes, seen text + harness counterfactuals; not independent field outcomes",
+  "language": {
+    "context": {
+      "n": 16,
+      "full": 15,
+      "without": 0
+    },
+    "corrections": {
+      "n": 28,
+      "full": 19,
+      "firstClauseOnly": 0
+    }
+  },
+  "measurements": {
+    "binding": {
+      "n": 6,
+      "guarded": 6,
+      "counterfactual": 0
+    },
+    "recovery": {
+      "n": 6,
+      "guarded": 6,
+      "counterfactual": 0
+    },
+    "verification": {
+      "n": 6,
+      "guarded": 6,
+      "counterfactual": 0
+    }
+  }
+}

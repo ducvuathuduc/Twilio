@@ -1,0 +1,130 @@
+# PourShift · Luồng cuộc gọi và ranh giới vận hành
+
+Subject: voice-agent
+
+**Quyết định 14/12/2026** giữ PourShift là ứng dụng, định vị kỹ thuật là runtime cho quy trình đổi lịch bằng giọng nói. Sản phẩm được đánh giá bằng đúng giao dịch và khả năng truy lại sau gián đoạn. [Giao thức nghĩa](intent-protocol.md), [Ghi sổ](transaction-protocol.md), [phương án kiến trúc](../architecture/adr/technology.md).
+
+## Ai có quyền làm gì
+
+```mermaid
+flowchart LR
+  Caller["Caller with demo credentials"] --> T["Twilio Voice"]
+  T <-->|"signed HTTPS + WSS"| App["PourShift service"]
+  App <-->|"one untrusted proposal"| L["OpenAI Responses"]
+  App <-->|"local transaction"| DB[("One synthetic desk")]
+  Inspector["Authorized operator"] -->|"read-only"| DB
+  Engineering["Engineering and QA"] -->|"fixtures and reviewed release"| App
+  Cartesia["Cartesia Sonic and Ink"] <-.->|"lab only"| Lab["Media Streams experiment"]
+```
+
+[AGENTS](../../AGENTS.md) và [harness](../../harness/README.md) chỉ điều phối công việc kỹ thuật. Nghiên cứu, MCP phát triển, filesystem, trình duyệt, hook hoặc SDK điều phối không phải công cụ của model cuộc gọi. Mỗi lượt có tối đa một request inference. Không có hội đồng agent trong đường phản hồi.
+
+## Container, thành phần và triển khai
+
+```mermaid
+flowchart TB
+  subgraph Host["Proposed US host · one Node process"]
+    subgraph Application["Layer 1 · PourShift"]
+      Gateway["server · POST voice, WS lease, stop and readiness"]
+      UX["locales · desk and response templates"]
+    end
+    subgraph Voice["Layer 2 · Voice runtime"]
+      Relay["relay · playback and input ordering"]
+      Reason["reason · model and evidence agreement"]
+      Route["route and intent · multilingual interpretation"]
+      Relay --> Reason --> Route
+    end
+    subgraph Trust["Layer 3 · Transaction control"]
+      Engine["Engine · identity, approval, revision and receipt"]
+    end
+    subgraph Integrations["Layer 4 · Adapter contract"]
+      SQL["SQLite default"]
+      JSON["Single-writer JSON alternative"]
+      MCP["MCP stdio · local receipt reads only"]
+    end
+    Gateway --> Relay
+    Relay --> UX
+    Relay --> Engine
+    Engine --> SQL
+    Engine -.-> JSON
+  end
+  Proxy["Public HTTPS / WSS ingress"] --> Gateway
+  SQL --> Disk[("Private persistent volume")]
+  MCP --> Disk
+  Probe["Private health monitoring"] --> Gateway
+```
+
+Host và ingress chưa tạo. MCP là tiến trình operator riêng khi cần. Cùng giao thức đã chạy với sổ JSON và SQLite. Việc đổi adapter cần sửa cấu hình khởi tạo đáng tin cậy và kiểm tra contract. Không có API mạng chọn file hoặc tắt điều kiện ghi. Thiết kế hiện giới hạn một ngày và hai site. Muốn mở sang nghiệp vụ khác phải thay entity, chính sách, trường dữ liệu và kiểm tra domain. Chưa có SDK đa ngành đã chứng minh.
+
+## Hành trình cuộc gọi
+
+```mermaid
+sequenceDiagram
+  participant P as Phone
+  participant W as Twilio
+  participant R as Relay
+  participant M as Model
+  participant E as Engine and adapter
+  P->>W: Dial and enter demo PIN
+  W->>R: Signed setup and keypad
+  R->>E: Authenticate locally
+  P->>W: Move West to noon
+  W->>R: Final transcript
+  R->>M: One turn and scoped context
+  M-->>R: Candidate
+  R->>E: Propose only after agreement
+  E-->>R: Snapshot, revision, one-use challenge
+  R->>W: Readback and reference
+  P->>W: Keep West, move East to one PM
+  W->>R: Interrupt then final
+  R->>E: Invalidate West, resolve and prepare East
+  W-->>R: Playback events
+  P->>W: Four approval digits
+  W->>R: DTMF
+  R->>E: Commit if current, verify receipt
+  E-->>R: Committed, conflict, failed or unknown
+  R->>W: Speak only supported outcome
+```
+
+1. Chào bằng tiếng Anh và nói rõ đây là AI demo dùng dữ liệu mẫu. PIN chỉ nhập qua phím. Không tự động xác thực lại bằng số gọi đến. Ba lần PIN sai đóng socket. Thời hạn lease 240 giây, tối đa 16 final, bốn kết nối cho CallSid. Xem [threat model](../evidence/security/review.md).
+2. Chỉ đổi một đơn đang chờ, cùng ngày, giờ tròn 12–14. Hỏi làm rõ khi mơ hồ. Không khẳng định đã giữ slot trong thời gian chờ. Khi nghe đệm, không ghi. Có thể cấp lại bản đọc với mã khác. Đổi ngôn ngữ theo [đặc tả](multilingual.md). Chưa có âm báo tiến trình khi model chậm. Sau tối đa 3,5 giây yêu cầu model bị abort và luồng hỏi lại. Khi người gọi cần người thật, thông báo liên hệ trực tiếp, chưa có transfer.
+3. Không dùng token generated như bằng chứng phát. Khi phát đủ readback đã chuẩn hóa, người gọi bấm chính xác bốn chữ số, một lần thử, thời hạn tính từ lúc cấp. Không thu hồi việc đã commit nếu caller ngắt lời. [Kiểm tra session](../../tests/relay.test.mjs) và [phiên V2](../../tests/runtime.test.mjs).
+
+## Gián đoạn và phục hồi
+
+```mermaid
+sequenceDiagram
+  participant T as Transport
+  participant S as Session
+  participant C as Compiler
+  participant A as Adapter
+  T->>S: Partial / interruption
+  S->>C: Abort previous generation
+  S->>A: Revoke pending challenge
+  C-->>S: Discard late completion
+  S-->>T: Clear playback on Media Streams spike
+  T->>S: Fresh final
+  S->>C: Interpret using bounded context
+```
+
+Ở đường Relay, Twilio điều khiển phát âm và ngắt. `clear` thuộc [spike Media Streams](../../src/playback.mjs) riêng. [Báo cáo clock](../evidence/performance/latency.md) phân biệt hủy trong ứng dụng và audio thực tế dừng.
+
+```mermaid
+sequenceDiagram
+  participant U as Caller
+  participant S as New session
+  participant E as Engine
+  participant D as Durable ledger
+  U->>S: Reconnect or redial
+  S->>E: Start locked, require new PIN
+  U->>S: Star, reference, pound
+  S->>E: Scoped status by revision
+  E->>D: Read historical receipt
+  alt Found
+    D-->>U: Site, before, after and version
+  else Absent
+    D-->>U: No verified receipt, contact dispatch
+  end
+```
+
+Reconnection trong lease yêu cầu cùng session, gạt phím đệm đến khi lời chào mới được phát đầy đủ. Redial khởi tạo session khác. Restart làm mất leases và draft. Ưu tiên tra bằng mã cụ thể, vì “status” lấy phiếu mới nhất toàn bàn. Không retry ghi khi thiếu ACK. [Sơ đồ intent](intent-protocol.md) · [state machine transaction](transaction-protocol.md) · [chuyển ngữ](multilingual.md) · [vận hành](../operations/infrastructure.md).

@@ -1,0 +1,6 @@
+name = "architect"
+description = "Review proposed PourShift module or provider boundaries against the actual import graph."
+sandbox_mode = "read-only"
+developer_instructions = """
+Read ARCHITECTURE.md and the relevant active contract from docs/index.md. Identify the smallest compatible change, evidence for it, and one rejection case. Return findings with file locations and verification commands. Do not modify files, contact providers or delegate.
+"""

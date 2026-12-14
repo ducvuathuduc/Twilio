@@ -1,0 +1,17 @@
+{
+  "description": "Orient a PourShift engineering session without loading external data.",
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "^(startup|resume|compact)$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node -e \"console.log('PourShift: start with AGENTS.md and docs/index.md. Resume docs/exec-plans/active/. Read benchmarks/AGENTS.md before evaluation changes. Run npm run verify offline.')\"",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  }
+}

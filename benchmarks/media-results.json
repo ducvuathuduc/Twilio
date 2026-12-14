@@ -1,0 +1,29 @@
+{
+  "sourceBytes": 49196,
+  "frames": 308,
+  "bytesWithPadding": 49280,
+  "codec": "8kHz mono raw mu-law",
+  "clearAndStaleMark": "pass",
+  "syntheticJitter": [
+    {
+      "prefillMs": 0,
+      "framesLate": 116,
+      "peakFrames": 1
+    },
+    {
+      "prefillMs": 20,
+      "framesLate": 0,
+      "peakFrames": 2
+    },
+    {
+      "prefillMs": 40,
+      "framesLate": 0,
+      "peakFrames": 3
+    },
+    {
+      "prefillMs": 60,
+      "framesLate": 0,
+      "peakFrames": 4
+    }
+  ]
+}

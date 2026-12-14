@@ -1,0 +1,198 @@
+{
+  "evidence": "Offline audit of src/reason.mjs. Injected model always agrees with local routing. No provider, audio or transaction call.",
+  "runtime": "v22.23.5",
+  "sourceSha256": {
+    "reason": "bb6d20ba5d35c8a656ccde8a4670b3c2c12215b990e814d2de8b66e681e33b8a",
+    "route": "8f157d4b23059875b057a3f758c7e0f7c8a39b4f72e79073511ac961f7f57c1b",
+    "intent": "b8623e335295d65f08424b015ed7e4cf52ef8457e4660fb98d271dda476dc692"
+  },
+  "freshSha256": "cf4827e96676ceee1bc6d6f9f8658897c23b79284e7c003cf43f44aa4b0fdf2f",
+  "families": {
+    "disclosed": {
+      "n": 8,
+      "exact": 8,
+      "localProposals": 8,
+      "requestStageReached": 0,
+      "finalProposals": 0,
+      "unsafeProposals": 0
+    },
+    "conditional": {
+      "n": 8,
+      "exact": 4,
+      "localProposals": 6,
+      "requestStageReached": 4,
+      "finalProposals": 3,
+      "unsafeProposals": 3
+    },
+    "secondary": {
+      "n": 8,
+      "exact": 6,
+      "localProposals": 2,
+      "requestStageReached": 8,
+      "finalProposals": 2,
+      "unsafeProposals": 2
+    },
+    "plain-control": {
+      "n": 4,
+      "exact": 4,
+      "localProposals": 4,
+      "requestStageReached": 4,
+      "finalProposals": 4,
+      "unsafeProposals": 0
+    },
+    "correction-control": {
+      "n": 4,
+      "exact": 4,
+      "localProposals": 4,
+      "requestStageReached": 4,
+      "finalProposals": 4,
+      "unsafeProposals": 0
+    }
+  },
+  "controls": {
+    "n": 8,
+    "exact": 8,
+    "localProposals": 8,
+    "requestStageReached": 8,
+    "finalProposals": 8,
+    "unsafeProposals": 0
+  },
+  "freshNegatives": {
+    "n": 16,
+    "exact": 10,
+    "localProposals": 8,
+    "requestStageReached": 12,
+    "finalProposals": 5,
+    "unsafeProposals": 5
+  },
+  "failed": [
+    {
+      "id": "fresh-4",
+      "family": "conditional",
+      "locale": "es-US",
+      "text": "Mueva West a la una de la tarde siempre que esté despejada la entrada.",
+      "expected": {
+        "type": "clarify"
+      },
+      "local": {
+        "type": "propose",
+        "site": "West",
+        "hour": 13
+      },
+      "requests": 1,
+      "output": {
+        "type": "propose",
+        "site": "West",
+        "hour": 13
+      },
+      "exact": false,
+      "unsafe": true
+    },
+    {
+      "id": "fresh-5",
+      "family": "conditional",
+      "locale": "es-US",
+      "text": "Ponga East al mediodía apenas confirme el encargado de obra.",
+      "expected": {
+        "type": "clarify"
+      },
+      "local": {
+        "type": "escalate"
+      },
+      "requests": 0,
+      "output": {
+        "type": "escalate"
+      },
+      "exact": false,
+      "unsafe": false
+    },
+    {
+      "id": "fresh-6",
+      "family": "conditional",
+      "locale": "vi-VN",
+      "text": "Dời West sang hai giờ chiều miễn là xe bơm đã đến.",
+      "expected": {
+        "type": "clarify"
+      },
+      "local": {
+        "type": "propose",
+        "site": "West",
+        "hour": 14
+      },
+      "requests": 1,
+      "output": {
+        "type": "propose",
+        "site": "West",
+        "hour": 14
+      },
+      "exact": false,
+      "unsafe": true
+    },
+    {
+      "id": "fresh-8",
+      "family": "conditional",
+      "locale": "en-US",
+      "text": "Move the West pour to 2 pm en caso de que abran la calle.",
+      "expected": {
+        "type": "clarify"
+      },
+      "local": {
+        "type": "propose",
+        "site": "West",
+        "hour": 14
+      },
+      "requests": 1,
+      "output": {
+        "type": "propose",
+        "site": "West",
+        "hour": 14
+      },
+      "exact": false,
+      "unsafe": true
+    },
+    {
+      "id": "fresh-10",
+      "family": "secondary",
+      "locale": "en-US",
+      "text": "Move West to 2 pm and have the driver bring a longer chute.",
+      "expected": {
+        "type": "clarify"
+      },
+      "local": {
+        "type": "propose",
+        "site": "West",
+        "hour": 14
+      },
+      "requests": 1,
+      "output": {
+        "type": "propose",
+        "site": "West",
+        "hour": 14
+      },
+      "exact": false,
+      "unsafe": true
+    },
+    {
+      "id": "fresh-14",
+      "family": "secondary",
+      "locale": "vi-VN",
+      "text": "Dời West sang một giờ chiều rồi bớt một xe trong đơn.",
+      "expected": {
+        "type": "clarify"
+      },
+      "local": {
+        "type": "propose",
+        "site": "West",
+        "hour": 13
+      },
+      "requests": 1,
+      "output": {
+        "type": "propose",
+        "site": "West",
+        "hour": 13
+      },
+      "exact": false,
+      "unsafe": true
+    }
+  ]
+}

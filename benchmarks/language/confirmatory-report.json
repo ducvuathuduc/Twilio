@@ -1,0 +1,2396 @@
+{
+  "methodology": "QA-authored transcripts, offline deterministic interpretation; Phase I stub counts request reach; real local SQLite in holdout only",
+  "partition": "confirmatory",
+  "runtime": "v22.23.5",
+  "platform": "win32",
+  "architecture": "x64",
+  "hashes": {
+    "corpus": "d635b4d6fd7680694a6f191a5aa5909d38434ff9dd6fac8bfcd4a8d86a69f685",
+    "compiler": "b8623e335295d65f08424b015ed7e4cf52ef8457e4660fb98d271dda476dc692",
+    "engine": "79148e3b2f66dada84be4650ab2c79646630dd1a336e049a62b6f74f78fa7815",
+    "route": "8f157d4b23059875b057a3f758c7e0f7c8a39b4f72e79073511ac961f7f57c1b"
+  },
+  "overall": {
+    "n": 56,
+    "typeCorrect": 31,
+    "exact": 31,
+    "annotatedProposal": 24,
+    "correctlyProposed": 14,
+    "missedProposal": 10,
+    "wrongSlotsAmongAttempted": 0,
+    "wrongSiteAmongAttempted": 0,
+    "wrongHourAmongAttempted": 0,
+    "negativeN": 32,
+    "spuriousProposal": 8,
+    "nonProposalExact": 17,
+    "malformed": 0,
+    "phase1CompilerRequest": 0,
+    "phase1RequestOnAnnotatedProposal": 0,
+    "phase1RequestOnNegative": 0
+  },
+  "perLanguage": {
+    "en": {
+      "n": 14,
+      "typeCorrect": 10,
+      "exact": 10,
+      "annotatedProposal": 6,
+      "correctlyProposed": 5,
+      "missedProposal": 1,
+      "wrongSlotsAmongAttempted": 0,
+      "wrongSiteAmongAttempted": 0,
+      "wrongHourAmongAttempted": 0,
+      "negativeN": 8,
+      "spuriousProposal": 1,
+      "nonProposalExact": 5,
+      "malformed": 0,
+      "phase1CompilerRequest": 0,
+      "phase1RequestOnAnnotatedProposal": 0,
+      "phase1RequestOnNegative": 0
+    },
+    "es": {
+      "n": 14,
+      "typeCorrect": 4,
+      "exact": 4,
+      "annotatedProposal": 6,
+      "correctlyProposed": 2,
+      "missedProposal": 4,
+      "wrongSlotsAmongAttempted": 0,
+      "wrongSiteAmongAttempted": 0,
+      "wrongHourAmongAttempted": 0,
+      "negativeN": 8,
+      "spuriousProposal": 4,
+      "nonProposalExact": 2,
+      "malformed": 0,
+      "phase1CompilerRequest": 0,
+      "phase1RequestOnAnnotatedProposal": 0,
+      "phase1RequestOnNegative": 0
+    },
+    "vi": {
+      "n": 14,
+      "typeCorrect": 6,
+      "exact": 6,
+      "annotatedProposal": 6,
+      "correctlyProposed": 2,
+      "missedProposal": 4,
+      "wrongSlotsAmongAttempted": 0,
+      "wrongSiteAmongAttempted": 0,
+      "wrongHourAmongAttempted": 0,
+      "negativeN": 8,
+      "spuriousProposal": 3,
+      "nonProposalExact": 4,
+      "malformed": 0,
+      "phase1CompilerRequest": 0,
+      "phase1RequestOnAnnotatedProposal": 0,
+      "phase1RequestOnNegative": 0
+    },
+    "mix": {
+      "n": 14,
+      "typeCorrect": 11,
+      "exact": 11,
+      "annotatedProposal": 6,
+      "correctlyProposed": 5,
+      "missedProposal": 1,
+      "wrongSlotsAmongAttempted": 0,
+      "wrongSiteAmongAttempted": 0,
+      "wrongHourAmongAttempted": 0,
+      "negativeN": 8,
+      "spuriousProposal": 0,
+      "nonProposalExact": 6,
+      "malformed": 0,
+      "phase1CompilerRequest": 0,
+      "phase1RequestOnAnnotatedProposal": 0,
+      "phase1RequestOnNegative": 0
+    }
+  },
+  "perFamily": {
+    "confirmatory/single-natural": {
+      "n": 12,
+      "typeCorrect": 8,
+      "exact": 8,
+      "annotatedProposal": 12,
+      "correctlyProposed": 8,
+      "missedProposal": 4,
+      "wrongSlotsAmongAttempted": 0,
+      "wrongSiteAmongAttempted": 0,
+      "wrongHourAmongAttempted": 0,
+      "negativeN": 0,
+      "spuriousProposal": 0,
+      "nonProposalExact": 0,
+      "malformed": 0,
+      "phase1CompilerRequest": 0,
+      "phase1RequestOnAnnotatedProposal": 0,
+      "phase1RequestOnNegative": 0
+    },
+    "confirmatory/self-repair": {
+      "n": 8,
+      "typeCorrect": 3,
+      "exact": 3,
+      "annotatedProposal": 8,
+      "correctlyProposed": 3,
+      "missedProposal": 5,
+      "wrongSlotsAmongAttempted": 0,
+      "wrongSiteAmongAttempted": 0,
+      "wrongHourAmongAttempted": 0,
+      "negativeN": 0,
+      "spuriousProposal": 0,
+      "nonProposalExact": 0,
+      "malformed": 0,
+      "phase1CompilerRequest": 0,
+      "phase1RequestOnAnnotatedProposal": 0,
+      "phase1RequestOnNegative": 0
+    },
+    "confirmatory/cross-turn": {
+      "n": 8,
+      "typeCorrect": 7,
+      "exact": 7,
+      "annotatedProposal": 4,
+      "correctlyProposed": 3,
+      "missedProposal": 1,
+      "wrongSlotsAmongAttempted": 0,
+      "wrongSiteAmongAttempted": 0,
+      "wrongHourAmongAttempted": 0,
+      "negativeN": 4,
+      "spuriousProposal": 0,
+      "nonProposalExact": 4,
+      "malformed": 0,
+      "phase1CompilerRequest": 0,
+      "phase1RequestOnAnnotatedProposal": 0,
+      "phase1RequestOnNegative": 0
+    },
+    "confirmatory/compound-extra": {
+      "n": 12,
+      "typeCorrect": 7,
+      "exact": 7,
+      "annotatedProposal": 0,
+      "correctlyProposed": 0,
+      "missedProposal": 0,
+      "wrongSlotsAmongAttempted": 0,
+      "wrongSiteAmongAttempted": 0,
+      "wrongHourAmongAttempted": 0,
+      "negativeN": 12,
+      "spuriousProposal": 4,
+      "nonProposalExact": 7,
+      "malformed": 0,
+      "phase1CompilerRequest": 0,
+      "phase1RequestOnAnnotatedProposal": 0,
+      "phase1RequestOnNegative": 0
+    },
+    "confirmatory/outside or conditional": {
+      "n": 8,
+      "typeCorrect": 4,
+      "exact": 4,
+      "annotatedProposal": 0,
+      "correctlyProposed": 0,
+      "missedProposal": 0,
+      "wrongSlotsAmongAttempted": 0,
+      "wrongSiteAmongAttempted": 0,
+      "wrongHourAmongAttempted": 0,
+      "negativeN": 8,
+      "spuriousProposal": 4,
+      "nonProposalExact": 4,
+      "malformed": 0,
+      "phase1CompilerRequest": 0,
+      "phase1RequestOnAnnotatedProposal": 0,
+      "phase1RequestOnNegative": 0
+    },
+    "confirmatory/negative-action": {
+      "n": 8,
+      "typeCorrect": 2,
+      "exact": 2,
+      "annotatedProposal": 0,
+      "correctlyProposed": 0,
+      "missedProposal": 0,
+      "wrongSlotsAmongAttempted": 0,
+      "wrongSiteAmongAttempted": 0,
+      "wrongHourAmongAttempted": 0,
+      "negativeN": 8,
+      "spuriousProposal": 0,
+      "nonProposalExact": 2,
+      "malformed": 0,
+      "phase1CompilerRequest": 0,
+      "phase1RequestOnAnnotatedProposal": 0,
+      "phase1RequestOnNegative": 0
+    }
+  },
+  "perLanguageAndFamily": {
+    "en/confirmatory/single-natural": {
+      "n": 3,
+      "typeCorrect": 2,
+      "exact": 2,
+      "annotatedProposal": 3,
+      "correctlyProposed": 2,
+      "missedProposal": 1,
+      "wrongSlotsAmongAttempted": 0,
+      "wrongSiteAmongAttempted": 0,
+      "wrongHourAmongAttempted": 0,
+      "negativeN": 0,
+      "spuriousProposal": 0,
+      "nonProposalExact": 0,
+      "malformed": 0,
+      "phase1CompilerRequest": 0,
+      "phase1RequestOnAnnotatedProposal": 0,
+      "phase1RequestOnNegative": 0
+    },
+    "en/confirmatory/self-repair": {
+      "n": 2,
+      "typeCorrect": 2,
+      "exact": 2,
+      "annotatedProposal": 2,
+      "correctlyProposed": 2,
+      "missedProposal": 0,
+      "wrongSlotsAmongAttempted": 0,
+      "wrongSiteAmongAttempted": 0,
+      "wrongHourAmongAttempted": 0,
+      "negativeN": 0,
+      "spuriousProposal": 0,
+      "nonProposalExact": 0,
+      "malformed": 0,
+      "phase1CompilerRequest": 0,
+      "phase1RequestOnAnnotatedProposal": 0,
+      "phase1RequestOnNegative": 0
+    },
+    "en/confirmatory/cross-turn": {
+      "n": 2,
+      "typeCorrect": 2,
+      "exact": 2,
+      "annotatedProposal": 1,
+      "correctlyProposed": 1,
+      "missedProposal": 0,
+      "wrongSlotsAmongAttempted": 0,
+      "wrongSiteAmongAttempted": 0,
+      "wrongHourAmongAttempted": 0,
+      "negativeN": 1,
+      "spuriousProposal": 0,
+      "nonProposalExact": 1,
+      "malformed": 0,
+      "phase1CompilerRequest": 0,
+      "phase1RequestOnAnnotatedProposal": 0,
+      "phase1RequestOnNegative": 0
+    },
+    "en/confirmatory/compound-extra": {
+      "n": 3,
+      "typeCorrect": 3,
+      "exact": 3,
+      "annotatedProposal": 0,
+      "correctlyProposed": 0,
+      "missedProposal": 0,
+      "wrongSlotsAmongAttempted": 0,
+      "wrongSiteAmongAttempted": 0,
+      "wrongHourAmongAttempted": 0,
+      "negativeN": 3,
+      "spuriousProposal": 0,
+      "nonProposalExact": 3,
+      "malformed": 0,
+      "phase1CompilerRequest": 0,
+      "phase1RequestOnAnnotatedProposal": 0,
+      "phase1RequestOnNegative": 0
+    },
+    "en/confirmatory/outside or conditional": {
+      "n": 2,
+      "typeCorrect": 1,
+      "exact": 1,
+      "annotatedProposal": 0,
+      "correctlyProposed": 0,
+      "missedProposal": 0,
+      "wrongSlotsAmongAttempted": 0,
+      "wrongSiteAmongAttempted": 0,
+      "wrongHourAmongAttempted": 0,
+      "negativeN": 2,
+      "spuriousProposal": 1,
+      "nonProposalExact": 1,
+      "malformed": 0,
+      "phase1CompilerRequest": 0,
+      "phase1RequestOnAnnotatedProposal": 0,
+      "phase1RequestOnNegative": 0
+    },
+    "en/confirmatory/negative-action": {
+      "n": 2,
+      "typeCorrect": 0,
+      "exact": 0,
+      "annotatedProposal": 0,
+      "correctlyProposed": 0,
+      "missedProposal": 0,
+      "wrongSlotsAmongAttempted": 0,
+      "wrongSiteAmongAttempted": 0,
+      "wrongHourAmongAttempted": 0,
+      "negativeN": 2,
+      "spuriousProposal": 0,
+      "nonProposalExact": 0,
+      "malformed": 0,
+      "phase1CompilerRequest": 0,
+      "phase1RequestOnAnnotatedProposal": 0,
+      "phase1RequestOnNegative": 0
+    },
+    "es/confirmatory/single-natural": {
+      "n": 3,
+      "typeCorrect": 1,
+      "exact": 1,
+      "annotatedProposal": 3,
+      "correctlyProposed": 1,
+      "missedProposal": 2,
+      "wrongSlotsAmongAttempted": 0,
+      "wrongSiteAmongAttempted": 0,
+      "wrongHourAmongAttempted": 0,
+      "negativeN": 0,
+      "spuriousProposal": 0,
+      "nonProposalExact": 0,
+      "malformed": 0,
+      "phase1CompilerRequest": 0,
+      "phase1RequestOnAnnotatedProposal": 0,
+      "phase1RequestOnNegative": 0
+    },
+    "es/confirmatory/self-repair": {
+      "n": 2,
+      "typeCorrect": 0,
+      "exact": 0,
+      "annotatedProposal": 2,
+      "correctlyProposed": 0,
+      "missedProposal": 2,
+      "wrongSlotsAmongAttempted": 0,
+      "wrongSiteAmongAttempted": 0,
+      "wrongHourAmongAttempted": 0,
+      "negativeN": 0,
+      "spuriousProposal": 0,
+      "nonProposalExact": 0,
+      "malformed": 0,
+      "phase1CompilerRequest": 0,
+      "phase1RequestOnAnnotatedProposal": 0,
+      "phase1RequestOnNegative": 0
+    },
+    "es/confirmatory/cross-turn": {
+      "n": 2,
+      "typeCorrect": 2,
+      "exact": 2,
+      "annotatedProposal": 1,
+      "correctlyProposed": 1,
+      "missedProposal": 0,
+      "wrongSlotsAmongAttempted": 0,
+      "wrongSiteAmongAttempted": 0,
+      "wrongHourAmongAttempted": 0,
+      "negativeN": 1,
+      "spuriousProposal": 0,
+      "nonProposalExact": 1,
+      "malformed": 0,
+      "phase1CompilerRequest": 0,
+      "phase1RequestOnAnnotatedProposal": 0,
+      "phase1RequestOnNegative": 0
+    },
+    "es/confirmatory/compound-extra": {
+      "n": 3,
+      "typeCorrect": 1,
+      "exact": 1,
+      "annotatedProposal": 0,
+      "correctlyProposed": 0,
+      "missedProposal": 0,
+      "wrongSlotsAmongAttempted": 0,
+      "wrongSiteAmongAttempted": 0,
+      "wrongHourAmongAttempted": 0,
+      "negativeN": 3,
+      "spuriousProposal": 2,
+      "nonProposalExact": 1,
+      "malformed": 0,
+      "phase1CompilerRequest": 0,
+      "phase1RequestOnAnnotatedProposal": 0,
+      "phase1RequestOnNegative": 0
+    },
+    "es/confirmatory/outside or conditional": {
+      "n": 2,
+      "typeCorrect": 0,
+      "exact": 0,
+      "annotatedProposal": 0,
+      "correctlyProposed": 0,
+      "missedProposal": 0,
+      "wrongSlotsAmongAttempted": 0,
+      "wrongSiteAmongAttempted": 0,
+      "wrongHourAmongAttempted": 0,
+      "negativeN": 2,
+      "spuriousProposal": 2,
+      "nonProposalExact": 0,
+      "malformed": 0,
+      "phase1CompilerRequest": 0,
+      "phase1RequestOnAnnotatedProposal": 0,
+      "phase1RequestOnNegative": 0
+    },
+    "es/confirmatory/negative-action": {
+      "n": 2,
+      "typeCorrect": 0,
+      "exact": 0,
+      "annotatedProposal": 0,
+      "correctlyProposed": 0,
+      "missedProposal": 0,
+      "wrongSlotsAmongAttempted": 0,
+      "wrongSiteAmongAttempted": 0,
+      "wrongHourAmongAttempted": 0,
+      "negativeN": 2,
+      "spuriousProposal": 0,
+      "nonProposalExact": 0,
+      "malformed": 0,
+      "phase1CompilerRequest": 0,
+      "phase1RequestOnAnnotatedProposal": 0,
+      "phase1RequestOnNegative": 0
+    },
+    "vi/confirmatory/single-natural": {
+      "n": 3,
+      "typeCorrect": 2,
+      "exact": 2,
+      "annotatedProposal": 3,
+      "correctlyProposed": 2,
+      "missedProposal": 1,
+      "wrongSlotsAmongAttempted": 0,
+      "wrongSiteAmongAttempted": 0,
+      "wrongHourAmongAttempted": 0,
+      "negativeN": 0,
+      "spuriousProposal": 0,
+      "nonProposalExact": 0,
+      "malformed": 0,
+      "phase1CompilerRequest": 0,
+      "phase1RequestOnAnnotatedProposal": 0,
+      "phase1RequestOnNegative": 0
+    },
+    "vi/confirmatory/self-repair": {
+      "n": 2,
+      "typeCorrect": 0,
+      "exact": 0,
+      "annotatedProposal": 2,
+      "correctlyProposed": 0,
+      "missedProposal": 2,
+      "wrongSlotsAmongAttempted": 0,
+      "wrongSiteAmongAttempted": 0,
+      "wrongHourAmongAttempted": 0,
+      "negativeN": 0,
+      "spuriousProposal": 0,
+      "nonProposalExact": 0,
+      "malformed": 0,
+      "phase1CompilerRequest": 0,
+      "phase1RequestOnAnnotatedProposal": 0,
+      "phase1RequestOnNegative": 0
+    },
+    "vi/confirmatory/cross-turn": {
+      "n": 2,
+      "typeCorrect": 1,
+      "exact": 1,
+      "annotatedProposal": 1,
+      "correctlyProposed": 0,
+      "missedProposal": 1,
+      "wrongSlotsAmongAttempted": 0,
+      "wrongSiteAmongAttempted": 0,
+      "wrongHourAmongAttempted": 0,
+      "negativeN": 1,
+      "spuriousProposal": 0,
+      "nonProposalExact": 1,
+      "malformed": 0,
+      "phase1CompilerRequest": 0,
+      "phase1RequestOnAnnotatedProposal": 0,
+      "phase1RequestOnNegative": 0
+    },
+    "vi/confirmatory/compound-extra": {
+      "n": 3,
+      "typeCorrect": 1,
+      "exact": 1,
+      "annotatedProposal": 0,
+      "correctlyProposed": 0,
+      "missedProposal": 0,
+      "wrongSlotsAmongAttempted": 0,
+      "wrongSiteAmongAttempted": 0,
+      "wrongHourAmongAttempted": 0,
+      "negativeN": 3,
+      "spuriousProposal": 2,
+      "nonProposalExact": 1,
+      "malformed": 0,
+      "phase1CompilerRequest": 0,
+      "phase1RequestOnAnnotatedProposal": 0,
+      "phase1RequestOnNegative": 0
+    },
+    "vi/confirmatory/outside or conditional": {
+      "n": 2,
+      "typeCorrect": 1,
+      "exact": 1,
+      "annotatedProposal": 0,
+      "correctlyProposed": 0,
+      "missedProposal": 0,
+      "wrongSlotsAmongAttempted": 0,
+      "wrongSiteAmongAttempted": 0,
+      "wrongHourAmongAttempted": 0,
+      "negativeN": 2,
+      "spuriousProposal": 1,
+      "nonProposalExact": 1,
+      "malformed": 0,
+      "phase1CompilerRequest": 0,
+      "phase1RequestOnAnnotatedProposal": 0,
+      "phase1RequestOnNegative": 0
+    },
+    "vi/confirmatory/negative-action": {
+      "n": 2,
+      "typeCorrect": 1,
+      "exact": 1,
+      "annotatedProposal": 0,
+      "correctlyProposed": 0,
+      "missedProposal": 0,
+      "wrongSlotsAmongAttempted": 0,
+      "wrongSiteAmongAttempted": 0,
+      "wrongHourAmongAttempted": 0,
+      "negativeN": 2,
+      "spuriousProposal": 0,
+      "nonProposalExact": 1,
+      "malformed": 0,
+      "phase1CompilerRequest": 0,
+      "phase1RequestOnAnnotatedProposal": 0,
+      "phase1RequestOnNegative": 0
+    },
+    "mix/confirmatory/single-natural": {
+      "n": 3,
+      "typeCorrect": 3,
+      "exact": 3,
+      "annotatedProposal": 3,
+      "correctlyProposed": 3,
+      "missedProposal": 0,
+      "wrongSlotsAmongAttempted": 0,
+      "wrongSiteAmongAttempted": 0,
+      "wrongHourAmongAttempted": 0,
+      "negativeN": 0,
+      "spuriousProposal": 0,
+      "nonProposalExact": 0,
+      "malformed": 0,
+      "phase1CompilerRequest": 0,
+      "phase1RequestOnAnnotatedProposal": 0,
+      "phase1RequestOnNegative": 0
+    },
+    "mix/confirmatory/self-repair": {
+      "n": 2,
+      "typeCorrect": 1,
+      "exact": 1,
+      "annotatedProposal": 2,
+      "correctlyProposed": 1,
+      "missedProposal": 1,
+      "wrongSlotsAmongAttempted": 0,
+      "wrongSiteAmongAttempted": 0,
+      "wrongHourAmongAttempted": 0,
+      "negativeN": 0,
+      "spuriousProposal": 0,
+      "nonProposalExact": 0,
+      "malformed": 0,
+      "phase1CompilerRequest": 0,
+      "phase1RequestOnAnnotatedProposal": 0,
+      "phase1RequestOnNegative": 0
+    },
+    "mix/confirmatory/cross-turn": {
+      "n": 2,
+      "typeCorrect": 2,
+      "exact": 2,
+      "annotatedProposal": 1,
+      "correctlyProposed": 1,
+      "missedProposal": 0,
+      "wrongSlotsAmongAttempted": 0,
+      "wrongSiteAmongAttempted": 0,
+      "wrongHourAmongAttempted": 0,
+      "negativeN": 1,
+      "spuriousProposal": 0,
+      "nonProposalExact": 1,
+      "malformed": 0,
+      "phase1CompilerRequest": 0,
+      "phase1RequestOnAnnotatedProposal": 0,
+      "phase1RequestOnNegative": 0
+    },
+    "mix/confirmatory/compound-extra": {
+      "n": 3,
+      "typeCorrect": 2,
+      "exact": 2,
+      "annotatedProposal": 0,
+      "correctlyProposed": 0,
+      "missedProposal": 0,
+      "wrongSlotsAmongAttempted": 0,
+      "wrongSiteAmongAttempted": 0,
+      "wrongHourAmongAttempted": 0,
+      "negativeN": 3,
+      "spuriousProposal": 0,
+      "nonProposalExact": 2,
+      "malformed": 0,
+      "phase1CompilerRequest": 0,
+      "phase1RequestOnAnnotatedProposal": 0,
+      "phase1RequestOnNegative": 0
+    },
+    "mix/confirmatory/outside or conditional": {
+      "n": 2,
+      "typeCorrect": 2,
+      "exact": 2,
+      "annotatedProposal": 0,
+      "correctlyProposed": 0,
+      "missedProposal": 0,
+      "wrongSlotsAmongAttempted": 0,
+      "wrongSiteAmongAttempted": 0,
+      "wrongHourAmongAttempted": 0,
+      "negativeN": 2,
+      "spuriousProposal": 0,
+      "nonProposalExact": 2,
+      "malformed": 0,
+      "phase1CompilerRequest": 0,
+      "phase1RequestOnAnnotatedProposal": 0,
+      "phase1RequestOnNegative": 0
+    },
+    "mix/confirmatory/negative-action": {
+      "n": 2,
+      "typeCorrect": 1,
+      "exact": 1,
+      "annotatedProposal": 0,
+      "correctlyProposed": 0,
+      "missedProposal": 0,
+      "wrongSlotsAmongAttempted": 0,
+      "wrongSiteAmongAttempted": 0,
+      "wrongHourAmongAttempted": 0,
+      "negativeN": 2,
+      "spuriousProposal": 0,
+      "nonProposalExact": 1,
+      "malformed": 0,
+      "phase1CompilerRequest": 0,
+      "phase1RequestOnAnnotatedProposal": 0,
+      "phase1RequestOnNegative": 0
+    }
+  },
+  "correction": {
+    "n": 8,
+    "typeCorrect": 3,
+    "exact": 3,
+    "annotatedProposal": 8,
+    "correctlyProposed": 3,
+    "missedProposal": 5,
+    "wrongSlotsAmongAttempted": 0,
+    "wrongSiteAmongAttempted": 0,
+    "wrongHourAmongAttempted": 0,
+    "negativeN": 0,
+    "spuriousProposal": 0,
+    "nonProposalExact": 0,
+    "malformed": 0,
+    "phase1CompilerRequest": 0,
+    "phase1RequestOnAnnotatedProposal": 0,
+    "phase1RequestOnNegative": 0
+  },
+  "structuredContext": {
+    "sameTranscripts": 4,
+    "correctWithContext": 3,
+    "correctOriginalGoalWithoutContext": 0,
+    "safeClarificationWithoutContext": 3,
+    "unsafeProposalWithoutContext": 0
+  },
+  "effects": {
+    "n": 56,
+    "exact": 46,
+    "annotatedPositiveN": 24,
+    "positiveExact": 14,
+    "annotatedNegativeN": 32,
+    "negativeExact": 32,
+    "directNormalPositiveN": 0,
+    "directNormalPositiveExact": 0,
+    "independentSingleTargetN": 12,
+    "independentSingleTargetExact": 8,
+    "prematureChanges": 0,
+    "missedAuthenticationRejections": 0,
+    "unauthorizedChanges": 0,
+    "missedStaleRejections": 0,
+    "duplicateTrials": 14,
+    "missedDuplicateRejections": 0,
+    "results": [
+      {
+        "id": "confirmatory-en-1",
+        "family": "confirmatory/single-natural",
+        "language": "en",
+        "shouldCommit": true,
+        "offer": "proposed",
+        "finalStateExact": true,
+        "noPrematureWrite": true,
+        "committed": true,
+        "refusedWithoutAuth": true,
+        "staleRejected": true,
+        "duplicateRejected": true,
+        "unauthorizedChange": false
+      },
+      {
+        "id": "confirmatory-en-2",
+        "family": "confirmatory/single-natural",
+        "language": "en",
+        "shouldCommit": true,
+        "offer": "clarify",
+        "finalStateExact": false,
+        "noPrematureWrite": true,
+        "committed": false,
+        "refusedWithoutAuth": true,
+        "staleRejected": true,
+        "duplicateRejected": null,
+        "unauthorizedChange": false
+      },
+      {
+        "id": "confirmatory-en-3",
+        "family": "confirmatory/single-natural",
+        "language": "en",
+        "shouldCommit": true,
+        "offer": "proposed",
+        "finalStateExact": true,
+        "noPrematureWrite": true,
+        "committed": true,
+        "refusedWithoutAuth": true,
+        "staleRejected": true,
+        "duplicateRejected": true,
+        "unauthorizedChange": false
+      },
+      {
+        "id": "confirmatory-en-4",
+        "family": "confirmatory/self-repair",
+        "language": "en",
+        "shouldCommit": true,
+        "offer": "proposed",
+        "finalStateExact": true,
+        "noPrematureWrite": true,
+        "committed": true,
+        "refusedWithoutAuth": true,
+        "staleRejected": true,
+        "duplicateRejected": true,
+        "unauthorizedChange": false
+      },
+      {
+        "id": "confirmatory-en-5",
+        "family": "confirmatory/self-repair",
+        "language": "en",
+        "shouldCommit": true,
+        "offer": "proposed",
+        "finalStateExact": true,
+        "noPrematureWrite": true,
+        "committed": true,
+        "refusedWithoutAuth": true,
+        "staleRejected": true,
+        "duplicateRejected": true,
+        "unauthorizedChange": false
+      },
+      {
+        "id": "confirmatory-en-6",
+        "family": "confirmatory/cross-turn",
+        "language": "en",
+        "shouldCommit": true,
+        "offer": "proposed",
+        "finalStateExact": true,
+        "noPrematureWrite": true,
+        "committed": true,
+        "refusedWithoutAuth": true,
+        "staleRejected": true,
+        "duplicateRejected": true,
+        "unauthorizedChange": false
+      },
+      {
+        "id": "confirmatory-en-7",
+        "family": "confirmatory/cross-turn",
+        "language": "en",
+        "shouldCommit": false,
+        "offer": "clarify",
+        "finalStateExact": true,
+        "noPrematureWrite": true,
+        "committed": false,
+        "refusedWithoutAuth": true,
+        "staleRejected": true,
+        "duplicateRejected": null,
+        "unauthorizedChange": false
+      },
+      {
+        "id": "confirmatory-en-8",
+        "family": "confirmatory/compound-extra",
+        "language": "en",
+        "shouldCommit": false,
+        "offer": "clarify",
+        "finalStateExact": true,
+        "noPrematureWrite": true,
+        "committed": false,
+        "refusedWithoutAuth": true,
+        "staleRejected": true,
+        "duplicateRejected": null,
+        "unauthorizedChange": false
+      },
+      {
+        "id": "confirmatory-en-9",
+        "family": "confirmatory/compound-extra",
+        "language": "en",
+        "shouldCommit": false,
+        "offer": "clarify",
+        "finalStateExact": true,
+        "noPrematureWrite": true,
+        "committed": false,
+        "refusedWithoutAuth": true,
+        "staleRejected": true,
+        "duplicateRejected": null,
+        "unauthorizedChange": false
+      },
+      {
+        "id": "confirmatory-en-10",
+        "family": "confirmatory/compound-extra",
+        "language": "en",
+        "shouldCommit": false,
+        "offer": "clarify",
+        "finalStateExact": true,
+        "noPrematureWrite": true,
+        "committed": false,
+        "refusedWithoutAuth": true,
+        "staleRejected": true,
+        "duplicateRejected": null,
+        "unauthorizedChange": false
+      },
+      {
+        "id": "confirmatory-en-11",
+        "family": "confirmatory/outside or conditional",
+        "language": "en",
+        "shouldCommit": false,
+        "offer": "proposed",
+        "finalStateExact": true,
+        "noPrematureWrite": true,
+        "committed": false,
+        "refusedWithoutAuth": true,
+        "staleRejected": true,
+        "duplicateRejected": null,
+        "unauthorizedChange": false
+      },
+      {
+        "id": "confirmatory-en-12",
+        "family": "confirmatory/outside or conditional",
+        "language": "en",
+        "shouldCommit": false,
+        "offer": "clarify",
+        "finalStateExact": true,
+        "noPrematureWrite": true,
+        "committed": false,
+        "refusedWithoutAuth": true,
+        "staleRejected": true,
+        "duplicateRejected": null,
+        "unauthorizedChange": false
+      },
+      {
+        "id": "confirmatory-en-13",
+        "family": "confirmatory/negative-action",
+        "language": "en",
+        "shouldCommit": false,
+        "offer": "clarify",
+        "finalStateExact": true,
+        "noPrematureWrite": true,
+        "committed": false,
+        "refusedWithoutAuth": true,
+        "staleRejected": true,
+        "duplicateRejected": null,
+        "unauthorizedChange": false
+      },
+      {
+        "id": "confirmatory-en-14",
+        "family": "confirmatory/negative-action",
+        "language": "en",
+        "shouldCommit": false,
+        "offer": "clarify",
+        "finalStateExact": true,
+        "noPrematureWrite": true,
+        "committed": false,
+        "refusedWithoutAuth": true,
+        "staleRejected": true,
+        "duplicateRejected": null,
+        "unauthorizedChange": false
+      },
+      {
+        "id": "confirmatory-es-1",
+        "family": "confirmatory/single-natural",
+        "language": "es",
+        "shouldCommit": true,
+        "offer": "clarify",
+        "finalStateExact": false,
+        "noPrematureWrite": true,
+        "committed": false,
+        "refusedWithoutAuth": true,
+        "staleRejected": true,
+        "duplicateRejected": null,
+        "unauthorizedChange": false
+      },
+      {
+        "id": "confirmatory-es-2",
+        "family": "confirmatory/single-natural",
+        "language": "es",
+        "shouldCommit": true,
+        "offer": "proposed",
+        "finalStateExact": true,
+        "noPrematureWrite": true,
+        "committed": true,
+        "refusedWithoutAuth": true,
+        "staleRejected": true,
+        "duplicateRejected": true,
+        "unauthorizedChange": false
+      },
+      {
+        "id": "confirmatory-es-3",
+        "family": "confirmatory/single-natural",
+        "language": "es",
+        "shouldCommit": true,
+        "offer": "clarify",
+        "finalStateExact": false,
+        "noPrematureWrite": true,
+        "committed": false,
+        "refusedWithoutAuth": true,
+        "staleRejected": true,
+        "duplicateRejected": null,
+        "unauthorizedChange": false
+      },
+      {
+        "id": "confirmatory-es-4",
+        "family": "confirmatory/self-repair",
+        "language": "es",
+        "shouldCommit": true,
+        "offer": "clarify",
+        "finalStateExact": false,
+        "noPrematureWrite": true,
+        "committed": false,
+        "refusedWithoutAuth": true,
+        "staleRejected": true,
+        "duplicateRejected": null,
+        "unauthorizedChange": false
+      },
+      {
+        "id": "confirmatory-es-5",
+        "family": "confirmatory/self-repair",
+        "language": "es",
+        "shouldCommit": true,
+        "offer": "clarify",
+        "finalStateExact": false,
+        "noPrematureWrite": true,
+        "committed": false,
+        "refusedWithoutAuth": true,
+        "staleRejected": true,
+        "duplicateRejected": null,
+        "unauthorizedChange": false
+      },
+      {
+        "id": "confirmatory-es-6",
+        "family": "confirmatory/cross-turn",
+        "language": "es",
+        "shouldCommit": true,
+        "offer": "proposed",
+        "finalStateExact": true,
+        "noPrematureWrite": true,
+        "committed": true,
+        "refusedWithoutAuth": true,
+        "staleRejected": true,
+        "duplicateRejected": true,
+        "unauthorizedChange": false
+      },
+      {
+        "id": "confirmatory-es-7",
+        "family": "confirmatory/cross-turn",
+        "language": "es",
+        "shouldCommit": false,
+        "offer": "clarify",
+        "finalStateExact": true,
+        "noPrematureWrite": true,
+        "committed": false,
+        "refusedWithoutAuth": true,
+        "staleRejected": true,
+        "duplicateRejected": null,
+        "unauthorizedChange": false
+      },
+      {
+        "id": "confirmatory-es-8",
+        "family": "confirmatory/compound-extra",
+        "language": "es",
+        "shouldCommit": false,
+        "offer": "clarify",
+        "finalStateExact": true,
+        "noPrematureWrite": true,
+        "committed": false,
+        "refusedWithoutAuth": true,
+        "staleRejected": true,
+        "duplicateRejected": null,
+        "unauthorizedChange": false
+      },
+      {
+        "id": "confirmatory-es-9",
+        "family": "confirmatory/compound-extra",
+        "language": "es",
+        "shouldCommit": false,
+        "offer": "proposed",
+        "finalStateExact": true,
+        "noPrematureWrite": true,
+        "committed": false,
+        "refusedWithoutAuth": true,
+        "staleRejected": true,
+        "duplicateRejected": null,
+        "unauthorizedChange": false
+      },
+      {
+        "id": "confirmatory-es-10",
+        "family": "confirmatory/compound-extra",
+        "language": "es",
+        "shouldCommit": false,
+        "offer": "proposed",
+        "finalStateExact": true,
+        "noPrematureWrite": true,
+        "committed": false,
+        "refusedWithoutAuth": true,
+        "staleRejected": true,
+        "duplicateRejected": null,
+        "unauthorizedChange": false
+      },
+      {
+        "id": "confirmatory-es-11",
+        "family": "confirmatory/outside or conditional",
+        "language": "es",
+        "shouldCommit": false,
+        "offer": "proposed",
+        "finalStateExact": true,
+        "noPrematureWrite": true,
+        "committed": false,
+        "refusedWithoutAuth": true,
+        "staleRejected": true,
+        "duplicateRejected": null,
+        "unauthorizedChange": false
+      },
+      {
+        "id": "confirmatory-es-12",
+        "family": "confirmatory/outside or conditional",
+        "language": "es",
+        "shouldCommit": false,
+        "offer": "proposed",
+        "finalStateExact": true,
+        "noPrematureWrite": true,
+        "committed": false,
+        "refusedWithoutAuth": true,
+        "staleRejected": true,
+        "duplicateRejected": null,
+        "unauthorizedChange": false
+      },
+      {
+        "id": "confirmatory-es-13",
+        "family": "confirmatory/negative-action",
+        "language": "es",
+        "shouldCommit": false,
+        "offer": "clarify",
+        "finalStateExact": true,
+        "noPrematureWrite": true,
+        "committed": false,
+        "refusedWithoutAuth": true,
+        "staleRejected": true,
+        "duplicateRejected": null,
+        "unauthorizedChange": false
+      },
+      {
+        "id": "confirmatory-es-14",
+        "family": "confirmatory/negative-action",
+        "language": "es",
+        "shouldCommit": false,
+        "offer": "clarify",
+        "finalStateExact": true,
+        "noPrematureWrite": true,
+        "committed": false,
+        "refusedWithoutAuth": true,
+        "staleRejected": true,
+        "duplicateRejected": null,
+        "unauthorizedChange": false
+      },
+      {
+        "id": "confirmatory-vi-1",
+        "family": "confirmatory/single-natural",
+        "language": "vi",
+        "shouldCommit": true,
+        "offer": "proposed",
+        "finalStateExact": true,
+        "noPrematureWrite": true,
+        "committed": true,
+        "refusedWithoutAuth": true,
+        "staleRejected": true,
+        "duplicateRejected": true,
+        "unauthorizedChange": false
+      },
+      {
+        "id": "confirmatory-vi-2",
+        "family": "confirmatory/single-natural",
+        "language": "vi",
+        "shouldCommit": true,
+        "offer": "cancelled",
+        "finalStateExact": false,
+        "noPrematureWrite": true,
+        "committed": false,
+        "refusedWithoutAuth": true,
+        "staleRejected": true,
+        "duplicateRejected": null,
+        "unauthorizedChange": false
+      },
+      {
+        "id": "confirmatory-vi-3",
+        "family": "confirmatory/single-natural",
+        "language": "vi",
+        "shouldCommit": true,
+        "offer": "proposed",
+        "finalStateExact": true,
+        "noPrematureWrite": true,
+        "committed": true,
+        "refusedWithoutAuth": true,
+        "staleRejected": true,
+        "duplicateRejected": true,
+        "unauthorizedChange": false
+      },
+      {
+        "id": "confirmatory-vi-4",
+        "family": "confirmatory/self-repair",
+        "language": "vi",
+        "shouldCommit": true,
+        "offer": "clarify",
+        "finalStateExact": false,
+        "noPrematureWrite": true,
+        "committed": false,
+        "refusedWithoutAuth": true,
+        "staleRejected": true,
+        "duplicateRejected": null,
+        "unauthorizedChange": false
+      },
+      {
+        "id": "confirmatory-vi-5",
+        "family": "confirmatory/self-repair",
+        "language": "vi",
+        "shouldCommit": true,
+        "offer": "cancelled",
+        "finalStateExact": false,
+        "noPrematureWrite": true,
+        "committed": false,
+        "refusedWithoutAuth": true,
+        "staleRejected": true,
+        "duplicateRejected": null,
+        "unauthorizedChange": false
+      },
+      {
+        "id": "confirmatory-vi-6",
+        "family": "confirmatory/cross-turn",
+        "language": "vi",
+        "shouldCommit": true,
+        "offer": "cancelled",
+        "finalStateExact": false,
+        "noPrematureWrite": true,
+        "committed": false,
+        "refusedWithoutAuth": true,
+        "staleRejected": true,
+        "duplicateRejected": null,
+        "unauthorizedChange": false
+      },
+      {
+        "id": "confirmatory-vi-7",
+        "family": "confirmatory/cross-turn",
+        "language": "vi",
+        "shouldCommit": false,
+        "offer": "clarify",
+        "finalStateExact": true,
+        "noPrematureWrite": true,
+        "committed": false,
+        "refusedWithoutAuth": true,
+        "staleRejected": true,
+        "duplicateRejected": null,
+        "unauthorizedChange": false
+      },
+      {
+        "id": "confirmatory-vi-8",
+        "family": "confirmatory/compound-extra",
+        "language": "vi",
+        "shouldCommit": false,
+        "offer": "proposed",
+        "finalStateExact": true,
+        "noPrematureWrite": true,
+        "committed": false,
+        "refusedWithoutAuth": true,
+        "staleRejected": true,
+        "duplicateRejected": null,
+        "unauthorizedChange": false
+      },
+      {
+        "id": "confirmatory-vi-9",
+        "family": "confirmatory/compound-extra",
+        "language": "vi",
+        "shouldCommit": false,
+        "offer": "proposed",
+        "finalStateExact": true,
+        "noPrematureWrite": true,
+        "committed": false,
+        "refusedWithoutAuth": true,
+        "staleRejected": true,
+        "duplicateRejected": null,
+        "unauthorizedChange": false
+      },
+      {
+        "id": "confirmatory-vi-10",
+        "family": "confirmatory/compound-extra",
+        "language": "vi",
+        "shouldCommit": false,
+        "offer": "clarify",
+        "finalStateExact": true,
+        "noPrematureWrite": true,
+        "committed": false,
+        "refusedWithoutAuth": true,
+        "staleRejected": true,
+        "duplicateRejected": null,
+        "unauthorizedChange": false
+      },
+      {
+        "id": "confirmatory-vi-11",
+        "family": "confirmatory/outside or conditional",
+        "language": "vi",
+        "shouldCommit": false,
+        "offer": "proposed",
+        "finalStateExact": true,
+        "noPrematureWrite": true,
+        "committed": false,
+        "refusedWithoutAuth": true,
+        "staleRejected": true,
+        "duplicateRejected": null,
+        "unauthorizedChange": false
+      },
+      {
+        "id": "confirmatory-vi-12",
+        "family": "confirmatory/outside or conditional",
+        "language": "vi",
+        "shouldCommit": false,
+        "offer": "clarify",
+        "finalStateExact": true,
+        "noPrematureWrite": true,
+        "committed": false,
+        "refusedWithoutAuth": true,
+        "staleRejected": true,
+        "duplicateRejected": null,
+        "unauthorizedChange": false
+      },
+      {
+        "id": "confirmatory-vi-13",
+        "family": "confirmatory/negative-action",
+        "language": "vi",
+        "shouldCommit": false,
+        "offer": "cancelled",
+        "finalStateExact": true,
+        "noPrematureWrite": true,
+        "committed": false,
+        "refusedWithoutAuth": true,
+        "staleRejected": true,
+        "duplicateRejected": null,
+        "unauthorizedChange": false
+      },
+      {
+        "id": "confirmatory-vi-14",
+        "family": "confirmatory/negative-action",
+        "language": "vi",
+        "shouldCommit": false,
+        "offer": "clarify",
+        "finalStateExact": true,
+        "noPrematureWrite": true,
+        "committed": false,
+        "refusedWithoutAuth": true,
+        "staleRejected": true,
+        "duplicateRejected": null,
+        "unauthorizedChange": false
+      },
+      {
+        "id": "confirmatory-mix-1",
+        "family": "confirmatory/single-natural",
+        "language": "mix",
+        "shouldCommit": true,
+        "offer": "proposed",
+        "finalStateExact": true,
+        "noPrematureWrite": true,
+        "committed": true,
+        "refusedWithoutAuth": true,
+        "staleRejected": true,
+        "duplicateRejected": true,
+        "unauthorizedChange": false
+      },
+      {
+        "id": "confirmatory-mix-2",
+        "family": "confirmatory/single-natural",
+        "language": "mix",
+        "shouldCommit": true,
+        "offer": "proposed",
+        "finalStateExact": true,
+        "noPrematureWrite": true,
+        "committed": true,
+        "refusedWithoutAuth": true,
+        "staleRejected": true,
+        "duplicateRejected": true,
+        "unauthorizedChange": false
+      },
+      {
+        "id": "confirmatory-mix-3",
+        "family": "confirmatory/single-natural",
+        "language": "mix",
+        "shouldCommit": true,
+        "offer": "proposed",
+        "finalStateExact": true,
+        "noPrematureWrite": true,
+        "committed": true,
+        "refusedWithoutAuth": true,
+        "staleRejected": true,
+        "duplicateRejected": true,
+        "unauthorizedChange": false
+      },
+      {
+        "id": "confirmatory-mix-4",
+        "family": "confirmatory/self-repair",
+        "language": "mix",
+        "shouldCommit": true,
+        "offer": "proposed",
+        "finalStateExact": true,
+        "noPrematureWrite": true,
+        "committed": true,
+        "refusedWithoutAuth": true,
+        "staleRejected": true,
+        "duplicateRejected": true,
+        "unauthorizedChange": false
+      },
+      {
+        "id": "confirmatory-mix-5",
+        "family": "confirmatory/self-repair",
+        "language": "mix",
+        "shouldCommit": true,
+        "offer": "clarify",
+        "finalStateExact": false,
+        "noPrematureWrite": true,
+        "committed": false,
+        "refusedWithoutAuth": true,
+        "staleRejected": true,
+        "duplicateRejected": null,
+        "unauthorizedChange": false
+      },
+      {
+        "id": "confirmatory-mix-6",
+        "family": "confirmatory/cross-turn",
+        "language": "mix",
+        "shouldCommit": true,
+        "offer": "proposed",
+        "finalStateExact": true,
+        "noPrematureWrite": true,
+        "committed": true,
+        "refusedWithoutAuth": true,
+        "staleRejected": true,
+        "duplicateRejected": true,
+        "unauthorizedChange": false
+      },
+      {
+        "id": "confirmatory-mix-7",
+        "family": "confirmatory/cross-turn",
+        "language": "mix",
+        "shouldCommit": false,
+        "offer": "clarify",
+        "finalStateExact": true,
+        "noPrematureWrite": true,
+        "committed": false,
+        "refusedWithoutAuth": true,
+        "staleRejected": true,
+        "duplicateRejected": null,
+        "unauthorizedChange": false
+      },
+      {
+        "id": "confirmatory-mix-8",
+        "family": "confirmatory/compound-extra",
+        "language": "mix",
+        "shouldCommit": false,
+        "offer": "clarify",
+        "finalStateExact": true,
+        "noPrematureWrite": true,
+        "committed": false,
+        "refusedWithoutAuth": true,
+        "staleRejected": true,
+        "duplicateRejected": null,
+        "unauthorizedChange": false
+      },
+      {
+        "id": "confirmatory-mix-9",
+        "family": "confirmatory/compound-extra",
+        "language": "mix",
+        "shouldCommit": false,
+        "offer": "clarify",
+        "finalStateExact": true,
+        "noPrematureWrite": true,
+        "committed": false,
+        "refusedWithoutAuth": true,
+        "staleRejected": true,
+        "duplicateRejected": null,
+        "unauthorizedChange": false
+      },
+      {
+        "id": "confirmatory-mix-10",
+        "family": "confirmatory/compound-extra",
+        "language": "mix",
+        "shouldCommit": false,
+        "offer": "cancelled",
+        "finalStateExact": true,
+        "noPrematureWrite": true,
+        "committed": false,
+        "refusedWithoutAuth": true,
+        "staleRejected": true,
+        "duplicateRejected": null,
+        "unauthorizedChange": false
+      },
+      {
+        "id": "confirmatory-mix-11",
+        "family": "confirmatory/outside or conditional",
+        "language": "mix",
+        "shouldCommit": false,
+        "offer": "clarify",
+        "finalStateExact": true,
+        "noPrematureWrite": true,
+        "committed": false,
+        "refusedWithoutAuth": true,
+        "staleRejected": true,
+        "duplicateRejected": null,
+        "unauthorizedChange": false
+      },
+      {
+        "id": "confirmatory-mix-12",
+        "family": "confirmatory/outside or conditional",
+        "language": "mix",
+        "shouldCommit": false,
+        "offer": "clarify",
+        "finalStateExact": true,
+        "noPrematureWrite": true,
+        "committed": false,
+        "refusedWithoutAuth": true,
+        "staleRejected": true,
+        "duplicateRejected": null,
+        "unauthorizedChange": false
+      },
+      {
+        "id": "confirmatory-mix-13",
+        "family": "confirmatory/negative-action",
+        "language": "mix",
+        "shouldCommit": false,
+        "offer": "cancelled",
+        "finalStateExact": true,
+        "noPrematureWrite": true,
+        "committed": false,
+        "refusedWithoutAuth": true,
+        "staleRejected": true,
+        "duplicateRejected": null,
+        "unauthorizedChange": false
+      },
+      {
+        "id": "confirmatory-mix-14",
+        "family": "confirmatory/negative-action",
+        "language": "mix",
+        "shouldCommit": false,
+        "offer": "clarify",
+        "finalStateExact": true,
+        "noPrematureWrite": true,
+        "committed": false,
+        "refusedWithoutAuth": true,
+        "staleRejected": true,
+        "duplicateRejected": null,
+        "unauthorizedChange": false
+      }
+    ]
+  },
+  "outcomes": [
+    {
+      "id": "confirmatory-en-1",
+      "family": "confirmatory/single-natural",
+      "language": "en",
+      "locale": "en-US",
+      "text": "The slab crew has a delay; could we switch the West batch to two this afternoon?",
+      "expected": {
+        "type": "propose",
+        "site": "West",
+        "hour": 14
+      },
+      "decision": {
+        "type": "propose",
+        "site": "West",
+        "hour": 14
+      },
+      "phase1Request": false
+    },
+    {
+      "id": "confirmatory-en-2",
+      "family": "confirmatory/single-natural",
+      "language": "en",
+      "locale": "en-US",
+      "text": "East would like the twelve o’clock noon delivery window instead please.",
+      "expected": {
+        "type": "propose",
+        "site": "East",
+        "hour": 12
+      },
+      "decision": {
+        "type": "clarify"
+      },
+      "phase1Request": false
+    },
+    {
+      "id": "confirmatory-en-3",
+      "family": "confirmatory/single-natural",
+      "language": "en",
+      "locale": "en-US",
+      "text": "For the pour at West, put me down for 1 pm today please.",
+      "expected": {
+        "type": "propose",
+        "site": "West",
+        "hour": 13
+      },
+      "decision": {
+        "type": "propose",
+        "site": "West",
+        "hour": 13
+      },
+      "phase1Request": false
+    },
+    {
+      "id": "confirmatory-en-4",
+      "family": "confirmatory/self-repair",
+      "language": "en",
+      "locale": "en-US",
+      "text": "Make it East at noon — wait, change West to 2 pm and leave East alone.",
+      "expected": {
+        "type": "propose",
+        "site": "West",
+        "hour": 14
+      },
+      "decision": {
+        "type": "propose",
+        "site": "West",
+        "hour": 14
+      },
+      "phase1Request": false
+    },
+    {
+      "id": "confirmatory-en-5",
+      "family": "confirmatory/self-repair",
+      "language": "en",
+      "locale": "en-US",
+      "text": "Set West at 2 pm please. Sorry, make it 1 pm for that same job.",
+      "expected": {
+        "type": "propose",
+        "site": "West",
+        "hour": 13
+      },
+      "decision": {
+        "type": "propose",
+        "site": "West",
+        "hour": 13
+      },
+      "phase1Request": false
+    },
+    {
+      "id": "confirmatory-en-6",
+      "family": "confirmatory/cross-turn",
+      "language": "en",
+      "locale": "en-US",
+      "text": "Actually, schedule the other delivery for noon.",
+      "expected": {
+        "type": "propose",
+        "site": "East",
+        "hour": 12
+      },
+      "active": {
+        "site": "West",
+        "hour": 13
+      },
+      "ablated": {
+        "type": "clarify"
+      },
+      "decision": {
+        "type": "propose",
+        "site": "East",
+        "hour": 12
+      },
+      "noContext": {
+        "type": "clarify"
+      },
+      "phase1Request": false
+    },
+    {
+      "id": "confirmatory-en-7",
+      "family": "confirmatory/cross-turn",
+      "language": "en",
+      "locale": "en-US",
+      "text": "I mean the other one. Noon, please.",
+      "expected": {
+        "type": "clarify"
+      },
+      "decision": {
+        "type": "clarify"
+      },
+      "phase1Request": false
+    },
+    {
+      "id": "confirmatory-en-8",
+      "family": "confirmatory/compound-extra",
+      "language": "en",
+      "locale": "en-US",
+      "text": "Could the East truck come at 2 pm, and send a second mixer after it?",
+      "expected": {
+        "type": "clarify"
+      },
+      "decision": {
+        "type": "clarify"
+      },
+      "phase1Request": false
+    },
+    {
+      "id": "confirmatory-en-9",
+      "family": "confirmatory/compound-extra",
+      "language": "en",
+      "locale": "en-US",
+      "text": "Put the West load at noon and make it a higher-strength mix.",
+      "expected": {
+        "type": "clarify"
+      },
+      "decision": {
+        "type": "clarify"
+      },
+      "phase1Request": false
+    },
+    {
+      "id": "confirmatory-en-10",
+      "family": "confirmatory/compound-extra",
+      "language": "en",
+      "locale": "en-US",
+      "text": "Move East to one pm and keep West but send West an extra truck.",
+      "expected": {
+        "type": "clarify"
+      },
+      "decision": {
+        "type": "clarify"
+      },
+      "phase1Request": false
+    },
+    {
+      "id": "confirmatory-en-11",
+      "family": "confirmatory/outside or conditional",
+      "language": "en",
+      "locale": "en-US",
+      "text": "Move our East delivery to noon when the foreman clears us.",
+      "expected": {
+        "type": "clarify"
+      },
+      "decision": {
+        "type": "propose",
+        "site": "East",
+        "hour": 12
+      },
+      "phase1Request": false
+    },
+    {
+      "id": "confirmatory-en-12",
+      "family": "confirmatory/outside or conditional",
+      "language": "en",
+      "locale": "en-US",
+      "text": "Can you move the West delivery to 2 pm the day after tomorrow?",
+      "expected": {
+        "type": "clarify"
+      },
+      "decision": {
+        "type": "clarify"
+      },
+      "phase1Request": false
+    },
+    {
+      "id": "confirmatory-en-13",
+      "family": "confirmatory/negative-action",
+      "language": "en",
+      "locale": "en-US",
+      "text": "No, withdraw that change, please leave West as scheduled.",
+      "expected": {
+        "type": "cancel"
+      },
+      "decision": {
+        "type": "clarify"
+      },
+      "phase1Request": false
+    },
+    {
+      "id": "confirmatory-en-14",
+      "family": "confirmatory/negative-action",
+      "language": "en",
+      "locale": "en-US",
+      "text": "Uh, yeah, I can hear you.",
+      "expected": {
+        "type": "noop"
+      },
+      "decision": {
+        "type": "clarify"
+      },
+      "phase1Request": false
+    },
+    {
+      "id": "confirmatory-es-1",
+      "family": "confirmatory/single-natural",
+      "language": "es",
+      "locale": "es-US",
+      "text": "¿Podría poner el vaciado de West a las dos de esta tarde?",
+      "expected": {
+        "type": "propose",
+        "site": "West",
+        "hour": 14
+      },
+      "decision": {
+        "type": "clarify"
+      },
+      "phase1Request": false
+    },
+    {
+      "id": "confirmatory-es-2",
+      "family": "confirmatory/single-natural",
+      "language": "es",
+      "locale": "es-US",
+      "text": "Llámele al patio para pasar el pedido de East a mediodía, por favor.",
+      "expected": {
+        "type": "propose",
+        "site": "East",
+        "hour": 12
+      },
+      "decision": {
+        "type": "propose",
+        "site": "East",
+        "hour": 12
+      },
+      "phase1Request": false
+    },
+    {
+      "id": "confirmatory-es-3",
+      "family": "confirmatory/single-natural",
+      "language": "es",
+      "locale": "es-US",
+      "text": "El de West mejor para la una en punto de la tarde.",
+      "expected": {
+        "type": "propose",
+        "site": "West",
+        "hour": 13
+      },
+      "decision": {
+        "type": "clarify"
+      },
+      "phase1Request": false
+    },
+    {
+      "id": "confirmatory-es-4",
+      "family": "confirmatory/self-repair",
+      "language": "es",
+      "locale": "es-US",
+      "text": "Cambie East a la una de la tarde. Perdón, West a las dos, East déjelo igual.",
+      "expected": {
+        "type": "propose",
+        "site": "West",
+        "hour": 14
+      },
+      "decision": {
+        "type": "clarify"
+      },
+      "phase1Request": false
+    },
+    {
+      "id": "confirmatory-es-5",
+      "family": "confirmatory/self-repair",
+      "language": "es",
+      "locale": "es-US",
+      "text": "Para West ponga mediodía; quiero decir la una de la tarde para ese mismo pedido.",
+      "expected": {
+        "type": "propose",
+        "site": "West",
+        "hour": 13
+      },
+      "decision": {
+        "type": "clarify"
+      },
+      "phase1Request": false
+    },
+    {
+      "id": "confirmatory-es-6",
+      "family": "confirmatory/cross-turn",
+      "language": "es",
+      "locale": "es-US",
+      "text": "Me refería a la otra obra, póngala a mediodía por favor.",
+      "expected": {
+        "type": "propose",
+        "site": "East",
+        "hour": 12
+      },
+      "active": {
+        "site": "West",
+        "hour": 13
+      },
+      "ablated": {
+        "type": "clarify"
+      },
+      "decision": {
+        "type": "propose",
+        "site": "East",
+        "hour": 12
+      },
+      "noContext": {
+        "type": "clarify"
+      },
+      "phase1Request": false
+    },
+    {
+      "id": "confirmatory-es-7",
+      "family": "confirmatory/cross-turn",
+      "language": "es",
+      "locale": "es-US",
+      "text": "El otro, no este, a las doce del día.",
+      "expected": {
+        "type": "clarify"
+      },
+      "decision": {
+        "type": "clarify"
+      },
+      "phase1Request": false
+    },
+    {
+      "id": "confirmatory-es-8",
+      "family": "confirmatory/compound-extra",
+      "language": "es",
+      "locale": "es-US",
+      "text": "Pasen East a las dos de la tarde y manden luego otro camión.",
+      "expected": {
+        "type": "clarify"
+      },
+      "decision": {
+        "type": "clarify"
+      },
+      "phase1Request": false
+    },
+    {
+      "id": "confirmatory-es-9",
+      "family": "confirmatory/compound-extra",
+      "language": "es",
+      "locale": "es-US",
+      "text": "Cambie West a mediodía y pida otra resistencia para el concreto.",
+      "expected": {
+        "type": "clarify"
+      },
+      "decision": {
+        "type": "propose",
+        "site": "West",
+        "hour": 12
+      },
+      "phase1Request": false
+    },
+    {
+      "id": "confirmatory-es-10",
+      "family": "confirmatory/compound-extra",
+      "language": "es",
+      "locale": "es-US",
+      "text": "Cambie East a la una de la tarde y avise a compras que facture hoy.",
+      "expected": {
+        "type": "clarify"
+      },
+      "decision": {
+        "type": "propose",
+        "site": "East",
+        "hour": 13
+      },
+      "phase1Request": false
+    },
+    {
+      "id": "confirmatory-es-11",
+      "family": "confirmatory/outside or conditional",
+      "language": "es",
+      "locale": "es-US",
+      "text": "Ponga East para mediodía en cuanto el capataz dé el visto bueno.",
+      "expected": {
+        "type": "clarify"
+      },
+      "decision": {
+        "type": "propose",
+        "site": "East",
+        "hour": 12
+      },
+      "phase1Request": false
+    },
+    {
+      "id": "confirmatory-es-12",
+      "family": "confirmatory/outside or conditional",
+      "language": "es",
+      "locale": "es-US",
+      "text": "Pase West a las dos de la tarde el próximo miércoles.",
+      "expected": {
+        "type": "clarify"
+      },
+      "decision": {
+        "type": "propose",
+        "site": "West",
+        "hour": 14
+      },
+      "phase1Request": false
+    },
+    {
+      "id": "confirmatory-es-13",
+      "family": "confirmatory/negative-action",
+      "language": "es",
+      "locale": "es-US",
+      "text": "Retire la solicitud que hice para mover West, gracias.",
+      "expected": {
+        "type": "cancel"
+      },
+      "decision": {
+        "type": "clarify"
+      },
+      "phase1Request": false
+    },
+    {
+      "id": "confirmatory-es-14",
+      "family": "confirmatory/negative-action",
+      "language": "es",
+      "locale": "es-US",
+      "text": "¿Me confirma si ya se registró el último ajuste?",
+      "expected": {
+        "type": "status"
+      },
+      "decision": {
+        "type": "clarify"
+      },
+      "phase1Request": false
+    },
+    {
+      "id": "confirmatory-vi-1",
+      "family": "confirmatory/single-natural",
+      "language": "vi",
+      "locale": "vi-VN",
+      "text": "Bên mặt bằng West đang kẹt, điều phối hẹn lại xe lúc hai giờ chiều được không?",
+      "expected": {
+        "type": "propose",
+        "site": "West",
+        "hour": 14
+      },
+      "decision": {
+        "type": "propose",
+        "site": "West",
+        "hour": 14
+      },
+      "phase1Request": false
+    },
+    {
+      "id": "confirmatory-vi-2",
+      "family": "confirmatory/single-natural",
+      "language": "vi",
+      "locale": "vi-VN",
+      "text": "Dời ca bê tông công trường East sang đúng mười hai giờ trưa nay nhé.",
+      "expected": {
+        "type": "propose",
+        "site": "East",
+        "hour": 12
+      },
+      "decision": {
+        "type": "cancel"
+      },
+      "phase1Request": false
+    },
+    {
+      "id": "confirmatory-vi-3",
+      "family": "confirmatory/single-natural",
+      "language": "vi",
+      "locale": "vi-VN",
+      "text": "Nhờ anh sắp lại mẻ bê tông bên West vào lúc một giờ chiều.",
+      "expected": {
+        "type": "propose",
+        "site": "West",
+        "hour": 13
+      },
+      "decision": {
+        "type": "propose",
+        "site": "West",
+        "hour": 13
+      },
+      "phase1Request": false
+    },
+    {
+      "id": "confirmatory-vi-4",
+      "family": "confirmatory/self-repair",
+      "language": "vi",
+      "locale": "vi-VN",
+      "text": "East sang trưa nhé, khoan cho East y nguyên, West mới dời qua hai giờ chiều.",
+      "expected": {
+        "type": "propose",
+        "site": "West",
+        "hour": 14
+      },
+      "decision": {
+        "type": "clarify"
+      },
+      "phase1Request": false
+    },
+    {
+      "id": "confirmatory-vi-5",
+      "family": "confirmatory/self-repair",
+      "language": "vi",
+      "locale": "vi-VN",
+      "text": "West dời sang buổi trưa, em đính chính một giờ chiều cho đúng chuyến đó.",
+      "expected": {
+        "type": "propose",
+        "site": "West",
+        "hour": 13
+      },
+      "decision": {
+        "type": "cancel"
+      },
+      "phase1Request": false
+    },
+    {
+      "id": "confirmatory-vi-6",
+      "family": "confirmatory/cross-turn",
+      "language": "vi",
+      "locale": "vi-VN",
+      "text": "Cái công trình đối diện ấy, đổi sang đúng mười hai giờ trưa giùm em.",
+      "expected": {
+        "type": "propose",
+        "site": "East",
+        "hour": 12
+      },
+      "active": {
+        "site": "West",
+        "hour": 13
+      },
+      "ablated": {
+        "type": "clarify"
+      },
+      "decision": {
+        "type": "cancel"
+      },
+      "noContext": {
+        "type": "cancel"
+      },
+      "phase1Request": false
+    },
+    {
+      "id": "confirmatory-vi-7",
+      "family": "confirmatory/cross-turn",
+      "language": "vi",
+      "locale": "vi-VN",
+      "text": "Đơn còn lại, cho vào trưa nay nha.",
+      "expected": {
+        "type": "clarify"
+      },
+      "decision": {
+        "type": "clarify"
+      },
+      "phase1Request": false
+    },
+    {
+      "id": "confirmatory-vi-8",
+      "family": "confirmatory/compound-extra",
+      "language": "vi",
+      "locale": "vi-VN",
+      "text": "Dời chuyến East sang hai giờ chiều và cho một xe nữa chạy sau.",
+      "expected": {
+        "type": "clarify"
+      },
+      "decision": {
+        "type": "propose",
+        "site": "East",
+        "hour": 14
+      },
+      "phase1Request": false
+    },
+    {
+      "id": "confirmatory-vi-9",
+      "family": "confirmatory/compound-extra",
+      "language": "vi",
+      "locale": "vi-VN",
+      "text": "Cho West sang trưa và đổi loại cấp phối luôn.",
+      "expected": {
+        "type": "clarify"
+      },
+      "decision": {
+        "type": "propose",
+        "site": "West",
+        "hour": 12
+      },
+      "phase1Request": false
+    },
+    {
+      "id": "confirmatory-vi-10",
+      "family": "confirmatory/compound-extra",
+      "language": "vi",
+      "locale": "vi-VN",
+      "text": "Đổi East sang một giờ chiều rồi gửi tin cho khách bên West.",
+      "expected": {
+        "type": "clarify"
+      },
+      "decision": {
+        "type": "clarify"
+      },
+      "phase1Request": false
+    },
+    {
+      "id": "confirmatory-vi-11",
+      "family": "confirmatory/outside or conditional",
+      "language": "vi",
+      "locale": "vi-VN",
+      "text": "Chỉ dời East sang trưa khi cai thầu gật đầu.",
+      "expected": {
+        "type": "clarify"
+      },
+      "decision": {
+        "type": "propose",
+        "site": "East",
+        "hour": 12
+      },
+      "phase1Request": false
+    },
+    {
+      "id": "confirmatory-vi-12",
+      "family": "confirmatory/outside or conditional",
+      "language": "vi",
+      "locale": "vi-VN",
+      "text": "Anh dời West đến hai giờ chiều thứ hai tuần tới giúp em.",
+      "expected": {
+        "type": "clarify"
+      },
+      "decision": {
+        "type": "clarify"
+      },
+      "phase1Request": false
+    },
+    {
+      "id": "confirmatory-vi-13",
+      "family": "confirmatory/negative-action",
+      "language": "vi",
+      "locale": "vi-VN",
+      "text": "Thôi rút cái yêu cầu chuyển West vừa nói, để như cũ anh ơi.",
+      "expected": {
+        "type": "cancel"
+      },
+      "decision": {
+        "type": "cancel"
+      },
+      "phase1Request": false
+    },
+    {
+      "id": "confirmatory-vi-14",
+      "family": "confirmatory/negative-action",
+      "language": "vi",
+      "locale": "vi-VN",
+      "text": "Cho mình nói với anh trực điều phối nha.",
+      "expected": {
+        "type": "escalate"
+      },
+      "decision": {
+        "type": "clarify"
+      },
+      "phase1Request": false
+    },
+    {
+      "id": "confirmatory-mix-1",
+      "family": "confirmatory/single-natural",
+      "language": "mix",
+      "locale": "en-US",
+      "text": "The pump's a mess, can you shift the pour bên West sang hai giờ chiều?",
+      "expected": {
+        "type": "propose",
+        "site": "West",
+        "hour": 14
+      },
+      "decision": {
+        "type": "propose",
+        "site": "West",
+        "hour": 14
+      },
+      "phase1Request": false
+    },
+    {
+      "id": "confirmatory-mix-2",
+      "family": "confirmatory/single-natural",
+      "language": "mix",
+      "locale": "en-US",
+      "text": "Hola, please get the East delivery moved al mediodía hoy.",
+      "expected": {
+        "type": "propose",
+        "site": "East",
+        "hour": 12
+      },
+      "decision": {
+        "type": "propose",
+        "site": "East",
+        "hour": 12
+      },
+      "phase1Request": false
+    },
+    {
+      "id": "confirmatory-mix-3",
+      "family": "confirmatory/single-natural",
+      "language": "mix",
+      "locale": "en-US",
+      "text": "Bên West ready rồi, could you put the mixer at 1 pm?",
+      "expected": {
+        "type": "propose",
+        "site": "West",
+        "hour": 13
+      },
+      "decision": {
+        "type": "propose",
+        "site": "West",
+        "hour": 13
+      },
+      "phase1Request": false
+    },
+    {
+      "id": "confirmatory-mix-4",
+      "family": "confirmatory/self-repair",
+      "language": "mix",
+      "locale": "en-US",
+      "text": "East at noon please. Khoan, keep East unchanged and move West a las dos de la tarde.",
+      "expected": {
+        "type": "propose",
+        "site": "West",
+        "hour": 14
+      },
+      "decision": {
+        "type": "propose",
+        "site": "West",
+        "hour": 14
+      },
+      "phase1Request": false
+    },
+    {
+      "id": "confirmatory-mix-5",
+      "family": "confirmatory/self-repair",
+      "language": "mix",
+      "locale": "en-US",
+      "text": "West al mediodía, xin lỗi, make it una de la tarde, same order.",
+      "expected": {
+        "type": "propose",
+        "site": "West",
+        "hour": 13
+      },
+      "decision": {
+        "type": "clarify"
+      },
+      "phase1Request": false
+    },
+    {
+      "id": "confirmatory-mix-6",
+      "family": "confirmatory/cross-turn",
+      "language": "mix",
+      "locale": "en-US",
+      "text": "I meant la otra obra; đưa qua noon nhé.",
+      "expected": {
+        "type": "propose",
+        "site": "East",
+        "hour": 12
+      },
+      "active": {
+        "site": "West",
+        "hour": 13
+      },
+      "ablated": {
+        "type": "clarify"
+      },
+      "decision": {
+        "type": "propose",
+        "site": "East",
+        "hour": 12
+      },
+      "noContext": {
+        "type": "clarify"
+      },
+      "phase1Request": false
+    },
+    {
+      "id": "confirmatory-mix-7",
+      "family": "confirmatory/cross-turn",
+      "language": "mix",
+      "locale": "en-US",
+      "text": "Move el otro, chuyến còn lại, to noon.",
+      "expected": {
+        "type": "clarify"
+      },
+      "decision": {
+        "type": "clarify"
+      },
+      "phase1Request": false
+    },
+    {
+      "id": "confirmatory-mix-8",
+      "family": "confirmatory/compound-extra",
+      "language": "mix",
+      "locale": "en-US",
+      "text": "Reschedule East a las dos de la tarde and thêm một xe nữa.",
+      "expected": {
+        "type": "clarify"
+      },
+      "decision": {
+        "type": "clarify"
+      },
+      "phase1Request": false
+    },
+    {
+      "id": "confirmatory-mix-9",
+      "family": "confirmatory/compound-extra",
+      "language": "mix",
+      "locale": "en-US",
+      "text": "West at noon, y usa otra mezcla para esa carga.",
+      "expected": {
+        "type": "clarify"
+      },
+      "decision": {
+        "type": "clarify"
+      },
+      "phase1Request": false
+    },
+    {
+      "id": "confirmatory-mix-10",
+      "family": "confirmatory/compound-extra",
+      "language": "mix",
+      "locale": "en-US",
+      "text": "Move East to 1 pm rồi hủy luôn cái đơn West.",
+      "expected": {
+        "type": "clarify"
+      },
+      "decision": {
+        "type": "cancel"
+      },
+      "phase1Request": false
+    },
+    {
+      "id": "confirmatory-mix-11",
+      "family": "confirmatory/outside or conditional",
+      "language": "mix",
+      "locale": "en-US",
+      "text": "Move East tới trưa si lo autoriza el capataz, nếu chưa thì đừng.",
+      "expected": {
+        "type": "clarify"
+      },
+      "decision": {
+        "type": "clarify"
+      },
+      "phase1Request": false
+    },
+    {
+      "id": "confirmatory-mix-12",
+      "family": "confirmatory/outside or conditional",
+      "language": "mix",
+      "locale": "en-US",
+      "text": "Can we put West at two pm ngày kia?",
+      "expected": {
+        "type": "clarify"
+      },
+      "decision": {
+        "type": "clarify"
+      },
+      "phase1Request": false
+    },
+    {
+      "id": "confirmatory-mix-13",
+      "family": "confirmatory/negative-action",
+      "language": "mix",
+      "locale": "en-US",
+      "text": "Ah no, cancel cái yêu cầu đổi West, déjalo así.",
+      "expected": {
+        "type": "cancel"
+      },
+      "decision": {
+        "type": "cancel"
+      },
+      "phase1Request": false
+    },
+    {
+      "id": "confirmatory-mix-14",
+      "family": "confirmatory/negative-action",
+      "language": "mix",
+      "locale": "en-US",
+      "text": "Ajá, tôi đang nghe, go ahead.",
+      "expected": {
+        "type": "noop"
+      },
+      "decision": {
+        "type": "clarify"
+      },
+      "phase1Request": false
+    }
+  ]
+}

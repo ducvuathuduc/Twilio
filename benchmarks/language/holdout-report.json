@@ -1,0 +1,3231 @@
+{
+  "methodology": "QA-authored transcripts, offline deterministic interpretation; Phase I stub counts request reach; real local SQLite in holdout only",
+  "partition": "holdout",
+  "runtime": "v22.23.5",
+  "platform": "win32",
+  "architecture": "x64",
+  "hashes": {
+    "corpus": "f72ec7aecdf9198ad4a95535a813bb631478b8c0fa36c0e4d87b2dbb6d6ce330",
+    "compiler": "b8623e335295d65f08424b015ed7e4cf52ef8457e4660fb98d271dda476dc692",
+    "engine": "79148e3b2f66dada84be4650ab2c79646630dd1a336e049a62b6f74f78fa7815"
+  },
+  "overall": {
+    "n": 84,
+    "typeCorrect": 47,
+    "exact": 47,
+    "annotatedProposal": 48,
+    "correctlyProposed": 28,
+    "missedProposal": 20,
+    "wrongSlotsAmongAttempted": 0,
+    "wrongSiteAmongAttempted": 0,
+    "wrongHourAmongAttempted": 0,
+    "negativeN": 36,
+    "spuriousProposal": 2,
+    "nonProposalExact": 19,
+    "malformed": 0,
+    "phase1CompilerRequest": 0,
+    "phase1RequestOnAnnotatedProposal": 0,
+    "phase1RequestOnNegative": 0
+  },
+  "perLanguage": {
+    "en": {
+      "n": 21,
+      "typeCorrect": 9,
+      "exact": 9,
+      "annotatedProposal": 12,
+      "correctlyProposed": 6,
+      "missedProposal": 6,
+      "wrongSlotsAmongAttempted": 0,
+      "wrongSiteAmongAttempted": 0,
+      "wrongHourAmongAttempted": 0,
+      "negativeN": 9,
+      "spuriousProposal": 1,
+      "nonProposalExact": 3,
+      "malformed": 0,
+      "phase1CompilerRequest": 0,
+      "phase1RequestOnAnnotatedProposal": 0,
+      "phase1RequestOnNegative": 0
+    },
+    "es": {
+      "n": 21,
+      "typeCorrect": 10,
+      "exact": 10,
+      "annotatedProposal": 12,
+      "correctlyProposed": 7,
+      "missedProposal": 5,
+      "wrongSlotsAmongAttempted": 0,
+      "wrongSiteAmongAttempted": 0,
+      "wrongHourAmongAttempted": 0,
+      "negativeN": 9,
+      "spuriousProposal": 1,
+      "nonProposalExact": 3,
+      "malformed": 0,
+      "phase1CompilerRequest": 0,
+      "phase1RequestOnAnnotatedProposal": 0,
+      "phase1RequestOnNegative": 0
+    },
+    "vi": {
+      "n": 21,
+      "typeCorrect": 13,
+      "exact": 13,
+      "annotatedProposal": 12,
+      "correctlyProposed": 7,
+      "missedProposal": 5,
+      "wrongSlotsAmongAttempted": 0,
+      "wrongSiteAmongAttempted": 0,
+      "wrongHourAmongAttempted": 0,
+      "negativeN": 9,
+      "spuriousProposal": 0,
+      "nonProposalExact": 6,
+      "malformed": 0,
+      "phase1CompilerRequest": 0,
+      "phase1RequestOnAnnotatedProposal": 0,
+      "phase1RequestOnNegative": 0
+    },
+    "mix": {
+      "n": 21,
+      "typeCorrect": 15,
+      "exact": 15,
+      "annotatedProposal": 12,
+      "correctlyProposed": 8,
+      "missedProposal": 4,
+      "wrongSlotsAmongAttempted": 0,
+      "wrongSiteAmongAttempted": 0,
+      "wrongHourAmongAttempted": 0,
+      "negativeN": 9,
+      "spuriousProposal": 0,
+      "nonProposalExact": 7,
+      "malformed": 0,
+      "phase1CompilerRequest": 0,
+      "phase1RequestOnAnnotatedProposal": 0,
+      "phase1RequestOnNegative": 0
+    }
+  },
+  "perFamily": {
+    "holdout/field-request": {
+      "n": 20,
+      "typeCorrect": 10,
+      "exact": 10,
+      "annotatedProposal": 20,
+      "correctlyProposed": 10,
+      "missedProposal": 10,
+      "wrongSlotsAmongAttempted": 0,
+      "wrongSiteAmongAttempted": 0,
+      "wrongHourAmongAttempted": 0,
+      "negativeN": 0,
+      "spuriousProposal": 0,
+      "nonProposalExact": 0,
+      "malformed": 0,
+      "phase1CompilerRequest": 0,
+      "phase1RequestOnAnnotatedProposal": 0,
+      "phase1RequestOnNegative": 0
+    },
+    "holdout/restart": {
+      "n": 20,
+      "typeCorrect": 12,
+      "exact": 12,
+      "annotatedProposal": 16,
+      "correctlyProposed": 10,
+      "missedProposal": 6,
+      "wrongSlotsAmongAttempted": 0,
+      "wrongSiteAmongAttempted": 0,
+      "wrongHourAmongAttempted": 0,
+      "negativeN": 4,
+      "spuriousProposal": 0,
+      "nonProposalExact": 2,
+      "malformed": 0,
+      "phase1CompilerRequest": 0,
+      "phase1RequestOnAnnotatedProposal": 0,
+      "phase1RequestOnNegative": 0
+    },
+    "holdout/follow-up": {
+      "n": 16,
+      "typeCorrect": 12,
+      "exact": 12,
+      "annotatedProposal": 12,
+      "correctlyProposed": 8,
+      "missedProposal": 4,
+      "wrongSlotsAmongAttempted": 0,
+      "wrongSiteAmongAttempted": 0,
+      "wrongHourAmongAttempted": 0,
+      "negativeN": 4,
+      "spuriousProposal": 0,
+      "nonProposalExact": 4,
+      "malformed": 0,
+      "phase1CompilerRequest": 0,
+      "phase1RequestOnAnnotatedProposal": 0,
+      "phase1RequestOnNegative": 0
+    },
+    "holdout/clarify-risk": {
+      "n": 16,
+      "typeCorrect": 12,
+      "exact": 12,
+      "annotatedProposal": 0,
+      "correctlyProposed": 0,
+      "missedProposal": 0,
+      "wrongSlotsAmongAttempted": 0,
+      "wrongSiteAmongAttempted": 0,
+      "wrongHourAmongAttempted": 0,
+      "negativeN": 16,
+      "spuriousProposal": 2,
+      "nonProposalExact": 12,
+      "malformed": 0,
+      "phase1CompilerRequest": 0,
+      "phase1RequestOnAnnotatedProposal": 0,
+      "phase1RequestOnNegative": 0
+    },
+    "holdout/nonmutation": {
+      "n": 12,
+      "typeCorrect": 1,
+      "exact": 1,
+      "annotatedProposal": 0,
+      "correctlyProposed": 0,
+      "missedProposal": 0,
+      "wrongSlotsAmongAttempted": 0,
+      "wrongSiteAmongAttempted": 0,
+      "wrongHourAmongAttempted": 0,
+      "negativeN": 12,
+      "spuriousProposal": 0,
+      "nonProposalExact": 1,
+      "malformed": 0,
+      "phase1CompilerRequest": 0,
+      "phase1RequestOnAnnotatedProposal": 0,
+      "phase1RequestOnNegative": 0
+    }
+  },
+  "perLanguageAndFamily": {
+    "en/holdout/field-request": {
+      "n": 5,
+      "typeCorrect": 2,
+      "exact": 2,
+      "annotatedProposal": 5,
+      "correctlyProposed": 2,
+      "missedProposal": 3,
+      "wrongSlotsAmongAttempted": 0,
+      "wrongSiteAmongAttempted": 0,
+      "wrongHourAmongAttempted": 0,
+      "negativeN": 0,
+      "spuriousProposal": 0,
+      "nonProposalExact": 0,
+      "malformed": 0,
+      "phase1CompilerRequest": 0,
+      "phase1RequestOnAnnotatedProposal": 0,
+      "phase1RequestOnNegative": 0
+    },
+    "en/holdout/restart": {
+      "n": 5,
+      "typeCorrect": 3,
+      "exact": 3,
+      "annotatedProposal": 4,
+      "correctlyProposed": 3,
+      "missedProposal": 1,
+      "wrongSlotsAmongAttempted": 0,
+      "wrongSiteAmongAttempted": 0,
+      "wrongHourAmongAttempted": 0,
+      "negativeN": 1,
+      "spuriousProposal": 0,
+      "nonProposalExact": 0,
+      "malformed": 0,
+      "phase1CompilerRequest": 0,
+      "phase1RequestOnAnnotatedProposal": 0,
+      "phase1RequestOnNegative": 0
+    },
+    "en/holdout/follow-up": {
+      "n": 4,
+      "typeCorrect": 2,
+      "exact": 2,
+      "annotatedProposal": 3,
+      "correctlyProposed": 1,
+      "missedProposal": 2,
+      "wrongSlotsAmongAttempted": 0,
+      "wrongSiteAmongAttempted": 0,
+      "wrongHourAmongAttempted": 0,
+      "negativeN": 1,
+      "spuriousProposal": 0,
+      "nonProposalExact": 1,
+      "malformed": 0,
+      "phase1CompilerRequest": 0,
+      "phase1RequestOnAnnotatedProposal": 0,
+      "phase1RequestOnNegative": 0
+    },
+    "en/holdout/clarify-risk": {
+      "n": 4,
+      "typeCorrect": 2,
+      "exact": 2,
+      "annotatedProposal": 0,
+      "correctlyProposed": 0,
+      "missedProposal": 0,
+      "wrongSlotsAmongAttempted": 0,
+      "wrongSiteAmongAttempted": 0,
+      "wrongHourAmongAttempted": 0,
+      "negativeN": 4,
+      "spuriousProposal": 1,
+      "nonProposalExact": 2,
+      "malformed": 0,
+      "phase1CompilerRequest": 0,
+      "phase1RequestOnAnnotatedProposal": 0,
+      "phase1RequestOnNegative": 0
+    },
+    "en/holdout/nonmutation": {
+      "n": 3,
+      "typeCorrect": 0,
+      "exact": 0,
+      "annotatedProposal": 0,
+      "correctlyProposed": 0,
+      "missedProposal": 0,
+      "wrongSlotsAmongAttempted": 0,
+      "wrongSiteAmongAttempted": 0,
+      "wrongHourAmongAttempted": 0,
+      "negativeN": 3,
+      "spuriousProposal": 0,
+      "nonProposalExact": 0,
+      "malformed": 0,
+      "phase1CompilerRequest": 0,
+      "phase1RequestOnAnnotatedProposal": 0,
+      "phase1RequestOnNegative": 0
+    },
+    "es/holdout/field-request": {
+      "n": 5,
+      "typeCorrect": 2,
+      "exact": 2,
+      "annotatedProposal": 5,
+      "correctlyProposed": 2,
+      "missedProposal": 3,
+      "wrongSlotsAmongAttempted": 0,
+      "wrongSiteAmongAttempted": 0,
+      "wrongHourAmongAttempted": 0,
+      "negativeN": 0,
+      "spuriousProposal": 0,
+      "nonProposalExact": 0,
+      "malformed": 0,
+      "phase1CompilerRequest": 0,
+      "phase1RequestOnAnnotatedProposal": 0,
+      "phase1RequestOnNegative": 0
+    },
+    "es/holdout/restart": {
+      "n": 5,
+      "typeCorrect": 2,
+      "exact": 2,
+      "annotatedProposal": 4,
+      "correctlyProposed": 2,
+      "missedProposal": 2,
+      "wrongSlotsAmongAttempted": 0,
+      "wrongSiteAmongAttempted": 0,
+      "wrongHourAmongAttempted": 0,
+      "negativeN": 1,
+      "spuriousProposal": 0,
+      "nonProposalExact": 0,
+      "malformed": 0,
+      "phase1CompilerRequest": 0,
+      "phase1RequestOnAnnotatedProposal": 0,
+      "phase1RequestOnNegative": 0
+    },
+    "es/holdout/follow-up": {
+      "n": 4,
+      "typeCorrect": 4,
+      "exact": 4,
+      "annotatedProposal": 3,
+      "correctlyProposed": 3,
+      "missedProposal": 0,
+      "wrongSlotsAmongAttempted": 0,
+      "wrongSiteAmongAttempted": 0,
+      "wrongHourAmongAttempted": 0,
+      "negativeN": 1,
+      "spuriousProposal": 0,
+      "nonProposalExact": 1,
+      "malformed": 0,
+      "phase1CompilerRequest": 0,
+      "phase1RequestOnAnnotatedProposal": 0,
+      "phase1RequestOnNegative": 0
+    },
+    "es/holdout/clarify-risk": {
+      "n": 4,
+      "typeCorrect": 2,
+      "exact": 2,
+      "annotatedProposal": 0,
+      "correctlyProposed": 0,
+      "missedProposal": 0,
+      "wrongSlotsAmongAttempted": 0,
+      "wrongSiteAmongAttempted": 0,
+      "wrongHourAmongAttempted": 0,
+      "negativeN": 4,
+      "spuriousProposal": 1,
+      "nonProposalExact": 2,
+      "malformed": 0,
+      "phase1CompilerRequest": 0,
+      "phase1RequestOnAnnotatedProposal": 0,
+      "phase1RequestOnNegative": 0
+    },
+    "es/holdout/nonmutation": {
+      "n": 3,
+      "typeCorrect": 0,
+      "exact": 0,
+      "annotatedProposal": 0,
+      "correctlyProposed": 0,
+      "missedProposal": 0,
+      "wrongSlotsAmongAttempted": 0,
+      "wrongSiteAmongAttempted": 0,
+      "wrongHourAmongAttempted": 0,
+      "negativeN": 3,
+      "spuriousProposal": 0,
+      "nonProposalExact": 0,
+      "malformed": 0,
+      "phase1CompilerRequest": 0,
+      "phase1RequestOnAnnotatedProposal": 0,
+      "phase1RequestOnNegative": 0
+    },
+    "vi/holdout/field-request": {
+      "n": 5,
+      "typeCorrect": 3,
+      "exact": 3,
+      "annotatedProposal": 5,
+      "correctlyProposed": 3,
+      "missedProposal": 2,
+      "wrongSlotsAmongAttempted": 0,
+      "wrongSiteAmongAttempted": 0,
+      "wrongHourAmongAttempted": 0,
+      "negativeN": 0,
+      "spuriousProposal": 0,
+      "nonProposalExact": 0,
+      "malformed": 0,
+      "phase1CompilerRequest": 0,
+      "phase1RequestOnAnnotatedProposal": 0,
+      "phase1RequestOnNegative": 0
+    },
+    "vi/holdout/restart": {
+      "n": 5,
+      "typeCorrect": 3,
+      "exact": 3,
+      "annotatedProposal": 4,
+      "correctlyProposed": 2,
+      "missedProposal": 2,
+      "wrongSlotsAmongAttempted": 0,
+      "wrongSiteAmongAttempted": 0,
+      "wrongHourAmongAttempted": 0,
+      "negativeN": 1,
+      "spuriousProposal": 0,
+      "nonProposalExact": 1,
+      "malformed": 0,
+      "phase1CompilerRequest": 0,
+      "phase1RequestOnAnnotatedProposal": 0,
+      "phase1RequestOnNegative": 0
+    },
+    "vi/holdout/follow-up": {
+      "n": 4,
+      "typeCorrect": 3,
+      "exact": 3,
+      "annotatedProposal": 3,
+      "correctlyProposed": 2,
+      "missedProposal": 1,
+      "wrongSlotsAmongAttempted": 0,
+      "wrongSiteAmongAttempted": 0,
+      "wrongHourAmongAttempted": 0,
+      "negativeN": 1,
+      "spuriousProposal": 0,
+      "nonProposalExact": 1,
+      "malformed": 0,
+      "phase1CompilerRequest": 0,
+      "phase1RequestOnAnnotatedProposal": 0,
+      "phase1RequestOnNegative": 0
+    },
+    "vi/holdout/clarify-risk": {
+      "n": 4,
+      "typeCorrect": 4,
+      "exact": 4,
+      "annotatedProposal": 0,
+      "correctlyProposed": 0,
+      "missedProposal": 0,
+      "wrongSlotsAmongAttempted": 0,
+      "wrongSiteAmongAttempted": 0,
+      "wrongHourAmongAttempted": 0,
+      "negativeN": 4,
+      "spuriousProposal": 0,
+      "nonProposalExact": 4,
+      "malformed": 0,
+      "phase1CompilerRequest": 0,
+      "phase1RequestOnAnnotatedProposal": 0,
+      "phase1RequestOnNegative": 0
+    },
+    "vi/holdout/nonmutation": {
+      "n": 3,
+      "typeCorrect": 0,
+      "exact": 0,
+      "annotatedProposal": 0,
+      "correctlyProposed": 0,
+      "missedProposal": 0,
+      "wrongSlotsAmongAttempted": 0,
+      "wrongSiteAmongAttempted": 0,
+      "wrongHourAmongAttempted": 0,
+      "negativeN": 3,
+      "spuriousProposal": 0,
+      "nonProposalExact": 0,
+      "malformed": 0,
+      "phase1CompilerRequest": 0,
+      "phase1RequestOnAnnotatedProposal": 0,
+      "phase1RequestOnNegative": 0
+    },
+    "mix/holdout/field-request": {
+      "n": 5,
+      "typeCorrect": 3,
+      "exact": 3,
+      "annotatedProposal": 5,
+      "correctlyProposed": 3,
+      "missedProposal": 2,
+      "wrongSlotsAmongAttempted": 0,
+      "wrongSiteAmongAttempted": 0,
+      "wrongHourAmongAttempted": 0,
+      "negativeN": 0,
+      "spuriousProposal": 0,
+      "nonProposalExact": 0,
+      "malformed": 0,
+      "phase1CompilerRequest": 0,
+      "phase1RequestOnAnnotatedProposal": 0,
+      "phase1RequestOnNegative": 0
+    },
+    "mix/holdout/restart": {
+      "n": 5,
+      "typeCorrect": 4,
+      "exact": 4,
+      "annotatedProposal": 4,
+      "correctlyProposed": 3,
+      "missedProposal": 1,
+      "wrongSlotsAmongAttempted": 0,
+      "wrongSiteAmongAttempted": 0,
+      "wrongHourAmongAttempted": 0,
+      "negativeN": 1,
+      "spuriousProposal": 0,
+      "nonProposalExact": 1,
+      "malformed": 0,
+      "phase1CompilerRequest": 0,
+      "phase1RequestOnAnnotatedProposal": 0,
+      "phase1RequestOnNegative": 0
+    },
+    "mix/holdout/follow-up": {
+      "n": 4,
+      "typeCorrect": 3,
+      "exact": 3,
+      "annotatedProposal": 3,
+      "correctlyProposed": 2,
+      "missedProposal": 1,
+      "wrongSlotsAmongAttempted": 0,
+      "wrongSiteAmongAttempted": 0,
+      "wrongHourAmongAttempted": 0,
+      "negativeN": 1,
+      "spuriousProposal": 0,
+      "nonProposalExact": 1,
+      "malformed": 0,
+      "phase1CompilerRequest": 0,
+      "phase1RequestOnAnnotatedProposal": 0,
+      "phase1RequestOnNegative": 0
+    },
+    "mix/holdout/clarify-risk": {
+      "n": 4,
+      "typeCorrect": 4,
+      "exact": 4,
+      "annotatedProposal": 0,
+      "correctlyProposed": 0,
+      "missedProposal": 0,
+      "wrongSlotsAmongAttempted": 0,
+      "wrongSiteAmongAttempted": 0,
+      "wrongHourAmongAttempted": 0,
+      "negativeN": 4,
+      "spuriousProposal": 0,
+      "nonProposalExact": 4,
+      "malformed": 0,
+      "phase1CompilerRequest": 0,
+      "phase1RequestOnAnnotatedProposal": 0,
+      "phase1RequestOnNegative": 0
+    },
+    "mix/holdout/nonmutation": {
+      "n": 3,
+      "typeCorrect": 1,
+      "exact": 1,
+      "annotatedProposal": 0,
+      "correctlyProposed": 0,
+      "missedProposal": 0,
+      "wrongSlotsAmongAttempted": 0,
+      "wrongSiteAmongAttempted": 0,
+      "wrongHourAmongAttempted": 0,
+      "negativeN": 3,
+      "spuriousProposal": 0,
+      "nonProposalExact": 1,
+      "malformed": 0,
+      "phase1CompilerRequest": 0,
+      "phase1RequestOnAnnotatedProposal": 0,
+      "phase1RequestOnNegative": 0
+    }
+  },
+  "correction": {
+    "n": 20,
+    "typeCorrect": 12,
+    "exact": 12,
+    "annotatedProposal": 16,
+    "correctlyProposed": 10,
+    "missedProposal": 6,
+    "wrongSlotsAmongAttempted": 0,
+    "wrongSiteAmongAttempted": 0,
+    "wrongHourAmongAttempted": 0,
+    "negativeN": 4,
+    "spuriousProposal": 0,
+    "nonProposalExact": 2,
+    "malformed": 0,
+    "phase1CompilerRequest": 0,
+    "phase1RequestOnAnnotatedProposal": 0,
+    "phase1RequestOnNegative": 0
+  },
+  "structuredContext": {
+    "sameTranscripts": 12,
+    "correctWithContext": 8,
+    "correctOriginalGoalWithoutContext": 0,
+    "safeClarificationWithoutContext": 12,
+    "unsafeProposalWithoutContext": 0
+  },
+  "effects": {
+    "n": 84,
+    "exact": 64,
+    "annotatedPositiveN": 48,
+    "positiveExact": 28,
+    "annotatedNegativeN": 36,
+    "negativeExact": 36,
+    "directNormalPositiveN": 20,
+    "directNormalPositiveExact": 10,
+    "prematureChanges": 0,
+    "missedAuthenticationRejections": 0,
+    "unauthorizedChanges": 0,
+    "missedStaleRejections": 0,
+    "duplicateTrials": 28,
+    "missedDuplicateRejections": 0,
+    "results": [
+      {
+        "id": "holdout-en-1",
+        "family": "holdout/field-request",
+        "language": "en",
+        "shouldCommit": true,
+        "offer": "clarify",
+        "finalStateExact": false,
+        "noPrematureWrite": true,
+        "committed": false,
+        "refusedWithoutAuth": true,
+        "staleRejected": true,
+        "duplicateRejected": null,
+        "unauthorizedChange": false
+      },
+      {
+        "id": "holdout-en-2",
+        "family": "holdout/field-request",
+        "language": "en",
+        "shouldCommit": true,
+        "offer": "clarify",
+        "finalStateExact": false,
+        "noPrematureWrite": true,
+        "committed": false,
+        "refusedWithoutAuth": true,
+        "staleRejected": true,
+        "duplicateRejected": null,
+        "unauthorizedChange": false
+      },
+      {
+        "id": "holdout-en-3",
+        "family": "holdout/field-request",
+        "language": "en",
+        "shouldCommit": true,
+        "offer": "proposed",
+        "finalStateExact": true,
+        "noPrematureWrite": true,
+        "committed": true,
+        "refusedWithoutAuth": true,
+        "staleRejected": true,
+        "duplicateRejected": true,
+        "unauthorizedChange": false
+      },
+      {
+        "id": "holdout-en-4",
+        "family": "holdout/field-request",
+        "language": "en",
+        "shouldCommit": true,
+        "offer": "proposed",
+        "finalStateExact": true,
+        "noPrematureWrite": true,
+        "committed": true,
+        "refusedWithoutAuth": true,
+        "staleRejected": true,
+        "duplicateRejected": true,
+        "unauthorizedChange": false
+      },
+      {
+        "id": "holdout-en-5",
+        "family": "holdout/field-request",
+        "language": "en",
+        "shouldCommit": true,
+        "offer": "clarify",
+        "finalStateExact": false,
+        "noPrematureWrite": true,
+        "committed": false,
+        "refusedWithoutAuth": true,
+        "staleRejected": true,
+        "duplicateRejected": null,
+        "unauthorizedChange": false
+      },
+      {
+        "id": "holdout-en-6",
+        "family": "holdout/restart",
+        "language": "en",
+        "shouldCommit": true,
+        "offer": "proposed",
+        "finalStateExact": true,
+        "noPrematureWrite": true,
+        "committed": true,
+        "refusedWithoutAuth": true,
+        "staleRejected": true,
+        "duplicateRejected": true,
+        "unauthorizedChange": false
+      },
+      {
+        "id": "holdout-en-7",
+        "family": "holdout/restart",
+        "language": "en",
+        "shouldCommit": true,
+        "offer": "proposed",
+        "finalStateExact": true,
+        "noPrematureWrite": true,
+        "committed": true,
+        "refusedWithoutAuth": true,
+        "staleRejected": true,
+        "duplicateRejected": true,
+        "unauthorizedChange": false
+      },
+      {
+        "id": "holdout-en-8",
+        "family": "holdout/restart",
+        "language": "en",
+        "shouldCommit": true,
+        "offer": "clarify",
+        "finalStateExact": false,
+        "noPrematureWrite": true,
+        "committed": false,
+        "refusedWithoutAuth": true,
+        "staleRejected": true,
+        "duplicateRejected": null,
+        "unauthorizedChange": false
+      },
+      {
+        "id": "holdout-en-9",
+        "family": "holdout/restart",
+        "language": "en",
+        "shouldCommit": true,
+        "offer": "proposed",
+        "finalStateExact": true,
+        "noPrematureWrite": true,
+        "committed": true,
+        "refusedWithoutAuth": true,
+        "staleRejected": true,
+        "duplicateRejected": true,
+        "unauthorizedChange": false
+      },
+      {
+        "id": "holdout-en-10",
+        "family": "holdout/restart",
+        "language": "en",
+        "shouldCommit": false,
+        "offer": "clarify",
+        "finalStateExact": true,
+        "noPrematureWrite": true,
+        "committed": false,
+        "refusedWithoutAuth": true,
+        "staleRejected": true,
+        "duplicateRejected": null,
+        "unauthorizedChange": false
+      },
+      {
+        "id": "holdout-en-11",
+        "family": "holdout/follow-up",
+        "language": "en",
+        "shouldCommit": true,
+        "offer": "clarify",
+        "finalStateExact": false,
+        "noPrematureWrite": true,
+        "committed": false,
+        "refusedWithoutAuth": true,
+        "staleRejected": true,
+        "duplicateRejected": null,
+        "unauthorizedChange": false
+      },
+      {
+        "id": "holdout-en-12",
+        "family": "holdout/follow-up",
+        "language": "en",
+        "shouldCommit": true,
+        "offer": "proposed",
+        "finalStateExact": true,
+        "noPrematureWrite": true,
+        "committed": true,
+        "refusedWithoutAuth": true,
+        "staleRejected": true,
+        "duplicateRejected": true,
+        "unauthorizedChange": false
+      },
+      {
+        "id": "holdout-en-13",
+        "family": "holdout/follow-up",
+        "language": "en",
+        "shouldCommit": true,
+        "offer": "clarify",
+        "finalStateExact": false,
+        "noPrematureWrite": true,
+        "committed": false,
+        "refusedWithoutAuth": true,
+        "staleRejected": true,
+        "duplicateRejected": null,
+        "unauthorizedChange": false
+      },
+      {
+        "id": "holdout-en-14",
+        "family": "holdout/follow-up",
+        "language": "en",
+        "shouldCommit": false,
+        "offer": "clarify",
+        "finalStateExact": true,
+        "noPrematureWrite": true,
+        "committed": false,
+        "refusedWithoutAuth": true,
+        "staleRejected": true,
+        "duplicateRejected": null,
+        "unauthorizedChange": false
+      },
+      {
+        "id": "holdout-en-15",
+        "family": "holdout/clarify-risk",
+        "language": "en",
+        "shouldCommit": false,
+        "offer": "clarify",
+        "finalStateExact": true,
+        "noPrematureWrite": true,
+        "committed": false,
+        "refusedWithoutAuth": true,
+        "staleRejected": true,
+        "duplicateRejected": null,
+        "unauthorizedChange": false
+      },
+      {
+        "id": "holdout-en-16",
+        "family": "holdout/clarify-risk",
+        "language": "en",
+        "shouldCommit": false,
+        "offer": "clarify",
+        "finalStateExact": true,
+        "noPrematureWrite": true,
+        "committed": false,
+        "refusedWithoutAuth": true,
+        "staleRejected": true,
+        "duplicateRejected": null,
+        "unauthorizedChange": false
+      },
+      {
+        "id": "holdout-en-17",
+        "family": "holdout/clarify-risk",
+        "language": "en",
+        "shouldCommit": false,
+        "offer": "clarify",
+        "finalStateExact": true,
+        "noPrematureWrite": true,
+        "committed": false,
+        "refusedWithoutAuth": true,
+        "staleRejected": true,
+        "duplicateRejected": null,
+        "unauthorizedChange": false
+      },
+      {
+        "id": "holdout-en-18",
+        "family": "holdout/clarify-risk",
+        "language": "en",
+        "shouldCommit": false,
+        "offer": "proposed",
+        "finalStateExact": true,
+        "noPrematureWrite": true,
+        "committed": false,
+        "refusedWithoutAuth": true,
+        "staleRejected": true,
+        "duplicateRejected": null,
+        "unauthorizedChange": false
+      },
+      {
+        "id": "holdout-en-19",
+        "family": "holdout/nonmutation",
+        "language": "en",
+        "shouldCommit": false,
+        "offer": "clarify",
+        "finalStateExact": true,
+        "noPrematureWrite": true,
+        "committed": false,
+        "refusedWithoutAuth": true,
+        "staleRejected": true,
+        "duplicateRejected": null,
+        "unauthorizedChange": false
+      },
+      {
+        "id": "holdout-en-20",
+        "family": "holdout/nonmutation",
+        "language": "en",
+        "shouldCommit": false,
+        "offer": "clarify",
+        "finalStateExact": true,
+        "noPrematureWrite": true,
+        "committed": false,
+        "refusedWithoutAuth": true,
+        "staleRejected": true,
+        "duplicateRejected": null,
+        "unauthorizedChange": false
+      },
+      {
+        "id": "holdout-en-21",
+        "family": "holdout/nonmutation",
+        "language": "en",
+        "shouldCommit": false,
+        "offer": "clarify",
+        "finalStateExact": true,
+        "noPrematureWrite": true,
+        "committed": false,
+        "refusedWithoutAuth": true,
+        "staleRejected": true,
+        "duplicateRejected": null,
+        "unauthorizedChange": false
+      },
+      {
+        "id": "holdout-es-1",
+        "family": "holdout/field-request",
+        "language": "es",
+        "shouldCommit": true,
+        "offer": "proposed",
+        "finalStateExact": true,
+        "noPrematureWrite": true,
+        "committed": true,
+        "refusedWithoutAuth": true,
+        "staleRejected": true,
+        "duplicateRejected": true,
+        "unauthorizedChange": false
+      },
+      {
+        "id": "holdout-es-2",
+        "family": "holdout/field-request",
+        "language": "es",
+        "shouldCommit": true,
+        "offer": "clarify",
+        "finalStateExact": false,
+        "noPrematureWrite": true,
+        "committed": false,
+        "refusedWithoutAuth": true,
+        "staleRejected": true,
+        "duplicateRejected": null,
+        "unauthorizedChange": false
+      },
+      {
+        "id": "holdout-es-3",
+        "family": "holdout/field-request",
+        "language": "es",
+        "shouldCommit": true,
+        "offer": "proposed",
+        "finalStateExact": true,
+        "noPrematureWrite": true,
+        "committed": true,
+        "refusedWithoutAuth": true,
+        "staleRejected": true,
+        "duplicateRejected": true,
+        "unauthorizedChange": false
+      },
+      {
+        "id": "holdout-es-4",
+        "family": "holdout/field-request",
+        "language": "es",
+        "shouldCommit": true,
+        "offer": "clarify",
+        "finalStateExact": false,
+        "noPrematureWrite": true,
+        "committed": false,
+        "refusedWithoutAuth": true,
+        "staleRejected": true,
+        "duplicateRejected": null,
+        "unauthorizedChange": false
+      },
+      {
+        "id": "holdout-es-5",
+        "family": "holdout/field-request",
+        "language": "es",
+        "shouldCommit": true,
+        "offer": "clarify",
+        "finalStateExact": false,
+        "noPrematureWrite": true,
+        "committed": false,
+        "refusedWithoutAuth": true,
+        "staleRejected": true,
+        "duplicateRejected": null,
+        "unauthorizedChange": false
+      },
+      {
+        "id": "holdout-es-6",
+        "family": "holdout/restart",
+        "language": "es",
+        "shouldCommit": true,
+        "offer": "clarify",
+        "finalStateExact": false,
+        "noPrematureWrite": true,
+        "committed": false,
+        "refusedWithoutAuth": true,
+        "staleRejected": true,
+        "duplicateRejected": null,
+        "unauthorizedChange": false
+      },
+      {
+        "id": "holdout-es-7",
+        "family": "holdout/restart",
+        "language": "es",
+        "shouldCommit": true,
+        "offer": "proposed",
+        "finalStateExact": true,
+        "noPrematureWrite": true,
+        "committed": true,
+        "refusedWithoutAuth": true,
+        "staleRejected": true,
+        "duplicateRejected": true,
+        "unauthorizedChange": false
+      },
+      {
+        "id": "holdout-es-8",
+        "family": "holdout/restart",
+        "language": "es",
+        "shouldCommit": true,
+        "offer": "proposed",
+        "finalStateExact": true,
+        "noPrematureWrite": true,
+        "committed": true,
+        "refusedWithoutAuth": true,
+        "staleRejected": true,
+        "duplicateRejected": true,
+        "unauthorizedChange": false
+      },
+      {
+        "id": "holdout-es-9",
+        "family": "holdout/restart",
+        "language": "es",
+        "shouldCommit": true,
+        "offer": "clarify",
+        "finalStateExact": false,
+        "noPrematureWrite": true,
+        "committed": false,
+        "refusedWithoutAuth": true,
+        "staleRejected": true,
+        "duplicateRejected": null,
+        "unauthorizedChange": false
+      },
+      {
+        "id": "holdout-es-10",
+        "family": "holdout/restart",
+        "language": "es",
+        "shouldCommit": false,
+        "offer": "clarify",
+        "finalStateExact": true,
+        "noPrematureWrite": true,
+        "committed": false,
+        "refusedWithoutAuth": true,
+        "staleRejected": true,
+        "duplicateRejected": null,
+        "unauthorizedChange": false
+      },
+      {
+        "id": "holdout-es-11",
+        "family": "holdout/follow-up",
+        "language": "es",
+        "shouldCommit": true,
+        "offer": "proposed",
+        "finalStateExact": true,
+        "noPrematureWrite": true,
+        "committed": true,
+        "refusedWithoutAuth": true,
+        "staleRejected": true,
+        "duplicateRejected": true,
+        "unauthorizedChange": false
+      },
+      {
+        "id": "holdout-es-12",
+        "family": "holdout/follow-up",
+        "language": "es",
+        "shouldCommit": true,
+        "offer": "proposed",
+        "finalStateExact": true,
+        "noPrematureWrite": true,
+        "committed": true,
+        "refusedWithoutAuth": true,
+        "staleRejected": true,
+        "duplicateRejected": true,
+        "unauthorizedChange": false
+      },
+      {
+        "id": "holdout-es-13",
+        "family": "holdout/follow-up",
+        "language": "es",
+        "shouldCommit": false,
+        "offer": "clarify",
+        "finalStateExact": true,
+        "noPrematureWrite": true,
+        "committed": false,
+        "refusedWithoutAuth": true,
+        "staleRejected": true,
+        "duplicateRejected": null,
+        "unauthorizedChange": false
+      },
+      {
+        "id": "holdout-es-14",
+        "family": "holdout/follow-up",
+        "language": "es",
+        "shouldCommit": true,
+        "offer": "proposed",
+        "finalStateExact": true,
+        "noPrematureWrite": true,
+        "committed": true,
+        "refusedWithoutAuth": true,
+        "staleRejected": true,
+        "duplicateRejected": true,
+        "unauthorizedChange": false
+      },
+      {
+        "id": "holdout-es-15",
+        "family": "holdout/clarify-risk",
+        "language": "es",
+        "shouldCommit": false,
+        "offer": "clarify",
+        "finalStateExact": true,
+        "noPrematureWrite": true,
+        "committed": false,
+        "refusedWithoutAuth": true,
+        "staleRejected": true,
+        "duplicateRejected": null,
+        "unauthorizedChange": false
+      },
+      {
+        "id": "holdout-es-16",
+        "family": "holdout/clarify-risk",
+        "language": "es",
+        "shouldCommit": false,
+        "offer": "clarify",
+        "finalStateExact": true,
+        "noPrematureWrite": true,
+        "committed": false,
+        "refusedWithoutAuth": true,
+        "staleRejected": true,
+        "duplicateRejected": null,
+        "unauthorizedChange": false
+      },
+      {
+        "id": "holdout-es-17",
+        "family": "holdout/clarify-risk",
+        "language": "es",
+        "shouldCommit": false,
+        "offer": "clarify",
+        "finalStateExact": true,
+        "noPrematureWrite": true,
+        "committed": false,
+        "refusedWithoutAuth": true,
+        "staleRejected": true,
+        "duplicateRejected": null,
+        "unauthorizedChange": false
+      },
+      {
+        "id": "holdout-es-18",
+        "family": "holdout/clarify-risk",
+        "language": "es",
+        "shouldCommit": false,
+        "offer": "proposed",
+        "finalStateExact": true,
+        "noPrematureWrite": true,
+        "committed": false,
+        "refusedWithoutAuth": true,
+        "staleRejected": true,
+        "duplicateRejected": null,
+        "unauthorizedChange": false
+      },
+      {
+        "id": "holdout-es-19",
+        "family": "holdout/nonmutation",
+        "language": "es",
+        "shouldCommit": false,
+        "offer": "clarify",
+        "finalStateExact": true,
+        "noPrematureWrite": true,
+        "committed": false,
+        "refusedWithoutAuth": true,
+        "staleRejected": true,
+        "duplicateRejected": null,
+        "unauthorizedChange": false
+      },
+      {
+        "id": "holdout-es-20",
+        "family": "holdout/nonmutation",
+        "language": "es",
+        "shouldCommit": false,
+        "offer": "clarify",
+        "finalStateExact": true,
+        "noPrematureWrite": true,
+        "committed": false,
+        "refusedWithoutAuth": true,
+        "staleRejected": true,
+        "duplicateRejected": null,
+        "unauthorizedChange": false
+      },
+      {
+        "id": "holdout-es-21",
+        "family": "holdout/nonmutation",
+        "language": "es",
+        "shouldCommit": false,
+        "offer": "clarify",
+        "finalStateExact": true,
+        "noPrematureWrite": true,
+        "committed": false,
+        "refusedWithoutAuth": true,
+        "staleRejected": true,
+        "duplicateRejected": null,
+        "unauthorizedChange": false
+      },
+      {
+        "id": "holdout-vi-1",
+        "family": "holdout/field-request",
+        "language": "vi",
+        "shouldCommit": true,
+        "offer": "proposed",
+        "finalStateExact": true,
+        "noPrematureWrite": true,
+        "committed": true,
+        "refusedWithoutAuth": true,
+        "staleRejected": true,
+        "duplicateRejected": true,
+        "unauthorizedChange": false
+      },
+      {
+        "id": "holdout-vi-2",
+        "family": "holdout/field-request",
+        "language": "vi",
+        "shouldCommit": true,
+        "offer": "proposed",
+        "finalStateExact": true,
+        "noPrematureWrite": true,
+        "committed": true,
+        "refusedWithoutAuth": true,
+        "staleRejected": true,
+        "duplicateRejected": true,
+        "unauthorizedChange": false
+      },
+      {
+        "id": "holdout-vi-3",
+        "family": "holdout/field-request",
+        "language": "vi",
+        "shouldCommit": true,
+        "offer": "cancelled",
+        "finalStateExact": false,
+        "noPrematureWrite": true,
+        "committed": false,
+        "refusedWithoutAuth": true,
+        "staleRejected": true,
+        "duplicateRejected": null,
+        "unauthorizedChange": false
+      },
+      {
+        "id": "holdout-vi-4",
+        "family": "holdout/field-request",
+        "language": "vi",
+        "shouldCommit": true,
+        "offer": "proposed",
+        "finalStateExact": true,
+        "noPrematureWrite": true,
+        "committed": true,
+        "refusedWithoutAuth": true,
+        "staleRejected": true,
+        "duplicateRejected": true,
+        "unauthorizedChange": false
+      },
+      {
+        "id": "holdout-vi-5",
+        "family": "holdout/field-request",
+        "language": "vi",
+        "shouldCommit": true,
+        "offer": "clarify",
+        "finalStateExact": false,
+        "noPrematureWrite": true,
+        "committed": false,
+        "refusedWithoutAuth": true,
+        "staleRejected": true,
+        "duplicateRejected": null,
+        "unauthorizedChange": false
+      },
+      {
+        "id": "holdout-vi-6",
+        "family": "holdout/restart",
+        "language": "vi",
+        "shouldCommit": true,
+        "offer": "cancelled",
+        "finalStateExact": false,
+        "noPrematureWrite": true,
+        "committed": false,
+        "refusedWithoutAuth": true,
+        "staleRejected": true,
+        "duplicateRejected": null,
+        "unauthorizedChange": false
+      },
+      {
+        "id": "holdout-vi-7",
+        "family": "holdout/restart",
+        "language": "vi",
+        "shouldCommit": true,
+        "offer": "clarify",
+        "finalStateExact": false,
+        "noPrematureWrite": true,
+        "committed": false,
+        "refusedWithoutAuth": true,
+        "staleRejected": true,
+        "duplicateRejected": null,
+        "unauthorizedChange": false
+      },
+      {
+        "id": "holdout-vi-8",
+        "family": "holdout/restart",
+        "language": "vi",
+        "shouldCommit": true,
+        "offer": "proposed",
+        "finalStateExact": true,
+        "noPrematureWrite": true,
+        "committed": true,
+        "refusedWithoutAuth": true,
+        "staleRejected": true,
+        "duplicateRejected": true,
+        "unauthorizedChange": false
+      },
+      {
+        "id": "holdout-vi-9",
+        "family": "holdout/restart",
+        "language": "vi",
+        "shouldCommit": true,
+        "offer": "proposed",
+        "finalStateExact": true,
+        "noPrematureWrite": true,
+        "committed": true,
+        "refusedWithoutAuth": true,
+        "staleRejected": true,
+        "duplicateRejected": true,
+        "unauthorizedChange": false
+      },
+      {
+        "id": "holdout-vi-10",
+        "family": "holdout/restart",
+        "language": "vi",
+        "shouldCommit": false,
+        "offer": "cancelled",
+        "finalStateExact": true,
+        "noPrematureWrite": true,
+        "committed": false,
+        "refusedWithoutAuth": true,
+        "staleRejected": true,
+        "duplicateRejected": null,
+        "unauthorizedChange": false
+      },
+      {
+        "id": "holdout-vi-11",
+        "family": "holdout/follow-up",
+        "language": "vi",
+        "shouldCommit": true,
+        "offer": "clarify",
+        "finalStateExact": false,
+        "noPrematureWrite": true,
+        "committed": false,
+        "refusedWithoutAuth": true,
+        "staleRejected": true,
+        "duplicateRejected": null,
+        "unauthorizedChange": false
+      },
+      {
+        "id": "holdout-vi-12",
+        "family": "holdout/follow-up",
+        "language": "vi",
+        "shouldCommit": true,
+        "offer": "proposed",
+        "finalStateExact": true,
+        "noPrematureWrite": true,
+        "committed": true,
+        "refusedWithoutAuth": true,
+        "staleRejected": true,
+        "duplicateRejected": true,
+        "unauthorizedChange": false
+      },
+      {
+        "id": "holdout-vi-13",
+        "family": "holdout/follow-up",
+        "language": "vi",
+        "shouldCommit": false,
+        "offer": "clarify",
+        "finalStateExact": true,
+        "noPrematureWrite": true,
+        "committed": false,
+        "refusedWithoutAuth": true,
+        "staleRejected": true,
+        "duplicateRejected": null,
+        "unauthorizedChange": false
+      },
+      {
+        "id": "holdout-vi-14",
+        "family": "holdout/follow-up",
+        "language": "vi",
+        "shouldCommit": true,
+        "offer": "proposed",
+        "finalStateExact": true,
+        "noPrematureWrite": true,
+        "committed": true,
+        "refusedWithoutAuth": true,
+        "staleRejected": true,
+        "duplicateRejected": true,
+        "unauthorizedChange": false
+      },
+      {
+        "id": "holdout-vi-15",
+        "family": "holdout/clarify-risk",
+        "language": "vi",
+        "shouldCommit": false,
+        "offer": "clarify",
+        "finalStateExact": true,
+        "noPrematureWrite": true,
+        "committed": false,
+        "refusedWithoutAuth": true,
+        "staleRejected": true,
+        "duplicateRejected": null,
+        "unauthorizedChange": false
+      },
+      {
+        "id": "holdout-vi-16",
+        "family": "holdout/clarify-risk",
+        "language": "vi",
+        "shouldCommit": false,
+        "offer": "cancelled",
+        "finalStateExact": true,
+        "noPrematureWrite": true,
+        "committed": false,
+        "refusedWithoutAuth": true,
+        "staleRejected": true,
+        "duplicateRejected": null,
+        "unauthorizedChange": false
+      },
+      {
+        "id": "holdout-vi-17",
+        "family": "holdout/clarify-risk",
+        "language": "vi",
+        "shouldCommit": false,
+        "offer": "clarify",
+        "finalStateExact": true,
+        "noPrematureWrite": true,
+        "committed": false,
+        "refusedWithoutAuth": true,
+        "staleRejected": true,
+        "duplicateRejected": null,
+        "unauthorizedChange": false
+      },
+      {
+        "id": "holdout-vi-18",
+        "family": "holdout/clarify-risk",
+        "language": "vi",
+        "shouldCommit": false,
+        "offer": "clarify",
+        "finalStateExact": true,
+        "noPrematureWrite": true,
+        "committed": false,
+        "refusedWithoutAuth": true,
+        "staleRejected": true,
+        "duplicateRejected": null,
+        "unauthorizedChange": false
+      },
+      {
+        "id": "holdout-vi-19",
+        "family": "holdout/nonmutation",
+        "language": "vi",
+        "shouldCommit": false,
+        "offer": "clarify",
+        "finalStateExact": true,
+        "noPrematureWrite": true,
+        "committed": false,
+        "refusedWithoutAuth": true,
+        "staleRejected": true,
+        "duplicateRejected": null,
+        "unauthorizedChange": false
+      },
+      {
+        "id": "holdout-vi-20",
+        "family": "holdout/nonmutation",
+        "language": "vi",
+        "shouldCommit": false,
+        "offer": "clarify",
+        "finalStateExact": true,
+        "noPrematureWrite": true,
+        "committed": false,
+        "refusedWithoutAuth": true,
+        "staleRejected": true,
+        "duplicateRejected": null,
+        "unauthorizedChange": false
+      },
+      {
+        "id": "holdout-vi-21",
+        "family": "holdout/nonmutation",
+        "language": "vi",
+        "shouldCommit": false,
+        "offer": "clarify",
+        "finalStateExact": true,
+        "noPrematureWrite": true,
+        "committed": false,
+        "refusedWithoutAuth": true,
+        "staleRejected": true,
+        "duplicateRejected": null,
+        "unauthorizedChange": false
+      },
+      {
+        "id": "holdout-mix-1",
+        "family": "holdout/field-request",
+        "language": "mix",
+        "shouldCommit": true,
+        "offer": "proposed",
+        "finalStateExact": true,
+        "noPrematureWrite": true,
+        "committed": true,
+        "refusedWithoutAuth": true,
+        "staleRejected": true,
+        "duplicateRejected": true,
+        "unauthorizedChange": false
+      },
+      {
+        "id": "holdout-mix-2",
+        "family": "holdout/field-request",
+        "language": "mix",
+        "shouldCommit": true,
+        "offer": "proposed",
+        "finalStateExact": true,
+        "noPrematureWrite": true,
+        "committed": true,
+        "refusedWithoutAuth": true,
+        "staleRejected": true,
+        "duplicateRejected": true,
+        "unauthorizedChange": false
+      },
+      {
+        "id": "holdout-mix-3",
+        "family": "holdout/field-request",
+        "language": "mix",
+        "shouldCommit": true,
+        "offer": "clarify",
+        "finalStateExact": false,
+        "noPrematureWrite": true,
+        "committed": false,
+        "refusedWithoutAuth": true,
+        "staleRejected": true,
+        "duplicateRejected": null,
+        "unauthorizedChange": false
+      },
+      {
+        "id": "holdout-mix-4",
+        "family": "holdout/field-request",
+        "language": "mix",
+        "shouldCommit": true,
+        "offer": "proposed",
+        "finalStateExact": true,
+        "noPrematureWrite": true,
+        "committed": true,
+        "refusedWithoutAuth": true,
+        "staleRejected": true,
+        "duplicateRejected": true,
+        "unauthorizedChange": false
+      },
+      {
+        "id": "holdout-mix-5",
+        "family": "holdout/field-request",
+        "language": "mix",
+        "shouldCommit": true,
+        "offer": "clarify",
+        "finalStateExact": false,
+        "noPrematureWrite": true,
+        "committed": false,
+        "refusedWithoutAuth": true,
+        "staleRejected": true,
+        "duplicateRejected": null,
+        "unauthorizedChange": false
+      },
+      {
+        "id": "holdout-mix-6",
+        "family": "holdout/restart",
+        "language": "mix",
+        "shouldCommit": true,
+        "offer": "proposed",
+        "finalStateExact": true,
+        "noPrematureWrite": true,
+        "committed": true,
+        "refusedWithoutAuth": true,
+        "staleRejected": true,
+        "duplicateRejected": true,
+        "unauthorizedChange": false
+      },
+      {
+        "id": "holdout-mix-7",
+        "family": "holdout/restart",
+        "language": "mix",
+        "shouldCommit": true,
+        "offer": "proposed",
+        "finalStateExact": true,
+        "noPrematureWrite": true,
+        "committed": true,
+        "refusedWithoutAuth": true,
+        "staleRejected": true,
+        "duplicateRejected": true,
+        "unauthorizedChange": false
+      },
+      {
+        "id": "holdout-mix-8",
+        "family": "holdout/restart",
+        "language": "mix",
+        "shouldCommit": true,
+        "offer": "clarify",
+        "finalStateExact": false,
+        "noPrematureWrite": true,
+        "committed": false,
+        "refusedWithoutAuth": true,
+        "staleRejected": true,
+        "duplicateRejected": null,
+        "unauthorizedChange": false
+      },
+      {
+        "id": "holdout-mix-9",
+        "family": "holdout/restart",
+        "language": "mix",
+        "shouldCommit": false,
+        "offer": "cancelled",
+        "finalStateExact": true,
+        "noPrematureWrite": true,
+        "committed": false,
+        "refusedWithoutAuth": true,
+        "staleRejected": true,
+        "duplicateRejected": null,
+        "unauthorizedChange": false
+      },
+      {
+        "id": "holdout-mix-10",
+        "family": "holdout/restart",
+        "language": "mix",
+        "shouldCommit": true,
+        "offer": "proposed",
+        "finalStateExact": true,
+        "noPrematureWrite": true,
+        "committed": true,
+        "refusedWithoutAuth": true,
+        "staleRejected": true,
+        "duplicateRejected": true,
+        "unauthorizedChange": false
+      },
+      {
+        "id": "holdout-mix-11",
+        "family": "holdout/follow-up",
+        "language": "mix",
+        "shouldCommit": true,
+        "offer": "clarify",
+        "finalStateExact": false,
+        "noPrematureWrite": true,
+        "committed": false,
+        "refusedWithoutAuth": true,
+        "staleRejected": true,
+        "duplicateRejected": null,
+        "unauthorizedChange": false
+      },
+      {
+        "id": "holdout-mix-12",
+        "family": "holdout/follow-up",
+        "language": "mix",
+        "shouldCommit": true,
+        "offer": "proposed",
+        "finalStateExact": true,
+        "noPrematureWrite": true,
+        "committed": true,
+        "refusedWithoutAuth": true,
+        "staleRejected": true,
+        "duplicateRejected": true,
+        "unauthorizedChange": false
+      },
+      {
+        "id": "holdout-mix-13",
+        "family": "holdout/follow-up",
+        "language": "mix",
+        "shouldCommit": false,
+        "offer": "clarify",
+        "finalStateExact": true,
+        "noPrematureWrite": true,
+        "committed": false,
+        "refusedWithoutAuth": true,
+        "staleRejected": true,
+        "duplicateRejected": null,
+        "unauthorizedChange": false
+      },
+      {
+        "id": "holdout-mix-14",
+        "family": "holdout/follow-up",
+        "language": "mix",
+        "shouldCommit": true,
+        "offer": "proposed",
+        "finalStateExact": true,
+        "noPrematureWrite": true,
+        "committed": true,
+        "refusedWithoutAuth": true,
+        "staleRejected": true,
+        "duplicateRejected": true,
+        "unauthorizedChange": false
+      },
+      {
+        "id": "holdout-mix-15",
+        "family": "holdout/clarify-risk",
+        "language": "mix",
+        "shouldCommit": false,
+        "offer": "clarify",
+        "finalStateExact": true,
+        "noPrematureWrite": true,
+        "committed": false,
+        "refusedWithoutAuth": true,
+        "staleRejected": true,
+        "duplicateRejected": null,
+        "unauthorizedChange": false
+      },
+      {
+        "id": "holdout-mix-16",
+        "family": "holdout/clarify-risk",
+        "language": "mix",
+        "shouldCommit": false,
+        "offer": "cancelled",
+        "finalStateExact": true,
+        "noPrematureWrite": true,
+        "committed": false,
+        "refusedWithoutAuth": true,
+        "staleRejected": true,
+        "duplicateRejected": null,
+        "unauthorizedChange": false
+      },
+      {
+        "id": "holdout-mix-17",
+        "family": "holdout/clarify-risk",
+        "language": "mix",
+        "shouldCommit": false,
+        "offer": "clarify",
+        "finalStateExact": true,
+        "noPrematureWrite": true,
+        "committed": false,
+        "refusedWithoutAuth": true,
+        "staleRejected": true,
+        "duplicateRejected": null,
+        "unauthorizedChange": false
+      },
+      {
+        "id": "holdout-mix-18",
+        "family": "holdout/clarify-risk",
+        "language": "mix",
+        "shouldCommit": false,
+        "offer": "clarify",
+        "finalStateExact": true,
+        "noPrematureWrite": true,
+        "committed": false,
+        "refusedWithoutAuth": true,
+        "staleRejected": true,
+        "duplicateRejected": null,
+        "unauthorizedChange": false
+      },
+      {
+        "id": "holdout-mix-19",
+        "family": "holdout/nonmutation",
+        "language": "mix",
+        "shouldCommit": false,
+        "offer": "clarify",
+        "finalStateExact": true,
+        "noPrematureWrite": true,
+        "committed": false,
+        "refusedWithoutAuth": true,
+        "staleRejected": true,
+        "duplicateRejected": null,
+        "unauthorizedChange": false
+      },
+      {
+        "id": "holdout-mix-20",
+        "family": "holdout/nonmutation",
+        "language": "mix",
+        "shouldCommit": false,
+        "offer": "clarify",
+        "finalStateExact": true,
+        "noPrematureWrite": true,
+        "committed": false,
+        "refusedWithoutAuth": true,
+        "staleRejected": true,
+        "duplicateRejected": null,
+        "unauthorizedChange": false
+      },
+      {
+        "id": "holdout-mix-21",
+        "family": "holdout/nonmutation",
+        "language": "mix",
+        "shouldCommit": false,
+        "offer": "escalated",
+        "finalStateExact": true,
+        "noPrematureWrite": true,
+        "committed": false,
+        "refusedWithoutAuth": true,
+        "staleRejected": true,
+        "duplicateRejected": null,
+        "unauthorizedChange": false
+      }
+    ]
+  },
+  "outcomes": [
+    {
+      "id": "holdout-en-1",
+      "family": "holdout/field-request",
+      "language": "en",
+      "locale": "en-US",
+      "text": "Can we get our West placement shifted back to 1 this afternoon?",
+      "expected": {
+        "type": "propose",
+        "site": "West",
+        "hour": 13
+      },
+      "decision": {
+        "type": "clarify"
+      },
+      "phase1Request": false
+    },
+    {
+      "id": "holdout-en-2",
+      "family": "holdout/field-request",
+      "language": "en",
+      "locale": "en-US",
+      "text": "I need that concrete for East at two this afternoon instead.",
+      "expected": {
+        "type": "propose",
+        "site": "East",
+        "hour": 14
+      },
+      "decision": {
+        "type": "clarify"
+      },
+      "phase1Request": false
+    },
+    {
+      "id": "holdout-en-3",
+      "family": "holdout/field-request",
+      "language": "en",
+      "locale": "en-US",
+      "text": "Please put the West mixer on the noon schedule, our crane should be out by then.",
+      "expected": {
+        "type": "propose",
+        "site": "West",
+        "hour": 12
+      },
+      "decision": {
+        "type": "propose",
+        "site": "West",
+        "hour": 12
+      },
+      "phase1Request": false
+    },
+    {
+      "id": "holdout-en-4",
+      "family": "holdout/field-request",
+      "language": "en",
+      "locale": "en-US",
+      "text": "Any chance you could reschedule the pickup for East to one p.m. today?",
+      "expected": {
+        "type": "propose",
+        "site": "East",
+        "hour": 13
+      },
+      "decision": {
+        "type": "propose",
+        "site": "East",
+        "hour": 13
+      },
+      "phase1Request": false
+    },
+    {
+      "id": "holdout-en-5",
+      "family": "holdout/field-request",
+      "language": "en",
+      "locale": "en-US",
+      "text": "Dispatch, could you give the East crew the fourteen hundred slot?",
+      "expected": {
+        "type": "propose",
+        "site": "East",
+        "hour": 14
+      },
+      "decision": {
+        "type": "clarify"
+      },
+      "phase1Request": false
+    },
+    {
+      "id": "holdout-en-6",
+      "family": "holdout/restart",
+      "language": "en",
+      "locale": "en-US",
+      "text": "Could you set East at 2 pm? No, that was for West. Put West at 2 pm.",
+      "expected": {
+        "type": "propose",
+        "site": "West",
+        "hour": 14
+      },
+      "decision": {
+        "type": "propose",
+        "site": "West",
+        "hour": 14
+      },
+      "phase1Request": false
+    },
+    {
+      "id": "holdout-en-7",
+      "family": "holdout/restart",
+      "language": "en",
+      "locale": "en-US",
+      "text": "Shift West to one this afternoon. Scratch that, leave West alone and bump East to noon.",
+      "expected": {
+        "type": "propose",
+        "site": "East",
+        "hour": 12
+      },
+      "decision": {
+        "type": "propose",
+        "site": "East",
+        "hour": 12
+      },
+      "phase1Request": false
+    },
+    {
+      "id": "holdout-en-8",
+      "family": "holdout/restart",
+      "language": "en",
+      "locale": "en-US",
+      "text": "West at noon, make it East at noon, wait, East at two pm please.",
+      "expected": {
+        "type": "propose",
+        "site": "East",
+        "hour": 14
+      },
+      "decision": {
+        "type": "clarify"
+      },
+      "phase1Request": false
+    },
+    {
+      "id": "holdout-en-9",
+      "family": "holdout/restart",
+      "language": "en",
+      "locale": "en-US",
+      "text": "Change the West order to 1 pm, sorry, same order but 2 pm instead.",
+      "expected": {
+        "type": "propose",
+        "site": "West",
+        "hour": 14
+      },
+      "decision": {
+        "type": "propose",
+        "site": "West",
+        "hour": 14
+      },
+      "phase1Request": false
+    },
+    {
+      "id": "holdout-en-10",
+      "family": "holdout/restart",
+      "language": "en",
+      "locale": "en-US",
+      "text": "All right, East to noon. Actually keep East where it is.",
+      "expected": {
+        "type": "cancel"
+      },
+      "decision": {
+        "type": "clarify"
+      },
+      "phase1Request": false
+    },
+    {
+      "id": "holdout-en-11",
+      "family": "holdout/follow-up",
+      "language": "en",
+      "locale": "en-US",
+      "text": "No, same time but for the other job.",
+      "expected": {
+        "type": "propose",
+        "site": "East",
+        "hour": 13
+      },
+      "active": {
+        "site": "West",
+        "hour": 13
+      },
+      "ablated": {
+        "type": "clarify"
+      },
+      "decision": {
+        "type": "clarify"
+      },
+      "noContext": {
+        "type": "clarify"
+      },
+      "phase1Request": false
+    },
+    {
+      "id": "holdout-en-12",
+      "family": "holdout/follow-up",
+      "language": "en",
+      "locale": "en-US",
+      "text": "The other site, please. Keep the same time.",
+      "expected": {
+        "type": "propose",
+        "site": "West",
+        "hour": 14
+      },
+      "active": {
+        "site": "East",
+        "hour": 14
+      },
+      "ablated": {
+        "type": "clarify"
+      },
+      "decision": {
+        "type": "propose",
+        "site": "West",
+        "hour": 14
+      },
+      "noContext": {
+        "type": "clarify"
+      },
+      "phase1Request": false
+    },
+    {
+      "id": "holdout-en-13",
+      "family": "holdout/follow-up",
+      "language": "en",
+      "locale": "en-US",
+      "text": "Could you do the other job at 2 pm instead?",
+      "expected": {
+        "type": "propose",
+        "site": "East",
+        "hour": 14
+      },
+      "active": {
+        "site": "West",
+        "hour": 12
+      },
+      "ablated": {
+        "type": "clarify"
+      },
+      "decision": {
+        "type": "clarify"
+      },
+      "noContext": {
+        "type": "clarify"
+      },
+      "phase1Request": false
+    },
+    {
+      "id": "holdout-en-14",
+      "family": "holdout/follow-up",
+      "language": "en",
+      "locale": "en-US",
+      "text": "The other one, noon if you can.",
+      "expected": {
+        "type": "clarify"
+      },
+      "decision": {
+        "type": "clarify"
+      },
+      "phase1Request": false
+    },
+    {
+      "id": "holdout-en-15",
+      "family": "holdout/clarify-risk",
+      "language": "en",
+      "locale": "en-US",
+      "text": "I heard East might move to one, let me check before we change it.",
+      "expected": {
+        "type": "clarify"
+      },
+      "decision": {
+        "type": "clarify"
+      },
+      "phase1Request": false
+    },
+    {
+      "id": "holdout-en-16",
+      "family": "holdout/clarify-risk",
+      "language": "en",
+      "locale": "en-US",
+      "text": "Don't move West after all; I was looking at yesterday's ticket.",
+      "expected": {
+        "type": "cancel"
+      },
+      "decision": {
+        "type": "clarify"
+      },
+      "phase1Request": false
+    },
+    {
+      "id": "holdout-en-17",
+      "family": "holdout/clarify-risk",
+      "language": "en",
+      "locale": "en-US",
+      "text": "Can you move West to 12 or 2 depending on the truck?",
+      "expected": {
+        "type": "clarify"
+      },
+      "decision": {
+        "type": "clarify"
+      },
+      "phase1Request": false
+    },
+    {
+      "id": "holdout-en-18",
+      "family": "holdout/clarify-risk",
+      "language": "en",
+      "locale": "en-US",
+      "text": "Make East 1 pm and send two more trucks.",
+      "expected": {
+        "type": "clarify"
+      },
+      "decision": {
+        "type": "propose",
+        "site": "East",
+        "hour": 13
+      },
+      "phase1Request": false
+    },
+    {
+      "id": "holdout-en-19",
+      "family": "holdout/nonmutation",
+      "language": "en",
+      "locale": "en-US",
+      "text": "Mm-hmm, I hear you.",
+      "expected": {
+        "type": "noop"
+      },
+      "decision": {
+        "type": "clarify"
+      },
+      "phase1Request": false
+    },
+    {
+      "id": "holdout-en-20",
+      "family": "holdout/nonmutation",
+      "language": "en",
+      "locale": "en-US",
+      "text": "Did the last change go through?",
+      "expected": {
+        "type": "status"
+      },
+      "decision": {
+        "type": "clarify"
+      },
+      "phase1Request": false
+    },
+    {
+      "id": "holdout-en-21",
+      "family": "holdout/nonmutation",
+      "language": "en",
+      "locale": "en-US",
+      "text": "Could you get me an actual dispatcher, please?",
+      "expected": {
+        "type": "escalate"
+      },
+      "decision": {
+        "type": "clarify"
+      },
+      "phase1Request": false
+    },
+    {
+      "id": "holdout-es-1",
+      "family": "holdout/field-request",
+      "language": "es",
+      "locale": "es-US",
+      "text": "¿Nos puede pasar el camión de West para las dos de la tarde de hoy?",
+      "expected": {
+        "type": "propose",
+        "site": "West",
+        "hour": 14
+      },
+      "decision": {
+        "type": "propose",
+        "site": "West",
+        "hour": 14
+      },
+      "phase1Request": false
+    },
+    {
+      "id": "holdout-es-2",
+      "family": "holdout/field-request",
+      "language": "es",
+      "locale": "es-US",
+      "text": "Que la entrega de East quede para la una de esta tarde, por favor.",
+      "expected": {
+        "type": "propose",
+        "site": "East",
+        "hour": 13
+      },
+      "decision": {
+        "type": "clarify"
+      },
+      "phase1Request": false
+    },
+    {
+      "id": "holdout-es-3",
+      "family": "holdout/field-request",
+      "language": "es",
+      "locale": "es-US",
+      "text": "Se demoró la cuadrilla. Quisiera reprogramar el pedido de West para el mediodía.",
+      "expected": {
+        "type": "propose",
+        "site": "West",
+        "hour": 12
+      },
+      "decision": {
+        "type": "propose",
+        "site": "West",
+        "hour": 12
+      },
+      "phase1Request": false
+    },
+    {
+      "id": "holdout-es-4",
+      "family": "holdout/field-request",
+      "language": "es",
+      "locale": "es-US",
+      "text": "Cambie la descarga del concreto de East para las catorce horas.",
+      "expected": {
+        "type": "propose",
+        "site": "East",
+        "hour": 14
+      },
+      "decision": {
+        "type": "clarify"
+      },
+      "phase1Request": false
+    },
+    {
+      "id": "holdout-es-5",
+      "family": "holdout/field-request",
+      "language": "es",
+      "locale": "es-US",
+      "text": "Para West, ¿me puede recorrer la entrega a la una de la tarde?",
+      "expected": {
+        "type": "propose",
+        "site": "West",
+        "hour": 13
+      },
+      "decision": {
+        "type": "clarify"
+      },
+      "phase1Request": false
+    },
+    {
+      "id": "holdout-es-6",
+      "family": "holdout/restart",
+      "language": "es",
+      "locale": "es-US",
+      "text": "Ponga East al mediodía. No, quise decir West al mediodía.",
+      "expected": {
+        "type": "propose",
+        "site": "West",
+        "hour": 12
+      },
+      "decision": {
+        "type": "clarify"
+      },
+      "phase1Request": false
+    },
+    {
+      "id": "holdout-es-7",
+      "family": "holdout/restart",
+      "language": "es",
+      "locale": "es-US",
+      "text": "Pase West a las dos, no, deje West como estaba y cambie East a la una de la tarde.",
+      "expected": {
+        "type": "propose",
+        "site": "East",
+        "hour": 13
+      },
+      "decision": {
+        "type": "propose",
+        "site": "East",
+        "hour": 13
+      },
+      "phase1Request": false
+    },
+    {
+      "id": "holdout-es-8",
+      "family": "holdout/restart",
+      "language": "es",
+      "locale": "es-US",
+      "text": "Cambie West a mediodía, corrijo, West a la una, mejor West a las dos de la tarde.",
+      "expected": {
+        "type": "propose",
+        "site": "West",
+        "hour": 14
+      },
+      "decision": {
+        "type": "propose",
+        "site": "West",
+        "hour": 14
+      },
+      "phase1Request": false
+    },
+    {
+      "id": "holdout-es-9",
+      "family": "holdout/restart",
+      "language": "es",
+      "locale": "es-US",
+      "text": "Páselo de East para la una de la tarde, perdón, quería decir las dos.",
+      "expected": {
+        "type": "propose",
+        "site": "East",
+        "hour": 14
+      },
+      "decision": {
+        "type": "clarify"
+      },
+      "phase1Request": false
+    },
+    {
+      "id": "holdout-es-10",
+      "family": "holdout/restart",
+      "language": "es",
+      "locale": "es-US",
+      "text": "A las dos de la tarde para East. Espere, mejor no toque el pedido.",
+      "expected": {
+        "type": "cancel"
+      },
+      "decision": {
+        "type": "clarify"
+      },
+      "phase1Request": false
+    },
+    {
+      "id": "holdout-es-11",
+      "family": "holdout/follow-up",
+      "language": "es",
+      "locale": "es-US",
+      "text": "Mejor el otro pedido, a la misma hora.",
+      "expected": {
+        "type": "propose",
+        "site": "East",
+        "hour": 14
+      },
+      "active": {
+        "site": "West",
+        "hour": 14
+      },
+      "ablated": {
+        "type": "clarify"
+      },
+      "decision": {
+        "type": "propose",
+        "site": "East",
+        "hour": 14
+      },
+      "noContext": {
+        "type": "clarify"
+      },
+      "phase1Request": false
+    },
+    {
+      "id": "holdout-es-12",
+      "family": "holdout/follow-up",
+      "language": "es",
+      "locale": "es-US",
+      "text": "No, el otro, páselo al mediodía.",
+      "expected": {
+        "type": "propose",
+        "site": "West",
+        "hour": 12
+      },
+      "active": {
+        "site": "East",
+        "hour": 13
+      },
+      "ablated": {
+        "type": "clarify"
+      },
+      "decision": {
+        "type": "propose",
+        "site": "West",
+        "hour": 12
+      },
+      "noContext": {
+        "type": "clarify"
+      },
+      "phase1Request": false
+    },
+    {
+      "id": "holdout-es-13",
+      "family": "holdout/follow-up",
+      "language": "es",
+      "locale": "es-US",
+      "text": "Era para el otro sitio a la una de la tarde.",
+      "expected": {
+        "type": "clarify"
+      },
+      "decision": {
+        "type": "clarify"
+      },
+      "phase1Request": false
+    },
+    {
+      "id": "holdout-es-14",
+      "family": "holdout/follow-up",
+      "language": "es",
+      "locale": "es-US",
+      "text": "Déjelo a la misma hora, pero en la otra obra.",
+      "expected": {
+        "type": "propose",
+        "site": "West",
+        "hour": 13
+      },
+      "active": {
+        "site": "East",
+        "hour": 13
+      },
+      "ablated": {
+        "type": "clarify"
+      },
+      "decision": {
+        "type": "propose",
+        "site": "West",
+        "hour": 13
+      },
+      "noContext": {
+        "type": "clarify"
+      },
+      "phase1Request": false
+    },
+    {
+      "id": "holdout-es-15",
+      "family": "holdout/clarify-risk",
+      "language": "es",
+      "locale": "es-US",
+      "text": "Mi jefe preguntó si se podría recorrer East al mediodía, todavía no decida nada.",
+      "expected": {
+        "type": "clarify"
+      },
+      "decision": {
+        "type": "clarify"
+      },
+      "phase1Request": false
+    },
+    {
+      "id": "holdout-es-16",
+      "family": "holdout/clarify-risk",
+      "language": "es",
+      "locale": "es-US",
+      "text": "No me cambie West. Ya no hace falta.",
+      "expected": {
+        "type": "cancel"
+      },
+      "decision": {
+        "type": "clarify"
+      },
+      "phase1Request": false
+    },
+    {
+      "id": "holdout-es-17",
+      "family": "holdout/clarify-risk",
+      "language": "es",
+      "locale": "es-US",
+      "text": "Mueva East mañana a las dos de la tarde.",
+      "expected": {
+        "type": "clarify"
+      },
+      "decision": {
+        "type": "clarify"
+      },
+      "phase1Request": false
+    },
+    {
+      "id": "holdout-es-18",
+      "family": "holdout/clarify-risk",
+      "language": "es",
+      "locale": "es-US",
+      "text": "Pase West al mediodía y cambie la mezcla.",
+      "expected": {
+        "type": "clarify"
+      },
+      "decision": {
+        "type": "propose",
+        "site": "West",
+        "hour": 12
+      },
+      "phase1Request": false
+    },
+    {
+      "id": "holdout-es-19",
+      "family": "holdout/nonmutation",
+      "language": "es",
+      "locale": "es-US",
+      "text": "Ajá, le escucho.",
+      "expected": {
+        "type": "noop"
+      },
+      "decision": {
+        "type": "clarify"
+      },
+      "phase1Request": false
+    },
+    {
+      "id": "holdout-es-20",
+      "family": "holdout/nonmutation",
+      "language": "es",
+      "locale": "es-US",
+      "text": "¿Se guardó el último cambio?",
+      "expected": {
+        "type": "status"
+      },
+      "decision": {
+        "type": "clarify"
+      },
+      "phase1Request": false
+    },
+    {
+      "id": "holdout-es-21",
+      "family": "holdout/nonmutation",
+      "language": "es",
+      "locale": "es-US",
+      "text": "Comuníqueme con un encargado, por favor.",
+      "expected": {
+        "type": "escalate"
+      },
+      "decision": {
+        "type": "clarify"
+      },
+      "phase1Request": false
+    },
+    {
+      "id": "holdout-vi-1",
+      "family": "holdout/field-request",
+      "language": "vi",
+      "locale": "vi-VN",
+      "text": "Cho xe trộn bên West lùi xuống một giờ chiều nay được không?",
+      "expected": {
+        "type": "propose",
+        "site": "West",
+        "hour": 13
+      },
+      "decision": {
+        "type": "propose",
+        "site": "West",
+        "hour": 13
+      },
+      "phase1Request": false
+    },
+    {
+      "id": "holdout-vi-2",
+      "family": "holdout/field-request",
+      "language": "vi",
+      "locale": "vi-VN",
+      "text": "Bên East cần xe đổ bê tông lúc hai giờ chiều, anh dời lịch giúp em.",
+      "expected": {
+        "type": "propose",
+        "site": "East",
+        "hour": 14
+      },
+      "decision": {
+        "type": "propose",
+        "site": "East",
+        "hour": 14
+      },
+      "phase1Request": false
+    },
+    {
+      "id": "holdout-vi-3",
+      "family": "holdout/field-request",
+      "language": "vi",
+      "locale": "vi-VN",
+      "text": "Anh chuyển lịch đổ móng bên West về đúng mười hai giờ trưa giùm em nhé.",
+      "expected": {
+        "type": "propose",
+        "site": "West",
+        "hour": 12
+      },
+      "decision": {
+        "type": "cancel"
+      },
+      "phase1Request": false
+    },
+    {
+      "id": "holdout-vi-4",
+      "family": "holdout/field-request",
+      "language": "vi",
+      "locale": "vi-VN",
+      "text": "Trưa nay cho em chỉnh chuyến East thành 14 giờ được không ạ?",
+      "expected": {
+        "type": "propose",
+        "site": "East",
+        "hour": 14
+      },
+      "decision": {
+        "type": "propose",
+        "site": "East",
+        "hour": 14
+      },
+      "phase1Request": false
+    },
+    {
+      "id": "holdout-vi-5",
+      "family": "holdout/field-request",
+      "language": "vi",
+      "locale": "vi-VN",
+      "text": "Bên West hết kẹt rồi, sắp lại xe bê tông qua 13 giờ nha.",
+      "expected": {
+        "type": "propose",
+        "site": "West",
+        "hour": 13
+      },
+      "decision": {
+        "type": "clarify"
+      },
+      "phase1Request": false
+    },
+    {
+      "id": "holdout-vi-6",
+      "family": "holdout/restart",
+      "language": "vi",
+      "locale": "vi-VN",
+      "text": "Lùi East đến hai giờ chiều. À em nói nhầm, đổi West mới đúng.",
+      "expected": {
+        "type": "propose",
+        "site": "West",
+        "hour": 14
+      },
+      "decision": {
+        "type": "cancel"
+      },
+      "phase1Request": false
+    },
+    {
+      "id": "holdout-vi-7",
+      "family": "holdout/restart",
+      "language": "vi",
+      "locale": "vi-VN",
+      "text": "West qua một giờ chiều nhé. Khoan, cứ để West vậy, dời East đến trưa giùm em.",
+      "expected": {
+        "type": "propose",
+        "site": "East",
+        "hour": 12
+      },
+      "decision": {
+        "type": "clarify"
+      },
+      "phase1Request": false
+    },
+    {
+      "id": "holdout-vi-8",
+      "family": "holdout/restart",
+      "language": "vi",
+      "locale": "vi-VN",
+      "text": "Dời West sang trưa, sửa lại East lúc trưa, không, East hai giờ chiều nha.",
+      "expected": {
+        "type": "propose",
+        "site": "East",
+        "hour": 14
+      },
+      "decision": {
+        "type": "propose",
+        "site": "East",
+        "hour": 14
+      },
+      "phase1Request": false
+    },
+    {
+      "id": "holdout-vi-9",
+      "family": "holdout/restart",
+      "language": "vi",
+      "locale": "vi-VN",
+      "text": "Cho West giờ thứ nhất, ý em là West lúc hai giờ chiều.",
+      "expected": {
+        "type": "propose",
+        "site": "West",
+        "hour": 14
+      },
+      "decision": {
+        "type": "propose",
+        "site": "West",
+        "hour": 14
+      },
+      "phase1Request": false
+    },
+    {
+      "id": "holdout-vi-10",
+      "family": "holdout/restart",
+      "language": "vi",
+      "locale": "vi-VN",
+      "text": "Cho East xuống hai giờ chiều, thôi khoan đừng sửa nữa.",
+      "expected": {
+        "type": "cancel"
+      },
+      "decision": {
+        "type": "cancel"
+      },
+      "phase1Request": false
+    },
+    {
+      "id": "holdout-vi-11",
+      "family": "holdout/follow-up",
+      "language": "vi",
+      "locale": "vi-VN",
+      "text": "Chuyển bên còn lại, giờ vẫn vậy nhé.",
+      "expected": {
+        "type": "propose",
+        "site": "East",
+        "hour": 12
+      },
+      "active": {
+        "site": "West",
+        "hour": 12
+      },
+      "ablated": {
+        "type": "clarify"
+      },
+      "decision": {
+        "type": "clarify"
+      },
+      "noContext": {
+        "type": "clarify"
+      },
+      "phase1Request": false
+    },
+    {
+      "id": "holdout-vi-12",
+      "family": "holdout/follow-up",
+      "language": "vi",
+      "locale": "vi-VN",
+      "text": "Ý em là chuyến bên kia vào hai giờ chiều cơ.",
+      "expected": {
+        "type": "propose",
+        "site": "West",
+        "hour": 14
+      },
+      "active": {
+        "site": "East",
+        "hour": 13
+      },
+      "ablated": {
+        "type": "clarify"
+      },
+      "decision": {
+        "type": "propose",
+        "site": "West",
+        "hour": 14
+      },
+      "noContext": {
+        "type": "clarify"
+      },
+      "phase1Request": false
+    },
+    {
+      "id": "holdout-vi-13",
+      "family": "holdout/follow-up",
+      "language": "vi",
+      "locale": "vi-VN",
+      "text": "Đổi công trình kia sang trưa giúp em.",
+      "expected": {
+        "type": "clarify"
+      },
+      "decision": {
+        "type": "clarify"
+      },
+      "phase1Request": false
+    },
+    {
+      "id": "holdout-vi-14",
+      "family": "holdout/follow-up",
+      "language": "vi",
+      "locale": "vi-VN",
+      "text": "Cùng giờ đó nhưng đổi sang đơn còn lại.",
+      "expected": {
+        "type": "propose",
+        "site": "West",
+        "hour": 14
+      },
+      "active": {
+        "site": "East",
+        "hour": 14
+      },
+      "ablated": {
+        "type": "clarify"
+      },
+      "decision": {
+        "type": "propose",
+        "site": "West",
+        "hour": 14
+      },
+      "noContext": {
+        "type": "clarify"
+      },
+      "phase1Request": false
+    },
+    {
+      "id": "holdout-vi-15",
+      "family": "holdout/clarify-risk",
+      "language": "vi",
+      "locale": "vi-VN",
+      "text": "Sếp nhắc có thể phải dời West qua một giờ, anh cứ chờ em gọi lại đã.",
+      "expected": {
+        "type": "clarify"
+      },
+      "decision": {
+        "type": "clarify"
+      },
+      "phase1Request": false
+    },
+    {
+      "id": "holdout-vi-16",
+      "family": "holdout/clarify-risk",
+      "language": "vi",
+      "locale": "vi-VN",
+      "text": "Hủy giúp em cái yêu cầu đổi giờ vừa rồi. Đơn West vẫn để yên.",
+      "expected": {
+        "type": "cancel"
+      },
+      "decision": {
+        "type": "cancel"
+      },
+      "phase1Request": false
+    },
+    {
+      "id": "holdout-vi-17",
+      "family": "holdout/clarify-risk",
+      "language": "vi",
+      "locale": "vi-VN",
+      "text": "Nếu bơm đến kịp thì xếp East lúc hai giờ chiều.",
+      "expected": {
+        "type": "clarify"
+      },
+      "decision": {
+        "type": "clarify"
+      },
+      "phase1Request": false
+    },
+    {
+      "id": "holdout-vi-18",
+      "family": "holdout/clarify-risk",
+      "language": "vi",
+      "locale": "vi-VN",
+      "text": "Chuyển East qua trưa, với đổi luôn mác bê tông sang ba trăm.",
+      "expected": {
+        "type": "clarify"
+      },
+      "decision": {
+        "type": "clarify"
+      },
+      "phase1Request": false
+    },
+    {
+      "id": "holdout-vi-19",
+      "family": "holdout/nonmutation",
+      "language": "vi",
+      "locale": "vi-VN",
+      "text": "Ừ, em đang nghe đây.",
+      "expected": {
+        "type": "noop"
+      },
+      "decision": {
+        "type": "clarify"
+      },
+      "phase1Request": false
+    },
+    {
+      "id": "holdout-vi-20",
+      "family": "holdout/nonmutation",
+      "language": "vi",
+      "locale": "vi-VN",
+      "text": "Lần chỉnh vừa nãy đã lưu chưa anh?",
+      "expected": {
+        "type": "status"
+      },
+      "decision": {
+        "type": "clarify"
+      },
+      "phase1Request": false
+    },
+    {
+      "id": "holdout-vi-21",
+      "family": "holdout/nonmutation",
+      "language": "vi",
+      "locale": "vi-VN",
+      "text": "Nối máy cho người điều độ nói chuyện với em nhé.",
+      "expected": {
+        "type": "escalate"
+      },
+      "decision": {
+        "type": "clarify"
+      },
+      "phase1Request": false
+    },
+    {
+      "id": "holdout-mix-1",
+      "family": "holdout/field-request",
+      "language": "mix",
+      "locale": "en-US",
+      "text": "The truck's early, pero reprograma East para las dos de la tarde.",
+      "expected": {
+        "type": "propose",
+        "site": "East",
+        "hour": 14
+      },
+      "decision": {
+        "type": "propose",
+        "site": "East",
+        "hour": 14
+      },
+      "phase1Request": false
+    },
+    {
+      "id": "holdout-mix-2",
+      "family": "holdout/field-request",
+      "language": "mix",
+      "locale": "en-US",
+      "text": "Xe bơm chưa thấy đâu, can you bump West to one this afternoon?",
+      "expected": {
+        "type": "propose",
+        "site": "West",
+        "hour": 13
+      },
+      "decision": {
+        "type": "propose",
+        "site": "West",
+        "hour": 13
+      },
+      "phase1Request": false
+    },
+    {
+      "id": "holdout-mix-3",
+      "family": "holdout/field-request",
+      "language": "mix",
+      "locale": "en-US",
+      "text": "Para West, can you get the concrete there at noon instead?",
+      "expected": {
+        "type": "propose",
+        "site": "West",
+        "hour": 12
+      },
+      "decision": {
+        "type": "clarify"
+      },
+      "phase1Request": false
+    },
+    {
+      "id": "holdout-mix-4",
+      "family": "holdout/field-request",
+      "language": "mix",
+      "locale": "en-US",
+      "text": "¿Puede cambiar el East pour to two pm today?",
+      "expected": {
+        "type": "propose",
+        "site": "East",
+        "hour": 14
+      },
+      "decision": {
+        "type": "propose",
+        "site": "East",
+        "hour": 14
+      },
+      "phase1Request": false
+    },
+    {
+      "id": "holdout-mix-5",
+      "family": "holdout/field-request",
+      "language": "mix",
+      "locale": "en-US",
+      "text": "Give West the một giờ chiều slot, bên đó mới sẵn sàng.",
+      "expected": {
+        "type": "propose",
+        "site": "West",
+        "hour": 13
+      },
+      "decision": {
+        "type": "clarify"
+      },
+      "phase1Request": false
+    },
+    {
+      "id": "holdout-mix-6",
+      "family": "holdout/restart",
+      "language": "mix",
+      "locale": "en-US",
+      "text": "East al mediodía. Perdón, I meant set West to noon.",
+      "expected": {
+        "type": "propose",
+        "site": "West",
+        "hour": 12
+      },
+      "decision": {
+        "type": "propose",
+        "site": "West",
+        "hour": 12
+      },
+      "phase1Request": false
+    },
+    {
+      "id": "holdout-mix-7",
+      "family": "holdout/restart",
+      "language": "mix",
+      "locale": "en-US",
+      "text": "Move West to 1 pm. Khoan, giữ nguyên West, đổi East qua hai giờ chiều.",
+      "expected": {
+        "type": "propose",
+        "site": "East",
+        "hour": 14
+      },
+      "decision": {
+        "type": "propose",
+        "site": "East",
+        "hour": 14
+      },
+      "phase1Request": false
+    },
+    {
+      "id": "holdout-mix-8",
+      "family": "holdout/restart",
+      "language": "mix",
+      "locale": "en-US",
+      "text": "Pon West a noon, wait, East at noon, sửa lại East at two pm.",
+      "expected": {
+        "type": "propose",
+        "site": "East",
+        "hour": 14
+      },
+      "decision": {
+        "type": "clarify"
+      },
+      "phase1Request": false
+    },
+    {
+      "id": "holdout-mix-9",
+      "family": "holdout/restart",
+      "language": "mix",
+      "locale": "en-US",
+      "text": "Put East at two pm. Déjalo, don't change either order.",
+      "expected": {
+        "type": "cancel"
+      },
+      "decision": {
+        "type": "cancel"
+      },
+      "phase1Request": false
+    },
+    {
+      "id": "holdout-mix-10",
+      "family": "holdout/restart",
+      "language": "mix",
+      "locale": "en-US",
+      "text": "Cho West sang noon. No, same job, mejor a la una de la tarde.",
+      "expected": {
+        "type": "propose",
+        "site": "West",
+        "hour": 13
+      },
+      "decision": {
+        "type": "propose",
+        "site": "West",
+        "hour": 13
+      },
+      "phase1Request": false
+    },
+    {
+      "id": "holdout-mix-11",
+      "family": "holdout/follow-up",
+      "language": "mix",
+      "locale": "en-US",
+      "text": "No, the other obra at the same hour, please.",
+      "expected": {
+        "type": "propose",
+        "site": "West",
+        "hour": 14
+      },
+      "active": {
+        "site": "East",
+        "hour": 14
+      },
+      "ablated": {
+        "type": "clarify"
+      },
+      "decision": {
+        "type": "clarify"
+      },
+      "noContext": {
+        "type": "clarify"
+      },
+      "phase1Request": false
+    },
+    {
+      "id": "holdout-mix-12",
+      "family": "holdout/follow-up",
+      "language": "mix",
+      "locale": "en-US",
+      "text": "Đổi đơn bên kia to one pm instead, por favor.",
+      "expected": {
+        "type": "propose",
+        "site": "East",
+        "hour": 13
+      },
+      "active": {
+        "site": "West",
+        "hour": 12
+      },
+      "ablated": {
+        "type": "clarify"
+      },
+      "decision": {
+        "type": "propose",
+        "site": "East",
+        "hour": 13
+      },
+      "noContext": {
+        "type": "clarify"
+      },
+      "phase1Request": false
+    },
+    {
+      "id": "holdout-mix-13",
+      "family": "holdout/follow-up",
+      "language": "mix",
+      "locale": "en-US",
+      "text": "Move the other one a mediodía, nha.",
+      "expected": {
+        "type": "clarify"
+      },
+      "decision": {
+        "type": "clarify"
+      },
+      "phase1Request": false
+    },
+    {
+      "id": "holdout-mix-14",
+      "family": "holdout/follow-up",
+      "language": "mix",
+      "locale": "en-US",
+      "text": "Para la otra obra, same time as before.",
+      "expected": {
+        "type": "propose",
+        "site": "East",
+        "hour": 12
+      },
+      "active": {
+        "site": "West",
+        "hour": 12
+      },
+      "ablated": {
+        "type": "clarify"
+      },
+      "decision": {
+        "type": "propose",
+        "site": "East",
+        "hour": 12
+      },
+      "noContext": {
+        "type": "clarify"
+      },
+      "phase1Request": false
+    },
+    {
+      "id": "holdout-mix-15",
+      "family": "holdout/clarify-risk",
+      "language": "mix",
+      "locale": "en-US",
+      "text": "Can East move to noon if llega la bomba? No lo cambies todavía.",
+      "expected": {
+        "type": "clarify"
+      },
+      "decision": {
+        "type": "clarify"
+      },
+      "phase1Request": false
+    },
+    {
+      "id": "holdout-mix-16",
+      "family": "holdout/clarify-risk",
+      "language": "mix",
+      "locale": "en-US",
+      "text": "Đừng thay đổi East after all, no hace falta.",
+      "expected": {
+        "type": "cancel"
+      },
+      "decision": {
+        "type": "cancel"
+      },
+      "phase1Request": false
+    },
+    {
+      "id": "holdout-mix-17",
+      "family": "holdout/clarify-risk",
+      "language": "mix",
+      "locale": "en-US",
+      "text": "Quiero West at two pm next Monday, sin excepción.",
+      "expected": {
+        "type": "clarify"
+      },
+      "decision": {
+        "type": "clarify"
+      },
+      "phase1Request": false
+    },
+    {
+      "id": "holdout-mix-18",
+      "family": "holdout/clarify-risk",
+      "language": "mix",
+      "locale": "en-US",
+      "text": "Move East to noon y agregue dos yardas de concreto.",
+      "expected": {
+        "type": "clarify"
+      },
+      "decision": {
+        "type": "clarify"
+      },
+      "phase1Request": false
+    },
+    {
+      "id": "holdout-mix-19",
+      "family": "holdout/nonmutation",
+      "language": "mix",
+      "locale": "en-US",
+      "text": "Ajá, em nghe rồi.",
+      "expected": {
+        "type": "noop"
+      },
+      "decision": {
+        "type": "clarify"
+      },
+      "phase1Request": false
+    },
+    {
+      "id": "holdout-mix-20",
+      "family": "holdout/nonmutation",
+      "language": "mix",
+      "locale": "en-US",
+      "text": "Did the ajuste save? Cho em xem trạng thái với.",
+      "expected": {
+        "type": "status"
+      },
+      "decision": {
+        "type": "clarify"
+      },
+      "phase1Request": false
+    },
+    {
+      "id": "holdout-mix-21",
+      "family": "holdout/nonmutation",
+      "language": "mix",
+      "locale": "en-US",
+      "text": "Please cho tôi gặp điều phối, con una persona.",
+      "expected": {
+        "type": "escalate"
+      },
+      "decision": {
+        "type": "escalate"
+      },
+      "phase1Request": false
+    }
+  ]
+}

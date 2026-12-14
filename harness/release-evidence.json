@@ -1,0 +1,10 @@
+{
+  "release-identity": {"status": "PENDING"},
+  "live-model-and-audio": {"status": "NOT RUN"},
+  "twilio-pstn": {"status": "NOT RUN"},
+  "persistent-deploy": {"status": "NOT RUN"},
+  "security-review": {"status": "PENDING"},
+  "spend-and-approval": {"status": "PENDING"},
+  "judge-access": {"status": "NOT RUN"},
+  "submission-assets": {"status": "PENDING"}
+}

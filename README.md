@@ -1,0 +1,98 @@
+# PourShift
+
+[System map](ARCHITECTURE.md) · [Knowledge index](docs/index.md) · [Active work](docs/exec-plans/active/) · [Offline checks](harness/README.md)
+
+Use `npm.cmd ci --ignore-scripts --no-audit --no-fund` in a clean Windows checkout, then `npm.cmd run verify`. Use `npm` on Linux. The gate does not enable live providers. Keep local experiment output under ignored `artifacts/` and preserve curated evidence alongside its runner.
+
+**Reschedule one ready-mix order by phone. Recover the recorded change after a dropped call.**
+
+The [current paired language probe](docs/exec-plans/active/002-language-safety/plan.md) remains red. Run `node benchmarks/language/paired.mjs` separately to reproduce the 14/24 exact pairs. A passing offline engineering suite does not imply release approval or reliable free-form voice performance.
+
+Track 1 candidate for the [Twilio Voice AI Hackathon](https://twilio.devpost.com/). **Local prototype.** The ledger, transaction checks, inspection tool and signed loopback transport run locally. The published phone line, live model, recorded audio test, hosted release, public repository and video are pending. No customer dispatch system is connected.
+
+[View the V2 ledger](docs/evidence/releases/sample-v2.html) · [Replay results](benchmarks/RESULTS.md) · [English demo package](docs/hackathon/submission.md) · [Phase II evidence](docs/evidence/benchmarks/overview.md) · [Release blockers](docs/evidence/releases/phase-ii.md)
+
+## Phase II · 14 December 2026
+
+The new [voice path](docs/specs/voice-agent.md) compares bounded session state, an experimental multilingual parser and a structured model decision. The model cannot approve writes. A second local JSON adapter shares the SQLite transaction contract. An operator can retrieve scoped receipts via a local read-only MCP tool. No enterprise connector has been certified.
+
+**The language release gate failed.** On 56 fresh annotated requests, the V2.1 router matched 31 labels, suggested 8 changes in 32 cases requiring no change, and correctly recovered 3 of 8 repairs. An independent approving-caller simulation held all 32 no-write cases. A further agreement audit found five unsafe proposals in 16 fresh negatives. We then guarded trailing clauses. Those same 16 no longer caused a proposal, but they are regression examples now. [Before](benchmarks/language/audit-before.json) · [After](benchmarks/language/audit-after.json) · [Methods](docs/evidence/language/evaluation.md).
+
+Primary transport remains Twilio Conversation Relay. Cartesia Sonic and Ink have a separate [bounded streaming lab](benchmarks/cartesia.mjs). Media Streams playback is an experimental alternative, disconnected from the public webhook. The optional [blind listening kit](docs/evidence/voice/listening.md) runs locally on Windows with synthetic English speech. No participant scores, live speech provider or actual phone-call evidence are claimed.
+
+## Reproduce the result
+
+Use Node **22.23.5** as tested and npm. Node prints an experimental warning for `node:sqlite`. On Windows, use these PowerShell commands. On macOS/Linux use `npm` in place of `npm.cmd`. No account or API key is needed for these checks. Clear any unrelated `LEDGER_PATH` override in the shell before using the sample inspector.
+
+```powershell
+npm.cmd ci --ignore-scripts --no-audit --no-fund
+npm.cmd test
+npm.cmd run demo
+npm.cmd run inspect
+node src/inspect.mjs --html | Set-Content -Encoding utf8 dispatch-snapshot.html
+npm.cmd run bench
+node benchmarks/coverage.mjs
+node benchmarks/coverage.mjs --holdout
+node benchmarks/language/run.mjs --validate
+node benchmarks/language/run.mjs --confirmatory
+node benchmarks/language/adversarial.mjs
+node benchmarks/lab.mjs
+node benchmarks/security-gate.mjs
+node benchmarks/adapter-mcp.mjs
+node benchmarks/cartesia.mjs
+node benchmarks/provider-smoke.mjs
+```
+
+The offline demo generates a fresh SQLite ledger under `.samples/` and records its ID in `.samples/latest`. It simulates model responses, caller text, playback, keypad and call changes. A new database connection retrieves the transaction after redial. The separate inspector opens the actual ledger read-only. Its HTML output is a point-in-time snapshot. The saved [example](docs/evidence/releases/sample-v2.html) comes from one local run, so IDs and timestamps will vary. The simple sample does not contact Twilio, OpenAI or a business system.
+
+| Order | Before | After | Expected writes |
+|---|---|---|---|
+| West | 10:00, v1 | 10:00, v1 | None. The caller interrupts its readback. |
+| East | 11:00, v1 | 13:00, v2 | One change, one receipt, reference 2 on this fresh fixture. |
+
+Both orders are pending on one fixed synthetic service day, in the demo plant's local time. Initially noon, 1 PM and 2 PM are available. There is no real calendar, plant capacity promise or truck movement.
+
+## Evidence map
+
+* [Signed call and redial test](tests/gateway.test.mjs) starts a loopback server on an ephemeral port and signs synthetic POST and WebSocket handshakes. It sends an interrupted request, a corrected turn, playback evidence and keypad approval, then opens another call. SQLite is verified independently. The model transport is a fixture. No PSTN audio or public TLS is exercised.
+* [V2 reasoning](src/reason.mjs) checks candidate actions against local evidence. The [original compiler](src/compiler.mjs) is retained for Phase I comparisons. [Relay](src/relay.mjs) cancels stale inference and requires readback evidence. [Transaction engine](src/engine.mjs) checks a fresh, single-use approval against the pending order and slot before committing both order and receipt.
+* [VTE Transaction Replay Suite](docs/specs/benchmark.md) uses 108 pre-labelled cases across 18 families. On the measured local run, VTE passed 108/108, with 18/18 recovery cases and zero observed unauthorized, duplicate or stale effects. The stateful B proxy passed 102/108. Adding early invalidation on partial speech brought B to **108/108 as well**. These are event-policy comparisons. No superiority over an equally guarded baseline was shown.
+* The [separate language check](benchmarks/coverage.mjs) counted 56/134 eligible development turns and **7/28 eligible held-out requests** reaching the model boundary. None of six held-out corrections got through. All 28 negative held-out examples stopped locally. The test double refuses every request. These are prefilter counts, with no measured model or speech accuracy. Free-form voice quality remains a release blocker.
+* `node benchmarks/run.mjs --details` produces per-case observations. `node benchmarks/run.mjs --write` refreshes the replay report. Do not overwrite release evidence without preserving the prior run and configuration. The separate `--live-tools` experiment is billable and has **not run**. It is excluded from all default commands.
+
+## Separate opt-in provider checks
+
+The two lab commands above make no provider calls by default. The `--live` flag consumes real credits. Use a new scoped environment credential, never a key copied from a screenshot or chat. Set limits with the account owner before running. Do not enable overages. Keep output directories outside release artifacts.
+
+* `node benchmarks/cartesia.mjs --live` runs the [Sonic and Ink experiment](docs/specs/audio-pipeline.md) using `CARTESIA_API_KEY`. The scoped lab reserves credits before each operation, limits audio to 30 seconds per sample, and runs sequentially. Review reservations and billing before any additional batch.
+* `node benchmarks/provider-smoke.mjs --live` requires that credential and `OPENAI_API_KEY`. This smaller probe synthesizes a correction, transcribes it, asks the structured model for a proposal, synthesizes readback, then checks a second function-call interpretation. It stops on any mismatch. It runs at most two model requests with 256 output tokens each, two TTS requests and one STT request. Playback acknowledgement and keypad approval are simulated. Only an isolated in-memory synthetic order can change. It never dials a number. It reports usage without the transcript or approval digits.
+* The real provider exercises have not been completed. For the offline analogues, see [the two synthetic outcomes](tests/provider-smoke.test.mjs), [loopback tests](tests/cartesia.test.mjs) and [the evidence table](docs/evidence/releases/phase-ii.md). Rehearsal artifacts do not count as a live demo.
+
+## Deployment runbook for an authorized operator
+
+1. Use a dedicated synthetic environment with a Twilio voice number enabled for Conversation Relay, an authorized model project and a paid-usage limit. [Contest resources](https://twilio.devpost.com/resources) exclude Conversation Relay on the ordinary trial. Do not assume promo availability or free hosting. Review [costs](docs/product/economics.md) and [security gates](docs/security/threat-model.md).
+2. The deployment target is one **AWS Lightsail Linux instance in us-east-1**, running Node behind Caddy for public HTTPS and WSS. Use the [AWS runbook](docs/operations/infrastructure.md), [systemd unit](docs/operations/aws/pourshift.service) and [Caddy template](docs/operations/aws/Caddyfile). Keep port 8080 private. Do not scale replicas against independent SQLite files. GitHub verification does not deploy this service.
+3. Supply only the runtime settings below to the server through a root-owned environment file outside the checkout. The [blank template](.env.example) lists names only and safe defaults. Keep local values in ignored `.env.local`. Never copy that file, AWS CLI credentials or lab keys into GitHub, the deployment bundle or an instance startup script. The app does not automatically load dotenv files. For an authorized local session use `node --env-file=.env.local src/server.mjs`.
+
+| Name | Required value |
+|---|---|
+| `PUBLIC_ORIGIN` | Canonical public HTTPS origin, lower-case hostname with no trailing slash or path. |
+| `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN` | Owning Twilio account and webhook validation token. |
+| `DEMO_PIN` | Fresh six-digit string for this single synthetic dispatcher, shared only in authorized test instructions. |
+| `OPENAI_API_KEY` | Scoped credential with Responses API access to `gpt-5.4-mini-2026-03-17`. |
+| `LEDGER_PATH` | Use `/var/lib/pourshift/pourshift.sqlite` outside the release tree. Use the same path for independent inspection. Never point the sample at a production database. |
+| `PORT` | Use 8080 to match the Caddy upstream. |
+| `STOP_CALLS` | Set to 1 to start with intake disabled. Use 0 only after performing the authorized rollout checks. |
+
+4. Run `npm start` in the service. A fresh ledger is seeded at startup. A path that cannot open the database prevents startup. `GET /health` is a liveness signal only. Test a durable change in staging, restart, reopen with the inspector and match the same reference. Roll back to the previous validated build if a probe fails. Preserve the ledger and review pending outcomes before allowing new writes.
+5. Check `GET /ready` on the persistent file. It probes a write and rolls back. A locked disk or stopped intake returns 503. SIGTERM/SIGINT stops new leases and terminates open sockets. Reconcile by reference after any uncertain outcome. Configure incoming Voice via HTTP POST to `PUBLIC_ORIGIN/voice`. The signed response supplies a unique `wss://host/relay/<nonce>` URL. Verify [onboarding](https://www.twilio.com/docs/voice/conversationrelay/onboarding), [events](https://www.twilio.com/docs/voice/twiml/connect/conversationrelay) and [signatures](https://www.twilio.com/docs/usage/security). Verify `tokensPlayed` on the actual line. Do not bypass failed playback checks.
+6. Give each rehearsal a fresh, separately named ledger on the mount. Stop taking new calls before changing fixtures. Archive prior synthetic ledgers under restricted access. The deployed inspector must run with the explicit remote `LEDGER_PATH` on that host. A local sample is independent of a remote call.
+7. Monitor lease capacity, denied approvals, call failures, disk health, model failures and spend. The prototype reserves at most 12 call IDs for four minutes each. Each has 16 final prompts and four socket connections at most. Test simultaneous judges and reset access before releasing the number. No live monitoring or human transfer service has been provisioned.
+
+### Judge call, once deployed
+
+Enter the separately supplied demo PIN by keypad. Say **“Move West to noon.”** Interrupt with **“Keep West. Move East to one PM.”** Note the new reference. Wait for the full readback, then enter its four digits. For a recovery check, end the call after approval. Redial, authenticate and press star, the reference number, then pound. Use the number actually spoken, since reference numbers advance with proposals. “Status” reads only the newest receipt across the fixture. A missing receipt calls for operator review, never another blind write. Compare the receipt suffix, order version and hour to the inspector.
+
+## Release status and scope
+
+The [submission draft](docs/hackathon/submission.md) is in English. Internal Vietnamese planning and research are indexed in [the decision log](docs/architecture/adr/decision-log.md) and [source ledger](docs/references/source-ledger.md). Translate any additional materials included in the final submission. Deploy, test and publish only after the [release checks](harness/README.md) pass. Keep access available through the full judging period. See [MIT license](LICENSE) for the original project files. Third-party software and linked research retain their respective licenses.

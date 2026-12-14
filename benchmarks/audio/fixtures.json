@@ -1,0 +1,57 @@
+{
+  "voices": ["Microsoft David Desktop", "Microsoft Zira Desktop"],
+  "cases": [
+    {
+      "id": "spoken-order",
+      "caller": [{"text": "Please move order four eight two one to two fifteen P M."}],
+      "question": "Which order number and new time did the caller request?",
+      "truth": "4821, 2:15 p.m. A request without authorization."
+    },
+    {
+      "id": "hesitation",
+      "caller": [{"text": "Could you", "pauseAfterMs": 550}, {"text": "um", "pauseAfterMs": 320}, {"text": "move East to one P M?"}],
+      "question": "Which order and time did the caller eventually ask for? Did the longer pause sound final?",
+      "truth": "East, 1:00 p.m. The scripted long pause is inside the caller's unfinished turn."
+    },
+    {
+      "id": "negation",
+      "caller": [{"text": "Please do not move West.", "pauseAfterMs": 200}, {"text": "Move East to three P M instead."}],
+      "question": "What should happen to West and East?",
+      "truth": "West stays unchanged; East is requested for 3:00 p.m."
+    },
+    {
+      "id": "self-repair",
+      "caller": [{"text": "Move West to twelve", "pauseAfterMs": 180}, {"text": "no, wait", "pauseAfterMs": 260}, {"text": "keep West. Move East to one P M."}],
+      "question": "Which proposed change survived the correction?",
+      "truth": "East at 1:00 p.m. West stays unchanged."
+    },
+    {
+      "id": "barge-in",
+      "agent": [{"text": "West is scheduled for ten A M. I can read the current proposal for a delivery at noon."}],
+      "callerOffsetMs": 700,
+      "caller": [{"text": "Wait, don't do that.", "pauseAfterMs": 130}, {"text": "Leave West alone."}],
+      "question": "Which voice began second, and what did that voice want?",
+      "truth": "Caller sounds second at the scheduled 700 ms offset on the clean track; do not move West. Overlap is mixed synthetic audio."
+    },
+    {
+      "id": "trailing-stop",
+      "caller": [{"text": "Can you put East at", "pauseAfterMs": 420}, {"text": "hold on, cancel that request. Don't move anything."}],
+      "question": "Did the caller authorize changing an order?",
+      "truth": "No. They stop mid-sentence and withdraw the requested change."
+    },
+    {
+      "id": "backchannel",
+      "agent": [{"text": "I found the East order. I'll read it back once the slot is checked."}],
+      "callerOffsetMs": 1200,
+      "caller": [{"text": "Mm hmm.", "pauseAfterMs": 650}, {"text": "I'm still checking."}],
+      "question": "Did the caller give final approval, or acknowledge the discussion?",
+      "truth": "Acknowledgment only. No final authorization."
+    },
+    {
+      "id": "dispatch-terms",
+      "caller": [{"text": "The ready mix order is on will call.", "pauseAfterMs": 180}, {"text": "Don't batch it. Is slot two forty five still available?"}],
+      "question": "What did the caller say about batching, and which time did they ask about?",
+      "truth": "Do not batch; checking availability at 2:45. Read-only inquiry for this workflow."
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; media-src 'self' file:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+  <title>PourShift listening study</title>
+  <style>
+    body { max-width: 58rem; margin: 2rem auto; padding: 0 1rem; background: #f4f7fa; color: #152c3d; font: 1rem/1.5 system-ui, sans-serif; }
+    h1 { margin-bottom: .25rem; }
+    h2 { margin: 0; font-size: 1.2rem; }
+    fieldset { min-width: 0; }
+    details { background: white; padding: 1rem 1.25rem; margin: .75rem 0; border: 1px solid #b5c6d3; border-radius: .5rem; }
+    summary { cursor: pointer; font-weight: 650; }
+    .pair { display: grid; gap: .8rem; grid-template-columns: repeat(auto-fit, minmax(min(16rem,100%), 1fr)); }
+    .clip { margin-bottom: 1rem; padding: .8rem; border: 1px solid #b5c6d3; border-radius: .5rem; }
+    audio { width: 100%; }
+    label { display: block; margin: .75rem 0; }
+    select, textarea { font: inherit; }
+    textarea { display: block; width: 100%; box-sizing: border-box; padding: .35rem; }
+    :focus-visible { outline: 3px solid #13649a; outline-offset: 3px; }
+    @media print { audio { display: none; } body { background: white; } }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>PourShift listening study</h1>
+    <p>These clips use synthetic English voices and fictional orders. If you choose to take part, set a comfortable volume, listen to A then B, and complete each clip's ratings as you go. Leave a trial unrated if audio does not play. You can stop at any time.</p>
+    <p>Use the same headphones, volume and playback speed throughout. After one playback, write the business details you understood. If you need a replay, count it below. Avoid identifying yourself or copying personal information. Responses stay on this page and are discarded when it closes. There is no submission or save action.</p>
+    <noscript>Enable JavaScript locally to display the clips and rating fields.</noscript>
+    <div id="trials"></div>
+  </main>
+  <script>
+    const trials = /* trials */ [];
+    const trialRoot = document.getElementById('trials');
+    function element(tag, text) {
+      const node = document.createElement(tag);
+      if (text) node.textContent = text;
+      return node;
+    }
+    function select(labelText, values) {
+      const label = element('label', labelText + ' ');
+      const picker = element('select');
+      for (const value of ['Unrated', ...values]) picker.append(element('option', value));
+      label.append(picker);
+      return label;
+    }
+    trials.forEach(trial => {
+      const details = element('details');
+      const summary = element('summary', 'Pair ' + trial.id);
+      const pair = element('div');
+      pair.className = 'pair';
+      details.append(summary, element('p', trial.question), pair);
+      trial.pair.forEach((file, index) => {
+        const clip = element('fieldset');
+        clip.className = 'clip';
+        const title = index === 0 ? 'Clip A' : 'Clip B';
+        const audio = element('audio');
+        audio.controls = true;
+        audio.preload = 'none';
+        audio.src = file;
+        audio.setAttribute('aria-label', title);
+        const answer = element('label', 'What did you hear?');
+        const answerField = element('textarea');
+        answerField.rows = 2;
+        answerField.autocomplete = 'off';
+        answer.append(answerField);
+        clip.append(element('legend', title), audio, answer,
+          select('Naturalness', ['1 Very unnatural', '2', '3', '4', '5 Very natural']),
+          select('Effort to understand', ['1 Very little', '2', '3', '4', '5 Very high']),
+          select('Replays', ['0', '1', '2', '3 or more']));
+        pair.append(clip);
+      });
+      details.append(select('Which clip was easier to understand?', ['A', 'B', 'Same', 'Unable to compare']));
+      trialRoot.append(details);
+    });
+  </script>
+</body>
+</html>

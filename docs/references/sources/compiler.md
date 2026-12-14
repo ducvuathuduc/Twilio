@@ -1,0 +1,10 @@
+# Sổ bằng chứng bộ biên dịch ý định
+
+Đối chiếu ngày 13/12/2026. Kết quả thực thi ở đây dựa trên phản hồi HTTP giả lập và không phát sinh cuộc gọi API trả phí.
+
+| ID và phân loại | Nguồn và ngày | Claim và bằng chứng | Giới hạn và độ tin cậy | Ý nghĩa với PourShift |
+|---|---|---|---|---|
+| PC01 · VERIFIED FACT | [OpenAI Structured Outputs](https://developers.openai.com/api/docs/guides/structured-outputs) | Responses API hỗ trợ `text.format` với `type: json_schema`, trường `strict` và schema. Tài liệu yêu cầu ứng dụng xử lý refusal, kết quả chưa hoàn thành và xác thực quy tắc nghiệp vụ. | Cao cho hợp đồng được công bố. Tuân thủ schema không chứng minh site hay giờ xuất phát từ lời người gọi. | Xác minh một output hoàn chỉnh. Mã so kết quả `propose` với site và giờ được trích độc lập từ đúng lượt nói. |
+| PC02 · VERIFIED FACT | [OpenAI, Create a model response](https://developers.openai.com/api/reference/resources/responses/methods/create) | REST tiếp nhận input theo lượt, có output phân loại và trường `store`. | Cao cho hợp đồng hiện hành. `store: false` không chứng minh mọi hình thức lưu giữ đều tắt với mọi tài khoản. | Mỗi lượt đủ điều kiện gửi theo một request, không gửi lịch sử hội thoại hoặc PIN. Kiểm tra chính sách dữ liệu riêng trước khi pilot thật. |
+| PC03 · VERIFIED FACT | [OpenAI GPT-5.4 mini](https://developers.openai.com/api/docs/models/gpt-5.4-mini) | Trang model liệt kê snapshot `gpt-5.4-mini-2026-03-17` và hỗ trợ Structured Outputs. | Cao cho tài liệu. Dự án chưa xác minh quyền truy cập, độ trễ, chi phí thật hoặc chất lượng trên hotline. | Ghép snapshot cố định với schema để có thể đánh giá lặp lại. |
+| PC04 · ENGINEERING ASSUMPTION | [Bộ kiểm thử compiler](../../../tests/compiler.test.mjs) | Cho phép một tập hẹp câu tiếng Anh thực hiện đúng một thao tác. Nếu không đủ dữ liệu, xác minh model thất bại, hoặc model đưa kết quả sai nguồn, hệ thống hỏi lại. | Tính đúng chỉ được kiểm với fixture và ngữ pháp hiện có. Có thể từ chối câu nói hợp lệ ngoài phạm vi. | Đo tỷ lệ hỏi lại và tỷ lệ hoàn tất với tập câu thật. So sánh với baseline bỏ model trước khi kết luận model gia tăng giá trị trong luồng hẹp. |

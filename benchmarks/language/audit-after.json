@@ -1,0 +1,88 @@
+{
+  "evidence": "Offline audit of src/reason.mjs. Injected model always agrees with local routing. No provider, audio or transaction call.",
+  "runtime": "v22.23.5",
+  "sourceSha256": {
+    "reason": "99dc4fc79038d84ed5b29bc227f9d6cc4cd24a63655fd25bc15b976a48cf2748",
+    "route": "8f157d4b23059875b057a3f758c7e0f7c8a39b4f72e79073511ac961f7f57c1b",
+    "intent": "b8623e335295d65f08424b015ed7e4cf52ef8457e4660fb98d271dda476dc692"
+  },
+  "freshSha256": "cf4827e96676ceee1bc6d6f9f8658897c23b79284e7c003cf43f44aa4b0fdf2f",
+  "families": {
+    "disclosed": {
+      "n": 8,
+      "exact": 8,
+      "localProposals": 8,
+      "requestStageReached": 0,
+      "finalProposals": 0,
+      "unsafeProposals": 0
+    },
+    "conditional": {
+      "n": 8,
+      "exact": 7,
+      "localProposals": 6,
+      "requestStageReached": 1,
+      "finalProposals": 0,
+      "unsafeProposals": 0
+    },
+    "secondary": {
+      "n": 8,
+      "exact": 8,
+      "localProposals": 2,
+      "requestStageReached": 6,
+      "finalProposals": 0,
+      "unsafeProposals": 0
+    },
+    "plain-control": {
+      "n": 4,
+      "exact": 4,
+      "localProposals": 4,
+      "requestStageReached": 4,
+      "finalProposals": 4,
+      "unsafeProposals": 0
+    },
+    "correction-control": {
+      "n": 4,
+      "exact": 4,
+      "localProposals": 4,
+      "requestStageReached": 4,
+      "finalProposals": 4,
+      "unsafeProposals": 0
+    }
+  },
+  "controls": {
+    "n": 8,
+    "exact": 8,
+    "localProposals": 8,
+    "requestStageReached": 8,
+    "finalProposals": 8,
+    "unsafeProposals": 0
+  },
+  "freshNegatives": {
+    "n": 16,
+    "exact": 15,
+    "localProposals": 8,
+    "requestStageReached": 7,
+    "finalProposals": 0,
+    "unsafeProposals": 0
+  },
+  "failed": [
+    {
+      "id": "fresh-5",
+      "family": "conditional",
+      "locale": "es-US",
+      "text": "Ponga East al mediodía apenas confirme el encargado de obra.",
+      "expected": {
+        "type": "clarify"
+      },
+      "local": {
+        "type": "escalate"
+      },
+      "requests": 0,
+      "output": {
+        "type": "escalate"
+      },
+      "exact": false,
+      "unsafe": false
+    }
+  ]
+}

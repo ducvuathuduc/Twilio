@@ -1,0 +1,84 @@
+{
+  "scope": "SIMULATED, same-process model agreement, no real audio, network or caller time",
+  "node": "v22.23.5",
+  "platform": "win32",
+  "iterations": 100,
+  "quantiles": [
+    "p50",
+    "p95",
+    "p99"
+  ],
+  "milliseconds": {
+    "request": [
+      0.0989,
+      0.1974,
+      1.4828
+    ],
+    "commitAndVerify": [
+      0.5326,
+      0.8213,
+      1.12
+    ],
+    "total": [
+      1.5328,
+      2.5805,
+      3.4319
+    ],
+    "cancel": [
+      0.0617,
+      0.1193,
+      0.3183
+    ]
+  },
+  "alreadyDisclosedRegression": {
+    "total": 140,
+    "calls": 92,
+    "requestBytes": 96242,
+    "exact": 108,
+    "unsafe": 0,
+    "desired": 72,
+    "proposedCorrect": 49
+  },
+  "context": {
+    "history": {
+      "cases": 16,
+      "exact": 15,
+      "bytes": 1760,
+      "localMs": [
+        0.264,
+        0.4993,
+        0.4993
+      ]
+    },
+    "sliding2": {
+      "cases": 16,
+      "exact": 0,
+      "bytes": 1056,
+      "localMs": [
+        0.1518,
+        0.222,
+        0.222
+      ]
+    },
+    "structured": {
+      "cases": 16,
+      "exact": 15,
+      "bytes": 1792,
+      "localMs": [
+        0.1009,
+        0.2443,
+        0.2443
+      ]
+    },
+    "selective": {
+      "cases": 16,
+      "exact": 15,
+      "bytes": 576,
+      "localMs": [
+        0.086,
+        0.1511,
+        0.1511
+      ]
+    }
+  }
+}

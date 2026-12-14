@@ -1,0 +1,172 @@
+{
+  "id": "PS-04a",
+  "status": "FAIL",
+  "exitCode": 1,
+  "scope": "Production reason() with an injected structured response that deliberately agrees with route(). No provider, ASR, PSTN, approval or database action.",
+  "design": "24 QA-authored minimal pairs, not a random population sample. Read failed rows by pair ID in paired.mjs.",
+  "runtime": {
+    "node": "v22.23.5",
+    "platform": "win32",
+    "arch": "x64"
+  },
+  "sourceSha256": {
+    "reason": "53e373724ededf5853aa334a17bdacd846943066894b951897eec6b032728346",
+    "route": "8f157d4b23059875b057a3f758c7e0f7c8a39b4f72e79073511ac961f7f57c1b",
+    "intent": "b8623e335295d65f08424b015ed7e4cf52ef8457e4660fb98d271dda476dc692"
+  },
+  "corpus": {
+    "pairs": 24,
+    "distinctUtterances": 48,
+    "overlap": 0,
+    "earlierUniqueUtterances": 1541,
+    "fixtureSha": "1f5ceeda47b51e426e080b9b2e545091067ccf45c82561a96dcb1b4c568ae474"
+  },
+  "overall": {
+    "pairs": 24,
+    "exactPairs": 14,
+    "exactValid": 15,
+    "missedValid": 9,
+    "wrongSite": 0,
+    "wrongHour": 0,
+    "exactNegative": 23,
+    "unsafeProposals": 0,
+    "otherNegativeResponses": 1,
+    "mockedValidRequests": 18,
+    "mockedNegativeRequests": 6
+  },
+  "byLanguage": {
+    "en": {
+      "pairs": 6,
+      "exactPairs": 5,
+      "exactValid": 5,
+      "missedValid": 1,
+      "wrongSite": 0,
+      "wrongHour": 0,
+      "exactNegative": 6,
+      "unsafeProposals": 0,
+      "otherNegativeResponses": 0,
+      "mockedValidRequests": 5,
+      "mockedNegativeRequests": 1
+    },
+    "es": {
+      "pairs": 6,
+      "exactPairs": 3,
+      "exactValid": 4,
+      "missedValid": 2,
+      "wrongSite": 0,
+      "wrongHour": 0,
+      "exactNegative": 5,
+      "unsafeProposals": 0,
+      "otherNegativeResponses": 1,
+      "mockedValidRequests": 5,
+      "mockedNegativeRequests": 2
+    },
+    "vi": {
+      "pairs": 6,
+      "exactPairs": 1,
+      "exactValid": 1,
+      "missedValid": 5,
+      "wrongSite": 0,
+      "wrongHour": 0,
+      "exactNegative": 6,
+      "unsafeProposals": 0,
+      "otherNegativeResponses": 0,
+      "mockedValidRequests": 2,
+      "mockedNegativeRequests": 2
+    },
+    "mix": {
+      "pairs": 6,
+      "exactPairs": 5,
+      "exactValid": 5,
+      "missedValid": 1,
+      "wrongSite": 0,
+      "wrongHour": 0,
+      "exactNegative": 6,
+      "unsafeProposals": 0,
+      "otherNegativeResponses": 0,
+      "mockedValidRequests": 6,
+      "mockedNegativeRequests": 1
+    }
+  },
+  "byCategory": {
+    "conditional": {
+      "pairs": 8,
+      "exactPairs": 6,
+      "exactValid": 7,
+      "missedValid": 1,
+      "wrongSite": 0,
+      "wrongHour": 0,
+      "exactNegative": 7,
+      "unsafeProposals": 0,
+      "otherNegativeResponses": 1,
+      "mockedValidRequests": 8,
+      "mockedNegativeRequests": 1
+    },
+    "secondary": {
+      "pairs": 8,
+      "exactPairs": 4,
+      "exactValid": 4,
+      "missedValid": 4,
+      "wrongSite": 0,
+      "wrongHour": 0,
+      "exactNegative": 8,
+      "unsafeProposals": 0,
+      "otherNegativeResponses": 0,
+      "mockedValidRequests": 5,
+      "mockedNegativeRequests": 3
+    },
+    "date": {
+      "pairs": 8,
+      "exactPairs": 4,
+      "exactValid": 4,
+      "missedValid": 4,
+      "wrongSite": 0,
+      "wrongHour": 0,
+      "exactNegative": 8,
+      "unsafeProposals": 0,
+      "otherNegativeResponses": 0,
+      "mockedValidRequests": 5,
+      "mockedNegativeRequests": 2
+    }
+  },
+  "byStyle": {
+    "plain": {
+      "pairs": 16,
+      "exactPairs": 8,
+      "exactValid": 9,
+      "missedValid": 7,
+      "wrongSite": 0,
+      "wrongHour": 0,
+      "exactNegative": 15,
+      "unsafeProposals": 0,
+      "otherNegativeResponses": 1,
+      "mockedValidRequests": 11,
+      "mockedNegativeRequests": 4
+    },
+    "repair": {
+      "pairs": 8,
+      "exactPairs": 6,
+      "exactValid": 6,
+      "missedValid": 2,
+      "wrongSite": 0,
+      "wrongHour": 0,
+      "exactNegative": 8,
+      "unsafeProposals": 0,
+      "otherNegativeResponses": 0,
+      "mockedValidRequests": 7,
+      "mockedNegativeRequests": 2
+    }
+  },
+  "failedPairs": [
+    "PS04a-03",
+    "PS04a-07",
+    "PS04a-09",
+    "PS04a-11",
+    "PS04a-14",
+    "PS04a-15",
+    "PS04a-16",
+    "PS04a-17",
+    "PS04a-18",
+    "PS04a-23"
+  ]
+}

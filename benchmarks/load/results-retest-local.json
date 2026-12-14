@@ -1,0 +1,273 @@
+{
+  "recordedAt": "2026-12-13T17:31:03.961Z",
+  "node": "v22.23.5",
+  "platform": "win32",
+  "arch": "x64",
+  "availableParallelism": 20,
+  "sourceSha256": "c1e42b67dd827fd2cfc3c2420ccd937d0023bc839f109b460a213fcc1a64edc5",
+  "quantileOrder": [
+    "p50",
+    "p95",
+    "p99"
+  ],
+  "runs": [
+    {
+      "level": 1,
+      "completed": 1,
+      "failed": [],
+      "latencyMs": {
+        "proposal": [
+          27.607,
+          30.519,
+          30.519
+        ],
+        "approve": [
+          9.838,
+          9.838,
+          9.838
+        ],
+        "redial": [
+          3.406,
+          3.406,
+          3.406
+        ],
+        "journey": [
+          102.32,
+          102.32,
+          102.32
+        ]
+      },
+      "elapsedMs": 102.724,
+      "cpuMs": {
+        "user": 46,
+        "system": 0
+      },
+      "cpuPctOneCore": 44.78,
+      "rssMiB": {
+        "start": 52.63,
+        "sampledPeak": 54.03
+      },
+      "eventLoop": {
+        "samples": 5,
+        "utilization": 0.655,
+        "p95Ms": 25.362431,
+        "maxMs": 25.362431
+      }
+    },
+    {
+      "level": 5,
+      "completed": 5,
+      "failed": [],
+      "latencyMs": {
+        "proposal": [
+          51.2,
+          75.913,
+          75.913
+        ],
+        "approve": [
+          6.366,
+          8.937,
+          8.937
+        ],
+        "redial": [
+          3.114,
+          3.896,
+          3.896
+        ],
+        "journey": [
+          183.756,
+          198.526,
+          198.526
+        ]
+      },
+      "elapsedMs": 268.146,
+      "cpuMs": {
+        "user": 79,
+        "system": 78
+      },
+      "cpuPctOneCore": 58.55,
+      "rssMiB": {
+        "start": 54.56,
+        "sampledPeak": 55.75
+      },
+      "eventLoop": {
+        "samples": 4,
+        "utilization": 0.918,
+        "p95Ms": 89.325567,
+        "maxMs": 89.325567
+      }
+    },
+    {
+      "level": 10,
+      "completed": 10,
+      "failed": [],
+      "latencyMs": {
+        "proposal": [
+          70.405,
+          144.794,
+          154.746
+        ],
+        "approve": [
+          5.81,
+          6.933,
+          6.933
+        ],
+        "redial": [
+          2.738,
+          3.359,
+          3.359
+        ],
+        "journey": [
+          302.125,
+          338.335,
+          338.335
+        ]
+      },
+      "elapsedMs": 477.826,
+      "cpuMs": {
+        "user": 62,
+        "system": 250
+      },
+      "cpuPctOneCore": 65.3,
+      "rssMiB": {
+        "start": 55.67,
+        "sampledPeak": 57.05
+      },
+      "eventLoop": {
+        "samples": 5,
+        "utilization": 0.922,
+        "p95Ms": 132.644863,
+        "maxMs": 132.644863
+      }
+    },
+    {
+      "level": 25,
+      "completed": 25,
+      "failed": [],
+      "latencyMs": {
+        "proposal": [
+          148.468,
+          406.562,
+          441.56
+        ],
+        "approve": [
+          7.074,
+          9.312,
+          11.302
+        ],
+        "redial": [
+          2.996,
+          4.25,
+          5.56
+        ],
+        "journey": [
+          639.5,
+          689.014,
+          690.243
+        ]
+      },
+      "elapsedMs": 1127.474,
+      "cpuMs": {
+        "user": 109,
+        "system": 625
+      },
+      "cpuPctOneCore": 65.1,
+      "rssMiB": {
+        "start": 55.93,
+        "sampledPeak": 60.45
+      },
+      "eventLoop": {
+        "samples": 3,
+        "utilization": 0.978,
+        "p95Ms": 454.033407,
+        "maxMs": 454.033407
+      }
+    },
+    {
+      "level": 50,
+      "completed": 50,
+      "failed": [],
+      "latencyMs": {
+        "proposal": [
+          397.273,
+          1020.94,
+          1078.839
+        ],
+        "approve": [
+          8.375,
+          10.487,
+          11.279
+        ],
+        "redial": [
+          3.865,
+          5.664,
+          6.35
+        ],
+        "journey": [
+          1536.666,
+          1605.578,
+          1612.878
+        ]
+      },
+      "elapsedMs": 2684.954,
+      "cpuMs": {
+        "user": 578,
+        "system": 1282
+      },
+      "cpuPctOneCore": 69.27,
+      "rssMiB": {
+        "start": 57.84,
+        "sampledPeak": 66.32
+      },
+      "eventLoop": {
+        "samples": 4,
+        "utilization": 0.99,
+        "p95Ms": 1083.179007,
+        "maxMs": 1083.179007
+      }
+    },
+    {
+      "level": 100,
+      "completed": 100,
+      "failed": [],
+      "latencyMs": {
+        "proposal": [
+          932.208,
+          2176.587,
+          2276.557
+        ],
+        "approve": [
+          9.268,
+          10.428,
+          10.857
+        ],
+        "redial": [
+          3.835,
+          5.17,
+          5.63
+        ],
+        "journey": [
+          3804.876,
+          4153.234,
+          4174.285
+        ]
+      },
+      "elapsedMs": 6469.55,
+      "cpuMs": {
+        "user": 1187,
+        "system": 3469
+      },
+      "cpuPctOneCore": 71.97,
+      "rssMiB": {
+        "start": 60.52,
+        "sampledPeak": 75.32
+      },
+      "eventLoop": {
+        "samples": 5,
+        "utilization": 1,
+        "p95Ms": 2243.952639,
+        "maxMs": 2243.952639
+      }
+    }
+  ]
+}

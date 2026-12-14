@@ -1,0 +1,33 @@
+{
+  "sampleCount": 128,
+  "sequential": true,
+  "transport": "local stdio, no network or model",
+  "onboarding": {
+    "sqlite": {
+      "revision": 1,
+      "setupAndFirstCommitMs": 42.3896
+    },
+    "json": {
+      "revision": 1,
+      "setupAndFirstCommitMs": 25.8918
+    }
+  },
+  "mcpSpawnInitializeDiscoveryMs": 134.0506,
+  "direct": {
+    "p50Ms": 0.2514,
+    "p95Ms": 0.3094,
+    "maxMs": 0.6623,
+    "catalogBytes": 0,
+    "returnedReceiptBytes": 172,
+    "wireBytes": 0
+  },
+  "mcp": {
+    "p50Ms": 0.7301,
+    "p95Ms": 0.9416,
+    "maxMs": 1.1497,
+    "catalogBytes": 377,
+    "returnedReceiptBytes": 172,
+    "toolResultBytes": 428,
+    "lastCallWireBytes": 573
+  }
+}

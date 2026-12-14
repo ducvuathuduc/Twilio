@@ -1,0 +1,48 @@
+# Ma trận bằng chứng chấm thi
+
+Track 1 — The Voice AI Agent. Official Rules §6 công bố vòng 1 pass/fail và năm tiêu chí có trọng số bằng nhau ở vòng 2. Bảng 100 điểm dưới đây là công cụ kiểm duyệt nội bộ. Chưa chấm điểm bản dự thi. Đã có [replay cục bộ](../../benchmarks/RESULTS.md), còn thiếu video và dữ liệu cuộc gọi thật. [Official Rules §6](https://twilio.devpost.com/rules)
+
+## Vòng 1 và checklist nộp
+
+Vòng 1 kiểm tra độ phù hợp chủ đề và cách dùng API/SDK bắt buộc. Ngoài đánh giá đó, thử toàn bộ gói dự thi theo yêu cầu §4. Mọi mục dưới đây cần được kiểm tra trên phiên bản nộp. [Official Rules §4, §6](https://twilio.devpost.com/rules)
+
+| Điều kiện | Bằng chứng cần lưu |
+|---|---|
+| Agent làm một công việc thực qua cuộc gọi | Hai người thử độc lập gọi tới số Twilio thật. Trace đã che dữ liệu liên kết cuộc gọi Conversation Relay với một bản ghi nghiệp vụ trong môi trường demo. |
+| Có đủ quyền dùng tài sản và đủ điều kiện dự thi | Xác nhận entrant/đại diện, bảng nguồn gốc, giấy phép, quyền công bố và giải thích phần thay đổi nếu dùng dự án cũ. |
+| Repo công khai và chạy được | Link cố định đến phiên bản nộp, file giấy phép được nhận diện, README chỉ cách chạy và replay với dữ liệu tổng hợp. Người thử mở link trong phiên chưa đăng nhập. |
+| Video và hồ sơ đúng định dạng | Video YouTube Public 2:45–2:55, footage thiết bị thật, toàn bộ nội dung dự thi bằng tiếng Anh hoặc có bản tiếng Anh, link và hướng dẫn mở được khi đăng xuất. |
+| Giám khảo kiểm thử được nếu muốn | Số inbound công khai trong hồ sơ, hướng dẫn test ngắn và thông tin truy cập khi cần. Dữ liệu demo có thể tạo mới cho từng phiên. Công bố kết quả dự kiến nếu người gọi làm theo và vận hành tới 08:00 ICT ngày 17/02/2027. |
+
+## Vòng 2, tổng 100 điểm
+
+Mỗi tiêu chí có bốn kiểm tra, mỗi kiểm tra tối đa năm điểm. Chấm **0** khi thiếu bằng chứng hoặc có lỗi tái hiện được, **3** khi kiểm tra pass trong một lần trình diễn đã lưu, và **5** khi có artifact xem lại được cùng cách kiểm chứng độc lập. Với phần âm thanh hoặc video, điểm 5 cần timecode và một lượt xem bởi người thử ngoài nhóm xây dựng. Tổng điểm tối đa 100. Đề xuất khóa bản nộp khi vượt vòng 1, đạt ít nhất 80/100 và từng tiêu chí đạt ít nhất 15/20. Nếu bằng điểm, đối chiếu theo thứ tự trong bảng để ưu tiên sửa phần chấm thấp nhất trong thứ tự phá hòa chính thức. [Official Rules §6](https://twilio.devpost.com/rules)
+
+| Tiêu chí | Giám khảo cần thấy | Bốn kiểm tra, 5 điểm mỗi kiểm tra | Bằng chứng chính và vị trí trong video | Điều kéo điểm xuống |
+|---|---|---|---|---|
+| **Technological Implementation /20** | Twilio tạo luồng thoại thời gian thực, AI hiểu yêu cầu và backend thay đổi trạng thái đúng dù gián đoạn. | (1) Agent nhận và trả lời trên số Twilio thực. (2) Barge-in dừng hoặc thay lời đáp cũ, log cho thấy tín hiệu ngắt. (3) VTE gắn xác nhận vào thao tác và phiên bản; replay đồng thời không tạo lần ghi phụ. (4) Có kết quả latency từ lời kết thúc tới âm đầu và từ xác nhận hợp lệ tới kết quả nghiệp vụ, với mẫu và định nghĩa. | **0:00–0:13** PSTN thật, **0:35–1:10** ngắt và sửa, **1:10–2:02** trace ghi/biên nhận, **2:02–2:30** số đo đã chạy. Repo liên kết adapter, test version/idempotency và dữ liệu benchmark. | Mic local hoặc clip tổng hợp, cuộc gọi trễ không đo, LLM có quyền ghi trực tiếp, giao dịch lặp ghi thêm hàng. |
+| **Design /20** | Người gọi biết mình đang thay đổi gì, có thể cắt lời, và biết phải làm gì sau cuộc gọi lỗi. | (1) Lời mở cho biết việc có thể làm. (2) Agent đọc lại đúng đối tượng, thông tin đã đổi và phần bỏ. (3) Ngắt lời vào đúng lúc và không phát tiếp phản hồi lỗi thời. (4) Tình huống gọi lại có xác thực, phân biệt nháp, đang xử lý và đã ghi, và đọc kết quả ngắn. | **0:35–1:10** lời người dùng đổi ý và agent phản hồi tự nhiên, **1:10–2:02** mất cuộc gọi và tiếp tục. Lưu phiếu test của người nghe mới. | Kể dài, bỏ qua lời ngắt, buộc lặp toàn bộ, nói “xong” khi chưa có kết quả nghiệp vụ. |
+| **Potential Impact /20** | Một vai trò cụ thể cần thao tác khi đang làm việc và có lý do gọi điện. Kết quả cuối giải quyết đúng vấn đề. | (1) Xác định vai trò, bối cảnh và tác vụ. (2) Có nguồn cho tần suất hoặc hậu quả; ghi mức độ kiểm chứng. (3) Demo cho đối chiếu trạng thái trước/sau. (4) Có chỉ số tác vụ hoàn tất an toàn so với baseline, cùng mẫu và giới hạn. | **0:13–0:35** nêu người dùng và hệ quả, **1:28–2:02** hiển thị kết quả, **2:02–2:30** đo đúng phạm vi. Đính kèm nguồn đầu bài và fixture đánh giá. | Tuyên bố thị trường hoặc tiết kiệm chưa đo, voice chỉ giống ô nhập, tình huống dựng không có hậu quả cụ thể. |
+| **Innovation/Idea /20** | Phần khác biệt có thể nhìn thấy khi người gọi đổi ý và bắt đầu cuộc gọi mới. | (1) Phiên bản cũ bị vô hiệu khi ý định đổi. (2) Xác nhận mới gắn với đúng phiên bản, kết quả đã ghi truy cập được ở cuộc gọi mới sau xác thực. (3) Retry cho lại kết quả có thể đối chiếu mà không ghi lần hai. (4) So sánh có kiểm chứng với baseline và dự án gần nhất theo hành vi cụ thể. | **0:35–2:02** cho thấy dự thảo trước/sau, lần gọi mới và một mutation, **2:02–2:30** hiển thị kết quả đối chứng. Repo chỉ tới test và log rút gọn. | Dựa vào nhận định “đầu tiên”, dashboard đẹp nhưng không có tương quan ID, chỉ kể dùng guardrails, barge-in hoặc hash. |
+| **Presentation /20** | Một video ngắn giải thích ai gọi, việc gì thực hiện và Twilio làm phần nào. | (1) Cuộc gọi thật hoạt động trong 15 giây đầu. (2) Có một hành trình end-to-end nghe được. (3) Chữ trên màn hình dễ đọc, nhãn đồng nhất và chỉ rõ vai trò Twilio. (4) Repo, hướng dẫn test và kiến trúc truy cập được từ hồ sơ. | Tổng **2:45–2:55**. **2:30–2:50** tóm vai trò Twilio và nơi xem bằng chứng. Video thể hiện kết quả mà không yêu cầu xem repo hoặc tự gọi. | Intro dài, tiếng cuộc gọi bị nhạc che, kết quả cắt khỏi tác vụ, số thử hoặc link không hoạt động. |
+
+## Truy xuất bằng chứng Phase II
+
+Ảnh chụp Phase I có signed loopback, dữ liệu SQLite quan sát được và replay ngữ nghĩa. B+ ngang VTE ở **108/108**. Benchmark đo policy trong simulator. Audio thực, model live, PSTN và deployment public **NOT RUN** tại mốc Phase I. Tiêu chí requiring live chỉ chấm sau quan sát trên ứng viên nộp. Chỉ trình bày tiếng Anh, trừ khi ký chứng cứ kiểm thử tác vụ và thoại cho locale bổ sung. [README](../../README.md), [Kết quả replay](../../benchmarks/RESULTS.md), [Kịch bản tiếng Anh](submission.md)
+
+| Tiêu chí | Tính năng và file có thể kiểm | Phép kiểm độc lập và trạng thái | Đoạn demo |
+|---|---|---|---|
+| Technological Implementation | [Signed gateway](../../src/server.mjs), [turn và DTMF](../../src/relay.mjs), [test loopback](../../tests/gateway.test.mjs) | Chạy test theo README để xem round trip mô phỏng, rồi gọi số Twilio từ thiết bị ngoài dev để xác minh interruption, DTMF và ghi. Thu latency đầu âm/commit từ live có timestamp. Live còn **NOT RUN** ở Phase I. | 0:00–0:13 và 0:35–2:02 |
+| Design | [Readback và sửa ý](../../src/relay.mjs), [kiểm thử sửa ý](../../tests/relay.test.mjs), [language eligibility](../../benchmarks/coverage.mjs) | Đi theo kịch bản có hướng dẫn, thêm câu paraphrase hợp phạm vi nếu đã kiểm locale. Giám khảo nghe phần xác nhận và gọi lại theo mã. Held-out 7/28 yêu cầu hợp lệ qua prefilter, 0/6 câu sửa. Đánh giá nghe khác phép đếm này. | 0:35–1:10 và 1:28–2:02 |
+| Potential Impact | [Nguồn quy trình ngành](../product/go-to-market.md), [ảnh kết quả local](../evidence/releases/sample.html), [observer](../../src/inspect.mjs) | Đọc lịch West/East trước và sau; xác nhận East đổi một lần và West giữ nguyên. Replay hỗ trợ correctness trên fixture, còn pilot, thời gian tiết kiệm và WTP chưa đo. | 0:13–0:35 và 1:28–2:02 |
+| Innovation/Idea | [Engine](../../src/engine.mjs), [giao thức](../specs/transaction-protocol.md), [đối chứng và ablation](../../benchmarks/RESULTS.md) | So B+ 108/108 với VTE 108/108; ablation freshness thấy 24 stale. Dùng mã tham chiếu đã nghe để tra đúng lần ghi. Kiểm thử mã cũ, retry và trạng thái sau call mới trong repo. Chỉ kết luận cho bộ ngữ nghĩa có đo. | 0:35–2:30 |
+| Presentation | [Gói nộp](submission.md), [README](../../README.md), [ảnh bằng chứng](../evidence/releases/sample.html) | Mở clip Public, repo và hướng dẫn bằng phiên đăng xuất; test số từ bên ngoài. Chỉ số: độ dài 170 giây, tác vụ và cuộc gọi thật trong 15 giây, khả năng hiểu kết quả khi không tự gọi. Video hiện còn chờ. | 0:00–0:13 và 2:30–2:50 |
+
+## Gói kiểm chứng dành cho giám khảo
+
+- **Cuộc gọi.** Hướng dẫn tiếng Anh có số điện thoại và một kịch bản hoàn thành, một kịch bản đổi ý/gọi lại. Tách dữ liệu thử theo phiên. Nếu có trang riêng tư, chỉ cung cấp credential demo được cấp cho giám khảo trong hướng dẫn tương ứng. Dùng xác thực trong nghiệp vụ với fixture cấp sẵn. [Testing, Official Rules §4](https://twilio.devpost.com/rules)
+- **Trạng thái.** Ảnh hoặc trang read-only có hai bản ghi trước và sau, phiên bản bị vô hiệu, trạng thái ghi, mã biên nhận và định danh rút gọn. Trạng thái chờ/không xác định hiển thị trung thực; retry trả về kết quả quan sát được.
+- **Benchmark.** So sánh các baseline và VTE trên cùng kịch bản, quyền và backend fixture. Nêu n, tỷ lệ ghi sai, tỷ lệ hoàn tất hợp lệ, duplicate và thời gian p50/p95. Mỗi số công bố phải truy được tới phiên bản code và run artifact. Nếu chưa có số, dành đoạn video cho một đường kiểm chứng đang hoạt động.
+- **README.** Đặt tiêu đề hướng dẫn gọi thử, phạm vi dữ liệu demo, hoạt động của Twilio, cách tái tạo benchmark và bản phát hành ở đầu. Sơ đồ ngắn đi từ cuộc gọi qua Conversation Relay, orchestrator, bước xác nhận và kho nghiệp vụ. [Submission Requirements](https://twilio.devpost.com/rules)
+
+Nguồn đối chiếu và giới hạn bằng chứng trong [sổ bằng chứng cuộc thi](../references/sources/competition.md). Phân tích thể lệ và đối thủ trong [chiến lược dự thi](strategy.md).
