@@ -1,0 +1,4 @@
+# These files are consumed directly by Linux, including bundles made on Windows.
+docs/operations/aws/*.sh text eol=lf
+docs/operations/aws/*.service text eol=lf
+docs/operations/aws/Caddyfile text eol=lf

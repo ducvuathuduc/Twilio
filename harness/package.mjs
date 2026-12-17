@@ -7,6 +7,9 @@ import {scanSecrets} from './gates.mjs'
 const root=join(import.meta.dirname,'..')
 const files=['package.json','package-lock.json','LICENSE','docs/operations/aws/Caddyfile',
   'docs/operations/aws/pourshift.service','docs/operations/aws/install.sh']
+for(const path of files.filter(name=>name.startsWith('docs/operations/aws/'))){
+  if(readFileSync(join(root,path)).includes(13))throw Error('Linux deployment files must use LF. Check '+path)
+}
 function include(dir) {
   for(const entry of readdirSync(join(root,dir),{withFileTypes:true})){
     const path=dir+'/'+entry.name

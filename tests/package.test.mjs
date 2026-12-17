@@ -12,6 +12,9 @@ test('Lightsail bundle is runtime-only and cannot overwrite an earlier build', t
   const pack=()=>execFileSync(process.execPath,['harness/package.mjs',file],{stdio:'pipe'})
   pack()
   const paths=execFileSync('tar',['-tzf',file],{encoding:'utf8'}).trim().split(/\r?\n/)
+  for(const entry of paths.filter(name=>name.startsWith('docs/operations/aws/'))){
+    assert.ok(!execFileSync('tar',['-xOzf',file,entry]).includes(13), 'Carriage return in '+entry)
+  }
   for(const path of ['src/server.mjs','src/operator/index.html','package-lock.json','package.json','docs/operations/aws/Caddyfile','docs/operations/aws/install.sh'])assert.ok(paths.includes(path),path)
   assert.ok(paths.every(p=>/^(?:src\/[a-z0-9/-]+\.(mjs|css|html)|package(-lock)?\.json|LICENSE|docs\/operations\/aws\/(install\.sh|Caddyfile|pourshift\.service))$/.test(p)), 'unexpected payload')
   assert.throws(pack)
