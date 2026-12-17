@@ -1,5 +1,11 @@
 # Lộ trình kỹ thuật PourShift
 
+**17/12/2026 · II.6** · Đã cấu hình một số Twilio Voice tại Mỹ và triển khai staging trên Lightsail. Nhánh thử dùng Media Streams hai chiều, Ink, Astra, Sonic và sổ SQLite tổng hợp. Thử WebRTC qua Twilio thực đã qua PIN, dừng trước lệnh đầu tiên. [Chứng cứ và giới hạn](../evidence/releases/phase-ii-6.md) có ưu tiên cao hơn lịch sử bên dưới.
+
+1. Kiểm tra cuộc gọi tiếng Anh với người thử đồng ý, ngắt lời khi đang đọc West rồi chỉ đổi East. Đọc độc lập cả hai đơn và cùng biên nhận qua cuộc gọi thứ hai. Lưu kết quả đạt lẫn lỗi, tách độ trễ ở gateway khỏi âm thanh phía nghe. Không quay hoặc thu âm nếu chưa có quyền.
+2. Dùng [ma trận 25 nhóm](../specs/voice-exceptions.md) để mở rộng sau lần thành công đầu tiên. Chia nhóm theo ngôn ngữ người thử tự khai, độ ồn, sửa ý và gián đoạn. Chưa có đủ căn cứ cho giọng vùng miền, nói lắp hoặc giọng chồng. [Đánh giá điều kiện âm thanh](../evidence/voice/cartesia.md).
+3. Chuẩn bị phiên chấm có hạn mức riêng và đủ quyền truy cập. Quay cảnh điện thoại thật trong 10–15 giây đầu, tiếp đến màn hình xác minh biên nhận, vai trò Twilio và giới hạn thử nghiệm. [Kịch bản tiếng Anh](../hackathon/submission.md) · [Đối chiếu giám khảo](../hackathon/judging-evidence.md).
+
 Hạn nộp nội bộ là **23:00 ICT ngày 24/01/2027**. Hạn chính thức là **08:00 ICT ngày 26/01/2027**. Khoảng 33 giờ giữa hai mốc dành cho sự cố truy cập, video hoặc submission. Phải giữ số Twilio và demo truy cập được tới **08:00 ICT ngày 17/02/2027**, thời điểm Official Rules kết thúc chấm. [Thể lệ §1, §4](https://twilio.devpost.com/rules)
 
 ## Điểm xuất phát ngày 13/12/2026

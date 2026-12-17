@@ -16,7 +16,9 @@
     "verify": "npm run check:repo && npm test && node benchmarks/language/run.mjs --validate && node benchmarks/language/adversarial.mjs && node benchmarks/security-gate.mjs && npm run bench",
     "bench": "node benchmarks/run.mjs",
     "inspect": "node src/inspect.mjs",
+    "try:voice": "node --env-file-if-exists=.env.local harness/handset/start.mjs",
     "demo": "node src/demo.mjs",
+    "replay": "node harness/replay/build.mjs",
     "start": "node src/server.mjs"
   },
   "dependencies": { "twilio": "6.4.0", "ws": "8.23.2" }

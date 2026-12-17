@@ -2,7 +2,7 @@
 
 Subject: audio-pipeline
 
-14/12/2026 · Conversation Relay primary giữ signed HTTP/WSS và giao dịch SQLite. Media Streams hai chiều là fallback có điều kiện. Lab Cartesia chạy provider trực tiếp bằng clip tổng hợp khi có phép. Mỗi kết quả phải ghi rõ lớp loopback, provider hay PSTN.
+17/12/2026 · Staging sử dụng Media Streams hai chiều với signed HTTP/WSS và giao dịch SQLite. Conversation Relay là phương án khác, cần xác minh onboarding riêng. Các phần lab ban đầu ghi nhận cấu hình 14/12. Mỗi kết quả phải ghi rõ lớp loopback, provider hay PSTN.
 
 ## Biên codec và transport
 
@@ -36,3 +36,13 @@ Mỗi lần một request, input/output ≤240.000 byte (30 giây). STT phát t�
 ## Số đo và giới hạn
 
 Lab ghi elapsed monotonic từ đầu kết nối cho connected, request, first chunk, first decodable μ-law octet, first nonsilence heuristic, finalize, first partial/final, flush và complete. Thử hủy tại chunk đầu ghi thời điểm yêu cầu hủy và enqueue cancel từ máy khách. Đo riêng xác nhận từ provider hoặc playback khi có PSTN. Sonic stock → Ink cùng provider thiên lệch và chỉ chấm sạch với ba câu. WER giữ accent, critical slots có form accent-insensitive riêng. Khi chạy PSTN bổ sung capture cùng đồng hồ ở điểm phát và phía người nghe, P50/P95/P99 kèm số mẫu, end-to-first audible, interruption-to-stop, stale clip và queue. Mốc chưa quan sát được để trống. P95 ngắt tới dừng phát mục tiêu ≤300 ms. Không tính mark bị clear là thành công. Model live, concurrency provider, listening và đầu cuối điện thoại hiện **NOT RUN**. [Kế hoạch đo](../research/voice-runtime.md)
+
+## II.6 · Transport thử nghiệm
+
+Khi nhận dạng báo lỗi, hủy dữ liệu đang chờ và chuyển sang hướng dẫn chọn bằng phím nếu còn phát được. Không chuyển audio sang provider khác. Vẫn theo dõi tín hiệu chen lời để thu hồi mã, kể cả lúc người gọi dùng phím. Khi phát không được, thu hồi bản nháp trước khi đóng phiên, giữ dấu đối soát nếu giao dịch đã ghi. [Kiểm thử lỗi đầu và cuối luồng](../../tests/media-call.test.mjs).
+
+[Bộ đo nền](../../src/activity.mjs) làm việc với mẫu µ-law. Khi có đề xuất, chỉ cần lượng mẫu vượt ngưỡng cố định cũ là thu hồi mã, kể cả khi bộ đo nhận thấy đây có thể là nhiễu nền. Điều này có thể gây phải đọc lại. Khi chưa có quyền duyệt, có thêm bộ ước lượng nhiễu dải rộng và xử lý âm nhỏ. [Đo trên năm điều kiện](../evidence/voice/endpoints-20261217.json)
+
+Đặt `VOICE_TRANSPORT=cartesia` để trả Connect Stream trên webhook đã ký. Mặc định mã nguồn dùng Relay. Kiểm start, AccountSid, CallSid, streamSid, sequence và codec 8 kHz mono. Xem [gateway](../../src/server.mjs) và [media session](../../src/media-call.mjs). Chỉ một socket Media Streams tại một thời điểm. Sau rớt mạng, gọi lại và tra cứu reference. Không nhận dạng trước PIN. Khi âm vượt ngưỡng, thu hồi đề xuất, hủy công việc cũ và phát clear. Thu tối đa 12 giây mỗi lượt, tính cả 240 ms âm đầu dự phòng và thời gian chờ. Chốt sau 600 ms yên hoặc 1.500 ms khi chọn `#3`. Chỉ chuyển frame cho Ink khi người dùng đã xác thực và không nhập menu hoặc tham chiếu. Chuyển luồng ngay khi phát hiện lời nói và gửi finalize sau khi kết thúc. Bản [Nova-3 cho VI](../../src/speech.mjs) đợi hết lượt để upload từ RAM. Không tự chuyển provider khi có lỗi. Chỉ các đường có điều khiển cục bộ hỗ trợ `#3` và `#4`.
+
+TTS phát từng chunk sau kiểm tra nghiệp vụ. [Twilio có thể trả lại mark khi clear](https://www.twilio.com/docs/voice/media-streams/websocket-messages), vì vậy chỉ nhận tên của lượt hiện hành đã gửi đủ byte. Giới hạn 16 lượt, 100 phím, 240 giây và tối đa 10.000 credit dự toán mỗi tiến trình. Cần đối soát nhiều tiến trình riêng. Chưa có VAD ngữ nghĩa, tách người nói hay so sánh hai transport qua PSTN. [Báo cáo](../evidence/voice/cartesia.md)

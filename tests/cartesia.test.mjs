@@ -2,7 +2,15 @@ import assert from 'node:assert/strict'
 import { once } from 'node:events'
 import { test } from 'node:test'
 import { WebSocketServer } from 'ws'
+import { PassThrough } from 'node:stream'
 import { createCartesiaLab } from '../src/cartesia.mjs'
+
+test('a task may lower the local credit ceiling but never raise it',async()=>{
+  assert.throws(()=>createCartesiaLab({apiKey:'fixture',creditLimit:10001}),/credit limit/)
+  const lab=createCartesiaLab({apiKey:'fixture',creditLimit:3})
+  await assert.rejects(lab.synthesize({text:'four'}),/budget exhausted/)
+  assert.deepEqual(lab.usage(),{attempts:0,reservedCredits:0,creditLimit:3})
+})
 
 async function fixture(t, handler) {
   const server = new WebSocketServer({ port: 0 })
@@ -59,6 +67,19 @@ test('aborted TTS sends one cancel and disregards late provider chunks', async t
   }), error => error.code === 'CARTESIA_CANCELED' && error.timing.cancelQueuedMs >= error.timing.cancelRequestedMs)
   assert.equal((await cancelSeen).cancel, true)
   assert.equal(chunks, 1)
+})
+
+test('Sonic can slow a readback using only reviewed local speech settings',async t=>{
+  let actual
+  const lab=await fixture(t,socket=>socket.on('message',raw=>{
+    const frame=JSON.parse(raw)
+    actual=frame.generation_config
+    socket.send(JSON.stringify({type:'chunk',context_id:frame.context_id,data:'gA==',done:true}))
+  }))
+  await lab.synthesize({text:'One PM.',speed:0.82})
+  assert.deepEqual(actual,{speed:0.82})
+  await assert.rejects(lab.synthesize({text:'Invalid.',speed:3}),/speed/)
+  assert.equal(lab.usage().attempts,1)
 })
 
 test('STT sends raw binary and finalizes, collecting finals until flush_done', async t => {
@@ -140,4 +161,50 @@ test('fails upgrade authorization with status and no retry', async t => {
   const lab = createCartesiaLab({ apiKey: 'fixture-only', ttsUrl: 'ws://127.0.0.1:' + server.address().port })
   await assert.rejects(lab.synthesize({ text: 'auth' }), error => error.message === 'Cartesia provider error (403)')
   assert.equal(lab.usage().attempts, 1)
+})
+
+test('live STT delivers frames before endpoint, sends only desk vocabulary and charges actual audio', {timeout:3000}, async t=>{
+  const stream = new PassThrough()
+  const arrived = Promise.withResolvers()
+  const lab = await fixture(t,(socket,request)=>{
+    const params = new URL(request.url,'http://localhost').searchParams
+    assert.deepEqual(params.getAll('keyterm'),['East','West'])
+    assert.equal(params.get('language_hint'),'vi')
+    let received=0
+    socket.on('message',(chunk,binary)=>{
+      if(binary){
+        received+=chunk.length
+        arrived.resolve()
+        return
+      }
+      assert.equal(chunk.toString(),'finalize')
+      assert.equal(received,9600)
+      socket.send(JSON.stringify({type:'transcript',is_final:true,text:'East'}))
+      socket.send(JSON.stringify({type:'flush_done'}))
+    })
+  })
+  const result=lab.transcribeStream({frames:stream,model:'ink-preview',language:'vi'})
+  stream.write(Buffer.alloc(160,0x80))
+  await arrived.promise
+  stream.end(Buffer.alloc(9440,0xff))
+  const out=await result
+  assert.equal(out.text,'East')
+  assert.equal(out.audioSeconds,1.2)
+  assert.equal(lab.usage().reservedCredits,4)
+})
+
+test('live STT refuses oversized and empty streams and releases the input on cancellation',async t=>{
+  const lab=await fixture(t,()=>{})
+  const empty=new PassThrough()
+  empty.end()
+  await assert.rejects(lab.transcribeStream({frames:empty}),/empty/i)
+  const long=new PassThrough()
+  long.end(Buffer.alloc(240001))
+  await assert.rejects(lab.transcribeStream({frames:long}),/30 seconds/)
+  const stream=new PassThrough()
+  const abort=new AbortController()
+  const task=lab.transcribeStream({frames:stream,signal:abort.signal})
+  abort.abort()
+  await assert.rejects(task,/canceled/)
+  assert.equal(stream.destroyed,true)
 })

@@ -14,8 +14,66 @@ import { createGateway } from '../src/server.mjs'
 const config = {PUBLIC_ORIGIN:'https://example.invalid',TWILIO_ACCOUNT_SID:'AC'+'1'.repeat(32),
   TWILIO_AUTH_TOKEN:randomBytes(20).toString('hex'),DEMO_PIN:'719264',LEDGER_PATH:':memory:'}
 const params = {CallSid:'CA'+'1'.repeat(32),AccountSid:config.TWILIO_ACCOUNT_SID}
+test('opt-in Cartesia transport checks signed start and rejects stream replays', {timeout:7000},async t=>{
+  assert.throws(()=>createGateway({...config,VOICE_TRANSPORT:'cartesia'}))
+  const lab={async synthesize({onChunk}){onChunk(Buffer.alloc(160,255))}}
+  const server=createGateway({...config,VOICE_TRANSPORT:'cartesia'},fetch,()=>{},lab)
+  server.listen(0,'127.0.0.1')
+  await once(server,'listening')
+  t.after(()=>{server.stopCalls();server.close()})
+  const host='127.0.0.1:'+server.address().port
+  const xml=await (await fetch('http://'+host+'/voice',{method:'POST',headers:signed('/voice',params),body:new URLSearchParams(params)})).text()
+  assert.match(xml,/<Connect><Stream /)
+  const path=xml.match(/wss:\/\/example.invalid(\/relay\/[a-f0-9]+)/)[1]
+  const socket=new WebSocket('ws://'+host+path,{headers:signed(path)})
+  await once(socket,'open')
+  const streamSid='MZ'+'1'.repeat(32)
+  const start={event:'start',streamSid,sequenceNumber:'1',start:{streamSid,accountSid:params.AccountSid,callSid:params.CallSid,
+    mediaFormat:{encoding:'audio/x-mulaw',channels:1,sampleRate:8000}}}
+  const frame=once(socket,'message')
+  socket.send(JSON.stringify(start))
+  assert.equal(JSON.parse((await frame)[0]).event,'media')
+  const closed=once(socket,'close')
+  socket.send(JSON.stringify(start))
+  assert.equal((await closed)[0],1008)
+})
 const signed = (path,body={}) => ({
   'X-Twilio-Signature':twilio.getExpectedTwilioSignature(config.TWILIO_AUTH_TOKEN,config.PUBLIC_ORIGIN+path,body)
+})
+
+test('signed stream status is bounded telemetry only, independent of order, duplicates and playback',async t=>{
+  const events=[]
+  const env={...config,VOICE_TRANSPORT:'cartesia',VOICE_METRICS:'1'}
+  const service=createGateway(env,async()=>{throw Error('No inference expected')},e=>events.push(e),
+    {async synthesize({onChunk}){onChunk(Buffer.alloc(160,255))}})
+  service.listen(0,'127.0.0.1')
+  await once(service,'listening')
+  t.after(()=>{service.stopCalls();service.close()})
+  const local='http://127.0.0.1:'+service.address().port
+  const post=(path,form,signAs=path)=>fetch(local+path,{method:'POST',body:new URLSearchParams(form),headers:signed(signAs,form)})
+  const path='/stream-status'
+  const privateError=randomBytes(16).toString('hex')
+  const form={...params,StreamSid:'MZ'+randomBytes(16).toString('hex'),StreamEvent:'stream-started',
+    Timestamp:new Date().toISOString(),StreamError:privateError,ExtraProviderField:'ignored'}
+  assert.equal((await post(path,form)).status,204)
+  assert.equal(events.length,0)
+  const xml=await (await post('/voice',params)).text()
+  assert.match(xml,/statusCallback="https:\/\/example.invalid\/stream-status" statusCallbackMethod="POST"/)
+  assert.equal((await post(path,form,'/voice')).status,403)
+  assert.equal((await post(path,{...form,AccountSid:'AC'+'9'.repeat(32)})).status,403)
+  assert.equal((await post(path,{...form,StreamEvent:'playback_ack'})).status,400)
+  assert.equal((await post(path,{...form,StreamSid:'invalid'})).status,400)
+  assert.equal(events.length,0)
+  for(const type of ['stream-stopped','stream-started','stream-stopped','stream-error','stream-error']){
+    assert.equal((await post(path,{...form,StreamEvent:type})).status,204)
+  }
+  assert.equal((await post(path,{...form,StreamSid:'MZ'+'5'.repeat(32)})).status,403)
+  assert.deepEqual(events.map(e=>e.type),['stream_stopped','stream_started','stream_error'])
+  assert.ok(events.every(e=>e.transport==='media-streams'))
+  assert.equal(new Set(events.map(e=>e.callId)).size,1)
+  for(const value of [privateError,form.StreamSid,form.CallSid,form.AccountSid])
+    assert.ok(!JSON.stringify(events).includes(value))
+  assert.equal((await (await post('/voice',params)).text()),xml)
 })
 
 test('configuration rejects missing credentials and proxy-supplied origins',()=>{
@@ -93,7 +151,9 @@ test('signed loopback call corrects West, confirms East, then recovers the recei
   assert.match(next,/Reference 2.*East.*1 PM/)
   call.send({type:'info',name:'tokensPlayed',value:next})
   call.keys(next.match(/(\d \d \d \d)\.$/)[1].replaceAll(' ',''))
-  assert.match(await call.hear(),/Verified.*East/)
+  const receipt=await call.hear()
+  assert.match(receipt,/Verified.*East/)
+  call.send({type:'info',name:'tokensPlayed',value:receipt})
   call.socket.close()
   await once(call.socket,'close')
   const redial=await connect(4)
@@ -137,8 +197,18 @@ test('signed voice entry, idempotent webhook and upgrade, re-auth after reconnec
     t.after(()=>client.terminate())
     await once(client,'open')
     const receive=async()=>JSON.parse((await once(client,'message'))[0].toString()).token
+    const acceptLanguage=()=>new Promise(resolve=>client.once('message',message=>resolve(JSON.parse(message))))
+    const restoredLanguage=connectionType==='reconnect' ? acceptLanguage() : null
+    const receiveIntro=connectionType==='reconnect' ? new Promise(resolve=>{
+      const listener=message=>{
+        const {type,token}=JSON.parse(message)
+        if(type==='text') { client.off('message',listener); resolve(token) }
+      }
+      client.on('message',listener)
+    }) : receive()
     client.send(JSON.stringify({...setup,connectionType}))
-    const introduction=await receive()
+    if(restoredLanguage) assert.equal((await restoredLanguage).ttsLanguage,'es-US')
+    const introduction=await receiveIntro
     assert.match(introduction,/PIN/)
     if (connectionType==='reconnect') {
       for (const digit of config.DEMO_PIN) client.send(JSON.stringify({type:'dtmf',digit}))
@@ -146,8 +216,24 @@ test('signed voice entry, idempotent webhook and upgrade, re-auth after reconnec
     }
     client.send(JSON.stringify({type:'prompt',voicePrompt:'status',last:true}))
     assert.match(await receive(),/PIN/)
-    for (const digit of config.DEMO_PIN) client.send(JSON.stringify({type:'dtmf',digit}))
-    assert.match(await receive(),/order/)
+    const keys=connectionType==='reconnect'
+      ? '#'+introduction.match(/código de reconexión (\d \d \d \d)/)[1].replaceAll(' ','')+config.DEMO_PIN
+      : config.DEMO_PIN
+    for (const digit of keys) client.send(JSON.stringify({type:'dtmf',digit}))
+    if(connectionType==='reconnect') {
+      assert.match(await receive(),/pedido/)
+      const switched=acceptLanguage()
+      const welcome=new Promise(resolve=>{
+        const listener=raw=>{
+          const message=JSON.parse(raw)
+          if(message.type==='text') { client.off('message',listener); resolve(message.token) }
+        }
+        client.on('message',listener)
+      })
+      client.send(JSON.stringify({type:'prompt',voicePrompt:'English',last:true}))
+      assert.equal((await switched).ttsLanguage,'en-US')
+      assert.match(await welcome,/order/)
+    } else assert.match(await receive(),/order/)
     client.send(JSON.stringify({type:'prompt',voicePrompt:'status',last:true}))
     assert.match(await receive(),/no completed/)
     const messages=[]
@@ -159,7 +245,8 @@ test('signed voice entry, idempotent webhook and upgrade, re-auth after reconnec
     await translated
     assert.deepEqual(messages[0],{type:'language',ttsLanguage:'es-US',transcriptionLanguage:'es-US'})
     assert.match(messages[1].token,/pedido/)
-    client.close()
+    if(connectionType==='initial') client.terminate()
+    else client.close(1000)
     await once(client,'close')
   }
   server.stopCalls()

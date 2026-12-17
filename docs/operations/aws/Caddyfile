@@ -1,6 +1,35 @@
-# Replace this hostname with the one configured in PUBLIC_ORIGIN.
-voice.example.com {
-    @voice path /voice /relay/* /health
-    reverse_proxy @voice 127.0.0.1:8080
-    respond 404
+# Replace both documentation addresses with the approved static IPv4 in PUBLIC_ORIGIN.
+# Short-lived IP certificates require an authorized ACME subscription and automatic renewal.
+{
+    default_sni 192.0.2.1
+    log {
+        exclude http.log.error
+    }
+}
+https://192.0.2.1 {
+    tls {
+        issuer acme {
+            dir https://acme-v02.api.letsencrypt.org/directory
+            profile shortlived
+        }
+    }
+    @health {
+        path /health
+        method GET
+    }
+    @hook {
+        path /voice /stream-status
+        method POST
+    }
+    @socket {
+        path /relay/*
+        method GET
+        header Upgrade websocket
+    }
+    route {
+        reverse_proxy @health 127.0.0.1:8080
+        reverse_proxy @hook 127.0.0.1:8080
+        reverse_proxy @socket 127.0.0.1:8080
+        respond 404
+    }
 }

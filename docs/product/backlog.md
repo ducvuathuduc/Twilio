@@ -1,5 +1,7 @@
 # Backlog triển khai PourShift
 
+**17/12/2026** · PS-04a đạt 24/24 cặp hồi quy. [Kế hoạch 003](../exec-plans/active/003-use-case-completion/plan.md) đã có số Voice trỏ tới AWS Lightsail với Media Streams hai chiều. Cần xác minh giao dịch đầu cuối qua PSTN, phục hồi, đánh giá nghe và đường thử độc lập. [Gate thực tế](../evidence/releases/phase-ii-6.md) có ưu tiên cao hơn trạng thái ban đầu bên dưới.
+
 **Lát cắt giao hàng.** Một người gọi đã xác thực có thể dời giờ cho một đơn bê tông còn chờ trong fixture Mỹ. Cuộc gọi thực đi qua Twilio Conversation Relay, xử lý yêu cầu cuối lượt rồi đọc lại dự thảo. SQLite chỉ ghi đúng đề nghị đang có hiệu lực sau lần xác nhận đủ điều kiện. Người gọi có thể xác thực lại ở một cuộc gọi mới và truy vấn biên nhận đã lưu. [Yêu cầu sản phẩm](requirements.md), [Giao thức](../specs/transaction-protocol.md), [Lộ trình](roadmap.md)
 
 **Trạng thái ngày 13/12/2026.** Có scaffold cục bộ và lần chạy đầu 108 replay ngữ nghĩa. Đã đối chiếu B+ và ablation trên bản cục bộ. Kiểm tra lại bản nộp, LLM live, PSTN, deploy và bằng chứng pilot còn mở. Giờ dưới đây là ước lượng phần việc còn lại của một founder với người thử hỗ trợ và không bao gồm thời gian chờ quyền tài khoản hoặc bên ngoài.

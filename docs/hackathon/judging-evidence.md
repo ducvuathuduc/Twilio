@@ -2,13 +2,15 @@
 
 Track 1 — The Voice AI Agent. Official Rules §6 công bố vòng 1 pass/fail và năm tiêu chí có trọng số bằng nhau ở vòng 2. Bảng 100 điểm dưới đây là công cụ kiểm duyệt nội bộ. Chưa chấm điểm bản dự thi. Đã có [replay cục bộ](../../benchmarks/RESULTS.md), còn thiếu video và dữ liệu cuộc gọi thật. [Official Rules §6](https://twilio.devpost.com/rules)
 
+Đối chiếu ngày 17/12/2026 ICT. Thứ tự phá hòa là Technological Implementation → Design → Potential Impact → Innovation/Idea → Presentation, sau đó hội đồng bỏ phiếu nếu vẫn hòa. Giám khảo có thể chấm từ hồ sơ và video. Hạn nộp là **08:00 ICT ngày 26/01/2027**, hạn giữ quyền truy cập kiểm thử miễn phí là **08:00 ICT ngày 17/02/2027**, công bố giải lúc **05:00 ICT ngày 20/02/2027**. Thể lệ mở chấm lúc 00:00 ICT ngày 05/02, sớm hơn một giờ so với Schedule. Chuẩn bị theo giờ thể lệ. [Official Rules §§1, 4, 6, 8, 11](https://twilio.devpost.com/rules), [Schedule](https://twilio.devpost.com/details/dates)
+
 ## Vòng 1 và checklist nộp
 
 Vòng 1 kiểm tra độ phù hợp chủ đề và cách dùng API/SDK bắt buộc. Ngoài đánh giá đó, thử toàn bộ gói dự thi theo yêu cầu §4. Mọi mục dưới đây cần được kiểm tra trên phiên bản nộp. [Official Rules §4, §6](https://twilio.devpost.com/rules)
 
 | Điều kiện | Bằng chứng cần lưu |
 |---|---|
-| Agent làm một công việc thực qua cuộc gọi | Hai người thử độc lập gọi tới số Twilio thật. Trace đã che dữ liệu liên kết cuộc gọi Conversation Relay với một bản ghi nghiệp vụ trong môi trường demo. |
+| Agent làm một công việc thực qua cuộc gọi | Hai người thử độc lập gọi tới số Twilio thật. Trace đã che dữ liệu liên kết cuộc gọi trên đường thoại của bản nộp với một bản ghi nghiệp vụ trong môi trường demo. |
 | Có đủ quyền dùng tài sản và đủ điều kiện dự thi | Xác nhận entrant/đại diện, bảng nguồn gốc, giấy phép, quyền công bố và giải thích phần thay đổi nếu dùng dự án cũ. |
 | Repo công khai và chạy được | Link cố định đến phiên bản nộp, file giấy phép được nhận diện, README chỉ cách chạy và replay với dữ liệu tổng hợp. Người thử mở link trong phiên chưa đăng nhập. |
 | Video và hồ sơ đúng định dạng | Video YouTube Public 2:45–2:55, footage thiết bị thật, toàn bộ nội dung dự thi bằng tiếng Anh hoặc có bản tiếng Anh, link và hướng dẫn mở được khi đăng xuất. |
@@ -41,8 +43,42 @@ Mỗi tiêu chí có bốn kiểm tra, mỗi kiểm tra tối đa năm điểm. 
 ## Gói kiểm chứng dành cho giám khảo
 
 - **Cuộc gọi.** Hướng dẫn tiếng Anh có số điện thoại và một kịch bản hoàn thành, một kịch bản đổi ý/gọi lại. Tách dữ liệu thử theo phiên. Nếu có trang riêng tư, chỉ cung cấp credential demo được cấp cho giám khảo trong hướng dẫn tương ứng. Dùng xác thực trong nghiệp vụ với fixture cấp sẵn. [Testing, Official Rules §4](https://twilio.devpost.com/rules)
-- **Trạng thái.** Ảnh hoặc trang read-only có hai bản ghi trước và sau, phiên bản bị vô hiệu, trạng thái ghi, mã biên nhận và định danh rút gọn. Trạng thái chờ/không xác định hiển thị trung thực; retry trả về kết quả quan sát được.
+- **Trạng thái.** Ảnh hoặc trang read-only có hai bản ghi trước và sau, phiên bản bị vô hiệu, trạng thái ghi, mã biên nhận và định danh rút gọn. Khi chưa rõ kết quả ghi, tra cứu chỉ đọc theo đúng mã tham chiếu trước khi xem xét thao tác tiếp theo.
 - **Benchmark.** So sánh các baseline và VTE trên cùng kịch bản, quyền và backend fixture. Nêu n, tỷ lệ ghi sai, tỷ lệ hoàn tất hợp lệ, duplicate và thời gian p50/p95. Mỗi số công bố phải truy được tới phiên bản code và run artifact. Nếu chưa có số, dành đoạn video cho một đường kiểm chứng đang hoạt động.
-- **README.** Đặt tiêu đề hướng dẫn gọi thử, phạm vi dữ liệu demo, hoạt động của Twilio, cách tái tạo benchmark và bản phát hành ở đầu. Sơ đồ ngắn đi từ cuộc gọi qua Conversation Relay, orchestrator, bước xác nhận và kho nghiệp vụ. [Submission Requirements](https://twilio.devpost.com/rules)
+- **README.** Đặt hướng dẫn gọi thử, phạm vi dữ liệu demo, hoạt động của Twilio, cách tái tạo benchmark và bản phát hành ở đầu. Sơ đồ ngắn đi từ cuộc gọi qua đường thoại của bản nộp, model, bước xác nhận và kho nghiệp vụ. [Submission Requirements](https://twilio.devpost.com/rules)
+
+## Đối chiếu 12 giám khảo với bằng chứng có thể xem lại
+
+Chức danh lấy từ danh sách ban tổ chức ngày 17/12/2026. Cột giữa ghi nhận nội dung nghề nghiệp công khai do Twilio xuất bản. Cột cuối là giả thuyết thiết kế bằng chứng của PourShift. Việc phân công người chấm và nhận định của từng người về PourShift chưa được công bố. [Danh sách giám khảo](https://twilio.devpost.com/), [Official Rules §6](https://twilio.devpost.com/rules)
+
+| Giám khảo và chức danh trên Devpost | Hoạt động công khai đã đối chiếu | Bằng chứng PourShift nên trình bày |
+|---|---|---|
+| **Anni Chen**, Developer Evangelist | Phản biện bài hướng dẫn chọn stack có ví dụ chuyển ngôn ngữ giữa cuộc gọi. [Choosing Your Path](https://www.twilio.com/en-us/blog/developers/tutorials/building-blocks/getting-started-voice-ai) | Dùng tiếng Anh Mỹ rõ ràng cho hai tên đơn và hai giờ. Nếu công bố locale khác, ghi nhận khả năng nghe đúng tên, giờ, mã và sửa ý trên điện thoại cho chính locale đó. |
+| **Rishab Kumar**, Developer Evangelist | Viết hướng dẫn tích hợp số Twilio, WebSocket, Conversation Relay và OpenAI bằng Python. [Twilio tutorial](https://www.twilio.com/en-us/blog/developers/tutorials/product/integrate-openai-twilio-voice-using-conversationrelay-python) | README chỉ đường từ số điện thoại tới gateway, vòng hội thoại, model, rồi tới ghi ledger. Pin phiên bản nộp và cung cấp một lệnh tái tạo kiểm tra bằng fixture. |
+| **Anthony Dellavecchia**, Developer Evangelist | Đứng tên workshop SIGNAL 2026 dựng agent nhận cuộc gọi thật, hội thoại tự nhiên và nhận biết lúc nhường cho người thật. [SIGNAL workshop](https://signal.twilio.com/2026/session/3983406/build-a-conversational-ai-voice-app) | Cho nghe người gọi cắt ngang lời xác nhận. Khi cần hỗ trợ, chỉ dẫn gọi bàn điều phối, đúng với năng lực hiện tại. |
+| **Kaelyn Chresfield**, Developer Evangelist | Tham gia buổi Level Up về Conversation Relay và trải nghiệm voice tương tác. [Twilio Level Up](https://developers.twilio.com/Twilio-Developers/Level-Up-Unboxing-Smarter-AI-Assistants) | Cho nghe một câu hỏi làm rõ và một lần đổi ý với đủ ngữ cảnh. Kiểm độ rõ của East, West, giờ cũ, giờ mới và mã trên loa điện thoại. |
+| **Lenore Files**, Principal Product Marketing Manager | Bài Twilio về Voice AI từ demo đến vận hành trình bày hạ tầng thoại và giám sát agent. [Twilio Voice AI infrastructure](https://www.twilio.com/en-us/blog/products/new-capabilities-conversation-relay-intelligence-twilio-agent-connect) | Khi kết quả ghi chưa rõ, cho thấy câu báo chưa xác minh, bước tra cứu, và biên nhận độc lập trong ledger. Gắn điều kiện sử dụng với dữ liệu demo. |
+| **Paul Kamp**, Technical Editor-in-Chief | Hướng dẫn dùng mô phỏng hội thoại và metrics để phát hiện hồi quy prompt. [Twilio test tutorial](https://www.twilio.com/en-us/blog/developers/tutorials/integrations/test-voice-agent-cekura-conversation-relay) | Trình bày benchmark theo số ca và điều kiện, kèm đường dẫn tái tạo. Báo riêng kết quả nghe, tác vụ qua PSTN và replay logic. |
+| **Michael Carpenter**, Senior Director, Product, Voice | Hướng dẫn tạo dữ liệu cuộc gọi tổng hợp để thử Voice và các tích hợp phân tích của Twilio. [Synthetic call data](https://www.twilio.com/en-us/blog/developers/best-practices/synthetic-call-data-conversational-intelligence-segment-voice) | Gắn mỗi phép đo với môi trường thử. Thu thời gian từ người gọi dứt lời tới âm phản hồi nghe được, từ nói chen tới âm cũ dừng và từ duyệt tới kết quả, kèm cỡ mẫu. |
+| **Nathaniel Okenwa**, Senior Manager, Developer Evangelism | Tác giả hướng dẫn so sánh các mức Twilio quản lý thoại và trường hợp chọn raw audio. Media Streams hai chiều có sự kiện phím inbound. [Choosing Your Path](https://www.twilio.com/en-us/blog/developers/tutorials/building-blocks/getting-started-voice-ai), [WebSocket messages](https://www.twilio.com/docs/voice/media-streams/websocket-messages) | Sơ đồ dùng đúng đường đã quay. Nếu chọn Media Streams, minh họa số Twilio, audio hai chiều, sự kiện phím, xử lý lượt nói trong ứng dụng và provider tạo giọng. Nêu lý do chọn đường thoại từ phép thử của bản nộp. |
+| **Philip Borden**, Senior Manager, Product Marketing | Bài công khai về callback trong Flex mô tả giảm ma sát cho người gọi đang chờ. [Twilio Flex callback](https://www.twilio.com/en-us/blog/flex-vht-integration) | Chứng minh người gọi quay lại tra một mã và nhận kết quả đúng mà không khai lại đơn, giờ và lý do đổi lịch. |
+| **Andy O’Dower**, VP, Field CTO | Trong báo cáo Twilio, nêu giá trị của dữ liệu đầu cuối khi phân tích nguyên nhân lỗi và độ trễ. [Inside the Conversational AI Revolution](https://www.twilio.com/en-us/report/Inside-the-Conversational-AI-Revolution) | Cho xem trace rút gọn từ lượt nói đến lần duyệt, ghi và tra cứu. Tách mạng, xử lý lượt nói, model, phát âm và commit trong số liệu nếu đo được từng phần. |
+| **Rikki Singh**, VP, R&D, Emerging Technologies | Đồng tác giả bài Ola về quyền, approval và nhật ký hoạt động của agent. [Twilio Forward](https://www.twilio.com/en-us/blog/developers/introducing-ola-agent-control-communications-channel) | Dùng trace chứng minh mã West mất hiệu lực khi người gọi sửa yêu cầu, chỉ phiên bản East được duyệt và một lần ghi tạo một receipt. |
+| **Vanessa Thompson**, VP, Revenue and Growth Marketing | Bài phân tích Twilio về ngữ cảnh kết nối dữ liệu giao dịch và hội thoại. [The AI race is actually a context race](https://www.twilio.com/en-us/blog/insights/ai-race-is-context-race) | Cho thấy mã tra cứu liên kết cuộc gọi mới với đúng kết quả trong lịch giao, kèm trạng thái trước và sau. Gọi rõ người dùng là người phụ trách công trường có quyền trên sổ demo. |
+
+## Lời thoại tiếng Anh và cảnh khóa bản nộp
+
+Resources của cuộc thi gợi ý tác vụ có kết quả qua công cụ, phản hồi nhanh và xử lý khi người gọi đi ngoài kịch bản. Cảnh chính đề xuất bắt đầu bằng âm cuộc gọi thật trong 10–15 giây đầu. Giữ tiếng người gọi chen vào giữa câu West. Cho nghe trọn xác nhận East và đối chiếu ghi ở ledger. Mở cuộc gọi mới, xác thực lại và tra đúng mã tham chiếu. Dùng hai trạng thái trước/sau để người chỉ xem video thấy West vẫn 10 AM, East từ 11 AM thành 1 PM và ledger có đúng một lần ghi của kịch bản. [Devpost Overview](https://twilio.devpost.com/), [Resources](https://twilio.devpost.com/resources), [Kịch bản nghiệp vụ](../product/requirements.md)
+
+| Khi nào | Lời thoại thử nghiệm |
+|---|---|
+| Chào và xác thực | “This is PourShift, the AI scheduling demo. Enter your six-digit demo PIN.” |
+| Thiếu đối tượng hoặc phạm vi | “Which delivery should I move, West or East?” hoặc “I can move one delivery at a time. Which one should I move?” |
+| Sửa ý và duyệt | “Okay, West stays at ten. Reference [number]. East, [service date]. Move from eleven A.M. to one P.M., local time. To approve East, enter [code].” |
+| Chưa xác minh được sau khi nhập mã | “I couldn’t verify that change. Press star, enter your reference, then press pound. If you can’t find a receipt, call dispatch before trying again.” |
+| Tìm thấy biên nhận sau gọi lại | “I found your receipt for reference [number]. East moved from eleven A.M. to one P.M. on [service date].” |
+| Kết quả demo trong pitch | “PourShift lets an authorized caller reschedule one ready-mix concrete delivery by phone, correct it mid-call, and verify what was saved after redialing. The demo uses synthetic orders.” |
+
+Câu thoại là bản nháp để thử với người nghe và đối chiếu hành vi bản nộp. Cho người nghe mới thực hiện tác vụ từ hướng dẫn tiếng Anh, sau đó ghi việc họ có hiểu đúng đơn, giờ và thao tác tiếp theo hay không. Kế hoạch sản phẩm đặt mục tiêu đo p50/p95 trên ít nhất 20 cuộc thử có phép. Số đo trên một đường thoại hoặc fixture chỉ áp dụng cho điều kiện đã thử. Cuộc gọi PSTN của bản nộp, khả năng nghe mã và giờ, thời gian âm cũ dừng, trải nghiệm thử độc lập và video vẫn chờ bằng chứng. [Yêu cầu nghiệm thu](../product/requirements.md), [Kịch bản quay](submission.md)
 
 Nguồn đối chiếu và giới hạn bằng chứng trong [sổ bằng chứng cuộc thi](../references/sources/competition.md). Phân tích thể lệ và đối thủ trong [chiến lược dự thi](strategy.md).

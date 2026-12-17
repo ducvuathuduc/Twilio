@@ -1,0 +1,460 @@
+{
+  "status": "LIVE PROVIDER ONLY",
+  "provenance": "Provider-generated speech of synthetic text; no PSTN or human listening",
+  "apiVersion": "2026-08-14",
+  "ttsModel": "sonic-3.6-2026-08-27",
+  "models": {
+    "stable": "ink-2",
+    "preview": "ink-preview",
+    "older": "ink-whisper-2025-06-04"
+  },
+  "voices": {
+    "quickstart": "f786b574-daa5-4673-aa0c-cbe3e8534c02",
+    "skylar": "db6b0ed5-d5d3-463d-ae85-518a07d3c2b4"
+  },
+  "hardLimits": {
+    "credits": 10000,
+    "seconds": 30,
+    "sampleRate": 8000,
+    "concurrent": 1,
+    "retries": 0
+  },
+  "observations": [
+    {
+      "sample": "en-repair",
+      "model": "ink-2",
+      "voice": "f786b574-daa5-4673-aa0c-cbe3e8534c02",
+      "codec": "raw pcm_mulaw 8000 mono",
+      "wordErrors": {
+        "errors": 1,
+        "referenceWords": 8,
+        "wer": 0.125
+      },
+      "criticalSlots": {
+        "correct": 3,
+        "total": 3,
+        "all": true
+      },
+      "tts": {
+        "audioSeconds": 3.04,
+        "chunks": 23,
+        "connectedMs": 516.6874,
+        "requestMs": 516.7999,
+        "firstChunkMs": 719.4886999999999,
+        "firstDecodableMs": 720.0243,
+        "firstNonSilenceMs": 720.2219,
+        "completeMs": 1000.6724999999999
+      },
+      "stt": {
+        "audioSeconds": 3.04,
+        "connectedMs": 560.0592999999999,
+        "requestMs": 560.2649999999999,
+        "firstFinalMs": 2972.8913,
+        "finalizeSentMs": 5247.505300000001,
+        "flushMs": 5482.332,
+        "completeMs": 5483.0268
+      }
+    },
+    {
+      "sample": "en-repair",
+      "model": "ink-preview",
+      "voice": "f786b574-daa5-4673-aa0c-cbe3e8534c02",
+      "codec": "raw pcm_mulaw 8000 mono",
+      "wordErrors": {
+        "errors": 3,
+        "referenceWords": 8,
+        "wer": 0.375
+      },
+      "criticalSlots": {
+        "correct": 2,
+        "total": 3,
+        "all": false
+      },
+      "tts": {
+        "audioSeconds": 3.04,
+        "chunks": 23,
+        "connectedMs": 516.6874,
+        "requestMs": 516.7999,
+        "firstChunkMs": 719.4886999999999,
+        "firstDecodableMs": 720.0243,
+        "firstNonSilenceMs": 720.2219,
+        "completeMs": 1000.6724999999999
+      },
+      "stt": {
+        "audioSeconds": 3.04,
+        "connectedMs": 512.6494999999995,
+        "requestMs": 512.6999999999998,
+        "firstFinalMs": 2852.1117000000004,
+        "finalizeSentMs": 5157.672100000001,
+        "flushMs": 5443.7997000000005,
+        "completeMs": 5444.2237
+      }
+    },
+    {
+      "sample": "en-repair",
+      "model": "ink-2",
+      "voice": "db6b0ed5-d5d3-463d-ae85-518a07d3c2b4",
+      "codec": "raw pcm_mulaw 8000 mono",
+      "wordErrors": {
+        "errors": 0,
+        "referenceWords": 8,
+        "wer": 0
+      },
+      "criticalSlots": {
+        "correct": 3,
+        "total": 3,
+        "all": true
+      },
+      "tts": {
+        "audioSeconds": 3.28,
+        "chunks": 25,
+        "connectedMs": 546.0506000000005,
+        "requestMs": 546.059299999999,
+        "firstChunkMs": 773.1587,
+        "firstDecodableMs": 773.2716999999993,
+        "firstNonSilenceMs": 773.4148999999998,
+        "completeMs": 1068.4099999999999
+      },
+      "stt": {
+        "audioSeconds": 3.28,
+        "connectedMs": 524.0102999999999,
+        "requestMs": 524.0175999999992,
+        "firstFinalMs": 2921.3502000000008,
+        "finalizeSentMs": 5617.801699999998,
+        "flushMs": 5859.2482,
+        "completeMs": 5859.690100000002
+      }
+    },
+    {
+      "sample": "en-repair",
+      "model": "ink-preview",
+      "voice": "db6b0ed5-d5d3-463d-ae85-518a07d3c2b4",
+      "codec": "raw pcm_mulaw 8000 mono",
+      "wordErrors": {
+        "errors": 0,
+        "referenceWords": 8,
+        "wer": 0
+      },
+      "criticalSlots": {
+        "correct": 3,
+        "total": 3,
+        "all": true
+      },
+      "tts": {
+        "audioSeconds": 3.28,
+        "chunks": 25,
+        "connectedMs": 546.0506000000005,
+        "requestMs": 546.059299999999,
+        "firstChunkMs": 773.1587,
+        "firstDecodableMs": 773.2716999999993,
+        "firstNonSilenceMs": 773.4148999999998,
+        "completeMs": 1068.4099999999999
+      },
+      "stt": {
+        "audioSeconds": 3.28,
+        "connectedMs": 534.8073000000004,
+        "requestMs": 534.8122000000003,
+        "firstFinalMs": 2917.4663,
+        "finalizeSentMs": 5596.763799999997,
+        "flushMs": 5983.129199999999,
+        "completeMs": 5983.457199999997
+      }
+    },
+    {
+      "sample": "es-repair",
+      "model": "ink-2",
+      "voice": "f786b574-daa5-4673-aa0c-cbe3e8534c02",
+      "codec": "raw pcm_mulaw 8000 mono",
+      "wordErrors": {
+        "errors": 0,
+        "referenceWords": 11,
+        "wer": 0
+      },
+      "criticalSlots": {
+        "correct": 3,
+        "total": 3,
+        "all": true
+      },
+      "tts": {
+        "audioSeconds": 2.96,
+        "chunks": 22,
+        "connectedMs": 1085.2318999999989,
+        "requestMs": 1085.2376999999979,
+        "firstChunkMs": 1307.4876999999979,
+        "firstDecodableMs": 1307.5505999999987,
+        "firstNonSilenceMs": 1307.5724999999984,
+        "completeMs": 1578.5542999999998
+      },
+      "stt": {
+        "audioSeconds": 2.96,
+        "connectedMs": 516.4089999999997,
+        "requestMs": 516.4138999999996,
+        "firstFinalMs": 2632.3307999999997,
+        "finalizeSentMs": 5060.264999999999,
+        "flushMs": 5312.339100000001,
+        "completeMs": 5312.612300000001
+      }
+    },
+    {
+      "sample": "es-repair",
+      "model": "ink-preview",
+      "voice": "f786b574-daa5-4673-aa0c-cbe3e8534c02",
+      "codec": "raw pcm_mulaw 8000 mono",
+      "wordErrors": {
+        "errors": 0,
+        "referenceWords": 11,
+        "wer": 0
+      },
+      "criticalSlots": {
+        "correct": 3,
+        "total": 3,
+        "all": true
+      },
+      "tts": {
+        "audioSeconds": 2.96,
+        "chunks": 22,
+        "connectedMs": 1085.2318999999989,
+        "requestMs": 1085.2376999999979,
+        "firstChunkMs": 1307.4876999999979,
+        "firstDecodableMs": 1307.5505999999987,
+        "firstNonSilenceMs": 1307.5724999999984,
+        "completeMs": 1578.5542999999998
+      },
+      "stt": {
+        "audioSeconds": 2.96,
+        "connectedMs": 508.65949999999793,
+        "requestMs": 508.66349999999875,
+        "firstFinalMs": 2690.7281999999977,
+        "finalizeSentMs": 5097.227399999996,
+        "flushMs": 5441.1633,
+        "completeMs": 5441.471599999997
+      }
+    },
+    {
+      "sample": "es-repair",
+      "model": "ink-2",
+      "voice": "db6b0ed5-d5d3-463d-ae85-518a07d3c2b4",
+      "codec": "raw pcm_mulaw 8000 mono",
+      "wordErrors": {
+        "errors": 2,
+        "referenceWords": 11,
+        "wer": 0.18181818181818182
+      },
+      "criticalSlots": {
+        "correct": 2,
+        "total": 3,
+        "all": false
+      },
+      "tts": {
+        "audioSeconds": 2.88,
+        "chunks": 21,
+        "connectedMs": 479.60259999999835,
+        "requestMs": 479.6071000000011,
+        "firstChunkMs": 709.3915000000052,
+        "firstDecodableMs": 709.5146999999997,
+        "firstNonSilenceMs": 709.5210000000006,
+        "completeMs": 969.0241000000024
+      },
+      "stt": {
+        "audioSeconds": 2.88,
+        "connectedMs": 626.3856000000014,
+        "requestMs": 626.389900000002,
+        "firstFinalMs": 2800.0348000000013,
+        "finalizeSentMs": 5080.190300000002,
+        "flushMs": 5311.450600000004,
+        "completeMs": 5311.654399999999
+      }
+    },
+    {
+      "sample": "es-repair",
+      "model": "ink-preview",
+      "voice": "db6b0ed5-d5d3-463d-ae85-518a07d3c2b4",
+      "codec": "raw pcm_mulaw 8000 mono",
+      "wordErrors": {
+        "errors": 0,
+        "referenceWords": 11,
+        "wer": 0
+      },
+      "criticalSlots": {
+        "correct": 3,
+        "total": 3,
+        "all": true
+      },
+      "tts": {
+        "audioSeconds": 2.88,
+        "chunks": 21,
+        "connectedMs": 479.60259999999835,
+        "requestMs": 479.6071000000011,
+        "firstChunkMs": 709.3915000000052,
+        "firstDecodableMs": 709.5146999999997,
+        "firstNonSilenceMs": 709.5210000000006,
+        "completeMs": 969.0241000000024
+      },
+      "stt": {
+        "audioSeconds": 2.88,
+        "connectedMs": 564.9385000000038,
+        "requestMs": 564.9444000000003,
+        "firstFinalMs": 2747.971700000002,
+        "finalizeSentMs": 4991.4467,
+        "flushMs": 5298.689400000003,
+        "completeMs": 5298.873100000004
+      }
+    },
+    {
+      "sample": "vi-repair",
+      "model": "ink-whisper-2025-06-04",
+      "voice": "f786b574-daa5-4673-aa0c-cbe3e8534c02",
+      "codec": "raw pcm_mulaw 8000 mono",
+      "wordErrors": {
+        "errors": 9,
+        "referenceWords": 11,
+        "wer": 0.8181818181818182
+      },
+      "criticalSlots": {
+        "correct": 0,
+        "total": 3,
+        "all": false
+      },
+      "tts": {
+        "audioSeconds": 3.52,
+        "chunks": 26,
+        "connectedMs": 544.7315000000017,
+        "requestMs": 544.7386000000042,
+        "firstChunkMs": 761.1151000000027,
+        "firstDecodableMs": 761.1900000000023,
+        "firstNonSilenceMs": 761.205200000004,
+        "completeMs": 1046.8719000000056
+      },
+      "stt": {
+        "audioSeconds": 3.52,
+        "connectedMs": 474.2777999999962,
+        "requestMs": 474.28459999999905,
+        "firstFinalMs": 3094.3889999999956,
+        "finalizeSentMs": 5904.972999999998,
+        "flushMs": 6176.924699999996,
+        "completeMs": 6177.273699999998
+      }
+    },
+    {
+      "sample": "vi-repair",
+      "model": "ink-preview",
+      "voice": "f786b574-daa5-4673-aa0c-cbe3e8534c02",
+      "codec": "raw pcm_mulaw 8000 mono",
+      "wordErrors": {
+        "errors": 5,
+        "referenceWords": 11,
+        "wer": 0.45454545454545453
+      },
+      "criticalSlots": {
+        "correct": 1,
+        "total": 3,
+        "all": false
+      },
+      "tts": {
+        "audioSeconds": 3.52,
+        "chunks": 26,
+        "connectedMs": 544.7315000000017,
+        "requestMs": 544.7386000000042,
+        "firstChunkMs": 761.1151000000027,
+        "firstDecodableMs": 761.1900000000023,
+        "firstNonSilenceMs": 761.205200000004,
+        "completeMs": 1046.8719000000056
+      },
+      "stt": {
+        "audioSeconds": 3.52,
+        "connectedMs": 488.91330000000016,
+        "requestMs": 488.9216000000015,
+        "firstFinalMs": 2918.403299999998,
+        "finalizeSentMs": 5911.717199999999,
+        "flushMs": 6196.847900000001,
+        "completeMs": 6197.222900000001
+      }
+    },
+    {
+      "sample": "vi-repair",
+      "model": "ink-whisper-2025-06-04",
+      "voice": "db6b0ed5-d5d3-463d-ae85-518a07d3c2b4",
+      "codec": "raw pcm_mulaw 8000 mono",
+      "wordErrors": {
+        "errors": 10,
+        "referenceWords": 11,
+        "wer": 0.9090909090909091
+      },
+      "criticalSlots": {
+        "correct": 0,
+        "total": 3,
+        "all": false
+      },
+      "tts": {
+        "audioSeconds": 3.52,
+        "chunks": 26,
+        "connectedMs": 496.54269999999815,
+        "requestMs": 496.5494999999937,
+        "firstChunkMs": 693.4762999999948,
+        "firstDecodableMs": 693.6141999999963,
+        "firstNonSilenceMs": 693.6386999999959,
+        "completeMs": 1010.1596999999965
+      },
+      "stt": {
+        "audioSeconds": 3.52,
+        "connectedMs": 661.197500000002,
+        "requestMs": 661.2361999999994,
+        "firstFinalMs": 3040.5983999999953,
+        "finalizeSentMs": 6114.334899999994,
+        "flushMs": 6302.927100000008,
+        "completeMs": 6303.361200000007
+      }
+    },
+    {
+      "sample": "vi-repair",
+      "model": "ink-preview",
+      "voice": "db6b0ed5-d5d3-463d-ae85-518a07d3c2b4",
+      "codec": "raw pcm_mulaw 8000 mono",
+      "wordErrors": {
+        "errors": 7,
+        "referenceWords": 11,
+        "wer": 0.6363636363636364
+      },
+      "criticalSlots": {
+        "correct": 1,
+        "total": 3,
+        "all": false
+      },
+      "tts": {
+        "audioSeconds": 3.52,
+        "chunks": 26,
+        "connectedMs": 496.54269999999815,
+        "requestMs": 496.5494999999937,
+        "firstChunkMs": 693.4762999999948,
+        "firstDecodableMs": 693.6141999999963,
+        "firstNonSilenceMs": 693.6386999999959,
+        "completeMs": 1010.1596999999965
+      },
+      "stt": {
+        "audioSeconds": 3.52,
+        "connectedMs": 482.5896000000066,
+        "requestMs": 482.59649999999965,
+        "firstFinalMs": 2646.665200000003,
+        "finalizeSentMs": 5943.440799999997,
+        "flushMs": 6312.388500000001,
+        "completeMs": 6312.856400000004
+      }
+    }
+  ],
+  "interruption": {
+    "scope": "Client received first chunk, enqueued cancel and closed the socket",
+    "connectedMs": 688.9247000000032,
+    "requestMs": 688.9306999999972,
+    "firstChunkMs": 909.1358999999939,
+    "firstDecodableMs": 909.2311000000045,
+    "firstNonSilenceMs": 909.2700000000041,
+    "cancelRequestedMs": 910.3325000000041,
+    "cancelQueuedMs": 910.8454000000056,
+    "completeMs": 910.9645000000019
+  },
+  "estimatedUsage": {
+    "attempts": 19,
+    "reservedCredits": 433,
+    "creditLimit": 10000
+  }
+}

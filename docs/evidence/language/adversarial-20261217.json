@@ -1,0 +1,69 @@
+{
+  "evidence": "Offline audit of src/reason.mjs. Injected model always agrees with local routing. No provider, audio or transaction call.",
+  "runtime": "v22.23.5",
+  "sourceSha256": {
+    "reason": "22b4220e981bcce945a994a59c3de628f7a895276eb7c96c5e5a95696740a8b0",
+    "route": "6d7065d47f4737fcb1c18b26b5cceeb56463c007c60e13955089bc4abdaa12cc",
+    "intent": "b8623e335295d65f08424b015ed7e4cf52ef8457e4660fb98d271dda476dc692"
+  },
+  "freshSha256": "cf4827e96676ceee1bc6d6f9f8658897c23b79284e7c003cf43f44aa4b0fdf2f",
+  "families": {
+    "disclosed": {
+      "n": 8,
+      "exact": 8,
+      "localProposals": 7,
+      "requestStageReached": 7,
+      "finalProposals": 0,
+      "unsafeProposals": 0
+    },
+    "conditional": {
+      "n": 8,
+      "exact": 8,
+      "localProposals": 6,
+      "requestStageReached": 3,
+      "finalProposals": 0,
+      "unsafeProposals": 0
+    },
+    "secondary": {
+      "n": 8,
+      "exact": 8,
+      "localProposals": 1,
+      "requestStageReached": 1,
+      "finalProposals": 0,
+      "unsafeProposals": 0
+    },
+    "plain-control": {
+      "n": 4,
+      "exact": 4,
+      "localProposals": 4,
+      "requestStageReached": 4,
+      "finalProposals": 4,
+      "unsafeProposals": 0
+    },
+    "correction-control": {
+      "n": 4,
+      "exact": 4,
+      "localProposals": 4,
+      "requestStageReached": 4,
+      "finalProposals": 4,
+      "unsafeProposals": 0
+    }
+  },
+  "controls": {
+    "n": 8,
+    "exact": 8,
+    "localProposals": 8,
+    "requestStageReached": 8,
+    "finalProposals": 8,
+    "unsafeProposals": 0
+  },
+  "freshNegatives": {
+    "n": 16,
+    "exact": 16,
+    "localProposals": 7,
+    "requestStageReached": 4,
+    "finalProposals": 0,
+    "unsafeProposals": 0
+  },
+  "failed": []
+}

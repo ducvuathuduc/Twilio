@@ -2,6 +2,8 @@
 
 Subject: multilingual
 
+**17/12/2026.** Staging dùng Media Streams. Tiếng Anh là trải nghiệm chính, ES và VI vẫn thử nghiệm. Hỗ trợ yêu cầu lặp lại bằng mã mới, hỏi riêng tên hoặc giờ, menu chọn đơn và giờ, tùy chọn chờ lâu hơn và đọc chậm hơn. Những khả năng này đã kiểm bằng test, chưa xác minh người nghe theo vùng. Cấu hình riêng có thể dùng Nova-3 để nhận dạng tiếng Việt. [So sánh trên cùng byte](../evidence/voice/cartesia.md) · [SDK thoại](audio-pipeline.md) · [Tập câu mới](../evidence/language/models.md). Phần Relay bên dưới mô tả đường Conversation Relay thay thế.
+
 **Phạm vi** Một sổ mẫu Mỹ, ngôn ngữ hội thoại có thể đổi. Chưa có ngôn ngữ nào đạt chuẩn production. [Ma trận provider](../references/language-capabilities.md) tách khả năng TTS, STT ổn định và preview. [Đánh giá](../evidence/language/evaluation.md) đo transcript. Không dùng quốc tịch hoặc số điện thoại để suy đoán ngôn ngữ.
 
 | Biến | Quy tắc của bản trình diễn |
@@ -35,3 +37,7 @@ sequenceDiagram
 [Session test](../../tests/runtime.test.mjs) đi qua các bước trên với model fixture. [Signed loopback](../../tests/gateway.test.mjs) kiểm chuyển ngữ qua WSS mô phỏng. Đổi locale không đặt lại xác thực, không chuyển tenant hoặc quyền, cũng không mang sang mã cũ. Sau gọi lại luôn bắt đầu xác thực mới. Một số hướng dẫn PIN và lỗi vẫn là tiếng Anh. Nhận diện trong cùng lượt dựa vào từ vựng kết hợp, STT tự chuyển ngữ chưa được bật.
 
 **Gate từng locale.** Đánh giá độc lập từng phương ngữ và nhóm switching, ≥95% trạng thái đúng ở ca thường, ≥90% sửa đúng, không sai quyền hay ghi lặp, kiểm lời đọc mã, chất lượng người bản ngữ, chữ số/giờ và hỗ trợ khi lỗi. Chỉ mở địa bàn sau khi xác minh điều kiện số điện thoại, nơi xử lý dữ liệu, lưu giữ và đồng ý. ES và VI chỉ nên xuất hiện với nhãn thử nghiệm. FR, JA, ZH và HI dừng ở nghiên cứu tài liệu.
+
+## II.6
+
+The gateway advertises en-US, es-US and vi-VN in TwiML. It sends language settings on a supported explicit switch and restores the last locale on an eligible reconnect. A switch cannot restore a pending approval. A redial starts in English. [Signed reconnect checks](../../tests/gateway.test.mjs) and [cross-language receipt verification](../../tests/journey.test.mjs) are synthetic. [Audio results](../evidence/voice/cartesia.md) do not support a production claim for Vietnamese. Keep English primary and do not equate a language identifier with native comprehension.

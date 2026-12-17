@@ -1,6 +1,6 @@
 # PourShift · Yêu cầu sản phẩm và đặc tả phần mềm
 
-Ngày 13/12/2026 · Phiên bản 0.1 · Quyết định **làm mẫu để kiểm chứng**. [Quyết định điều hành](product-decision.md) · [Truy vết nghiệp vụ](go-to-market.md) · [Backlog](backlog.md)
+Ngày 17/12/2026 · Phiên bản 0.2 · Quyết định **làm mẫu để kiểm chứng**. [Quyết định điều hành](product-decision.md) · [Truy vết nghiệp vụ](go-to-market.md) · [Backlog](backlog.md)
 
 ## Ai gặp khó khăn và lúc nào
 
@@ -52,3 +52,18 @@ Ngắt lời dừng hiệu lực lượt xác nhận, không đảo một giao d
 3. **Khôi phục.** Restart dịch vụ vẫn còn receipt trên đĩa. Phiên quyền và draft chưa ghi không tồn tại sau restart. Khi quá trình ghi chưa rõ, không tự thử lại. Kiểm bản sao khôi phục và hồ sơ tác vụ thực trước pilot.
 4. **Tính sẵn sàng.** Duy trì số, hosting, khóa, hạn mức, video và hướng dẫn đến hết thời gian chấm. Thử từ điện thoại ngoài môi trường phát triển, gồm trường hợp nhiều người chấm và gọi lại. Mẫu hiện giới hạn một bàn, phải thử và xử lý tranh chấp lượt dùng trước phát hành.
 5. **Phạm vi tuyên bố.** Đạt [benchmark sau biên dịch](../../benchmarks/RESULTS.md) chỉ xác nhận logic sự kiện đã gán nhãn. Xác minh riêng phân tích câu, thoại nhiễu, luồng model thật, PSTN và quyền hệ thống nguồn theo [kế hoạch nghiệm thu](backlog.md).
+
+## Bổ sung ngày 17/12 · Track 1
+
+Mục tiêu cho người phụ trách công trường là sửa một yêu cầu đang nói dở mà vẫn truy được một kết quả duy nhất. Dùng tiếng Anh rõ và ngắn cho trải nghiệm chấm giải, có hướng dẫn tiếng Anh cho đoạn tiếng khác. Không suy đoán ngôn ngữ hoặc sở thích của giám khảo từ tên. [Thể lệ §4, §6](https://twilio.devpost.com/rules) · [Bằng chứng cho năm tiêu chí](../hackathon/judging-evidence.md).
+
+| ID | Tình huống nghiệm thu | Điều kiện chấp nhận |
+|---|---|---|
+| F11 | Ngắt trong lúc đọc mã West, sửa sang East, nghe hết rồi nhập mã mới | Từ khung lời đầu tiên, hủy cả quyền cũ lẫn âm đã xếp hàng. Mark sau clear, phím cũ và kết quả cũ không thể phục hồi quyền. Một receipt East, West v1 không đổi. |
+| F12 | Người gọi ngập ngừng, tự sửa, chuyển ngữ hoặc bị lấn giọng | Cho phép chọn nghe lâu hơn. Nếu không xác định được duy nhất đơn và giờ thì hỏi lại. Không đoán người nói, bệnh lý, vùng miền hoặc gán quyền theo giọng. Giữ tiếng Anh làm mặc định, công bố kết quả từng ngôn ngữ riêng. |
+| F13 | Khó phát âm, không nghe được mã hoặc tín hiệu kém | Hỗ trợ nhập bằng phím trong phiên đã đăng nhập. Mọi chỉnh sửa vẫn phải nghe đọc đủ đơn, giờ, tham chiếu và nhập mã mới. Không nhận mã nói, không gửi phím cho mô hình. |
+| F14 | Mạng đứt, cuộc gọi sau hoặc dịch vụ khởi động lại | Cần PIN mới nhập, tra cứu đúng tham chiếu. Phiên không khôi phục quyền cũ. Không tự gửi lại lệnh ghi. |
+| F15 | Cuộc gọi thử trên AWS | HTTPS/WSS công khai chỉ cho gateway. Chặn sai chữ ký, cuộc gọi đồng thời, hết phép thử và quá thời hạn. Giao diện điều phối và dữ liệu nằm ngoài đường công khai. Không lưu audio, số điện thoại hay phím bấm trong log ứng dụng. |
+| F16 | Bàn điều phối đang xem một cuộc bị ngắt | Nhìn thấy riêng trạng thái cổng nhận cuộc, bằng chứng đã ghi, và tham chiếu còn phải tra cứu. Xem được thời điểm xóa âm chờ, xác nhận phát hợp lệ và thời lượng từng bước xử lý. Không gọi mark là bằng chứng người nghe hiểu. Không ghi lời nói hay phím. |
+
+Kiểm tra theo [ma trận lỗi thoại](../specs/voice-exceptions.md). Đo riêng nhận dạng, quyết định, nghe hết, hành vi khi bị ngắt và hiệu ứng cuối cùng. Giữ mục tiêu độ trễ ở trên, p95 dừng phát sau ngắt ≤300 ms phía nghe. Với nhóm nhỏ, công bố cả số ca và thất bại. Chưa có đủ mẫu thì ghi rõ chưa kết luận. Với âm tổng hợp, các phép biến đổi tốc độ, độ ồn và mất gói chỉ đo khả năng chịu biến đổi đó.

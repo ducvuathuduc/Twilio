@@ -1,0 +1,52 @@
+{
+  "status": "VERIFIED SYNTHETIC MEDIA JOURNEY",
+  "scope": "real TTS, STT, inference; synthetic caller, accelerated inbound frames, simulated DTMF and mark events; no PSTN",
+  "model": "gpt-6.3-astra",
+  "requests": 2,
+  "input": 782,
+  "output": 92,
+  "stage": "redial",
+  "callerTurns": [
+    {
+      "stage": "west",
+      "tts": {
+        "connectedMs": 508.2450000000008,
+        "requestMs": 508.2515000000003,
+        "firstChunkMs": 780.919100000001,
+        "firstDecodableMs": 781.0030000000006,
+        "firstNonSilenceMs": 781.1167000000005,
+        "completeMs": 1383.8788999999997
+      }
+    },
+    {
+      "stage": "east",
+      "tts": {
+        "connectedMs": 458.0533000000032,
+        "requestMs": 458.0575000000026,
+        "firstChunkMs": 700.8455000000031,
+        "firstDecodableMs": 700.8754000000008,
+        "firstNonSilenceMs": 700.8822,
+        "completeMs": 1328.6340000000018
+      }
+    }
+  ],
+  "recovered": true,
+  "orders": [
+    {
+      "site": "East",
+      "hour": 13,
+      "version": 2
+    },
+    {
+      "site": "West",
+      "hour": 10,
+      "version": 1
+    }
+  ],
+  "receipts": 1,
+  "usage": {
+    "attempts": 12,
+    "reservedCredits": 806,
+    "creditLimit": 10000
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "status": "COMPLETE",
+  "model": "sonic-3.6-2026-08-27",
+  "scope": "Paired TTS duration only, synthetic order sample, no hearing test",
+  "rows": [
+    {
+      "language": "en",
+      "speed": 1,
+      "duration": 2.56,
+      "firstChunkMs": 684
+    },
+    {
+      "language": "en",
+      "speed": 0.82,
+      "duration": 2.8,
+      "firstChunkMs": 580
+    },
+    {
+      "language": "es",
+      "speed": 1,
+      "duration": 2.24,
+      "firstChunkMs": 547
+    },
+    {
+      "language": "es",
+      "speed": 0.82,
+      "duration": 2.4,
+      "firstChunkMs": 794
+    },
+    {
+      "language": "vi",
+      "speed": 1,
+      "duration": 3.44,
+      "firstChunkMs": 555
+    },
+    {
+      "language": "vi",
+      "speed": 0.82,
+      "duration": 3.44,
+      "firstChunkMs": 567
+    }
+  ],
+  "usage": {
+    "attempts": 6,
+    "reservedCredits": 216,
+    "creditLimit": 10000
+  }
+}

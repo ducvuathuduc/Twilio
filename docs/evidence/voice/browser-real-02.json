@@ -1,0 +1,69 @@
+{
+  "scope": "Synthetic Web Audio source, real browser playback events and providers. Simulated keypad from trusted readback text. No handset sound rating or PSTN.",
+  "model": "gpt-6.3-astra",
+  "tts": "sonic-3.6-2026-08-27",
+  "stt": "ink-2",
+  "caller": "db6b0ed5-d5d3-463d-ae85-518a07d3c2b4",
+  "stage": "redial",
+  "status": "VERIFIED",
+  "limit": 1050,
+  "requests": 2,
+  "inputTokens": 782,
+  "outputTokens": 92,
+  "decisions": [
+    {
+      "type": "propose",
+      "site": "West",
+      "hour": 12,
+      "ms": 2311,
+      "parsed": "propose",
+      "retain": false,
+      "west": true,
+      "east": false
+    },
+    {
+      "type": "propose",
+      "site": "East",
+      "hour": 13,
+      "ms": 2109,
+      "parsed": "propose",
+      "retain": true,
+      "west": true,
+      "east": true
+    }
+  ],
+  "turns": [
+    {
+      "seconds": 2.02,
+      "fromFinalizeMs": 172
+    },
+    {
+      "seconds": 3.74,
+      "fromFinalizeMs": 165
+    }
+  ],
+  "modelTypes": [
+    "propose",
+    "propose"
+  ],
+  "recovered": true,
+  "orders": [
+    [
+      "East",
+      13,
+      2
+    ],
+    [
+      "West",
+      10,
+      1
+    ]
+  ],
+  "receipts": 1,
+  "browserErrors": 0,
+  "usage": {
+    "attempts": 11,
+    "reservedCredits": 748,
+    "creditLimit": 10000
+  }
+}

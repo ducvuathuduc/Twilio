@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#112a26">
+  <title>PourShift Operator Console</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.mjs"></script>
+</head>
+<body>
+  <section class="access" id="access">
+    <div class="access-card">
+      <span class="brand-mark" aria-hidden="true">P</span>
+      <h1>Operator access</h1>
+      <p>Enter the operator token to view the synthetic dispatch desk.</p>
+      <form id="sign-in" autocomplete="off">
+        <label for="access-token">Operator token</label>
+        <input type="password" id="access-token" maxlength="128" required spellcheck="false" autocomplete="off">
+        <button type="submit" class="primary">Open console</button>
+      </form>
+      <p id="access-error" class="feedback" role="alert"></p>
+    </div>
+  </section>
+  <div class="workspace" id="workspace" hidden>
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-mark" aria-hidden="true">P</span><span>PourShift<small>Dispatch console</small></span></div>
+      <nav aria-label="Console views">
+        <button type="button" data-view="overview" aria-current="page"><span aria-hidden="true">▦</span> Overview</button>
+        <button type="button" data-view="orders"><span aria-hidden="true">▤</span> Orders</button>
+        <button type="button" data-view="transactions"><span aria-hidden="true">⇄</span> Transactions</button>
+        <button type="button" data-view="calls"><span aria-hidden="true">◉</span> Call activity</button>
+        <button type="button" data-view="audit"><span aria-hidden="true">✓</span> Audit</button>
+      </nav>
+      <p class="sidebar-note"><span aria-hidden="true"></span> Synthetic desk</p>
+    </aside>
+    <main>
+      <header class="topbar">
+        <div><p class="crumb">Dispatch desk / <span id="crumb">Overview</span></p><h1 id="page-title">Overview</h1></div>
+        <div class="actions"><button id="refresh" type="button">Refresh</button><button id="lock" type="button">Lock console</button></div>
+      </header>
+      <div class="meta-strip">
+        <span id="connection" role="status">Connecting</span>
+        <span>Read only · Plant local time</span>
+        <time id="updated"></time>
+      </div>
+      <div id="feedback" class="feedback" role="status"></div>
+      <div id="lookup" hidden>
+        <form id="lookup-form" class="lookup-form">
+          <label for="reference">Recovery reference</label>
+          <div><input type="text" id="reference" inputmode="numeric" pattern="[1-9][0-9]*" maxlength="16" required placeholder="e.g. 2">
+          <button type="submit" class="primary">Find transaction</button><button type="button" id="clear-lookup">Clear</button></div>
+        </form>
+        <div id="lookup-result" role="status"></div>
+      </div>
+      <div id="content" aria-live="off"></div>
+    </main>
+  </div>
+</body>
+</html>

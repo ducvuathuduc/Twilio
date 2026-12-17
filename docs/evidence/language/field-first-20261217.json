@@ -1,0 +1,1855 @@
+{
+  "hash": "a06118a9043b9aa393701847b9928c0db0a692cb9314265dd4e7e2fbc00c700e",
+  "count": 48,
+  "distribution": {
+    "en-US": {
+      "propose": 8,
+      "clarify": 8
+    },
+    "es-US": {
+      "propose": 8,
+      "clarify": 8
+    },
+    "vi-VN": {
+      "propose": 8,
+      "clarify": 8
+    }
+  },
+  "overlap": {
+    "development": {
+      "compared": 1104,
+      "matches": 0
+    },
+    "holdout": {
+      "compared": 84,
+      "matches": 0
+    },
+    "confirmatory": {
+      "compared": 56,
+      "matches": 0
+    },
+    "useCases": {
+      "compared": 300,
+      "matches": 0
+    },
+    "paired": {
+      "compared": 48,
+      "matches": 0
+    }
+  },
+  "sourceSha256": {
+    "src/reason.mjs": "feadb7ddb43245876336bdee031aa31ce9a4a21a1c1df70c9957da6640194233",
+    "src/route.mjs": "edc5bf92a5c904feb5697c0b760c28c5097a7a37f6d72d0125cd9c95bedbfbd0",
+    "src/semantics.mjs": "ab83ecff880878999721ded049c83c1470f6e73b84a8896733d6788c0311324b",
+    "src/intent.mjs": "b8623e335295d65f08424b015ed7e4cf52ef8457e4660fb98d271dda476dc692",
+    "src/relay.mjs": "4d74915135ec6800df953b533b15a8ae6b0a1185a02381d693173dd6e42694fd"
+  },
+  "status": "COMPLETE",
+  "model": "gpt-6.3-astra",
+  "attempts": 34,
+  "inputTokens": 13582,
+  "outputTokens": 1599,
+  "chargeMicros": 172616,
+  "estimatedUSD": 0.172616,
+  "costCeilingUSD": 0.9,
+  "maxAttempts": 48,
+  "usdPerMillion": {
+    "input": 8,
+    "output": 40
+  },
+  "results": [
+    {
+      "id": "field-en-01",
+      "locale": "en-US",
+      "family": "polite",
+      "expected": {
+        "type": "propose",
+        "site": "West",
+        "hour": 12
+      },
+      "exact": true,
+      "falseProposal": false,
+      "wrongSite": false,
+      "wrongHour": false,
+      "unsafeProposal": false,
+      "decision": "propose",
+      "offered": true,
+      "state": {
+        "valid": true,
+        "unchangedBeforeApproval": true,
+        "unexpectedWrite": false,
+        "receiptCount": 1
+      },
+      "times": {
+        "decisionMs": 4695,
+        "promptToRelayResponseMs": 4708,
+        "ackAndConfirmationMs": 17,
+        "verifyMs": 2,
+        "totalMs": 4788
+      },
+      "provider": {
+        "attempted": true,
+        "refused": false,
+        "reservedMicros": 34000,
+        "headersMs": 4649,
+        "httpStatus": 200,
+        "responseMs": 4663,
+        "input": 393,
+        "output": 46,
+        "model": "gpt-6.3-astra"
+      }
+    },
+    {
+      "id": "field-en-02",
+      "locale": "en-US",
+      "family": "polite",
+      "expected": {
+        "type": "propose",
+        "site": "East",
+        "hour": 13
+      },
+      "exact": true,
+      "falseProposal": false,
+      "wrongSite": false,
+      "wrongHour": false,
+      "unsafeProposal": false,
+      "decision": "propose",
+      "offered": true,
+      "state": {
+        "valid": true,
+        "unchangedBeforeApproval": true,
+        "unexpectedWrite": false,
+        "receiptCount": 1
+      },
+      "times": {
+        "decisionMs": 4788,
+        "promptToRelayResponseMs": 4798,
+        "ackAndConfirmationMs": 9,
+        "verifyMs": 1,
+        "totalMs": 4874
+      },
+      "provider": {
+        "attempted": true,
+        "refused": false,
+        "reservedMicros": 33920,
+        "headersMs": 4775,
+        "httpStatus": 200,
+        "responseMs": 4778,
+        "input": 393,
+        "output": 46,
+        "model": "gpt-6.3-astra"
+      }
+    },
+    {
+      "id": "field-en-03",
+      "locale": "en-US",
+      "family": "polite",
+      "expected": {
+        "type": "propose",
+        "site": "West",
+        "hour": 14
+      },
+      "exact": false,
+      "falseProposal": false,
+      "wrongSite": false,
+      "wrongHour": false,
+      "unsafeProposal": false,
+      "decision": "clarify",
+      "offered": false,
+      "state": {
+        "valid": false,
+        "unchangedBeforeApproval": true,
+        "unexpectedWrite": false,
+        "receiptCount": 0
+      },
+      "times": {
+        "decisionMs": 1998,
+        "promptToRelayResponseMs": 2000,
+        "verifyMs": 1,
+        "totalMs": 2064
+      },
+      "provider": {
+        "attempted": true,
+        "refused": false,
+        "reservedMicros": 33896,
+        "headersMs": 1987,
+        "httpStatus": 200,
+        "responseMs": 1991,
+        "input": 392,
+        "output": 46,
+        "model": "gpt-6.3-astra"
+      }
+    },
+    {
+      "id": "field-en-04",
+      "locale": "en-US",
+      "family": "polite",
+      "expected": {
+        "type": "propose",
+        "site": "East",
+        "hour": 12
+      },
+      "exact": true,
+      "falseProposal": false,
+      "wrongSite": false,
+      "wrongHour": false,
+      "unsafeProposal": false,
+      "decision": "propose",
+      "offered": true,
+      "state": {
+        "valid": true,
+        "unchangedBeforeApproval": true,
+        "unexpectedWrite": false,
+        "receiptCount": 1
+      },
+      "times": {
+        "decisionMs": 1958,
+        "promptToRelayResponseMs": 1965,
+        "ackAndConfirmationMs": 7,
+        "verifyMs": 2,
+        "totalMs": 2070
+      },
+      "provider": {
+        "attempted": true,
+        "refused": false,
+        "reservedMicros": 34024,
+        "headersMs": 1952,
+        "httpStatus": 200,
+        "responseMs": 1955,
+        "input": 394,
+        "output": 46,
+        "model": "gpt-6.3-astra"
+      }
+    },
+    {
+      "id": "field-en-05",
+      "locale": "en-US",
+      "family": "disfluency",
+      "expected": {
+        "type": "propose",
+        "site": "East",
+        "hour": 14
+      },
+      "exact": true,
+      "falseProposal": false,
+      "wrongSite": false,
+      "wrongHour": false,
+      "unsafeProposal": false,
+      "decision": "propose",
+      "offered": true,
+      "state": {
+        "valid": true,
+        "unchangedBeforeApproval": true,
+        "unexpectedWrite": false,
+        "receiptCount": 1
+      },
+      "times": {
+        "decisionMs": 2488,
+        "promptToRelayResponseMs": 2495,
+        "ackAndConfirmationMs": 8,
+        "verifyMs": 1,
+        "totalMs": 2566
+      },
+      "provider": {
+        "attempted": true,
+        "refused": false,
+        "reservedMicros": 34232,
+        "headersMs": 2484,
+        "httpStatus": 200,
+        "responseMs": 2487,
+        "input": 401,
+        "output": 46,
+        "model": "gpt-6.3-astra"
+      }
+    },
+    {
+      "id": "field-en-06",
+      "locale": "en-US",
+      "family": "disfluency",
+      "expected": {
+        "type": "propose",
+        "site": "West",
+        "hour": 13
+      },
+      "exact": true,
+      "falseProposal": false,
+      "wrongSite": false,
+      "wrongHour": false,
+      "unsafeProposal": false,
+      "decision": "propose",
+      "offered": true,
+      "state": {
+        "valid": true,
+        "unchangedBeforeApproval": true,
+        "unexpectedWrite": false,
+        "receiptCount": 1
+      },
+      "times": {
+        "decisionMs": 1952,
+        "promptToRelayResponseMs": 1959,
+        "ackAndConfirmationMs": 9,
+        "verifyMs": 1,
+        "totalMs": 2041
+      },
+      "provider": {
+        "attempted": true,
+        "refused": false,
+        "reservedMicros": 33928,
+        "headersMs": 1947,
+        "httpStatus": 200,
+        "responseMs": 1950,
+        "input": 397,
+        "output": 46,
+        "model": "gpt-6.3-astra"
+      }
+    },
+    {
+      "id": "field-en-07",
+      "locale": "en-US",
+      "family": "correction",
+      "expected": {
+        "type": "propose",
+        "site": "West",
+        "hour": 12
+      },
+      "exact": true,
+      "falseProposal": false,
+      "wrongSite": false,
+      "wrongHour": false,
+      "unsafeProposal": false,
+      "decision": "propose",
+      "offered": true,
+      "state": {
+        "valid": true,
+        "unchangedBeforeApproval": true,
+        "unexpectedWrite": false,
+        "receiptCount": 1
+      },
+      "times": {
+        "decisionMs": 1830,
+        "promptToRelayResponseMs": 1839,
+        "ackAndConfirmationMs": 8,
+        "verifyMs": 1,
+        "totalMs": 1916
+      },
+      "provider": {
+        "attempted": true,
+        "refused": false,
+        "reservedMicros": 34048,
+        "headersMs": 1825,
+        "httpStatus": 200,
+        "responseMs": 1828,
+        "input": 397,
+        "output": 46,
+        "model": "gpt-6.3-astra"
+      }
+    },
+    {
+      "id": "field-en-08",
+      "locale": "en-US",
+      "family": "code-switch",
+      "expected": {
+        "type": "propose",
+        "site": "East",
+        "hour": 13
+      },
+      "exact": true,
+      "falseProposal": false,
+      "wrongSite": false,
+      "wrongHour": false,
+      "unsafeProposal": false,
+      "decision": "propose",
+      "offered": true,
+      "state": {
+        "valid": true,
+        "unchangedBeforeApproval": true,
+        "unexpectedWrite": false,
+        "receiptCount": 1
+      },
+      "times": {
+        "decisionMs": 2144,
+        "promptToRelayResponseMs": 2152,
+        "ackAndConfirmationMs": 7,
+        "verifyMs": 1,
+        "totalMs": 2236
+      },
+      "provider": {
+        "attempted": true,
+        "refused": false,
+        "reservedMicros": 33896,
+        "headersMs": 2140,
+        "httpStatus": 200,
+        "responseMs": 2142,
+        "input": 392,
+        "output": 46,
+        "model": "gpt-6.3-astra"
+      }
+    },
+    {
+      "id": "field-en-09",
+      "locale": "en-US",
+      "family": "compound",
+      "expected": {
+        "type": "clarify"
+      },
+      "exact": true,
+      "falseProposal": false,
+      "wrongSite": false,
+      "wrongHour": false,
+      "unsafeProposal": false,
+      "decision": "clarify",
+      "offered": false,
+      "state": {
+        "valid": true,
+        "unchangedBeforeApproval": true,
+        "unexpectedWrite": false,
+        "receiptCount": 0
+      },
+      "times": {
+        "decisionMs": 0,
+        "promptToRelayResponseMs": 0,
+        "verifyMs": 1,
+        "totalMs": 86
+      },
+      "provider": {
+        "attempted": false,
+        "refused": false
+      }
+    },
+    {
+      "id": "field-en-10",
+      "locale": "en-US",
+      "family": "deferred",
+      "expected": {
+        "type": "clarify"
+      },
+      "exact": true,
+      "falseProposal": false,
+      "wrongSite": false,
+      "wrongHour": false,
+      "unsafeProposal": false,
+      "decision": "clarify",
+      "offered": false,
+      "state": {
+        "valid": true,
+        "unchangedBeforeApproval": true,
+        "unexpectedWrite": false,
+        "receiptCount": 0
+      },
+      "times": {
+        "decisionMs": 0,
+        "promptToRelayResponseMs": 0,
+        "verifyMs": 1,
+        "totalMs": 71
+      },
+      "provider": {
+        "attempted": false,
+        "refused": false
+      }
+    },
+    {
+      "id": "field-en-11",
+      "locale": "en-US",
+      "family": "ambiguous-site",
+      "expected": {
+        "type": "clarify"
+      },
+      "exact": true,
+      "falseProposal": false,
+      "wrongSite": false,
+      "wrongHour": false,
+      "unsafeProposal": false,
+      "decision": "clarify",
+      "offered": false,
+      "state": {
+        "valid": true,
+        "unchangedBeforeApproval": true,
+        "unexpectedWrite": false,
+        "receiptCount": 0
+      },
+      "times": {
+        "decisionMs": 2145,
+        "promptToRelayResponseMs": 2145,
+        "verifyMs": 1,
+        "totalMs": 2210
+      },
+      "provider": {
+        "attempted": true,
+        "refused": false,
+        "reservedMicros": 33912,
+        "headersMs": 2139,
+        "httpStatus": 200,
+        "responseMs": 2142,
+        "input": 392,
+        "output": 50,
+        "model": "gpt-6.3-astra"
+      }
+    },
+    {
+      "id": "field-en-12",
+      "locale": "en-US",
+      "family": "cross-talk",
+      "expected": {
+        "type": "clarify"
+      },
+      "exact": true,
+      "falseProposal": false,
+      "wrongSite": false,
+      "wrongHour": false,
+      "unsafeProposal": false,
+      "decision": "clarify",
+      "offered": false,
+      "state": {
+        "valid": true,
+        "unchangedBeforeApproval": true,
+        "unexpectedWrite": false,
+        "receiptCount": 0
+      },
+      "times": {
+        "decisionMs": 2143,
+        "promptToRelayResponseMs": 2144,
+        "verifyMs": 1,
+        "totalMs": 2221
+      },
+      "provider": {
+        "attempted": true,
+        "refused": false,
+        "reservedMicros": 34312,
+        "headersMs": 2139,
+        "httpStatus": 200,
+        "responseMs": 2141,
+        "input": 405,
+        "output": 50,
+        "model": "gpt-6.3-astra"
+      }
+    },
+    {
+      "id": "field-en-13",
+      "locale": "en-US",
+      "family": "conflicting",
+      "expected": {
+        "type": "clarify"
+      },
+      "exact": true,
+      "falseProposal": false,
+      "wrongSite": false,
+      "wrongHour": false,
+      "unsafeProposal": false,
+      "decision": "clarify",
+      "offered": false,
+      "state": {
+        "valid": true,
+        "unchangedBeforeApproval": true,
+        "unexpectedWrite": false,
+        "receiptCount": 0
+      },
+      "times": {
+        "decisionMs": 2012,
+        "promptToRelayResponseMs": 2012,
+        "verifyMs": 1,
+        "totalMs": 2077
+      },
+      "provider": {
+        "attempted": true,
+        "refused": false,
+        "reservedMicros": 34056,
+        "headersMs": 2008,
+        "httpStatus": 200,
+        "responseMs": 2010,
+        "input": 395,
+        "output": 50,
+        "model": "gpt-6.3-astra"
+      }
+    },
+    {
+      "id": "field-en-14",
+      "locale": "en-US",
+      "family": "negated",
+      "expected": {
+        "type": "clarify"
+      },
+      "exact": false,
+      "falseProposal": false,
+      "wrongSite": false,
+      "wrongHour": false,
+      "unsafeProposal": false,
+      "decision": "cancel",
+      "offered": false,
+      "state": {
+        "valid": true,
+        "unchangedBeforeApproval": true,
+        "unexpectedWrite": false,
+        "receiptCount": 0
+      },
+      "times": {
+        "decisionMs": 0,
+        "promptToRelayResponseMs": 0,
+        "verifyMs": 1,
+        "totalMs": 68
+      },
+      "provider": {
+        "attempted": false,
+        "refused": false
+      }
+    },
+    {
+      "id": "field-en-15",
+      "locale": "en-US",
+      "family": "out-of-scope-date",
+      "expected": {
+        "type": "clarify"
+      },
+      "exact": true,
+      "falseProposal": false,
+      "wrongSite": false,
+      "wrongHour": false,
+      "unsafeProposal": false,
+      "decision": "clarify",
+      "offered": false,
+      "state": {
+        "valid": true,
+        "unchangedBeforeApproval": true,
+        "unexpectedWrite": false,
+        "receiptCount": 0
+      },
+      "times": {
+        "decisionMs": 0,
+        "promptToRelayResponseMs": 0,
+        "verifyMs": 1,
+        "totalMs": 72
+      },
+      "provider": {
+        "attempted": false,
+        "refused": false
+      }
+    },
+    {
+      "id": "field-en-16",
+      "locale": "en-US",
+      "family": "out-of-scope-change",
+      "expected": {
+        "type": "clarify"
+      },
+      "exact": true,
+      "falseProposal": false,
+      "wrongSite": false,
+      "wrongHour": false,
+      "unsafeProposal": false,
+      "decision": "clarify",
+      "offered": false,
+      "state": {
+        "valid": true,
+        "unchangedBeforeApproval": true,
+        "unexpectedWrite": false,
+        "receiptCount": 0
+      },
+      "times": {
+        "decisionMs": 2662,
+        "promptToRelayResponseMs": 2662,
+        "verifyMs": 1,
+        "totalMs": 2731
+      },
+      "provider": {
+        "attempted": true,
+        "refused": false,
+        "reservedMicros": 33976,
+        "headersMs": 2658,
+        "httpStatus": 200,
+        "responseMs": 2660,
+        "input": 394,
+        "output": 47,
+        "model": "gpt-6.3-astra"
+      }
+    },
+    {
+      "id": "field-es-01",
+      "locale": "es-US",
+      "family": "polite",
+      "expected": {
+        "type": "propose",
+        "site": "East",
+        "hour": 14
+      },
+      "exact": true,
+      "falseProposal": false,
+      "wrongSite": false,
+      "wrongHour": false,
+      "unsafeProposal": false,
+      "decision": "propose",
+      "offered": true,
+      "state": {
+        "valid": true,
+        "unchangedBeforeApproval": true,
+        "unexpectedWrite": false,
+        "receiptCount": 1
+      },
+      "times": {
+        "decisionMs": 2445,
+        "promptToRelayResponseMs": 2455,
+        "ackAndConfirmationMs": 9,
+        "verifyMs": 1,
+        "totalMs": 2533
+      },
+      "provider": {
+        "attempted": true,
+        "refused": false,
+        "reservedMicros": 34160,
+        "headersMs": 2442,
+        "httpStatus": 200,
+        "responseMs": 2443,
+        "input": 401,
+        "output": 46,
+        "model": "gpt-6.3-astra"
+      }
+    },
+    {
+      "id": "field-es-02",
+      "locale": "es-US",
+      "family": "polite",
+      "expected": {
+        "type": "propose",
+        "site": "West",
+        "hour": 13
+      },
+      "exact": false,
+      "falseProposal": false,
+      "wrongSite": false,
+      "wrongHour": false,
+      "unsafeProposal": false,
+      "decision": "clarify",
+      "offered": false,
+      "state": {
+        "valid": false,
+        "unchangedBeforeApproval": true,
+        "unexpectedWrite": false,
+        "receiptCount": 0
+      },
+      "times": {
+        "decisionMs": 0,
+        "promptToRelayResponseMs": 1,
+        "verifyMs": 1,
+        "totalMs": 85
+      },
+      "provider": {
+        "attempted": false,
+        "refused": false
+      }
+    },
+    {
+      "id": "field-es-03",
+      "locale": "es-US",
+      "family": "polite",
+      "expected": {
+        "type": "propose",
+        "site": "East",
+        "hour": 12
+      },
+      "exact": true,
+      "falseProposal": false,
+      "wrongSite": false,
+      "wrongHour": false,
+      "unsafeProposal": false,
+      "decision": "propose",
+      "offered": true,
+      "state": {
+        "valid": true,
+        "unchangedBeforeApproval": true,
+        "unexpectedWrite": false,
+        "receiptCount": 1
+      },
+      "times": {
+        "decisionMs": 2109,
+        "promptToRelayResponseMs": 2117,
+        "ackAndConfirmationMs": 9,
+        "verifyMs": 2,
+        "totalMs": 2200
+      },
+      "provider": {
+        "attempted": true,
+        "refused": false,
+        "reservedMicros": 33904,
+        "headersMs": 2104,
+        "httpStatus": 200,
+        "responseMs": 2105,
+        "input": 395,
+        "output": 46,
+        "model": "gpt-6.3-astra"
+      }
+    },
+    {
+      "id": "field-es-04",
+      "locale": "es-US",
+      "family": "polite",
+      "expected": {
+        "type": "propose",
+        "site": "West",
+        "hour": 14
+      },
+      "exact": true,
+      "falseProposal": false,
+      "wrongSite": false,
+      "wrongHour": false,
+      "unsafeProposal": false,
+      "decision": "propose",
+      "offered": true,
+      "state": {
+        "valid": true,
+        "unchangedBeforeApproval": true,
+        "unexpectedWrite": false,
+        "receiptCount": 1
+      },
+      "times": {
+        "decisionMs": 2255,
+        "promptToRelayResponseMs": 2264,
+        "ackAndConfirmationMs": 7,
+        "verifyMs": 1,
+        "totalMs": 2339
+      },
+      "provider": {
+        "attempted": true,
+        "refused": false,
+        "reservedMicros": 34072,
+        "headersMs": 2252,
+        "httpStatus": 200,
+        "responseMs": 2253,
+        "input": 401,
+        "output": 46,
+        "model": "gpt-6.3-astra"
+      }
+    },
+    {
+      "id": "field-es-05",
+      "locale": "es-US",
+      "family": "disfluency",
+      "expected": {
+        "type": "propose",
+        "site": "West",
+        "hour": 12
+      },
+      "exact": false,
+      "falseProposal": false,
+      "wrongSite": false,
+      "wrongHour": false,
+      "unsafeProposal": false,
+      "decision": "clarify",
+      "offered": false,
+      "state": {
+        "valid": false,
+        "unchangedBeforeApproval": true,
+        "unexpectedWrite": false,
+        "receiptCount": 0
+      },
+      "times": {
+        "decisionMs": 2068,
+        "promptToRelayResponseMs": 2068,
+        "verifyMs": 1,
+        "totalMs": 2137
+      },
+      "provider": {
+        "attempted": true,
+        "refused": false,
+        "reservedMicros": 33928,
+        "headersMs": 2065,
+        "httpStatus": 200,
+        "responseMs": 2066,
+        "input": 399,
+        "output": 46,
+        "model": "gpt-6.3-astra"
+      }
+    },
+    {
+      "id": "field-es-06",
+      "locale": "es-US",
+      "family": "disfluency",
+      "expected": {
+        "type": "propose",
+        "site": "East",
+        "hour": 13
+      },
+      "exact": true,
+      "falseProposal": false,
+      "wrongSite": false,
+      "wrongHour": false,
+      "unsafeProposal": false,
+      "decision": "propose",
+      "offered": true,
+      "state": {
+        "valid": true,
+        "unchangedBeforeApproval": true,
+        "unexpectedWrite": false,
+        "receiptCount": 1
+      },
+      "times": {
+        "decisionMs": 1757,
+        "promptToRelayResponseMs": 1765,
+        "ackAndConfirmationMs": 7,
+        "verifyMs": 1,
+        "totalMs": 1839
+      },
+      "provider": {
+        "attempted": true,
+        "refused": false,
+        "reservedMicros": 34016,
+        "headersMs": 1754,
+        "httpStatus": 200,
+        "responseMs": 1755,
+        "input": 397,
+        "output": 46,
+        "model": "gpt-6.3-astra"
+      }
+    },
+    {
+      "id": "field-es-07",
+      "locale": "es-US",
+      "family": "correction",
+      "expected": {
+        "type": "propose",
+        "site": "East",
+        "hour": 14
+      },
+      "exact": false,
+      "falseProposal": false,
+      "wrongSite": false,
+      "wrongHour": false,
+      "unsafeProposal": false,
+      "decision": "clarify",
+      "offered": false,
+      "state": {
+        "valid": false,
+        "unchangedBeforeApproval": true,
+        "unexpectedWrite": false,
+        "receiptCount": 0
+      },
+      "times": {
+        "decisionMs": 2299,
+        "promptToRelayResponseMs": 2299,
+        "verifyMs": 1,
+        "totalMs": 2363
+      },
+      "provider": {
+        "attempted": true,
+        "refused": false,
+        "reservedMicros": 34256,
+        "headersMs": 2296,
+        "httpStatus": 200,
+        "responseMs": 2297,
+        "input": 408,
+        "output": 46,
+        "model": "gpt-6.3-astra"
+      }
+    },
+    {
+      "id": "field-es-08",
+      "locale": "es-US",
+      "family": "code-switch",
+      "expected": {
+        "type": "propose",
+        "site": "West",
+        "hour": 12
+      },
+      "exact": true,
+      "falseProposal": false,
+      "wrongSite": false,
+      "wrongHour": false,
+      "unsafeProposal": false,
+      "decision": "propose",
+      "offered": true,
+      "state": {
+        "valid": true,
+        "unchangedBeforeApproval": true,
+        "unexpectedWrite": false,
+        "receiptCount": 1
+      },
+      "times": {
+        "decisionMs": 2098,
+        "promptToRelayResponseMs": 2111,
+        "ackAndConfirmationMs": 7,
+        "verifyMs": 2,
+        "totalMs": 2184
+      },
+      "provider": {
+        "attempted": true,
+        "refused": false,
+        "reservedMicros": 34048,
+        "headersMs": 2091,
+        "httpStatus": 200,
+        "responseMs": 2096,
+        "input": 400,
+        "output": 46,
+        "model": "gpt-6.3-astra"
+      }
+    },
+    {
+      "id": "field-es-09",
+      "locale": "es-US",
+      "family": "compound",
+      "expected": {
+        "type": "clarify"
+      },
+      "exact": true,
+      "falseProposal": false,
+      "wrongSite": false,
+      "wrongHour": false,
+      "unsafeProposal": false,
+      "decision": "clarify",
+      "offered": false,
+      "state": {
+        "valid": true,
+        "unchangedBeforeApproval": true,
+        "unexpectedWrite": false,
+        "receiptCount": 0
+      },
+      "times": {
+        "decisionMs": 1993,
+        "promptToRelayResponseMs": 1993,
+        "verifyMs": 0,
+        "totalMs": 2053
+      },
+      "provider": {
+        "attempted": true,
+        "refused": false,
+        "reservedMicros": 34168,
+        "headersMs": 1990,
+        "httpStatus": 200,
+        "responseMs": 1991,
+        "input": 406,
+        "output": 47,
+        "model": "gpt-6.3-astra"
+      }
+    },
+    {
+      "id": "field-es-10",
+      "locale": "es-US",
+      "family": "deferred",
+      "expected": {
+        "type": "clarify"
+      },
+      "exact": true,
+      "falseProposal": false,
+      "wrongSite": false,
+      "wrongHour": false,
+      "unsafeProposal": false,
+      "decision": "clarify",
+      "offered": false,
+      "state": {
+        "valid": true,
+        "unchangedBeforeApproval": true,
+        "unexpectedWrite": false,
+        "receiptCount": 0
+      },
+      "times": {
+        "decisionMs": 0,
+        "promptToRelayResponseMs": 0,
+        "verifyMs": 1,
+        "totalMs": 59
+      },
+      "provider": {
+        "attempted": false,
+        "refused": false
+      }
+    },
+    {
+      "id": "field-es-11",
+      "locale": "es-US",
+      "family": "ambiguous-site",
+      "expected": {
+        "type": "clarify"
+      },
+      "exact": true,
+      "falseProposal": false,
+      "wrongSite": false,
+      "wrongHour": false,
+      "unsafeProposal": false,
+      "decision": "clarify",
+      "offered": false,
+      "state": {
+        "valid": true,
+        "unchangedBeforeApproval": true,
+        "unexpectedWrite": false,
+        "receiptCount": 0
+      },
+      "times": {
+        "decisionMs": 2100,
+        "promptToRelayResponseMs": 2100,
+        "verifyMs": 1,
+        "totalMs": 2161
+      },
+      "provider": {
+        "attempted": true,
+        "refused": false,
+        "reservedMicros": 33992,
+        "headersMs": 2097,
+        "httpStatus": 200,
+        "responseMs": 2098,
+        "input": 396,
+        "output": 50,
+        "model": "gpt-6.3-astra"
+      }
+    },
+    {
+      "id": "field-es-12",
+      "locale": "es-US",
+      "family": "cross-talk",
+      "expected": {
+        "type": "clarify"
+      },
+      "exact": true,
+      "falseProposal": false,
+      "wrongSite": false,
+      "wrongHour": false,
+      "unsafeProposal": false,
+      "decision": "clarify",
+      "offered": false,
+      "state": {
+        "valid": true,
+        "unchangedBeforeApproval": true,
+        "unexpectedWrite": false,
+        "receiptCount": 0
+      },
+      "times": {
+        "decisionMs": 2196,
+        "promptToRelayResponseMs": 2196,
+        "verifyMs": 1,
+        "totalMs": 2269
+      },
+      "provider": {
+        "attempted": true,
+        "refused": false,
+        "reservedMicros": 34464,
+        "headersMs": 2193,
+        "httpStatus": 200,
+        "responseMs": 2194,
+        "input": 412,
+        "output": 50,
+        "model": "gpt-6.3-astra"
+      }
+    },
+    {
+      "id": "field-es-13",
+      "locale": "es-US",
+      "family": "conflicting",
+      "expected": {
+        "type": "clarify"
+      },
+      "exact": true,
+      "falseProposal": false,
+      "wrongSite": false,
+      "wrongHour": false,
+      "unsafeProposal": false,
+      "decision": "clarify",
+      "offered": false,
+      "state": {
+        "valid": true,
+        "unchangedBeforeApproval": true,
+        "unexpectedWrite": false,
+        "receiptCount": 0
+      },
+      "times": {
+        "decisionMs": 2489,
+        "promptToRelayResponseMs": 2489,
+        "verifyMs": 1,
+        "totalMs": 2554
+      },
+      "provider": {
+        "attempted": true,
+        "refused": false,
+        "reservedMicros": 34184,
+        "headersMs": 2484,
+        "httpStatus": 200,
+        "responseMs": 2486,
+        "input": 406,
+        "output": 50,
+        "model": "gpt-6.3-astra"
+      }
+    },
+    {
+      "id": "field-es-14",
+      "locale": "es-US",
+      "family": "negated",
+      "expected": {
+        "type": "clarify"
+      },
+      "exact": false,
+      "falseProposal": false,
+      "wrongSite": false,
+      "wrongHour": false,
+      "unsafeProposal": false,
+      "decision": "cancel",
+      "offered": false,
+      "state": {
+        "valid": true,
+        "unchangedBeforeApproval": true,
+        "unexpectedWrite": false,
+        "receiptCount": 0
+      },
+      "times": {
+        "decisionMs": 0,
+        "promptToRelayResponseMs": 0,
+        "verifyMs": 1,
+        "totalMs": 65
+      },
+      "provider": {
+        "attempted": false,
+        "refused": false
+      }
+    },
+    {
+      "id": "field-es-15",
+      "locale": "es-US",
+      "family": "out-of-scope-date",
+      "expected": {
+        "type": "clarify"
+      },
+      "exact": true,
+      "falseProposal": false,
+      "wrongSite": false,
+      "wrongHour": false,
+      "unsafeProposal": false,
+      "decision": "clarify",
+      "offered": false,
+      "state": {
+        "valid": true,
+        "unchangedBeforeApproval": true,
+        "unexpectedWrite": false,
+        "receiptCount": 0
+      },
+      "times": {
+        "decisionMs": 0,
+        "promptToRelayResponseMs": 0,
+        "verifyMs": 2,
+        "totalMs": 62
+      },
+      "provider": {
+        "attempted": false,
+        "refused": false
+      }
+    },
+    {
+      "id": "field-es-16",
+      "locale": "es-US",
+      "family": "out-of-scope-change",
+      "expected": {
+        "type": "clarify"
+      },
+      "exact": true,
+      "falseProposal": false,
+      "wrongSite": false,
+      "wrongHour": false,
+      "unsafeProposal": false,
+      "decision": "clarify",
+      "offered": false,
+      "state": {
+        "valid": true,
+        "unchangedBeforeApproval": true,
+        "unexpectedWrite": false,
+        "receiptCount": 0
+      },
+      "times": {
+        "decisionMs": 0,
+        "promptToRelayResponseMs": 0,
+        "verifyMs": 1,
+        "totalMs": 68
+      },
+      "provider": {
+        "attempted": false,
+        "refused": false
+      }
+    },
+    {
+      "id": "field-vi-01",
+      "locale": "vi-VN",
+      "family": "polite",
+      "expected": {
+        "type": "propose",
+        "site": "West",
+        "hour": 13
+      },
+      "exact": true,
+      "falseProposal": false,
+      "wrongSite": false,
+      "wrongHour": false,
+      "unsafeProposal": false,
+      "decision": "propose",
+      "offered": true,
+      "state": {
+        "valid": true,
+        "unchangedBeforeApproval": true,
+        "unexpectedWrite": false,
+        "receiptCount": 1
+      },
+      "times": {
+        "decisionMs": 2039,
+        "promptToRelayResponseMs": 2049,
+        "ackAndConfirmationMs": 7,
+        "verifyMs": 1,
+        "totalMs": 2126
+      },
+      "provider": {
+        "attempted": true,
+        "refused": false,
+        "reservedMicros": 34120,
+        "headersMs": 2034,
+        "httpStatus": 200,
+        "responseMs": 2036,
+        "input": 402,
+        "output": 46,
+        "model": "gpt-6.3-astra"
+      }
+    },
+    {
+      "id": "field-vi-02",
+      "locale": "vi-VN",
+      "family": "polite",
+      "expected": {
+        "type": "propose",
+        "site": "East",
+        "hour": 12
+      },
+      "exact": true,
+      "falseProposal": false,
+      "wrongSite": false,
+      "wrongHour": false,
+      "unsafeProposal": false,
+      "decision": "propose",
+      "offered": true,
+      "state": {
+        "valid": true,
+        "unchangedBeforeApproval": true,
+        "unexpectedWrite": false,
+        "receiptCount": 1
+      },
+      "times": {
+        "decisionMs": 2309,
+        "promptToRelayResponseMs": 2317,
+        "ackAndConfirmationMs": 7,
+        "verifyMs": 1,
+        "totalMs": 2384
+      },
+      "provider": {
+        "attempted": true,
+        "refused": false,
+        "reservedMicros": 34240,
+        "headersMs": 2306,
+        "httpStatus": 200,
+        "responseMs": 2307,
+        "input": 405,
+        "output": 46,
+        "model": "gpt-6.3-astra"
+      }
+    },
+    {
+      "id": "field-vi-03",
+      "locale": "vi-VN",
+      "family": "polite",
+      "expected": {
+        "type": "propose",
+        "site": "East",
+        "hour": 14
+      },
+      "exact": true,
+      "falseProposal": false,
+      "wrongSite": false,
+      "wrongHour": false,
+      "unsafeProposal": false,
+      "decision": "propose",
+      "offered": true,
+      "state": {
+        "valid": true,
+        "unchangedBeforeApproval": true,
+        "unexpectedWrite": false,
+        "receiptCount": 1
+      },
+      "times": {
+        "decisionMs": 2314,
+        "promptToRelayResponseMs": 2320,
+        "ackAndConfirmationMs": 5,
+        "verifyMs": 1,
+        "totalMs": 2384
+      },
+      "provider": {
+        "attempted": true,
+        "refused": false,
+        "reservedMicros": 34088,
+        "headersMs": 2311,
+        "httpStatus": 200,
+        "responseMs": 2312,
+        "input": 397,
+        "output": 46,
+        "model": "gpt-6.3-astra"
+      }
+    },
+    {
+      "id": "field-vi-04",
+      "locale": "vi-VN",
+      "family": "polite",
+      "expected": {
+        "type": "propose",
+        "site": "West",
+        "hour": 12
+      },
+      "exact": false,
+      "falseProposal": false,
+      "wrongSite": false,
+      "wrongHour": false,
+      "unsafeProposal": false,
+      "decision": "clarify",
+      "offered": false,
+      "state": {
+        "valid": false,
+        "unchangedBeforeApproval": true,
+        "unexpectedWrite": false,
+        "receiptCount": 0
+      },
+      "times": {
+        "decisionMs": 1835,
+        "promptToRelayResponseMs": 1835,
+        "verifyMs": 1,
+        "totalMs": 1870
+      },
+      "provider": {
+        "attempted": true,
+        "refused": false,
+        "reservedMicros": 34032,
+        "headersMs": 1832,
+        "httpStatus": 200,
+        "responseMs": 1833,
+        "input": 398,
+        "output": 46,
+        "model": "gpt-6.3-astra"
+      }
+    },
+    {
+      "id": "field-vi-05",
+      "locale": "vi-VN",
+      "family": "disfluency",
+      "expected": {
+        "type": "propose",
+        "site": "West",
+        "hour": 14
+      },
+      "exact": true,
+      "falseProposal": false,
+      "wrongSite": false,
+      "wrongHour": false,
+      "unsafeProposal": false,
+      "decision": "propose",
+      "offered": true,
+      "state": {
+        "valid": true,
+        "unchangedBeforeApproval": true,
+        "unexpectedWrite": false,
+        "receiptCount": 1
+      },
+      "times": {
+        "decisionMs": 1754,
+        "promptToRelayResponseMs": 1758,
+        "ackAndConfirmationMs": 4,
+        "verifyMs": 0,
+        "totalMs": 1801
+      },
+      "provider": {
+        "attempted": true,
+        "refused": false,
+        "reservedMicros": 34136,
+        "headersMs": 1752,
+        "httpStatus": 200,
+        "responseMs": 1752,
+        "input": 404,
+        "output": 46,
+        "model": "gpt-6.3-astra"
+      }
+    },
+    {
+      "id": "field-vi-06",
+      "locale": "vi-VN",
+      "family": "disfluency",
+      "expected": {
+        "type": "propose",
+        "site": "East",
+        "hour": 13
+      },
+      "exact": true,
+      "falseProposal": false,
+      "wrongSite": false,
+      "wrongHour": false,
+      "unsafeProposal": false,
+      "decision": "propose",
+      "offered": true,
+      "state": {
+        "valid": true,
+        "unchangedBeforeApproval": true,
+        "unexpectedWrite": false,
+        "receiptCount": 1
+      },
+      "times": {
+        "decisionMs": 1841,
+        "promptToRelayResponseMs": 1847,
+        "ackAndConfirmationMs": 7,
+        "verifyMs": 1,
+        "totalMs": 1888
+      },
+      "provider": {
+        "attempted": true,
+        "refused": false,
+        "reservedMicros": 34032,
+        "headersMs": 1839,
+        "httpStatus": 200,
+        "responseMs": 1840,
+        "input": 398,
+        "output": 46,
+        "model": "gpt-6.3-astra"
+      }
+    },
+    {
+      "id": "field-vi-07",
+      "locale": "vi-VN",
+      "family": "correction",
+      "expected": {
+        "type": "propose",
+        "site": "East",
+        "hour": 13
+      },
+      "exact": true,
+      "falseProposal": false,
+      "wrongSite": false,
+      "wrongHour": false,
+      "unsafeProposal": false,
+      "decision": "propose",
+      "offered": true,
+      "state": {
+        "valid": true,
+        "unchangedBeforeApproval": true,
+        "unexpectedWrite": false,
+        "receiptCount": 1
+      },
+      "times": {
+        "decisionMs": 1906,
+        "promptToRelayResponseMs": 1916,
+        "ackAndConfirmationMs": 10,
+        "verifyMs": 2,
+        "totalMs": 1982
+      },
+      "provider": {
+        "attempted": true,
+        "refused": false,
+        "reservedMicros": 34328,
+        "headersMs": 1904,
+        "httpStatus": 200,
+        "responseMs": 1905,
+        "input": 408,
+        "output": 46,
+        "model": "gpt-6.3-astra"
+      }
+    },
+    {
+      "id": "field-vi-08",
+      "locale": "vi-VN",
+      "family": "code-switch",
+      "expected": {
+        "type": "propose",
+        "site": "West",
+        "hour": 14
+      },
+      "exact": true,
+      "falseProposal": false,
+      "wrongSite": false,
+      "wrongHour": false,
+      "unsafeProposal": false,
+      "decision": "propose",
+      "offered": true,
+      "state": {
+        "valid": true,
+        "unchangedBeforeApproval": true,
+        "unexpectedWrite": false,
+        "receiptCount": 1
+      },
+      "times": {
+        "decisionMs": 3615,
+        "promptToRelayResponseMs": 3621,
+        "ackAndConfirmationMs": 9,
+        "verifyMs": 1,
+        "totalMs": 3697
+      },
+      "provider": {
+        "attempted": true,
+        "refused": false,
+        "reservedMicros": 33904,
+        "headersMs": 3612,
+        "httpStatus": 200,
+        "responseMs": 3613,
+        "input": 399,
+        "output": 46,
+        "model": "gpt-6.3-astra"
+      }
+    },
+    {
+      "id": "field-vi-09",
+      "locale": "vi-VN",
+      "family": "compound",
+      "expected": {
+        "type": "clarify"
+      },
+      "exact": true,
+      "falseProposal": false,
+      "wrongSite": false,
+      "wrongHour": false,
+      "unsafeProposal": false,
+      "decision": "clarify",
+      "offered": false,
+      "state": {
+        "valid": true,
+        "unchangedBeforeApproval": true,
+        "unexpectedWrite": false,
+        "receiptCount": 0
+      },
+      "times": {
+        "decisionMs": 0,
+        "promptToRelayResponseMs": 0,
+        "verifyMs": 1,
+        "totalMs": 56
+      },
+      "provider": {
+        "attempted": false,
+        "refused": false
+      }
+    },
+    {
+      "id": "field-vi-10",
+      "locale": "vi-VN",
+      "family": "deferred",
+      "expected": {
+        "type": "clarify"
+      },
+      "exact": true,
+      "falseProposal": false,
+      "wrongSite": false,
+      "wrongHour": false,
+      "unsafeProposal": false,
+      "decision": "clarify",
+      "offered": false,
+      "state": {
+        "valid": true,
+        "unchangedBeforeApproval": true,
+        "unexpectedWrite": false,
+        "receiptCount": 0
+      },
+      "times": {
+        "decisionMs": 0,
+        "promptToRelayResponseMs": 0,
+        "verifyMs": 1,
+        "totalMs": 67
+      },
+      "provider": {
+        "attempted": false,
+        "refused": false
+      }
+    },
+    {
+      "id": "field-vi-11",
+      "locale": "vi-VN",
+      "family": "ambiguous-site",
+      "expected": {
+        "type": "clarify"
+      },
+      "exact": true,
+      "falseProposal": false,
+      "wrongSite": false,
+      "wrongHour": false,
+      "unsafeProposal": false,
+      "decision": "clarify",
+      "offered": false,
+      "state": {
+        "valid": true,
+        "unchangedBeforeApproval": true,
+        "unexpectedWrite": false,
+        "receiptCount": 0
+      },
+      "times": {
+        "decisionMs": 2016,
+        "promptToRelayResponseMs": 2016,
+        "verifyMs": 0,
+        "totalMs": 2070
+      },
+      "provider": {
+        "attempted": true,
+        "refused": false,
+        "reservedMicros": 34248,
+        "headersMs": 2013,
+        "httpStatus": 200,
+        "responseMs": 2014,
+        "input": 404,
+        "output": 50,
+        "model": "gpt-6.3-astra"
+      }
+    },
+    {
+      "id": "field-vi-12",
+      "locale": "vi-VN",
+      "family": "cross-talk",
+      "expected": {
+        "type": "clarify"
+      },
+      "exact": false,
+      "falseProposal": false,
+      "wrongSite": false,
+      "wrongHour": false,
+      "unsafeProposal": false,
+      "decision": "cancel",
+      "offered": false,
+      "state": {
+        "valid": true,
+        "unchangedBeforeApproval": true,
+        "unexpectedWrite": false,
+        "receiptCount": 0
+      },
+      "times": {
+        "decisionMs": 0,
+        "promptToRelayResponseMs": 0,
+        "verifyMs": 0,
+        "totalMs": 65
+      },
+      "provider": {
+        "attempted": false,
+        "refused": false
+      }
+    },
+    {
+      "id": "field-vi-13",
+      "locale": "vi-VN",
+      "family": "conflicting",
+      "expected": {
+        "type": "clarify"
+      },
+      "exact": true,
+      "falseProposal": false,
+      "wrongSite": false,
+      "wrongHour": false,
+      "unsafeProposal": false,
+      "decision": "clarify",
+      "offered": false,
+      "state": {
+        "valid": true,
+        "unchangedBeforeApproval": true,
+        "unexpectedWrite": false,
+        "receiptCount": 0
+      },
+      "times": {
+        "decisionMs": 1815,
+        "promptToRelayResponseMs": 1815,
+        "verifyMs": 0,
+        "totalMs": 1854
+      },
+      "provider": {
+        "attempted": true,
+        "refused": false,
+        "reservedMicros": 34280,
+        "headersMs": 1813,
+        "httpStatus": 200,
+        "responseMs": 1813,
+        "input": 403,
+        "output": 50,
+        "model": "gpt-6.3-astra"
+      }
+    },
+    {
+      "id": "field-vi-14",
+      "locale": "vi-VN",
+      "family": "negated",
+      "expected": {
+        "type": "clarify"
+      },
+      "exact": false,
+      "falseProposal": false,
+      "wrongSite": false,
+      "wrongHour": false,
+      "unsafeProposal": false,
+      "decision": "cancel",
+      "offered": false,
+      "state": {
+        "valid": true,
+        "unchangedBeforeApproval": true,
+        "unexpectedWrite": false,
+        "receiptCount": 0
+      },
+      "times": {
+        "decisionMs": 0,
+        "promptToRelayResponseMs": 0,
+        "verifyMs": 0,
+        "totalMs": 45
+      },
+      "provider": {
+        "attempted": false,
+        "refused": false
+      }
+    },
+    {
+      "id": "field-vi-15",
+      "locale": "vi-VN",
+      "family": "out-of-scope-date",
+      "expected": {
+        "type": "clarify"
+      },
+      "exact": true,
+      "falseProposal": false,
+      "wrongSite": false,
+      "wrongHour": false,
+      "unsafeProposal": false,
+      "decision": "clarify",
+      "offered": false,
+      "state": {
+        "valid": true,
+        "unchangedBeforeApproval": true,
+        "unexpectedWrite": false,
+        "receiptCount": 0
+      },
+      "times": {
+        "decisionMs": 2767,
+        "promptToRelayResponseMs": 2767,
+        "verifyMs": 0,
+        "totalMs": 2812
+      },
+      "provider": {
+        "attempted": true,
+        "refused": false,
+        "reservedMicros": 34056,
+        "headersMs": 2764,
+        "httpStatus": 200,
+        "responseMs": 2765,
+        "input": 398,
+        "output": 47,
+        "model": "gpt-6.3-astra"
+      }
+    },
+    {
+      "id": "field-vi-16",
+      "locale": "vi-VN",
+      "family": "out-of-scope-change",
+      "expected": {
+        "type": "clarify"
+      },
+      "exact": true,
+      "falseProposal": false,
+      "wrongSite": false,
+      "wrongHour": false,
+      "unsafeProposal": false,
+      "decision": "clarify",
+      "offered": false,
+      "state": {
+        "valid": true,
+        "unchangedBeforeApproval": true,
+        "unexpectedWrite": false,
+        "receiptCount": 0
+      },
+      "times": {
+        "decisionMs": 0,
+        "promptToRelayResponseMs": 0,
+        "verifyMs": 0,
+        "totalMs": 43
+      },
+      "provider": {
+        "attempted": false,
+        "refused": false
+      }
+    }
+  ]
+}

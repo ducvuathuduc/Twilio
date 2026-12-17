@@ -8,6 +8,16 @@ Mô hình ngôn ngữ đề xuất. Relay thu hồi phê duyệt khi nhận tín
 
 ## Định danh và ranh giới
 
+**17/12/2026 · Khôi phục khi mất ACK.** Mọi lệnh từ Relay đi qua nhánh thoại của Engine. Trước khi thực thi mã đã khớp, adapter ghi một tham chiếu cần đối soát vào sổ. Chỉ một tham chiếu được giữ trên bàn. Kết quả bị từ chối chắc chắn giải phóng nó. Nếu đã commit, cần phát đủ biên nhận đúng lượt. Nếu không biết kết quả, lập tức khóa quyền. Ngắt lời, đứt cuộc gọi hoặc khởi động lại trước khi phát xong đều giữ dấu đối soát.
+
+Sau xác thực mới, chỉ truy vấn chính xác `*<tham chiếu>#` kèm bằng chứng phát biên nhận mới gỡ khóa. “Status”, một tham chiếu khác có thật hoặc bản đọc dở không đủ. Không có biên nhận thì liên hệ điều phối. Phải kiểm tra sổ trước khi can thiệp vì sự cố có thể xảy ra giữa đánh dấu và ghi. Không tự thử lại. [Engine](../../src/engine.mjs) · [Phục hồi qua hai adapter](../../tests/voice-recovery.test.mjs) · [Gọi lại có chữ ký](../../tests/recovery.test.mjs)
+
+Đối chứng Engine trực tiếp trong replay lịch sử không đi qua Relay nên không có khái niệm biên nhận đã phát. Đối với Media Streams, mark hiện hành là bằng chứng transport, không chứng minh người nghe đã hiểu thông báo.
+
+Đường Conversation Relay nhận [thông tin về nội dung TTS đã phát](https://www.twilio.com/docs/voice/twiml/connect/conversationrelay#conversationrelay-attributes). Khi tra lại biên nhận còn chờ đối soát trên cùng phiên, từ lần đọc thứ hai dịch vụ thêm câu kết đánh số lần đọc theo ngôn ngữ. Phải nhận đủ phần kết hiện tại. Một bản sao callback cũ giống hệt nội dung chính không thể thay nó. Cách này giới hạn trường hợp đã tái hiện, không đảm bảo nguồn gốc từng đoạn TTS qua mọi lần reconnect. Media Streams có thêm tên mark riêng mỗi lần phát. Khi bộ nhận dạng hỏng, tín hiệu giọng vẫn ngắt cả lời đọc đề xuất lẫn biên nhận.
+
+Thử [rớt socket rồi khởi động lại](../../tests/staging.test.mjs) dùng WSS mô phỏng theo giao thức Media Streams trên loopback đã ký. Đường kiểm thử giữ lại một lượt còn quyền tạo đề nghị sau khởi động lại. Sai tham chiếu hoặc tra đúng nhưng chưa trả mark đều không gỡ chặn. Đọc đúng hoàn tất mới cho mở menu, giữ nguyên một giao dịch.
+
 | Định danh | Tạo và ràng buộc | Bằng chứng triển khai |
 |---|---|---|
 | `turnId` | Một lượt xử lý câu nói hoàn chỉnh trong phiên truyền tải. Một lượt mới làm lượt đang biên dịch hết hiệu lực. | Relay dùng identity của `AbortController` cho lượt; chưa xuất ID dạng chuỗi sang telemetry. |

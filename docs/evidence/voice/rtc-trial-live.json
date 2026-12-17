@@ -1,0 +1,77 @@
+{
+  "scope": "One closed WebRTC connection to an app. Twilio Voice JS + signed Media Streams. Synthetic Windows voice, scripted DTMF. No phone destination, microphone, PSTN call or recording.",
+  "sdk": "2.19.2",
+  "startedAt": "2026-12-17T03:15:23.347Z",
+  "status": "STOPPED",
+  "steps": [
+    "private service",
+    "external signed endpoint",
+    "browser support",
+    "application and key",
+    "one WebRTC connection",
+    "DTMF authentication"
+  ],
+  "host": [
+    {
+      "stage": "ready"
+    },
+    {
+      "stage": "hook",
+      "status": 403
+    },
+    {
+      "stage": "hook",
+      "status": 200
+    },
+    {
+      "stage": "upgrade"
+    },
+    {
+      "stage": "connected",
+      "locale": "en-US"
+    },
+    {
+      "stage": "playback_enqueue",
+      "at": 11496
+    },
+    {
+      "stage": "playback_ack",
+      "at": 16440
+    },
+    {
+      "stage": "authenticated",
+      "locale": "en-US"
+    },
+    {
+      "stage": "playback_enqueue",
+      "at": 31119
+    }
+  ],
+  "browserErrors": [],
+  "callConnected": true,
+  "cleanup": {
+    "key": true,
+    "app": true
+  },
+  "check": {
+    "version": "2.19.2",
+    "support": true,
+    "context": "running",
+    "tracks": 1
+  },
+  "greetingFrames": 274,
+  "failure": {
+    "step": "DTMF authentication",
+    "kind": "Error"
+  },
+  "providerCall": {
+    "status": "completed",
+    "durationSeconds": 42,
+    "price": null,
+    "currency": "USD",
+    "voiceSDK": true,
+    "phoneDestination": false
+  },
+  "lastStep": "DTMF authentication",
+  "completedAt": "2026-12-17T03:16:36.479Z"
+}

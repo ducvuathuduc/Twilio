@@ -1,6 +1,6 @@
 # Đánh giá ngôn ngữ PourShift Phase II
 
-**Kết quả mới hơn** nằm ở [PS-04a](../../exec-plans/active/002-language-safety/plan.md). Giữ nguyên phép đo dưới đây để đối chiếu. Bộ thử theo cặp dùng một phiên bản cổng khác, không gộp tỷ lệ.
+**Kết quả mới hơn** nằm ở [PS-04a](../../exec-plans/completed/002-language-safety/plan.md) và [thử nghiệm mới](models.md). Giữ nguyên phép đo dưới đây để đối chiếu. Bộ thử theo cặp dùng một phiên bản cổng khác, không gộp tỷ lệ.
 
 Track B đo việc chuyển bản chép lời thành ý định đổi giờ trong ngày ở hai công trường East và West. Chấm đầu ra semantic trước, sau đó kiểm tra trạng thái lưu bền của hệ thống nghiệp vụ. Dữ liệu là câu viết để mô phỏng lời nói. Phép đo chạy cục bộ, không gọi API bên ngoài.
 

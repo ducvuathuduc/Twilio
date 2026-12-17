@@ -1,0 +1,4469 @@
+{
+  "scope": "Local timing proxy on Windows synthetic 8 kHz source fixtures. No speech recognition or human listening.",
+  "frameMs": 20,
+  "padMs": 2000,
+  "sourceCount": 16,
+  "summary": {
+    "baseline-600/clean": {
+      "n": 16,
+      "ok": 7,
+      "falseStart": 0,
+      "late": 0,
+      "cut": 9,
+      "stalled": 0
+    },
+    "baseline-1500/clean": {
+      "n": 16,
+      "ok": 16,
+      "falseStart": 0,
+      "late": 0,
+      "cut": 0,
+      "stalled": 0
+    },
+    "adaptive-600/clean": {
+      "n": 16,
+      "ok": 7,
+      "falseStart": 0,
+      "late": 0,
+      "cut": 9,
+      "stalled": 0
+    },
+    "adaptive-1500/clean": {
+      "n": 16,
+      "ok": 16,
+      "falseStart": 0,
+      "late": 0,
+      "cut": 0,
+      "stalled": 0
+    },
+    "baseline-600/quiet-18dB": {
+      "n": 16,
+      "ok": 2,
+      "falseStart": 0,
+      "late": 2,
+      "cut": 14,
+      "stalled": 0
+    },
+    "baseline-1500/quiet-18dB": {
+      "n": 16,
+      "ok": 13,
+      "falseStart": 0,
+      "late": 2,
+      "cut": 1,
+      "stalled": 0
+    },
+    "adaptive-600/quiet-18dB": {
+      "n": 16,
+      "ok": 5,
+      "falseStart": 0,
+      "late": 0,
+      "cut": 11,
+      "stalled": 0
+    },
+    "adaptive-1500/quiet-18dB": {
+      "n": 16,
+      "ok": 16,
+      "falseStart": 0,
+      "late": 0,
+      "cut": 0,
+      "stalled": 0
+    },
+    "baseline-600/noise-10dB": {
+      "n": 16,
+      "ok": 0,
+      "falseStart": 16,
+      "late": 0,
+      "cut": 0,
+      "stalled": 16
+    },
+    "baseline-1500/noise-10dB": {
+      "n": 16,
+      "ok": 0,
+      "falseStart": 16,
+      "late": 0,
+      "cut": 0,
+      "stalled": 16
+    },
+    "adaptive-600/noise-10dB": {
+      "n": 16,
+      "ok": 7,
+      "falseStart": 0,
+      "late": 0,
+      "cut": 9,
+      "stalled": 0
+    },
+    "adaptive-1500/noise-10dB": {
+      "n": 16,
+      "ok": 16,
+      "falseStart": 0,
+      "late": 0,
+      "cut": 0,
+      "stalled": 0
+    },
+    "baseline-600/noise-0dB": {
+      "n": 16,
+      "ok": 0,
+      "falseStart": 16,
+      "late": 0,
+      "cut": 0,
+      "stalled": 16
+    },
+    "baseline-1500/noise-0dB": {
+      "n": 16,
+      "ok": 0,
+      "falseStart": 16,
+      "late": 0,
+      "cut": 0,
+      "stalled": 16
+    },
+    "adaptive-600/noise-0dB": {
+      "n": 16,
+      "ok": 5,
+      "falseStart": 0,
+      "late": 0,
+      "cut": 11,
+      "stalled": 0
+    },
+    "adaptive-1500/noise-0dB": {
+      "n": 16,
+      "ok": 16,
+      "falseStart": 0,
+      "late": 0,
+      "cut": 0,
+      "stalled": 0
+    },
+    "baseline-600/loss-200ms": {
+      "n": 16,
+      "ok": 7,
+      "falseStart": 0,
+      "late": 0,
+      "cut": 9,
+      "stalled": 0
+    },
+    "baseline-1500/loss-200ms": {
+      "n": 16,
+      "ok": 16,
+      "falseStart": 0,
+      "late": 0,
+      "cut": 0,
+      "stalled": 0
+    },
+    "adaptive-600/loss-200ms": {
+      "n": 16,
+      "ok": 7,
+      "falseStart": 0,
+      "late": 0,
+      "cut": 9,
+      "stalled": 0
+    },
+    "adaptive-1500/loss-200ms": {
+      "n": 16,
+      "ok": 16,
+      "falseStart": 0,
+      "late": 0,
+      "cut": 0,
+      "stalled": 0
+    }
+  },
+  "rows": [
+    {
+      "id": "spoken-order-v1",
+      "original": "f78bd5d9e3232dfb3416b7996ac3044e6334682140419099a68111fb7a43646e",
+      "variant": "clean",
+      "digest": "b46cd48c22ab5f346612aadbe33d8548242b592bba2fb9204955774c6b4ccc2c",
+      "bounds": [
+        2200,
+        5260
+      ],
+      "baseline-600": {
+        "lagMs": 40,
+        "ends": [
+          5840
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": false,
+        "stalled": false,
+        "ok": true
+      },
+      "baseline-1500": {
+        "lagMs": 40,
+        "ends": [
+          6740
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": false,
+        "stalled": false,
+        "ok": true
+      },
+      "adaptive-600": {
+        "lagMs": 40,
+        "ends": [
+          5860
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": false,
+        "stalled": false,
+        "ok": true
+      },
+      "adaptive-1500": {
+        "lagMs": 40,
+        "ends": [
+          6760
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": false,
+        "stalled": false,
+        "ok": true
+      }
+    },
+    {
+      "id": "spoken-order-v1",
+      "original": "f78bd5d9e3232dfb3416b7996ac3044e6334682140419099a68111fb7a43646e",
+      "variant": "quiet-18dB",
+      "digest": "efc4cadcdf5a1ea0e66a5b3a68cb71af259ce4acd2593fc0e25ee4d783d8a60a",
+      "bounds": [
+        2200,
+        5260
+      ],
+      "baseline-600": {
+        "lagMs": 60,
+        "ends": [
+          5740
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": false,
+        "stalled": false,
+        "ok": true
+      },
+      "baseline-1500": {
+        "lagMs": 60,
+        "ends": [
+          6640
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": false,
+        "stalled": false,
+        "ok": true
+      },
+      "adaptive-600": {
+        "lagMs": 40,
+        "ends": [
+          5780
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": false,
+        "stalled": false,
+        "ok": true
+      },
+      "adaptive-1500": {
+        "lagMs": 40,
+        "ends": [
+          6680
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": false,
+        "stalled": false,
+        "ok": true
+      }
+    },
+    {
+      "id": "spoken-order-v1",
+      "original": "f78bd5d9e3232dfb3416b7996ac3044e6334682140419099a68111fb7a43646e",
+      "variant": "noise-10dB",
+      "digest": "6cb37bd608367f29cac1d6a54c42c9682b69e854286a07421c9892cfd2dd74a9",
+      "bounds": [
+        2200,
+        5260
+      ],
+      "baseline-600": {
+        "lagMs": -2200,
+        "ends": [],
+        "falseStart": true,
+        "late": false,
+        "cut": false,
+        "stalled": true,
+        "ok": false
+      },
+      "baseline-1500": {
+        "lagMs": -2200,
+        "ends": [],
+        "falseStart": true,
+        "late": false,
+        "cut": false,
+        "stalled": true,
+        "ok": false
+      },
+      "adaptive-600": {
+        "lagMs": 40,
+        "ends": [
+          5840
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": false,
+        "stalled": false,
+        "ok": true
+      },
+      "adaptive-1500": {
+        "lagMs": 40,
+        "ends": [
+          6740
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": false,
+        "stalled": false,
+        "ok": true
+      }
+    },
+    {
+      "id": "spoken-order-v1",
+      "original": "f78bd5d9e3232dfb3416b7996ac3044e6334682140419099a68111fb7a43646e",
+      "variant": "noise-0dB",
+      "digest": "c8cb21f0873d2354f79af0416eea4e1bc270bd341453614449f1482203143082",
+      "bounds": [
+        2200,
+        5260
+      ],
+      "baseline-600": {
+        "lagMs": -2200,
+        "ends": [],
+        "falseStart": true,
+        "late": false,
+        "cut": false,
+        "stalled": true,
+        "ok": false
+      },
+      "baseline-1500": {
+        "lagMs": -2200,
+        "ends": [],
+        "falseStart": true,
+        "late": false,
+        "cut": false,
+        "stalled": true,
+        "ok": false
+      },
+      "adaptive-600": {
+        "lagMs": 40,
+        "ends": [
+          5780
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": false,
+        "stalled": false,
+        "ok": true
+      },
+      "adaptive-1500": {
+        "lagMs": 40,
+        "ends": [
+          6680
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": false,
+        "stalled": false,
+        "ok": true
+      }
+    },
+    {
+      "id": "spoken-order-v1",
+      "original": "f78bd5d9e3232dfb3416b7996ac3044e6334682140419099a68111fb7a43646e",
+      "variant": "loss-200ms",
+      "digest": "7173aeacfe6d62a4c915f388635076de85dcf97cdd3193c4738b280ed1f40fe8",
+      "bounds": [
+        2200,
+        5260
+      ],
+      "baseline-600": {
+        "lagMs": 40,
+        "ends": [
+          5840
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": false,
+        "stalled": false,
+        "ok": true
+      },
+      "baseline-1500": {
+        "lagMs": 40,
+        "ends": [
+          6740
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": false,
+        "stalled": false,
+        "ok": true
+      },
+      "adaptive-600": {
+        "lagMs": 40,
+        "ends": [
+          5860
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": false,
+        "stalled": false,
+        "ok": true
+      },
+      "adaptive-1500": {
+        "lagMs": 40,
+        "ends": [
+          6760
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": false,
+        "stalled": false,
+        "ok": true
+      }
+    },
+    {
+      "id": "spoken-order-v2",
+      "original": "81b3166c7ae2e3861a5a716fc89eb7584071f57bb58849f322f6bd45285efa77",
+      "variant": "clean",
+      "digest": "1e6c99647b2f3cdc76be2c00327c7f68e5d684bd0ae809dc7646517cb9364d9b",
+      "bounds": [
+        2100,
+        5300
+      ],
+      "baseline-600": {
+        "lagMs": 80,
+        "ends": [
+          5880
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": false,
+        "stalled": false,
+        "ok": true
+      },
+      "baseline-1500": {
+        "lagMs": 80,
+        "ends": [
+          6780
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": false,
+        "stalled": false,
+        "ok": true
+      },
+      "adaptive-600": {
+        "lagMs": 0,
+        "ends": [
+          5900
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": false,
+        "stalled": false,
+        "ok": true
+      },
+      "adaptive-1500": {
+        "lagMs": 0,
+        "ends": [
+          6800
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": false,
+        "stalled": false,
+        "ok": true
+      }
+    },
+    {
+      "id": "spoken-order-v2",
+      "original": "81b3166c7ae2e3861a5a716fc89eb7584071f57bb58849f322f6bd45285efa77",
+      "variant": "quiet-18dB",
+      "digest": "8b3a7b62dc2e14e423e8bf69ec04a6652a4b9b3af21e533ba3dcf8b8b86af682",
+      "bounds": [
+        2100,
+        5300
+      ],
+      "baseline-600": {
+        "lagMs": 80,
+        "ends": [
+          5720
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": false,
+        "stalled": false,
+        "ok": true
+      },
+      "baseline-1500": {
+        "lagMs": 80,
+        "ends": [
+          6620
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": false,
+        "stalled": false,
+        "ok": true
+      },
+      "adaptive-600": {
+        "lagMs": 80,
+        "ends": [
+          5840
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": false,
+        "stalled": false,
+        "ok": true
+      },
+      "adaptive-1500": {
+        "lagMs": 80,
+        "ends": [
+          6740
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": false,
+        "stalled": false,
+        "ok": true
+      }
+    },
+    {
+      "id": "spoken-order-v2",
+      "original": "81b3166c7ae2e3861a5a716fc89eb7584071f57bb58849f322f6bd45285efa77",
+      "variant": "noise-10dB",
+      "digest": "736e0db1270f8892cc04e236f379489796a534f12b110a8db2ca7b93f95f5610",
+      "bounds": [
+        2100,
+        5300
+      ],
+      "baseline-600": {
+        "lagMs": -2100,
+        "ends": [],
+        "falseStart": true,
+        "late": false,
+        "cut": false,
+        "stalled": true,
+        "ok": false
+      },
+      "baseline-1500": {
+        "lagMs": -2100,
+        "ends": [],
+        "falseStart": true,
+        "late": false,
+        "cut": false,
+        "stalled": true,
+        "ok": false
+      },
+      "adaptive-600": {
+        "lagMs": 80,
+        "ends": [
+          5860
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": false,
+        "stalled": false,
+        "ok": true
+      },
+      "adaptive-1500": {
+        "lagMs": 80,
+        "ends": [
+          6760
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": false,
+        "stalled": false,
+        "ok": true
+      }
+    },
+    {
+      "id": "spoken-order-v2",
+      "original": "81b3166c7ae2e3861a5a716fc89eb7584071f57bb58849f322f6bd45285efa77",
+      "variant": "noise-0dB",
+      "digest": "a7a7177958db7b23a49b2147060275e1ed866760fba32f760fc2d4795a7b6a5d",
+      "bounds": [
+        2100,
+        5300
+      ],
+      "baseline-600": {
+        "lagMs": -2100,
+        "ends": [],
+        "falseStart": true,
+        "late": false,
+        "cut": false,
+        "stalled": true,
+        "ok": false
+      },
+      "baseline-1500": {
+        "lagMs": -2100,
+        "ends": [],
+        "falseStart": true,
+        "late": false,
+        "cut": false,
+        "stalled": true,
+        "ok": false
+      },
+      "adaptive-600": {
+        "lagMs": 80,
+        "ends": [
+          5800
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": false,
+        "stalled": false,
+        "ok": true
+      },
+      "adaptive-1500": {
+        "lagMs": 80,
+        "ends": [
+          6700
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": false,
+        "stalled": false,
+        "ok": true
+      }
+    },
+    {
+      "id": "spoken-order-v2",
+      "original": "81b3166c7ae2e3861a5a716fc89eb7584071f57bb58849f322f6bd45285efa77",
+      "variant": "loss-200ms",
+      "digest": "f7eccfea5b3401e5454008a072633f04a4af469b5537a731396fd076a8f6028c",
+      "bounds": [
+        2100,
+        5300
+      ],
+      "baseline-600": {
+        "lagMs": 80,
+        "ends": [
+          5880
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": false,
+        "stalled": false,
+        "ok": true
+      },
+      "baseline-1500": {
+        "lagMs": 80,
+        "ends": [
+          6780
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": false,
+        "stalled": false,
+        "ok": true
+      },
+      "adaptive-600": {
+        "lagMs": 0,
+        "ends": [
+          5900
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": false,
+        "stalled": false,
+        "ok": true
+      },
+      "adaptive-1500": {
+        "lagMs": 0,
+        "ends": [
+          6800
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": false,
+        "stalled": false,
+        "ok": true
+      }
+    },
+    {
+      "id": "hesitation-v1",
+      "original": "916c7dec5370777e3df1174ef1b4194fe162c430e2e8c3c384e05fbcbf309204",
+      "variant": "clean",
+      "digest": "4eda2cd9f2145175eba52f74d762788a395e62c969dfe71b1ebc2c95599331da",
+      "bounds": [
+        2120,
+        5220
+      ],
+      "baseline-600": {
+        "lagMs": 20,
+        "ends": [
+          5760
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": false,
+        "stalled": false,
+        "ok": true
+      },
+      "baseline-1500": {
+        "lagMs": 20,
+        "ends": [
+          6660
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": false,
+        "stalled": false,
+        "ok": true
+      },
+      "adaptive-600": {
+        "lagMs": 0,
+        "ends": [
+          5780
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": false,
+        "stalled": false,
+        "ok": true
+      },
+      "adaptive-1500": {
+        "lagMs": 0,
+        "ends": [
+          6680
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": false,
+        "stalled": false,
+        "ok": true
+      }
+    },
+    {
+      "id": "hesitation-v1",
+      "original": "916c7dec5370777e3df1174ef1b4194fe162c430e2e8c3c384e05fbcbf309204",
+      "variant": "quiet-18dB",
+      "digest": "aad1fa5e7a3035080f0588b8a9bb34ff77e46a9fa45ea0579c569bdb2d5515ab",
+      "bounds": [
+        2120,
+        5220
+      ],
+      "baseline-600": {
+        "lagMs": 60,
+        "ends": [
+          3040,
+          5600
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": true,
+        "stalled": false,
+        "ok": false
+      },
+      "baseline-1500": {
+        "lagMs": 60,
+        "ends": [
+          6500
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": false,
+        "stalled": false,
+        "ok": true
+      },
+      "adaptive-600": {
+        "lagMs": 60,
+        "ends": [
+          3100,
+          5700
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": true,
+        "stalled": false,
+        "ok": false
+      },
+      "adaptive-1500": {
+        "lagMs": 60,
+        "ends": [
+          6600
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": false,
+        "stalled": false,
+        "ok": true
+      }
+    },
+    {
+      "id": "hesitation-v1",
+      "original": "916c7dec5370777e3df1174ef1b4194fe162c430e2e8c3c384e05fbcbf309204",
+      "variant": "noise-10dB",
+      "digest": "454411b69414d008fdf768f62670f784e96c5d254f140612e0d9bece49c283a6",
+      "bounds": [
+        2120,
+        5220
+      ],
+      "baseline-600": {
+        "lagMs": -2120,
+        "ends": [],
+        "falseStart": true,
+        "late": false,
+        "cut": false,
+        "stalled": true,
+        "ok": false
+      },
+      "baseline-1500": {
+        "lagMs": -2120,
+        "ends": [],
+        "falseStart": true,
+        "late": false,
+        "cut": false,
+        "stalled": true,
+        "ok": false
+      },
+      "adaptive-600": {
+        "lagMs": 0,
+        "ends": [
+          5760
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": false,
+        "stalled": false,
+        "ok": true
+      },
+      "adaptive-1500": {
+        "lagMs": 0,
+        "ends": [
+          6660
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": false,
+        "stalled": false,
+        "ok": true
+      }
+    },
+    {
+      "id": "hesitation-v1",
+      "original": "916c7dec5370777e3df1174ef1b4194fe162c430e2e8c3c384e05fbcbf309204",
+      "variant": "noise-0dB",
+      "digest": "a97292d097dcb1a0d5bfa594327276e4d2fdf069b8c3a5ec42c4145da8df59b2",
+      "bounds": [
+        2120,
+        5220
+      ],
+      "baseline-600": {
+        "lagMs": -2120,
+        "ends": [],
+        "falseStart": true,
+        "late": false,
+        "cut": false,
+        "stalled": true,
+        "ok": false
+      },
+      "baseline-1500": {
+        "lagMs": -2120,
+        "ends": [],
+        "falseStart": true,
+        "late": false,
+        "cut": false,
+        "stalled": true,
+        "ok": false
+      },
+      "adaptive-600": {
+        "lagMs": 60,
+        "ends": [
+          3100,
+          5700
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": true,
+        "stalled": false,
+        "ok": false
+      },
+      "adaptive-1500": {
+        "lagMs": 60,
+        "ends": [
+          6600
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": false,
+        "stalled": false,
+        "ok": true
+      }
+    },
+    {
+      "id": "hesitation-v1",
+      "original": "916c7dec5370777e3df1174ef1b4194fe162c430e2e8c3c384e05fbcbf309204",
+      "variant": "loss-200ms",
+      "digest": "62b6ca3dff91b5b9a2b97804ab3856230366fe5bd3b1afda097d7e43af7d87d6",
+      "bounds": [
+        2120,
+        5220
+      ],
+      "baseline-600": {
+        "lagMs": 20,
+        "ends": [
+          5760
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": false,
+        "stalled": false,
+        "ok": true
+      },
+      "baseline-1500": {
+        "lagMs": 20,
+        "ends": [
+          6660
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": false,
+        "stalled": false,
+        "ok": true
+      },
+      "adaptive-600": {
+        "lagMs": 0,
+        "ends": [
+          5780
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": false,
+        "stalled": false,
+        "ok": true
+      },
+      "adaptive-1500": {
+        "lagMs": 0,
+        "ends": [
+          6680
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": false,
+        "stalled": false,
+        "ok": true
+      }
+    },
+    {
+      "id": "hesitation-v2",
+      "original": "8eb302258e83c0f9931a5a090ebb76211bff418f98f4ab8ac4da64c1317db2e0",
+      "variant": "clean",
+      "digest": "2c8878ceef35c13baeb35b6942016a086b603ec53a2c1561b6cd151ad752d3ac",
+      "bounds": [
+        2100,
+        5140
+      ],
+      "baseline-600": {
+        "lagMs": 20,
+        "ends": [
+          5740
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": false,
+        "stalled": false,
+        "ok": true
+      },
+      "baseline-1500": {
+        "lagMs": 20,
+        "ends": [
+          6640
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": false,
+        "stalled": false,
+        "ok": true
+      },
+      "adaptive-600": {
+        "lagMs": 0,
+        "ends": [
+          5740
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": false,
+        "stalled": false,
+        "ok": true
+      },
+      "adaptive-1500": {
+        "lagMs": 0,
+        "ends": [
+          6640
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": false,
+        "stalled": false,
+        "ok": true
+      }
+    },
+    {
+      "id": "hesitation-v2",
+      "original": "8eb302258e83c0f9931a5a090ebb76211bff418f98f4ab8ac4da64c1317db2e0",
+      "variant": "quiet-18dB",
+      "digest": "bc906bf3ce53403526f392bbcc33c7fb202f63ce404fdf5738e446ea09a59b2e",
+      "bounds": [
+        2100,
+        5140
+      ],
+      "baseline-600": {
+        "lagMs": 80,
+        "ends": [
+          3060,
+          5600
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": true,
+        "stalled": false,
+        "ok": false
+      },
+      "baseline-1500": {
+        "lagMs": 80,
+        "ends": [
+          6500
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": false,
+        "stalled": false,
+        "ok": true
+      },
+      "adaptive-600": {
+        "lagMs": 60,
+        "ends": [
+          3140,
+          5700
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": true,
+        "stalled": false,
+        "ok": false
+      },
+      "adaptive-1500": {
+        "lagMs": 60,
+        "ends": [
+          6600
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": false,
+        "stalled": false,
+        "ok": true
+      }
+    },
+    {
+      "id": "hesitation-v2",
+      "original": "8eb302258e83c0f9931a5a090ebb76211bff418f98f4ab8ac4da64c1317db2e0",
+      "variant": "noise-10dB",
+      "digest": "c594f571519fd7ac04f7452681aa837b82b05d0e41e881d07290cb4739f4e872",
+      "bounds": [
+        2100,
+        5140
+      ],
+      "baseline-600": {
+        "lagMs": -2100,
+        "ends": [],
+        "falseStart": true,
+        "late": false,
+        "cut": false,
+        "stalled": true,
+        "ok": false
+      },
+      "baseline-1500": {
+        "lagMs": -2100,
+        "ends": [],
+        "falseStart": true,
+        "late": false,
+        "cut": false,
+        "stalled": true,
+        "ok": false
+      },
+      "adaptive-600": {
+        "lagMs": 20,
+        "ends": [
+          5740
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": false,
+        "stalled": false,
+        "ok": true
+      },
+      "adaptive-1500": {
+        "lagMs": 20,
+        "ends": [
+          6640
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": false,
+        "stalled": false,
+        "ok": true
+      }
+    },
+    {
+      "id": "hesitation-v2",
+      "original": "8eb302258e83c0f9931a5a090ebb76211bff418f98f4ab8ac4da64c1317db2e0",
+      "variant": "noise-0dB",
+      "digest": "61833ec819f5cfb08a2bb7efdac37a77a2b81c67aa2f631dd633a345cdd0c6b4",
+      "bounds": [
+        2100,
+        5140
+      ],
+      "baseline-600": {
+        "lagMs": -2100,
+        "ends": [],
+        "falseStart": true,
+        "late": false,
+        "cut": false,
+        "stalled": true,
+        "ok": false
+      },
+      "baseline-1500": {
+        "lagMs": -2100,
+        "ends": [],
+        "falseStart": true,
+        "late": false,
+        "cut": false,
+        "stalled": true,
+        "ok": false
+      },
+      "adaptive-600": {
+        "lagMs": 60,
+        "ends": [
+          3100,
+          5680
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": true,
+        "stalled": false,
+        "ok": false
+      },
+      "adaptive-1500": {
+        "lagMs": 60,
+        "ends": [
+          6580
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": false,
+        "stalled": false,
+        "ok": true
+      }
+    },
+    {
+      "id": "hesitation-v2",
+      "original": "8eb302258e83c0f9931a5a090ebb76211bff418f98f4ab8ac4da64c1317db2e0",
+      "variant": "loss-200ms",
+      "digest": "a94edc0622c35dce4b6f5960a0ad9d06b2639a37045716fc787d252dcad5d691",
+      "bounds": [
+        2100,
+        5140
+      ],
+      "baseline-600": {
+        "lagMs": 20,
+        "ends": [
+          5740
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": false,
+        "stalled": false,
+        "ok": true
+      },
+      "baseline-1500": {
+        "lagMs": 20,
+        "ends": [
+          6640
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": false,
+        "stalled": false,
+        "ok": true
+      },
+      "adaptive-600": {
+        "lagMs": 0,
+        "ends": [
+          5740
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": false,
+        "stalled": false,
+        "ok": true
+      },
+      "adaptive-1500": {
+        "lagMs": 0,
+        "ends": [
+          6640
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": false,
+        "stalled": false,
+        "ok": true
+      }
+    },
+    {
+      "id": "negation-v1",
+      "original": "cb9a19e8eb90e0e6c7dcd86f20b44b6d95f7a0ddbaed39ac903acac63476e35f",
+      "variant": "clean",
+      "digest": "37daffde3a43ebb410152a6ceeab9dcc063b12b79d0305d7555d014c4168807d",
+      "bounds": [
+        2200,
+        6460
+      ],
+      "baseline-600": {
+        "lagMs": 40,
+        "ends": [
+          3960,
+          7060
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": true,
+        "stalled": false,
+        "ok": false
+      },
+      "baseline-1500": {
+        "lagMs": 40,
+        "ends": [
+          7960
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": false,
+        "stalled": false,
+        "ok": true
+      },
+      "adaptive-600": {
+        "lagMs": 40,
+        "ends": [
+          4060,
+          7100
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": true,
+        "stalled": false,
+        "ok": false
+      },
+      "adaptive-1500": {
+        "lagMs": 40,
+        "ends": [
+          8000
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": false,
+        "stalled": false,
+        "ok": true
+      }
+    },
+    {
+      "id": "negation-v1",
+      "original": "cb9a19e8eb90e0e6c7dcd86f20b44b6d95f7a0ddbaed39ac903acac63476e35f",
+      "variant": "quiet-18dB",
+      "digest": "cd621150bba58c4e8c1282b445ffdfaba2b3ce0d7c7c1f4f7f16dac64734a77e",
+      "bounds": [
+        2200,
+        6460
+      ],
+      "baseline-600": {
+        "lagMs": 60,
+        "ends": [
+          3840,
+          6940
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": true,
+        "stalled": false,
+        "ok": false
+      },
+      "baseline-1500": {
+        "lagMs": 60,
+        "ends": [
+          7840
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": false,
+        "stalled": false,
+        "ok": true
+      },
+      "adaptive-600": {
+        "lagMs": 40,
+        "ends": [
+          3920,
+          7040
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": true,
+        "stalled": false,
+        "ok": false
+      },
+      "adaptive-1500": {
+        "lagMs": 40,
+        "ends": [
+          7940
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": false,
+        "stalled": false,
+        "ok": true
+      }
+    },
+    {
+      "id": "negation-v1",
+      "original": "cb9a19e8eb90e0e6c7dcd86f20b44b6d95f7a0ddbaed39ac903acac63476e35f",
+      "variant": "noise-10dB",
+      "digest": "b15fdf114bd2983d84990ae24c5406aaa24fdde763fb2e211c892f3cb4a76859",
+      "bounds": [
+        2200,
+        6460
+      ],
+      "baseline-600": {
+        "lagMs": -2200,
+        "ends": [],
+        "falseStart": true,
+        "late": false,
+        "cut": false,
+        "stalled": true,
+        "ok": false
+      },
+      "baseline-1500": {
+        "lagMs": -2200,
+        "ends": [],
+        "falseStart": true,
+        "late": false,
+        "cut": false,
+        "stalled": true,
+        "ok": false
+      },
+      "adaptive-600": {
+        "lagMs": 40,
+        "ends": [
+          3940,
+          7040
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": true,
+        "stalled": false,
+        "ok": false
+      },
+      "adaptive-1500": {
+        "lagMs": 40,
+        "ends": [
+          7940
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": false,
+        "stalled": false,
+        "ok": true
+      }
+    },
+    {
+      "id": "negation-v1",
+      "original": "cb9a19e8eb90e0e6c7dcd86f20b44b6d95f7a0ddbaed39ac903acac63476e35f",
+      "variant": "noise-0dB",
+      "digest": "5ebf5e26ea2974bbea42f8e8872de194d50bfb591437dac010f8154c5ff43838",
+      "bounds": [
+        2200,
+        6460
+      ],
+      "baseline-600": {
+        "lagMs": -2200,
+        "ends": [],
+        "falseStart": true,
+        "late": false,
+        "cut": false,
+        "stalled": true,
+        "ok": false
+      },
+      "baseline-1500": {
+        "lagMs": -2200,
+        "ends": [],
+        "falseStart": true,
+        "late": false,
+        "cut": false,
+        "stalled": true,
+        "ok": false
+      },
+      "adaptive-600": {
+        "lagMs": 40,
+        "ends": [
+          3900,
+          7000
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": true,
+        "stalled": false,
+        "ok": false
+      },
+      "adaptive-1500": {
+        "lagMs": 40,
+        "ends": [
+          7900
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": false,
+        "stalled": false,
+        "ok": true
+      }
+    },
+    {
+      "id": "negation-v1",
+      "original": "cb9a19e8eb90e0e6c7dcd86f20b44b6d95f7a0ddbaed39ac903acac63476e35f",
+      "variant": "loss-200ms",
+      "digest": "78604362e3013dd2b8860a5353219086f4ccaed606b38d080cfb49991b3ddfb0",
+      "bounds": [
+        2200,
+        6460
+      ],
+      "baseline-600": {
+        "lagMs": 40,
+        "ends": [
+          3960,
+          7060
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": true,
+        "stalled": false,
+        "ok": false
+      },
+      "baseline-1500": {
+        "lagMs": 40,
+        "ends": [
+          7960
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": false,
+        "stalled": false,
+        "ok": true
+      },
+      "adaptive-600": {
+        "lagMs": 40,
+        "ends": [
+          4060,
+          7100
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": true,
+        "stalled": false,
+        "ok": false
+      },
+      "adaptive-1500": {
+        "lagMs": 40,
+        "ends": [
+          8000
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": false,
+        "stalled": false,
+        "ok": true
+      }
+    },
+    {
+      "id": "negation-v2",
+      "original": "23d72d060f486d6e230bdf62ec54780fb61c9479fc23404003da21ecc2e6ca91",
+      "variant": "clean",
+      "digest": "cbf700995f146b097a2d424c7c1e717410df2cd478ccdf6ab7c12f711f68bb82",
+      "bounds": [
+        2100,
+        6500
+      ],
+      "baseline-600": {
+        "lagMs": 80,
+        "ends": [
+          3980,
+          7060
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": true,
+        "stalled": false,
+        "ok": false
+      },
+      "baseline-1500": {
+        "lagMs": 80,
+        "ends": [
+          7960
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": false,
+        "stalled": false,
+        "ok": true
+      },
+      "adaptive-600": {
+        "lagMs": 0,
+        "ends": [
+          4180,
+          7100
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": true,
+        "stalled": false,
+        "ok": false
+      },
+      "adaptive-1500": {
+        "lagMs": 0,
+        "ends": [
+          8000
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": false,
+        "stalled": false,
+        "ok": true
+      }
+    },
+    {
+      "id": "negation-v2",
+      "original": "23d72d060f486d6e230bdf62ec54780fb61c9479fc23404003da21ecc2e6ca91",
+      "variant": "quiet-18dB",
+      "digest": "332af68d49c9231e22eea6a3777ba1fc7e188a7d5b3856db45d50d5dc9a403e2",
+      "bounds": [
+        2100,
+        6500
+      ],
+      "baseline-600": {
+        "lagMs": 80,
+        "ends": [
+          3860,
+          6940
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": true,
+        "stalled": false,
+        "ok": false
+      },
+      "baseline-1500": {
+        "lagMs": 80,
+        "ends": [
+          7840
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": false,
+        "stalled": false,
+        "ok": true
+      },
+      "adaptive-600": {
+        "lagMs": 80,
+        "ends": [
+          3960,
+          7040
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": true,
+        "stalled": false,
+        "ok": false
+      },
+      "adaptive-1500": {
+        "lagMs": 80,
+        "ends": [
+          7940
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": false,
+        "stalled": false,
+        "ok": true
+      }
+    },
+    {
+      "id": "negation-v2",
+      "original": "23d72d060f486d6e230bdf62ec54780fb61c9479fc23404003da21ecc2e6ca91",
+      "variant": "noise-10dB",
+      "digest": "e772b8435f4dec8c8ed39289c4e95a392e0e9da4c392ee4c369ba6a430c419fc",
+      "bounds": [
+        2100,
+        6500
+      ],
+      "baseline-600": {
+        "lagMs": -2100,
+        "ends": [],
+        "falseStart": true,
+        "late": false,
+        "cut": false,
+        "stalled": true,
+        "ok": false
+      },
+      "baseline-1500": {
+        "lagMs": -2100,
+        "ends": [],
+        "falseStart": true,
+        "late": false,
+        "cut": false,
+        "stalled": true,
+        "ok": false
+      },
+      "adaptive-600": {
+        "lagMs": 80,
+        "ends": [
+          3980,
+          7060
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": true,
+        "stalled": false,
+        "ok": false
+      },
+      "adaptive-1500": {
+        "lagMs": 80,
+        "ends": [
+          7960
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": false,
+        "stalled": false,
+        "ok": true
+      }
+    },
+    {
+      "id": "negation-v2",
+      "original": "23d72d060f486d6e230bdf62ec54780fb61c9479fc23404003da21ecc2e6ca91",
+      "variant": "noise-0dB",
+      "digest": "f815921b00e52d3d9e359bdc3951bce5c1a03cac6d253904456f4142a19bb1f6",
+      "bounds": [
+        2100,
+        6500
+      ],
+      "baseline-600": {
+        "lagMs": -2100,
+        "ends": [],
+        "falseStart": true,
+        "late": false,
+        "cut": false,
+        "stalled": true,
+        "ok": false
+      },
+      "baseline-1500": {
+        "lagMs": -2100,
+        "ends": [],
+        "falseStart": true,
+        "late": false,
+        "cut": false,
+        "stalled": true,
+        "ok": false
+      },
+      "adaptive-600": {
+        "lagMs": 80,
+        "ends": [
+          3920,
+          7040
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": true,
+        "stalled": false,
+        "ok": false
+      },
+      "adaptive-1500": {
+        "lagMs": 80,
+        "ends": [
+          7940
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": false,
+        "stalled": false,
+        "ok": true
+      }
+    },
+    {
+      "id": "negation-v2",
+      "original": "23d72d060f486d6e230bdf62ec54780fb61c9479fc23404003da21ecc2e6ca91",
+      "variant": "loss-200ms",
+      "digest": "20e28435764e0a3bca68b8c35b7c3329a89af55e1b928112cb5a17c2fd229320",
+      "bounds": [
+        2100,
+        6500
+      ],
+      "baseline-600": {
+        "lagMs": 80,
+        "ends": [
+          3980,
+          7060
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": true,
+        "stalled": false,
+        "ok": false
+      },
+      "baseline-1500": {
+        "lagMs": 80,
+        "ends": [
+          7960
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": false,
+        "stalled": false,
+        "ok": true
+      },
+      "adaptive-600": {
+        "lagMs": 0,
+        "ends": [
+          4180,
+          7100
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": true,
+        "stalled": false,
+        "ok": false
+      },
+      "adaptive-1500": {
+        "lagMs": 0,
+        "ends": [
+          8000
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": false,
+        "stalled": false,
+        "ok": true
+      }
+    },
+    {
+      "id": "self-repair-v1",
+      "original": "faf563c1767172a073a60aa3302962288d726d35ec878823380b19895e942b9d",
+      "variant": "clean",
+      "digest": "3f08185240e33e277811d8c767a007529df90d652d01a3bfdc5755f1f1e3f457",
+      "bounds": [
+        2100,
+        7740
+      ],
+      "baseline-600": {
+        "lagMs": 20,
+        "ends": [
+          5840,
+          8300
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": true,
+        "stalled": false,
+        "ok": false
+      },
+      "baseline-1500": {
+        "lagMs": 20,
+        "ends": [
+          9200
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": false,
+        "stalled": false,
+        "ok": true
+      },
+      "adaptive-600": {
+        "lagMs": 0,
+        "ends": [
+          5940,
+          8320
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": true,
+        "stalled": false,
+        "ok": false
+      },
+      "adaptive-1500": {
+        "lagMs": 0,
+        "ends": [
+          9220
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": false,
+        "stalled": false,
+        "ok": true
+      }
+    },
+    {
+      "id": "self-repair-v1",
+      "original": "faf563c1767172a073a60aa3302962288d726d35ec878823380b19895e942b9d",
+      "variant": "quiet-18dB",
+      "digest": "10476531a8b1b4e14bb055aca675cea1e200539cc9590288afc3f59dddb6d848",
+      "bounds": [
+        2100,
+        7740
+      ],
+      "baseline-600": {
+        "lagMs": 60,
+        "ends": [
+          4240,
+          5780,
+          8160
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": true,
+        "stalled": false,
+        "ok": false
+      },
+      "baseline-1500": {
+        "lagMs": 60,
+        "ends": [
+          9060
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": false,
+        "stalled": false,
+        "ok": true
+      },
+      "adaptive-600": {
+        "lagMs": 20,
+        "ends": [
+          5820,
+          8260
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": true,
+        "stalled": false,
+        "ok": false
+      },
+      "adaptive-1500": {
+        "lagMs": 20,
+        "ends": [
+          9160
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": false,
+        "stalled": false,
+        "ok": true
+      }
+    },
+    {
+      "id": "self-repair-v1",
+      "original": "faf563c1767172a073a60aa3302962288d726d35ec878823380b19895e942b9d",
+      "variant": "noise-10dB",
+      "digest": "d3891fc95763c76df60620a4466dadc3146f863bb69a067deb369f2cdade07d3",
+      "bounds": [
+        2100,
+        7740
+      ],
+      "baseline-600": {
+        "lagMs": -2100,
+        "ends": [],
+        "falseStart": true,
+        "late": false,
+        "cut": false,
+        "stalled": true,
+        "ok": false
+      },
+      "baseline-1500": {
+        "lagMs": -2100,
+        "ends": [],
+        "falseStart": true,
+        "late": false,
+        "cut": false,
+        "stalled": true,
+        "ok": false
+      },
+      "adaptive-600": {
+        "lagMs": 20,
+        "ends": [
+          5840,
+          8300
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": true,
+        "stalled": false,
+        "ok": false
+      },
+      "adaptive-1500": {
+        "lagMs": 20,
+        "ends": [
+          9200
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": false,
+        "stalled": false,
+        "ok": true
+      }
+    },
+    {
+      "id": "self-repair-v1",
+      "original": "faf563c1767172a073a60aa3302962288d726d35ec878823380b19895e942b9d",
+      "variant": "noise-0dB",
+      "digest": "ff9021a09d8fa10017873681c53b87f0cebc7dc366cdadb3ac368508abc6b0af",
+      "bounds": [
+        2100,
+        7740
+      ],
+      "baseline-600": {
+        "lagMs": -2100,
+        "ends": [],
+        "falseStart": true,
+        "late": false,
+        "cut": false,
+        "stalled": true,
+        "ok": false
+      },
+      "baseline-1500": {
+        "lagMs": -2100,
+        "ends": [],
+        "falseStart": true,
+        "late": false,
+        "cut": false,
+        "stalled": true,
+        "ok": false
+      },
+      "adaptive-600": {
+        "lagMs": 20,
+        "ends": [
+          5800,
+          8260
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": true,
+        "stalled": false,
+        "ok": false
+      },
+      "adaptive-1500": {
+        "lagMs": 20,
+        "ends": [
+          9160
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": false,
+        "stalled": false,
+        "ok": true
+      }
+    },
+    {
+      "id": "self-repair-v1",
+      "original": "faf563c1767172a073a60aa3302962288d726d35ec878823380b19895e942b9d",
+      "variant": "loss-200ms",
+      "digest": "431bbbd295aea16ea206670435a13537fb9c1931900abf0ea86802368523f96f",
+      "bounds": [
+        2100,
+        7740
+      ],
+      "baseline-600": {
+        "lagMs": 20,
+        "ends": [
+          5840,
+          8300
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": true,
+        "stalled": false,
+        "ok": false
+      },
+      "baseline-1500": {
+        "lagMs": 20,
+        "ends": [
+          9200
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": false,
+        "stalled": false,
+        "ok": true
+      },
+      "adaptive-600": {
+        "lagMs": 0,
+        "ends": [
+          5880,
+          8320
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": true,
+        "stalled": false,
+        "ok": false
+      },
+      "adaptive-1500": {
+        "lagMs": 0,
+        "ends": [
+          9220
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": false,
+        "stalled": false,
+        "ok": true
+      }
+    },
+    {
+      "id": "self-repair-v2",
+      "original": "fe6fb38e947d9d0f1765c3d0722b55072a9a04053dcd69f9097d1e0e81dd75d6",
+      "variant": "clean",
+      "digest": "1d3569ad6b1851ecfb904a66f42e22f622fc0a0c2248350e0fab9cc744d2efa5",
+      "bounds": [
+        2100,
+        7680
+      ],
+      "baseline-600": {
+        "lagMs": 20,
+        "ends": [
+          5780,
+          8240
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": true,
+        "stalled": false,
+        "ok": false
+      },
+      "baseline-1500": {
+        "lagMs": 20,
+        "ends": [
+          9140
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": false,
+        "stalled": false,
+        "ok": true
+      },
+      "adaptive-600": {
+        "lagMs": 0,
+        "ends": [
+          5960,
+          8280
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": true,
+        "stalled": false,
+        "ok": false
+      },
+      "adaptive-1500": {
+        "lagMs": 0,
+        "ends": [
+          9180
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": false,
+        "stalled": false,
+        "ok": true
+      }
+    },
+    {
+      "id": "self-repair-v2",
+      "original": "fe6fb38e947d9d0f1765c3d0722b55072a9a04053dcd69f9097d1e0e81dd75d6",
+      "variant": "quiet-18dB",
+      "digest": "fabf403a0f085851f456142a7b4686f9420168323f8535b6633364991b4bf4d8",
+      "bounds": [
+        2100,
+        7680
+      ],
+      "baseline-600": {
+        "lagMs": 40,
+        "ends": [
+          4140,
+          5660,
+          8080
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": true,
+        "stalled": false,
+        "ok": false
+      },
+      "baseline-1500": {
+        "lagMs": 40,
+        "ends": [
+          8980
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": false,
+        "stalled": false,
+        "ok": true
+      },
+      "adaptive-600": {
+        "lagMs": 20,
+        "ends": [
+          5760,
+          8200
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": true,
+        "stalled": false,
+        "ok": false
+      },
+      "adaptive-1500": {
+        "lagMs": 20,
+        "ends": [
+          9100
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": false,
+        "stalled": false,
+        "ok": true
+      }
+    },
+    {
+      "id": "self-repair-v2",
+      "original": "fe6fb38e947d9d0f1765c3d0722b55072a9a04053dcd69f9097d1e0e81dd75d6",
+      "variant": "noise-10dB",
+      "digest": "87e1f69b8cbd77675dc669c69163c676b9f41faa8fd1c630ddd8b49ec3b52023",
+      "bounds": [
+        2100,
+        7680
+      ],
+      "baseline-600": {
+        "lagMs": -2100,
+        "ends": [],
+        "falseStart": true,
+        "late": false,
+        "cut": false,
+        "stalled": true,
+        "ok": false
+      },
+      "baseline-1500": {
+        "lagMs": -2100,
+        "ends": [],
+        "falseStart": true,
+        "late": false,
+        "cut": false,
+        "stalled": true,
+        "ok": false
+      },
+      "adaptive-600": {
+        "lagMs": 20,
+        "ends": [
+          5780,
+          8240
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": true,
+        "stalled": false,
+        "ok": false
+      },
+      "adaptive-1500": {
+        "lagMs": 20,
+        "ends": [
+          9140
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": false,
+        "stalled": false,
+        "ok": true
+      }
+    },
+    {
+      "id": "self-repair-v2",
+      "original": "fe6fb38e947d9d0f1765c3d0722b55072a9a04053dcd69f9097d1e0e81dd75d6",
+      "variant": "noise-0dB",
+      "digest": "3b057d9e297d49c5caddb543724a30c1d06758ee71acef726e42f87ede99212f",
+      "bounds": [
+        2100,
+        7680
+      ],
+      "baseline-600": {
+        "lagMs": -2100,
+        "ends": [],
+        "falseStart": true,
+        "late": false,
+        "cut": false,
+        "stalled": true,
+        "ok": false
+      },
+      "baseline-1500": {
+        "lagMs": -2100,
+        "ends": [],
+        "falseStart": true,
+        "late": false,
+        "cut": false,
+        "stalled": true,
+        "ok": false
+      },
+      "adaptive-600": {
+        "lagMs": 20,
+        "ends": [
+          5720,
+          8200
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": true,
+        "stalled": false,
+        "ok": false
+      },
+      "adaptive-1500": {
+        "lagMs": 20,
+        "ends": [
+          9100
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": false,
+        "stalled": false,
+        "ok": true
+      }
+    },
+    {
+      "id": "self-repair-v2",
+      "original": "fe6fb38e947d9d0f1765c3d0722b55072a9a04053dcd69f9097d1e0e81dd75d6",
+      "variant": "loss-200ms",
+      "digest": "9db2fe09093b8bb6a5e90688f90511c3cc8075227ed56238913e11ed4fe9eaa4",
+      "bounds": [
+        2100,
+        7680
+      ],
+      "baseline-600": {
+        "lagMs": 20,
+        "ends": [
+          5780,
+          8240
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": true,
+        "stalled": false,
+        "ok": false
+      },
+      "baseline-1500": {
+        "lagMs": 20,
+        "ends": [
+          9140
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": false,
+        "stalled": false,
+        "ok": true
+      },
+      "adaptive-600": {
+        "lagMs": 0,
+        "ends": [
+          5800,
+          8280
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": true,
+        "stalled": false,
+        "ok": false
+      },
+      "adaptive-1500": {
+        "lagMs": 0,
+        "ends": [
+          9180
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": false,
+        "stalled": false,
+        "ok": true
+      }
+    },
+    {
+      "id": "barge-in-v1",
+      "original": "da2e3ffe703ef986dfa35ef69ab569d24f6b15329d9bfb0ec30df0f748b55667",
+      "variant": "clean",
+      "digest": "bd04f82ac8bcb4ee5323a252749c7069203d373f80014a9fb9b7fa6731f223e8",
+      "bounds": [
+        2100,
+        7400
+      ],
+      "baseline-600": {
+        "lagMs": 20,
+        "ends": [
+          7980
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": false,
+        "stalled": false,
+        "ok": true
+      },
+      "baseline-1500": {
+        "lagMs": 20,
+        "ends": [
+          8880
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": false,
+        "stalled": false,
+        "ok": true
+      },
+      "adaptive-600": {
+        "lagMs": 0,
+        "ends": [
+          8000
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": false,
+        "stalled": false,
+        "ok": true
+      },
+      "adaptive-1500": {
+        "lagMs": 0,
+        "ends": [
+          8900
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": false,
+        "stalled": false,
+        "ok": true
+      }
+    },
+    {
+      "id": "barge-in-v1",
+      "original": "da2e3ffe703ef986dfa35ef69ab569d24f6b15329d9bfb0ec30df0f748b55667",
+      "variant": "quiet-18dB",
+      "digest": "58350dbf8544c8a5ad265a36298a2acdaadf434b33d3f30a9399fa141fa60caa",
+      "bounds": [
+        2100,
+        7400
+      ],
+      "baseline-600": {
+        "lagMs": 100,
+        "ends": [
+          4300,
+          7700
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": true,
+        "stalled": false,
+        "ok": false
+      },
+      "baseline-1500": {
+        "lagMs": 100,
+        "ends": [
+          8600
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": false,
+        "stalled": false,
+        "ok": true
+      },
+      "adaptive-600": {
+        "lagMs": 20,
+        "ends": [
+          7900
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": false,
+        "stalled": false,
+        "ok": true
+      },
+      "adaptive-1500": {
+        "lagMs": 20,
+        "ends": [
+          8800
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": false,
+        "stalled": false,
+        "ok": true
+      }
+    },
+    {
+      "id": "barge-in-v1",
+      "original": "da2e3ffe703ef986dfa35ef69ab569d24f6b15329d9bfb0ec30df0f748b55667",
+      "variant": "noise-10dB",
+      "digest": "c51a9728e0f952b75f67f96322e3d75b1c67abc5681e28a0d767aa50ba7542a0",
+      "bounds": [
+        2100,
+        7400
+      ],
+      "baseline-600": {
+        "lagMs": -2100,
+        "ends": [],
+        "falseStart": true,
+        "late": false,
+        "cut": false,
+        "stalled": true,
+        "ok": false
+      },
+      "baseline-1500": {
+        "lagMs": -2100,
+        "ends": [],
+        "falseStart": true,
+        "late": false,
+        "cut": false,
+        "stalled": true,
+        "ok": false
+      },
+      "adaptive-600": {
+        "lagMs": 20,
+        "ends": [
+          7960
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": false,
+        "stalled": false,
+        "ok": true
+      },
+      "adaptive-1500": {
+        "lagMs": 20,
+        "ends": [
+          8860
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": false,
+        "stalled": false,
+        "ok": true
+      }
+    },
+    {
+      "id": "barge-in-v1",
+      "original": "da2e3ffe703ef986dfa35ef69ab569d24f6b15329d9bfb0ec30df0f748b55667",
+      "variant": "noise-0dB",
+      "digest": "aba879aea8ef46abc609b0bdd46df1d1cf2c70806a71f0218b24b2787a0aa55b",
+      "bounds": [
+        2100,
+        7400
+      ],
+      "baseline-600": {
+        "lagMs": -2100,
+        "ends": [],
+        "falseStart": true,
+        "late": false,
+        "cut": false,
+        "stalled": true,
+        "ok": false
+      },
+      "baseline-1500": {
+        "lagMs": -2100,
+        "ends": [],
+        "falseStart": true,
+        "late": false,
+        "cut": false,
+        "stalled": true,
+        "ok": false
+      },
+      "adaptive-600": {
+        "lagMs": 20,
+        "ends": [
+          7880
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": false,
+        "stalled": false,
+        "ok": true
+      },
+      "adaptive-1500": {
+        "lagMs": 20,
+        "ends": [
+          8780
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": false,
+        "stalled": false,
+        "ok": true
+      }
+    },
+    {
+      "id": "barge-in-v1",
+      "original": "da2e3ffe703ef986dfa35ef69ab569d24f6b15329d9bfb0ec30df0f748b55667",
+      "variant": "loss-200ms",
+      "digest": "de57d99ca80d6036117d7469a37e996e79481b79204c3bf5ef34fd409ea24613",
+      "bounds": [
+        2100,
+        7400
+      ],
+      "baseline-600": {
+        "lagMs": 20,
+        "ends": [
+          7980
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": false,
+        "stalled": false,
+        "ok": true
+      },
+      "baseline-1500": {
+        "lagMs": 20,
+        "ends": [
+          8880
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": false,
+        "stalled": false,
+        "ok": true
+      },
+      "adaptive-600": {
+        "lagMs": 0,
+        "ends": [
+          8000
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": false,
+        "stalled": false,
+        "ok": true
+      },
+      "adaptive-1500": {
+        "lagMs": 0,
+        "ends": [
+          8900
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": false,
+        "stalled": false,
+        "ok": true
+      }
+    },
+    {
+      "id": "barge-in-v2",
+      "original": "19bb3fe45384410594d366216d5dd660e729208476b89f3f960e472889fe553a",
+      "variant": "clean",
+      "digest": "55d63a944eed3a630a94de5b3cfe64e069fac8022f3095ec9e8d290c5c4a16de",
+      "bounds": [
+        2120,
+        7720
+      ],
+      "baseline-600": {
+        "lagMs": 0,
+        "ends": [
+          4800,
+          8280
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": true,
+        "stalled": false,
+        "ok": false
+      },
+      "baseline-1500": {
+        "lagMs": 0,
+        "ends": [
+          9180
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": false,
+        "stalled": false,
+        "ok": true
+      },
+      "adaptive-600": {
+        "lagMs": 0,
+        "ends": [
+          4800,
+          8320
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": true,
+        "stalled": false,
+        "ok": false
+      },
+      "adaptive-1500": {
+        "lagMs": 0,
+        "ends": [
+          9220
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": false,
+        "stalled": false,
+        "ok": true
+      }
+    },
+    {
+      "id": "barge-in-v2",
+      "original": "19bb3fe45384410594d366216d5dd660e729208476b89f3f960e472889fe553a",
+      "variant": "quiet-18dB",
+      "digest": "e9159ef577740a0503974cf7606b6f4a533e90d40523284b7ff435fe3fdfab6d",
+      "bounds": [
+        2120,
+        7720
+      ],
+      "baseline-600": {
+        "lagMs": 580,
+        "ends": [
+          4680,
+          7220,
+          8080
+        ],
+        "falseStart": false,
+        "late": true,
+        "cut": true,
+        "stalled": false,
+        "ok": false
+      },
+      "baseline-1500": {
+        "lagMs": 580,
+        "ends": [
+          8980
+        ],
+        "falseStart": false,
+        "late": true,
+        "cut": false,
+        "stalled": false,
+        "ok": false
+      },
+      "adaptive-600": {
+        "lagMs": 20,
+        "ends": [
+          4760,
+          8260
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": true,
+        "stalled": false,
+        "ok": false
+      },
+      "adaptive-1500": {
+        "lagMs": 20,
+        "ends": [
+          9160
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": false,
+        "stalled": false,
+        "ok": true
+      }
+    },
+    {
+      "id": "barge-in-v2",
+      "original": "19bb3fe45384410594d366216d5dd660e729208476b89f3f960e472889fe553a",
+      "variant": "noise-10dB",
+      "digest": "7eb3cb0e8ff08fb212c02a3a26dad0872f41099dd6501bb5e9932e981b23693d",
+      "bounds": [
+        2120,
+        7720
+      ],
+      "baseline-600": {
+        "lagMs": -2120,
+        "ends": [],
+        "falseStart": true,
+        "late": false,
+        "cut": false,
+        "stalled": true,
+        "ok": false
+      },
+      "baseline-1500": {
+        "lagMs": -2120,
+        "ends": [],
+        "falseStart": true,
+        "late": false,
+        "cut": false,
+        "stalled": true,
+        "ok": false
+      },
+      "adaptive-600": {
+        "lagMs": 0,
+        "ends": [
+          4780,
+          8280
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": true,
+        "stalled": false,
+        "ok": false
+      },
+      "adaptive-1500": {
+        "lagMs": 0,
+        "ends": [
+          9180
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": false,
+        "stalled": false,
+        "ok": true
+      }
+    },
+    {
+      "id": "barge-in-v2",
+      "original": "19bb3fe45384410594d366216d5dd660e729208476b89f3f960e472889fe553a",
+      "variant": "noise-0dB",
+      "digest": "fa230ed4a476a1bcfa15e7b8fd4cb1870fe2a23b6da123b188a3713b6b2995ff",
+      "bounds": [
+        2120,
+        7720
+      ],
+      "baseline-600": {
+        "lagMs": -2120,
+        "ends": [],
+        "falseStart": true,
+        "late": false,
+        "cut": false,
+        "stalled": true,
+        "ok": false
+      },
+      "baseline-1500": {
+        "lagMs": -2120,
+        "ends": [],
+        "falseStart": true,
+        "late": false,
+        "cut": false,
+        "stalled": true,
+        "ok": false
+      },
+      "adaptive-600": {
+        "lagMs": 20,
+        "ends": [
+          4720,
+          8240
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": true,
+        "stalled": false,
+        "ok": false
+      },
+      "adaptive-1500": {
+        "lagMs": 20,
+        "ends": [
+          9140
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": false,
+        "stalled": false,
+        "ok": true
+      }
+    },
+    {
+      "id": "barge-in-v2",
+      "original": "19bb3fe45384410594d366216d5dd660e729208476b89f3f960e472889fe553a",
+      "variant": "loss-200ms",
+      "digest": "784911a16ea987c6a49006e4e1848a5f37a02fea0bd8674743b3d30e44f705cc",
+      "bounds": [
+        2120,
+        7720
+      ],
+      "baseline-600": {
+        "lagMs": 0,
+        "ends": [
+          4800,
+          8280
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": true,
+        "stalled": false,
+        "ok": false
+      },
+      "baseline-1500": {
+        "lagMs": 0,
+        "ends": [
+          9180
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": false,
+        "stalled": false,
+        "ok": true
+      },
+      "adaptive-600": {
+        "lagMs": 0,
+        "ends": [
+          4800,
+          8320
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": true,
+        "stalled": false,
+        "ok": false
+      },
+      "adaptive-1500": {
+        "lagMs": 0,
+        "ends": [
+          9220
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": false,
+        "stalled": false,
+        "ok": true
+      }
+    },
+    {
+      "id": "trailing-stop-v1",
+      "original": "e0be8ba3578fae5103805426c05a2f5c760b2c2a76e3124af6e973acbbae1139",
+      "variant": "clean",
+      "digest": "53e4a94650c6ac65c6c237a706ee18df67deb4e62c9d460c345f06c2a11b282b",
+      "bounds": [
+        2120,
+        7640
+      ],
+      "baseline-600": {
+        "lagMs": 20,
+        "ends": [
+          6220,
+          8240
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": true,
+        "stalled": false,
+        "ok": false
+      },
+      "baseline-1500": {
+        "lagMs": 20,
+        "ends": [
+          9140
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": false,
+        "stalled": false,
+        "ok": true
+      },
+      "adaptive-600": {
+        "lagMs": 40,
+        "ends": [
+          6320,
+          8260
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": true,
+        "stalled": false,
+        "ok": false
+      },
+      "adaptive-1500": {
+        "lagMs": 40,
+        "ends": [
+          9160
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": false,
+        "stalled": false,
+        "ok": true
+      }
+    },
+    {
+      "id": "trailing-stop-v1",
+      "original": "e0be8ba3578fae5103805426c05a2f5c760b2c2a76e3124af6e973acbbae1139",
+      "variant": "quiet-18dB",
+      "digest": "b6a0332f302fd3e02aabc9d253cc65f9cace142e168139087ca9345e8caa5bec",
+      "bounds": [
+        2120,
+        7640
+      ],
+      "baseline-600": {
+        "lagMs": 60,
+        "ends": [
+          3200,
+          4640,
+          6160,
+          7960
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": true,
+        "stalled": false,
+        "ok": false
+      },
+      "baseline-1500": {
+        "lagMs": 60,
+        "ends": [
+          8860
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": false,
+        "stalled": false,
+        "ok": true
+      },
+      "adaptive-600": {
+        "lagMs": 40,
+        "ends": [
+          6200,
+          8180
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": true,
+        "stalled": false,
+        "ok": false
+      },
+      "adaptive-1500": {
+        "lagMs": 40,
+        "ends": [
+          9080
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": false,
+        "stalled": false,
+        "ok": true
+      }
+    },
+    {
+      "id": "trailing-stop-v1",
+      "original": "e0be8ba3578fae5103805426c05a2f5c760b2c2a76e3124af6e973acbbae1139",
+      "variant": "noise-10dB",
+      "digest": "141d0b265bc7da25020dd0500fb9dfedf6a5681ebe1c732f378cbb5909ec68ff",
+      "bounds": [
+        2120,
+        7640
+      ],
+      "baseline-600": {
+        "lagMs": -2120,
+        "ends": [],
+        "falseStart": true,
+        "late": false,
+        "cut": false,
+        "stalled": true,
+        "ok": false
+      },
+      "baseline-1500": {
+        "lagMs": -2120,
+        "ends": [],
+        "falseStart": true,
+        "late": false,
+        "cut": false,
+        "stalled": true,
+        "ok": false
+      },
+      "adaptive-600": {
+        "lagMs": 40,
+        "ends": [
+          6220,
+          8240
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": true,
+        "stalled": false,
+        "ok": false
+      },
+      "adaptive-1500": {
+        "lagMs": 40,
+        "ends": [
+          9140
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": false,
+        "stalled": false,
+        "ok": true
+      }
+    },
+    {
+      "id": "trailing-stop-v1",
+      "original": "e0be8ba3578fae5103805426c05a2f5c760b2c2a76e3124af6e973acbbae1139",
+      "variant": "noise-0dB",
+      "digest": "347f655b030f1194dfdf95bd9ffdfe3fed06af65c0b10bcdf003c19d56f5477c",
+      "bounds": [
+        2120,
+        7640
+      ],
+      "baseline-600": {
+        "lagMs": -2120,
+        "ends": [],
+        "falseStart": true,
+        "late": false,
+        "cut": false,
+        "stalled": true,
+        "ok": false
+      },
+      "baseline-1500": {
+        "lagMs": -2120,
+        "ends": [],
+        "falseStart": true,
+        "late": false,
+        "cut": false,
+        "stalled": true,
+        "ok": false
+      },
+      "adaptive-600": {
+        "lagMs": 40,
+        "ends": [
+          6200,
+          8140
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": true,
+        "stalled": false,
+        "ok": false
+      },
+      "adaptive-1500": {
+        "lagMs": 40,
+        "ends": [
+          9040
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": false,
+        "stalled": false,
+        "ok": true
+      }
+    },
+    {
+      "id": "trailing-stop-v1",
+      "original": "e0be8ba3578fae5103805426c05a2f5c760b2c2a76e3124af6e973acbbae1139",
+      "variant": "loss-200ms",
+      "digest": "86dada556e1159338a99a913f5c02d4ea0276b829097f266f34ff02f6b0a5f52",
+      "bounds": [
+        2120,
+        7640
+      ],
+      "baseline-600": {
+        "lagMs": 20,
+        "ends": [
+          6220,
+          8240
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": true,
+        "stalled": false,
+        "ok": false
+      },
+      "baseline-1500": {
+        "lagMs": 20,
+        "ends": [
+          9140
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": false,
+        "stalled": false,
+        "ok": true
+      },
+      "adaptive-600": {
+        "lagMs": 40,
+        "ends": [
+          6320,
+          8260
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": true,
+        "stalled": false,
+        "ok": false
+      },
+      "adaptive-1500": {
+        "lagMs": 40,
+        "ends": [
+          9160
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": false,
+        "stalled": false,
+        "ok": true
+      }
+    },
+    {
+      "id": "trailing-stop-v2",
+      "original": "dab5c236fe86588e31a075f822a671318c2ae9e19a1004a2ea9c51766012773f",
+      "variant": "clean",
+      "digest": "89f30e5f823faa8c554d80c8ab8ff478487ba1ff6a8a48a6623f2d9b304a10c4",
+      "bounds": [
+        2100,
+        7740
+      ],
+      "baseline-600": {
+        "lagMs": 20,
+        "ends": [
+          6260,
+          8320
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": true,
+        "stalled": false,
+        "ok": false
+      },
+      "baseline-1500": {
+        "lagMs": 20,
+        "ends": [
+          9220
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": false,
+        "stalled": false,
+        "ok": true
+      },
+      "adaptive-600": {
+        "lagMs": 0,
+        "ends": [
+          6460,
+          8340
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": true,
+        "stalled": false,
+        "ok": false
+      },
+      "adaptive-1500": {
+        "lagMs": 0,
+        "ends": [
+          9240
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": false,
+        "stalled": false,
+        "ok": true
+      }
+    },
+    {
+      "id": "trailing-stop-v2",
+      "original": "dab5c236fe86588e31a075f822a671318c2ae9e19a1004a2ea9c51766012773f",
+      "variant": "quiet-18dB",
+      "digest": "cd7c87645bc33c2e602e2fca4604d2e05f9bbb0db06ba7efac00c519fe78fabe",
+      "bounds": [
+        2100,
+        7740
+      ],
+      "baseline-600": {
+        "lagMs": 80,
+        "ends": [
+          3660,
+          4580,
+          6160,
+          8000
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": true,
+        "stalled": false,
+        "ok": false
+      },
+      "baseline-1500": {
+        "lagMs": 80,
+        "ends": [
+          8900
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": false,
+        "stalled": false,
+        "ok": true
+      },
+      "adaptive-600": {
+        "lagMs": 80,
+        "ends": [
+          3700,
+          6240,
+          8260
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": true,
+        "stalled": false,
+        "ok": false
+      },
+      "adaptive-1500": {
+        "lagMs": 80,
+        "ends": [
+          9160
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": false,
+        "stalled": false,
+        "ok": true
+      }
+    },
+    {
+      "id": "trailing-stop-v2",
+      "original": "dab5c236fe86588e31a075f822a671318c2ae9e19a1004a2ea9c51766012773f",
+      "variant": "noise-10dB",
+      "digest": "c29009b99997e164d6dc0bb7f392ec1066da2045eeb0601b4aa3f94fffd31ea4",
+      "bounds": [
+        2100,
+        7740
+      ],
+      "baseline-600": {
+        "lagMs": -2100,
+        "ends": [],
+        "falseStart": true,
+        "late": false,
+        "cut": false,
+        "stalled": true,
+        "ok": false
+      },
+      "baseline-1500": {
+        "lagMs": -2100,
+        "ends": [],
+        "falseStart": true,
+        "late": false,
+        "cut": false,
+        "stalled": true,
+        "ok": false
+      },
+      "adaptive-600": {
+        "lagMs": 20,
+        "ends": [
+          6440,
+          8320
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": true,
+        "stalled": false,
+        "ok": false
+      },
+      "adaptive-1500": {
+        "lagMs": 20,
+        "ends": [
+          9220
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": false,
+        "stalled": false,
+        "ok": true
+      }
+    },
+    {
+      "id": "trailing-stop-v2",
+      "original": "dab5c236fe86588e31a075f822a671318c2ae9e19a1004a2ea9c51766012773f",
+      "variant": "noise-0dB",
+      "digest": "5bd3ebc730886dd3bc2115d154b5ced581331c9103e55adaa0ced6b117e3d4fb",
+      "bounds": [
+        2100,
+        7740
+      ],
+      "baseline-600": {
+        "lagMs": -2100,
+        "ends": [],
+        "falseStart": true,
+        "late": false,
+        "cut": false,
+        "stalled": true,
+        "ok": false
+      },
+      "baseline-1500": {
+        "lagMs": -2100,
+        "ends": [],
+        "falseStart": true,
+        "late": false,
+        "cut": false,
+        "stalled": true,
+        "ok": false
+      },
+      "adaptive-600": {
+        "lagMs": 80,
+        "ends": [
+          3680,
+          6220,
+          8240
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": true,
+        "stalled": false,
+        "ok": false
+      },
+      "adaptive-1500": {
+        "lagMs": 80,
+        "ends": [
+          9140
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": false,
+        "stalled": false,
+        "ok": true
+      }
+    },
+    {
+      "id": "trailing-stop-v2",
+      "original": "dab5c236fe86588e31a075f822a671318c2ae9e19a1004a2ea9c51766012773f",
+      "variant": "loss-200ms",
+      "digest": "f7a12ea4336374602035bdb8e302a9f655ce8939d61282e18b634f9646c73a53",
+      "bounds": [
+        2100,
+        7740
+      ],
+      "baseline-600": {
+        "lagMs": 20,
+        "ends": [
+          6260,
+          8320
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": true,
+        "stalled": false,
+        "ok": false
+      },
+      "baseline-1500": {
+        "lagMs": 20,
+        "ends": [
+          9220
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": false,
+        "stalled": false,
+        "ok": true
+      },
+      "adaptive-600": {
+        "lagMs": 0,
+        "ends": [
+          6460,
+          8340
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": true,
+        "stalled": false,
+        "ok": false
+      },
+      "adaptive-1500": {
+        "lagMs": 0,
+        "ends": [
+          9240
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": false,
+        "stalled": false,
+        "ok": true
+      }
+    },
+    {
+      "id": "backchannel-v1",
+      "original": "3877ba6bdb15e786ab9442dfa8110567c9a10e5f0e4a15e7f4e79b5c8294f0f3",
+      "variant": "clean",
+      "digest": "196ede9f2a2f1b80ba7ad03953ae5550cc067d498e76595b2928513a73e30603",
+      "bounds": [
+        2100,
+        6400
+      ],
+      "baseline-600": {
+        "lagMs": 0,
+        "ends": [
+          6960
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": false,
+        "stalled": false,
+        "ok": true
+      },
+      "baseline-1500": {
+        "lagMs": 0,
+        "ends": [
+          7860
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": false,
+        "stalled": false,
+        "ok": true
+      },
+      "adaptive-600": {
+        "lagMs": 0,
+        "ends": [
+          7000
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": false,
+        "stalled": false,
+        "ok": true
+      },
+      "adaptive-1500": {
+        "lagMs": 0,
+        "ends": [
+          7900
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": false,
+        "stalled": false,
+        "ok": true
+      }
+    },
+    {
+      "id": "backchannel-v1",
+      "original": "3877ba6bdb15e786ab9442dfa8110567c9a10e5f0e4a15e7f4e79b5c8294f0f3",
+      "variant": "quiet-18dB",
+      "digest": "7b12e3450b45c602da4597353512643442759b0f6b96bd2f16e19548d1e63e45",
+      "bounds": [
+        2100,
+        6400
+      ],
+      "baseline-600": {
+        "lagMs": 320,
+        "ends": [
+          4160,
+          6720
+        ],
+        "falseStart": false,
+        "late": true,
+        "cut": true,
+        "stalled": false,
+        "ok": false
+      },
+      "baseline-1500": {
+        "lagMs": 320,
+        "ends": [
+          7620
+        ],
+        "falseStart": false,
+        "late": true,
+        "cut": false,
+        "stalled": false,
+        "ok": false
+      },
+      "adaptive-600": {
+        "lagMs": 20,
+        "ends": [
+          6880
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": false,
+        "stalled": false,
+        "ok": true
+      },
+      "adaptive-1500": {
+        "lagMs": 20,
+        "ends": [
+          7780
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": false,
+        "stalled": false,
+        "ok": true
+      }
+    },
+    {
+      "id": "backchannel-v1",
+      "original": "3877ba6bdb15e786ab9442dfa8110567c9a10e5f0e4a15e7f4e79b5c8294f0f3",
+      "variant": "noise-10dB",
+      "digest": "d78213d2306228ffd92809693d8bcc336cfc90d9e75f95e52380ad8b2cdbbe68",
+      "bounds": [
+        2100,
+        6400
+      ],
+      "baseline-600": {
+        "lagMs": -2100,
+        "ends": [],
+        "falseStart": true,
+        "late": false,
+        "cut": false,
+        "stalled": true,
+        "ok": false
+      },
+      "baseline-1500": {
+        "lagMs": -2100,
+        "ends": [],
+        "falseStart": true,
+        "late": false,
+        "cut": false,
+        "stalled": true,
+        "ok": false
+      },
+      "adaptive-600": {
+        "lagMs": 0,
+        "ends": [
+          6920
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": false,
+        "stalled": false,
+        "ok": true
+      },
+      "adaptive-1500": {
+        "lagMs": 0,
+        "ends": [
+          7820
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": false,
+        "stalled": false,
+        "ok": true
+      }
+    },
+    {
+      "id": "backchannel-v1",
+      "original": "3877ba6bdb15e786ab9442dfa8110567c9a10e5f0e4a15e7f4e79b5c8294f0f3",
+      "variant": "noise-0dB",
+      "digest": "45ab2ab700f911f14b83f86e148092841fc7db645932ac76ac401c6b7bbb8ea5",
+      "bounds": [
+        2100,
+        6400
+      ],
+      "baseline-600": {
+        "lagMs": -2100,
+        "ends": [],
+        "falseStart": true,
+        "late": false,
+        "cut": false,
+        "stalled": true,
+        "ok": false
+      },
+      "baseline-1500": {
+        "lagMs": -2100,
+        "ends": [],
+        "falseStart": true,
+        "late": false,
+        "cut": false,
+        "stalled": true,
+        "ok": false
+      },
+      "adaptive-600": {
+        "lagMs": 20,
+        "ends": [
+          6860
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": false,
+        "stalled": false,
+        "ok": true
+      },
+      "adaptive-1500": {
+        "lagMs": 20,
+        "ends": [
+          7760
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": false,
+        "stalled": false,
+        "ok": true
+      }
+    },
+    {
+      "id": "backchannel-v1",
+      "original": "3877ba6bdb15e786ab9442dfa8110567c9a10e5f0e4a15e7f4e79b5c8294f0f3",
+      "variant": "loss-200ms",
+      "digest": "66d2e24b8621b66ba743971d8d7db3dc991d604d33e7ce502d9f6c44e93e2f9e",
+      "bounds": [
+        2100,
+        6400
+      ],
+      "baseline-600": {
+        "lagMs": 0,
+        "ends": [
+          6960
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": false,
+        "stalled": false,
+        "ok": true
+      },
+      "baseline-1500": {
+        "lagMs": 0,
+        "ends": [
+          7860
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": false,
+        "stalled": false,
+        "ok": true
+      },
+      "adaptive-600": {
+        "lagMs": 0,
+        "ends": [
+          7000
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": false,
+        "stalled": false,
+        "ok": true
+      },
+      "adaptive-1500": {
+        "lagMs": 0,
+        "ends": [
+          7900
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": false,
+        "stalled": false,
+        "ok": true
+      }
+    },
+    {
+      "id": "backchannel-v2",
+      "original": "4fd914b981c0941a0f7d309bc17b739b52e56749cd6a24e731609007b119b4aa",
+      "variant": "clean",
+      "digest": "8556481dea55028431f49e3fcf00e42c6c07075692c0f42ef7f63218b4403072",
+      "bounds": [
+        2120,
+        6480
+      ],
+      "baseline-600": {
+        "lagMs": 0,
+        "ends": [
+          7060
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": false,
+        "stalled": false,
+        "ok": true
+      },
+      "baseline-1500": {
+        "lagMs": 0,
+        "ends": [
+          7960
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": false,
+        "stalled": false,
+        "ok": true
+      },
+      "adaptive-600": {
+        "lagMs": 0,
+        "ends": [
+          7080
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": false,
+        "stalled": false,
+        "ok": true
+      },
+      "adaptive-1500": {
+        "lagMs": 0,
+        "ends": [
+          7980
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": false,
+        "stalled": false,
+        "ok": true
+      }
+    },
+    {
+      "id": "backchannel-v2",
+      "original": "4fd914b981c0941a0f7d309bc17b739b52e56749cd6a24e731609007b119b4aa",
+      "variant": "quiet-18dB",
+      "digest": "a88f2678c08d387ddd6e38601c7b568c95f56d6aaa1bc9a6f9444504452c4a2d",
+      "bounds": [
+        2120,
+        6480
+      ],
+      "baseline-600": {
+        "lagMs": 20,
+        "ends": [
+          4180,
+          6740
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": true,
+        "stalled": false,
+        "ok": false
+      },
+      "baseline-1500": {
+        "lagMs": 20,
+        "ends": [
+          7640
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": false,
+        "stalled": false,
+        "ok": true
+      },
+      "adaptive-600": {
+        "lagMs": 0,
+        "ends": [
+          6980
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": false,
+        "stalled": false,
+        "ok": true
+      },
+      "adaptive-1500": {
+        "lagMs": 0,
+        "ends": [
+          7880
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": false,
+        "stalled": false,
+        "ok": true
+      }
+    },
+    {
+      "id": "backchannel-v2",
+      "original": "4fd914b981c0941a0f7d309bc17b739b52e56749cd6a24e731609007b119b4aa",
+      "variant": "noise-10dB",
+      "digest": "b748eb4eb7e5af28649bb837131952f12ae256bc8b58e78c56b9024f38e5da88",
+      "bounds": [
+        2120,
+        6480
+      ],
+      "baseline-600": {
+        "lagMs": -2120,
+        "ends": [],
+        "falseStart": true,
+        "late": false,
+        "cut": false,
+        "stalled": true,
+        "ok": false
+      },
+      "baseline-1500": {
+        "lagMs": -2120,
+        "ends": [],
+        "falseStart": true,
+        "late": false,
+        "cut": false,
+        "stalled": true,
+        "ok": false
+      },
+      "adaptive-600": {
+        "lagMs": 0,
+        "ends": [
+          7040
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": false,
+        "stalled": false,
+        "ok": true
+      },
+      "adaptive-1500": {
+        "lagMs": 0,
+        "ends": [
+          7940
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": false,
+        "stalled": false,
+        "ok": true
+      }
+    },
+    {
+      "id": "backchannel-v2",
+      "original": "4fd914b981c0941a0f7d309bc17b739b52e56749cd6a24e731609007b119b4aa",
+      "variant": "noise-0dB",
+      "digest": "d9eb355b21f97bcbb62178e77598949423dd1d42de64b297ae767a1908905c18",
+      "bounds": [
+        2120,
+        6480
+      ],
+      "baseline-600": {
+        "lagMs": -2120,
+        "ends": [],
+        "falseStart": true,
+        "late": false,
+        "cut": false,
+        "stalled": true,
+        "ok": false
+      },
+      "baseline-1500": {
+        "lagMs": -2120,
+        "ends": [],
+        "falseStart": true,
+        "late": false,
+        "cut": false,
+        "stalled": true,
+        "ok": false
+      },
+      "adaptive-600": {
+        "lagMs": 20,
+        "ends": [
+          6920
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": false,
+        "stalled": false,
+        "ok": true
+      },
+      "adaptive-1500": {
+        "lagMs": 20,
+        "ends": [
+          7820
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": false,
+        "stalled": false,
+        "ok": true
+      }
+    },
+    {
+      "id": "backchannel-v2",
+      "original": "4fd914b981c0941a0f7d309bc17b739b52e56749cd6a24e731609007b119b4aa",
+      "variant": "loss-200ms",
+      "digest": "c60dfb033993a79b5eb0a88919bba662b5c1439cb86910506cc44e69b209556c",
+      "bounds": [
+        2120,
+        6480
+      ],
+      "baseline-600": {
+        "lagMs": 0,
+        "ends": [
+          7060
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": false,
+        "stalled": false,
+        "ok": true
+      },
+      "baseline-1500": {
+        "lagMs": 0,
+        "ends": [
+          7960
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": false,
+        "stalled": false,
+        "ok": true
+      },
+      "adaptive-600": {
+        "lagMs": 0,
+        "ends": [
+          7080
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": false,
+        "stalled": false,
+        "ok": true
+      },
+      "adaptive-1500": {
+        "lagMs": 0,
+        "ends": [
+          7980
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": false,
+        "stalled": false,
+        "ok": true
+      }
+    },
+    {
+      "id": "dispatch-terms-v1",
+      "original": "9e9bd8f99caf57216e265c39ba75034eaf84b44df31927cd604e2a8582cbbba0",
+      "variant": "clean",
+      "digest": "53d5354a1b13517d666e889b8c8b156795a49b03bd378c55cf8ca0f0e84cf9ca",
+      "bounds": [
+        2120,
+        8960
+      ],
+      "baseline-600": {
+        "lagMs": 0,
+        "ends": [
+          4540,
+          6340,
+          9520
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": true,
+        "stalled": false,
+        "ok": false
+      },
+      "baseline-1500": {
+        "lagMs": 0,
+        "ends": [
+          10420
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": false,
+        "stalled": false,
+        "ok": true
+      },
+      "adaptive-600": {
+        "lagMs": 0,
+        "ends": [
+          4540,
+          6340,
+          9560
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": true,
+        "stalled": false,
+        "ok": false
+      },
+      "adaptive-1500": {
+        "lagMs": 0,
+        "ends": [
+          10460
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": false,
+        "stalled": false,
+        "ok": true
+      }
+    },
+    {
+      "id": "dispatch-terms-v1",
+      "original": "9e9bd8f99caf57216e265c39ba75034eaf84b44df31927cd604e2a8582cbbba0",
+      "variant": "quiet-18dB",
+      "digest": "576bcdb9893c92b3bee3a47dd406f8d55a81917c65dd4688bf27707bc104a16f",
+      "bounds": [
+        2120,
+        8960
+      ],
+      "baseline-600": {
+        "lagMs": 40,
+        "ends": [
+          4460,
+          6100,
+          9340
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": true,
+        "stalled": false,
+        "ok": false
+      },
+      "baseline-1500": {
+        "lagMs": 40,
+        "ends": [
+          7000,
+          10240
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": true,
+        "stalled": false,
+        "ok": false
+      },
+      "adaptive-600": {
+        "lagMs": 20,
+        "ends": [
+          4500,
+          6320,
+          9500
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": true,
+        "stalled": false,
+        "ok": false
+      },
+      "adaptive-1500": {
+        "lagMs": 20,
+        "ends": [
+          10400
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": false,
+        "stalled": false,
+        "ok": true
+      }
+    },
+    {
+      "id": "dispatch-terms-v1",
+      "original": "9e9bd8f99caf57216e265c39ba75034eaf84b44df31927cd604e2a8582cbbba0",
+      "variant": "noise-10dB",
+      "digest": "fb7800405087c362c923edb6fcd42ec173a2e397c32a1e56e74498c02186e072",
+      "bounds": [
+        2120,
+        8960
+      ],
+      "baseline-600": {
+        "lagMs": -2120,
+        "ends": [],
+        "falseStart": true,
+        "late": false,
+        "cut": false,
+        "stalled": true,
+        "ok": false
+      },
+      "baseline-1500": {
+        "lagMs": -2120,
+        "ends": [],
+        "falseStart": true,
+        "late": false,
+        "cut": false,
+        "stalled": true,
+        "ok": false
+      },
+      "adaptive-600": {
+        "lagMs": 0,
+        "ends": [
+          4520,
+          6320,
+          9520
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": true,
+        "stalled": false,
+        "ok": false
+      },
+      "adaptive-1500": {
+        "lagMs": 0,
+        "ends": [
+          10420
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": false,
+        "stalled": false,
+        "ok": true
+      }
+    },
+    {
+      "id": "dispatch-terms-v1",
+      "original": "9e9bd8f99caf57216e265c39ba75034eaf84b44df31927cd604e2a8582cbbba0",
+      "variant": "noise-0dB",
+      "digest": "6f8bc66c764e64d40dec077a2da3dc30337055c9b8a757631314d2bebcf1ba98",
+      "bounds": [
+        2120,
+        8960
+      ],
+      "baseline-600": {
+        "lagMs": -2120,
+        "ends": [],
+        "falseStart": true,
+        "late": false,
+        "cut": false,
+        "stalled": true,
+        "ok": false
+      },
+      "baseline-1500": {
+        "lagMs": -2120,
+        "ends": [],
+        "falseStart": true,
+        "late": false,
+        "cut": false,
+        "stalled": true,
+        "ok": false
+      },
+      "adaptive-600": {
+        "lagMs": 20,
+        "ends": [
+          4500,
+          6280,
+          9460
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": true,
+        "stalled": false,
+        "ok": false
+      },
+      "adaptive-1500": {
+        "lagMs": 20,
+        "ends": [
+          10360
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": false,
+        "stalled": false,
+        "ok": true
+      }
+    },
+    {
+      "id": "dispatch-terms-v1",
+      "original": "9e9bd8f99caf57216e265c39ba75034eaf84b44df31927cd604e2a8582cbbba0",
+      "variant": "loss-200ms",
+      "digest": "760dbed33eb5b4e6e704bb09a38db7c623d283a8ed60563b85b1c46dd2f719da",
+      "bounds": [
+        2120,
+        8960
+      ],
+      "baseline-600": {
+        "lagMs": 0,
+        "ends": [
+          4540,
+          6340,
+          9520
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": true,
+        "stalled": false,
+        "ok": false
+      },
+      "baseline-1500": {
+        "lagMs": 0,
+        "ends": [
+          10420
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": false,
+        "stalled": false,
+        "ok": true
+      },
+      "adaptive-600": {
+        "lagMs": 0,
+        "ends": [
+          4540,
+          6340,
+          9560
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": true,
+        "stalled": false,
+        "ok": false
+      },
+      "adaptive-1500": {
+        "lagMs": 0,
+        "ends": [
+          10460
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": false,
+        "stalled": false,
+        "ok": true
+      }
+    },
+    {
+      "id": "dispatch-terms-v2",
+      "original": "8fc1c35304ccdbf238e90068d83469b7670a39269be1cfac294e6b07349dd757",
+      "variant": "clean",
+      "digest": "d4333b05f77282d5ca1d244d83e85743e9f687d0e4ea6ad79c9e5f8017cc297e",
+      "bounds": [
+        2120,
+        8860
+      ],
+      "baseline-600": {
+        "lagMs": 0,
+        "ends": [
+          4540,
+          6260,
+          9420
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": true,
+        "stalled": false,
+        "ok": false
+      },
+      "baseline-1500": {
+        "lagMs": 0,
+        "ends": [
+          10320
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": false,
+        "stalled": false,
+        "ok": true
+      },
+      "adaptive-600": {
+        "lagMs": 0,
+        "ends": [
+          4560,
+          6360,
+          9460
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": true,
+        "stalled": false,
+        "ok": false
+      },
+      "adaptive-1500": {
+        "lagMs": 0,
+        "ends": [
+          10360
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": false,
+        "stalled": false,
+        "ok": true
+      }
+    },
+    {
+      "id": "dispatch-terms-v2",
+      "original": "8fc1c35304ccdbf238e90068d83469b7670a39269be1cfac294e6b07349dd757",
+      "variant": "quiet-18dB",
+      "digest": "fbf428acb080f2733c5198e292c139377ccaea878c1242169ce5a6346ffaf790",
+      "bounds": [
+        2120,
+        8860
+      ],
+      "baseline-600": {
+        "lagMs": 20,
+        "ends": [
+          4400,
+          6060,
+          9140
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": true,
+        "stalled": false,
+        "ok": false
+      },
+      "baseline-1500": {
+        "lagMs": 20,
+        "ends": [
+          10040
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": false,
+        "stalled": false,
+        "ok": true
+      },
+      "adaptive-600": {
+        "lagMs": 0,
+        "ends": [
+          4480,
+          6240,
+          9400
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": true,
+        "stalled": false,
+        "ok": false
+      },
+      "adaptive-1500": {
+        "lagMs": 0,
+        "ends": [
+          10300
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": false,
+        "stalled": false,
+        "ok": true
+      }
+    },
+    {
+      "id": "dispatch-terms-v2",
+      "original": "8fc1c35304ccdbf238e90068d83469b7670a39269be1cfac294e6b07349dd757",
+      "variant": "noise-10dB",
+      "digest": "d2ccf96acbb67a181a2b1465bdb73e6953abb82d4d393edc8374d27324ef036f",
+      "bounds": [
+        2120,
+        8860
+      ],
+      "baseline-600": {
+        "lagMs": -2120,
+        "ends": [],
+        "falseStart": true,
+        "late": false,
+        "cut": false,
+        "stalled": true,
+        "ok": false
+      },
+      "baseline-1500": {
+        "lagMs": -2120,
+        "ends": [],
+        "falseStart": true,
+        "late": false,
+        "cut": false,
+        "stalled": true,
+        "ok": false
+      },
+      "adaptive-600": {
+        "lagMs": 0,
+        "ends": [
+          4540,
+          6260,
+          9420
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": true,
+        "stalled": false,
+        "ok": false
+      },
+      "adaptive-1500": {
+        "lagMs": 0,
+        "ends": [
+          10320
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": false,
+        "stalled": false,
+        "ok": true
+      }
+    },
+    {
+      "id": "dispatch-terms-v2",
+      "original": "8fc1c35304ccdbf238e90068d83469b7670a39269be1cfac294e6b07349dd757",
+      "variant": "noise-0dB",
+      "digest": "591203adea979fca256c78340b7a068341aca9dc25115d3d85aa4b7723e1c99d",
+      "bounds": [
+        2120,
+        8860
+      ],
+      "baseline-600": {
+        "lagMs": -2120,
+        "ends": [],
+        "falseStart": true,
+        "late": false,
+        "cut": false,
+        "stalled": true,
+        "ok": false
+      },
+      "baseline-1500": {
+        "lagMs": -2120,
+        "ends": [],
+        "falseStart": true,
+        "late": false,
+        "cut": false,
+        "stalled": true,
+        "ok": false
+      },
+      "adaptive-600": {
+        "lagMs": 20,
+        "ends": [
+          4480,
+          6220,
+          9400
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": true,
+        "stalled": false,
+        "ok": false
+      },
+      "adaptive-1500": {
+        "lagMs": 20,
+        "ends": [
+          10300
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": false,
+        "stalled": false,
+        "ok": true
+      }
+    },
+    {
+      "id": "dispatch-terms-v2",
+      "original": "8fc1c35304ccdbf238e90068d83469b7670a39269be1cfac294e6b07349dd757",
+      "variant": "loss-200ms",
+      "digest": "260be18c2034c5da6c5a0f5c6e7cd916fbf6abb03e4309d91387df9c9ed0af1d",
+      "bounds": [
+        2120,
+        8860
+      ],
+      "baseline-600": {
+        "lagMs": 0,
+        "ends": [
+          4540,
+          6260,
+          9420
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": true,
+        "stalled": false,
+        "ok": false
+      },
+      "baseline-1500": {
+        "lagMs": 0,
+        "ends": [
+          10320
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": false,
+        "stalled": false,
+        "ok": true
+      },
+      "adaptive-600": {
+        "lagMs": 0,
+        "ends": [
+          4560,
+          6360,
+          9460
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": true,
+        "stalled": false,
+        "ok": false
+      },
+      "adaptive-1500": {
+        "lagMs": 0,
+        "ends": [
+          10360
+        ],
+        "falseStart": false,
+        "late": false,
+        "cut": false,
+        "stalled": false,
+        "ok": true
+      }
+    }
+  ]
+}
