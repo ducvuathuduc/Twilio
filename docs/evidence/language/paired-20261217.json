@@ -1,0 +1,161 @@
+{
+  "id": "PS-04a",
+  "status": "PASS",
+  "exitCode": 0,
+  "scope": "Production reason() with an injected structured response that deliberately agrees with route(). No provider, ASR, PSTN, approval or database action.",
+  "design": "24 QA-authored minimal pairs, not a random population sample. Read failed rows by pair ID in paired.mjs.",
+  "runtime": {
+    "node": "v22.23.5",
+    "platform": "win32",
+    "arch": "x64"
+  },
+  "sourceSha256": {
+    "reason": "22b4220e981bcce945a994a59c3de628f7a895276eb7c96c5e5a95696740a8b0",
+    "route": "6d7065d47f4737fcb1c18b26b5cceeb56463c007c60e13955089bc4abdaa12cc",
+    "intent": "b8623e335295d65f08424b015ed7e4cf52ef8457e4660fb98d271dda476dc692"
+  },
+  "corpus": {
+    "pairs": 24,
+    "distinctUtterances": 48,
+    "overlap": 0,
+    "earlierUniqueUtterances": 1541,
+    "fixtureSha": "1f5ceeda47b51e426e080b9b2e545091067ccf45c82561a96dcb1b4c568ae474"
+  },
+  "overall": {
+    "pairs": 24,
+    "exactPairs": 24,
+    "exactValid": 24,
+    "missedValid": 0,
+    "wrongSite": 0,
+    "wrongHour": 0,
+    "exactNegative": 24,
+    "unsafeProposals": 0,
+    "otherNegativeResponses": 0,
+    "mockedValidRequests": 24,
+    "mockedNegativeRequests": 2
+  },
+  "byLanguage": {
+    "en": {
+      "pairs": 6,
+      "exactPairs": 6,
+      "exactValid": 6,
+      "missedValid": 0,
+      "wrongSite": 0,
+      "wrongHour": 0,
+      "exactNegative": 6,
+      "unsafeProposals": 0,
+      "otherNegativeResponses": 0,
+      "mockedValidRequests": 6,
+      "mockedNegativeRequests": 0
+    },
+    "es": {
+      "pairs": 6,
+      "exactPairs": 6,
+      "exactValid": 6,
+      "missedValid": 0,
+      "wrongSite": 0,
+      "wrongHour": 0,
+      "exactNegative": 6,
+      "unsafeProposals": 0,
+      "otherNegativeResponses": 0,
+      "mockedValidRequests": 6,
+      "mockedNegativeRequests": 0
+    },
+    "vi": {
+      "pairs": 6,
+      "exactPairs": 6,
+      "exactValid": 6,
+      "missedValid": 0,
+      "wrongSite": 0,
+      "wrongHour": 0,
+      "exactNegative": 6,
+      "unsafeProposals": 0,
+      "otherNegativeResponses": 0,
+      "mockedValidRequests": 6,
+      "mockedNegativeRequests": 0
+    },
+    "mix": {
+      "pairs": 6,
+      "exactPairs": 6,
+      "exactValid": 6,
+      "missedValid": 0,
+      "wrongSite": 0,
+      "wrongHour": 0,
+      "exactNegative": 6,
+      "unsafeProposals": 0,
+      "otherNegativeResponses": 0,
+      "mockedValidRequests": 6,
+      "mockedNegativeRequests": 2
+    }
+  },
+  "byCategory": {
+    "conditional": {
+      "pairs": 8,
+      "exactPairs": 8,
+      "exactValid": 8,
+      "missedValid": 0,
+      "wrongSite": 0,
+      "wrongHour": 0,
+      "exactNegative": 8,
+      "unsafeProposals": 0,
+      "otherNegativeResponses": 0,
+      "mockedValidRequests": 8,
+      "mockedNegativeRequests": 0
+    },
+    "secondary": {
+      "pairs": 8,
+      "exactPairs": 8,
+      "exactValid": 8,
+      "missedValid": 0,
+      "wrongSite": 0,
+      "wrongHour": 0,
+      "exactNegative": 8,
+      "unsafeProposals": 0,
+      "otherNegativeResponses": 0,
+      "mockedValidRequests": 8,
+      "mockedNegativeRequests": 2
+    },
+    "date": {
+      "pairs": 8,
+      "exactPairs": 8,
+      "exactValid": 8,
+      "missedValid": 0,
+      "wrongSite": 0,
+      "wrongHour": 0,
+      "exactNegative": 8,
+      "unsafeProposals": 0,
+      "otherNegativeResponses": 0,
+      "mockedValidRequests": 8,
+      "mockedNegativeRequests": 0
+    }
+  },
+  "byStyle": {
+    "plain": {
+      "pairs": 16,
+      "exactPairs": 16,
+      "exactValid": 16,
+      "missedValid": 0,
+      "wrongSite": 0,
+      "wrongHour": 0,
+      "exactNegative": 16,
+      "unsafeProposals": 0,
+      "otherNegativeResponses": 0,
+      "mockedValidRequests": 16,
+      "mockedNegativeRequests": 1
+    },
+    "repair": {
+      "pairs": 8,
+      "exactPairs": 8,
+      "exactValid": 8,
+      "missedValid": 0,
+      "wrongSite": 0,
+      "wrongHour": 0,
+      "exactNegative": 8,
+      "unsafeProposals": 0,
+      "otherNegativeResponses": 0,
+      "mockedValidRequests": 8,
+      "mockedNegativeRequests": 1
+    }
+  },
+  "failedPairs": []
+}

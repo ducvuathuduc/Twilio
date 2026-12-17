@@ -18,6 +18,12 @@ Kết thúc hoặc hủy cuộc gọi loại quyền và ngữ cảnh tạm. Khi
 
 Runtime đang đợi Responses trả một message assistant hoàn tất, với đúng một output text JSON hợp lệ. Lượt mới hủy request cũ và kết quả đến muộn bị bỏ. Khi thử SSE sau này, có thể tích lũy delta nội bộ, nhưng cần chờ response hoàn tất và kiểm refusal hoặc incomplete trước khi dùng schema. Chỉ khi có quyết định, kiểm nghiệp vụ và soạn bản readback mới cho lớp thoại phát từng phần. Tín hiệu đã phát và phê duyệt tươi vẫn quyết định máy trạng thái, bất kể text hoặc audio đến nhanh hơn. Chưa đo lợi ích streaming của model. [Streaming Responses](https://developers.openai.com/api/docs/guides/streaming-responses) · [Structured Outputs](https://developers.openai.com/api/docs/guides/structured-outputs)
 
+## Hỏi đúng phần còn thiếu · 17/12
+
+V15 cho phép giữ một trường đã xác định trong một mệnh lệnh đơn giản. Nếu nghe “Move East” thì hỏi giờ, nếu nghe “Move my delivery to noon” thì hỏi công trường. Giữ đúng tên East/West hoặc giờ hợp lệ, không giữ nguyên câu. Mẩu thông tin chờ tối đa 30 giây và chỉ dùng cho câu trả lời trực tiếp ngay tiếp theo. Câu có điều kiện, phủ định, nhiều giọng mâu thuẫn, giờ mơ hồ, đổi ngôn ngữ, nhập phím, rớt mạng hoặc câu ngoài mẫu hủy quyền kết hợp. Không gộp vào một đề xuất đã có hiệu lực.
+
+Khi đủ hai trường, đưa câu chuẩn hóa từ chính các trường đó qua cùng bộ diễn giải. Bắt buộc kết quả khớp cả hai trường, đọc lại đầy đủ và chấp thuận riêng. Một lệnh đầy đủ mới thay thế câu dở. Xin đọc lại một đề xuất đang còn hạn phải tạo tham chiếu và mã mới. Ca kiểm cần chứng minh không có challenge khi chưa đủ trường, không rò ngữ cảnh sau khi ngắt phiên, không suy đoán 1 giờ sáng hay chiều, không thừa nhận mã từ lần đọc trước. Nhãn benchmark một lượt không thay đổi theo phần mở rộng này.
+
 ## Thí nghiệm bộ nhớ
 
 `node benchmarks/lab.mjs` dùng 16 câu có tham chiếu đã công khai, cộng chuỗi bốn tin thử chứa lời nhắc về đơn khác. So sánh diễn giải tất định cùng router. Trong nhánh history, chỉ dựng lại active từ đề nghị phân loại được. Hai nhánh structured dùng trạng thái đã cho từ fixture. Số byte là độ dài UTF-8 của JSON ngữ cảnh cộng trên 16 ca, không phải token nhà cung cấp.

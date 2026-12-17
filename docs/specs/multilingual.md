@@ -2,6 +2,8 @@
 
 Subject: multilingual
 
+**17/12/2026.** Staging dùng Media Streams. Tiếng Anh là trải nghiệm chính, ES và VI vẫn thử nghiệm. Hỗ trợ yêu cầu lặp lại bằng mã mới, hỏi riêng tên hoặc giờ, menu chọn đơn và giờ, tùy chọn chờ lâu hơn và đọc chậm hơn. Những khả năng này đã kiểm bằng test, chưa xác minh người nghe theo vùng. Cấu hình riêng có thể dùng Nova-3 để nhận dạng tiếng Việt. [So sánh trên cùng byte](../evidence/voice/cartesia.md) · [SDK thoại](audio-pipeline.md) · [Tập câu mới](../evidence/language/models.md). Phần Relay bên dưới mô tả đường Conversation Relay thay thế.
+
 **Phạm vi** Một sổ mẫu Mỹ, ngôn ngữ hội thoại có thể đổi. Chưa có ngôn ngữ nào đạt chuẩn production. [Ma trận provider](../references/language-capabilities.md) tách khả năng TTS, STT ổn định và preview. [Đánh giá](../evidence/language/evaluation.md) đo transcript. Không dùng quốc tịch hoặc số điện thoại để suy đoán ngôn ngữ.
 
 | Biến | Quy tắc của bản trình diễn |

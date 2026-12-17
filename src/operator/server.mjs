@@ -12,7 +12,7 @@ const assetFiles = {
 const siteNames = ['West', 'East']
 const locales = ['en-US', 'es-US', 'vi-VN']
 const eventTypes = new Set([
-  'connected', 'reconnected', 'authenticated', 'disconnected', 'ended', 'turn',
+  'connected', 'reconnected', 'authenticated', 'locked', 'disconnected', 'ended', 'turn',
   'awaiting_approval', 'invalidated', 'approved', 'pending', 'committed', 'verified',
   'unknown', 'conflict', 'failed', 'handoff', 'rejected', 'error'
 ])
@@ -229,7 +229,7 @@ export function createOperator({ path, token, log = () => {} }) {
     sessions.delete(callId)
     session.timestamp = timestamp
     session.locale = locale ?? session.locale
-    if (['connected', 'reconnected', 'authenticated', 'disconnected', 'ended'].includes(type)) {
+    if (['connected', 'reconnected', 'authenticated', 'locked', 'disconnected', 'ended'].includes(type)) {
       session.status = type
       session.active = !['disconnected', 'ended'].includes(type)
     }

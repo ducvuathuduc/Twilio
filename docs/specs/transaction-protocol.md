@@ -8,6 +8,12 @@ Mô hình ngôn ngữ đề xuất. Relay thu hồi phê duyệt khi nhận tín
 
 ## Định danh và ranh giới
 
+**17/12/2026 · Khôi phục khi mất ACK.** Mọi lệnh từ Relay đi qua nhánh thoại của Engine. Trước khi thực thi mã đã khớp, adapter ghi một tham chiếu cần đối soát vào sổ. Chỉ một tham chiếu được giữ trên bàn. Kết quả bị từ chối chắc chắn giải phóng nó. Nếu đã commit, cần phát đủ biên nhận đúng lượt. Nếu không biết kết quả, lập tức khóa quyền. Ngắt lời, đứt cuộc gọi hoặc khởi động lại trước khi phát xong đều giữ dấu đối soát.
+
+Sau xác thực mới, chỉ truy vấn chính xác `*<tham chiếu>#` kèm bằng chứng phát biên nhận mới gỡ khóa. “Status”, một tham chiếu khác có thật hoặc bản đọc dở không đủ. Không có biên nhận thì liên hệ điều phối. Phải kiểm tra sổ trước khi can thiệp vì sự cố có thể xảy ra giữa đánh dấu và ghi. Không tự thử lại. [Engine](../../src/engine.mjs) · [Phục hồi qua hai adapter](../../tests/voice-recovery.test.mjs) · [Gọi lại có chữ ký](../../tests/recovery.test.mjs)
+
+Đối chứng Engine trực tiếp trong replay lịch sử không đi qua Relay nên không có khái niệm biên nhận đã phát. Đối với Media Streams, mark hiện hành là bằng chứng transport, không chứng minh người nghe đã hiểu thông báo.
+
 | Định danh | Tạo và ràng buộc | Bằng chứng triển khai |
 |---|---|---|
 | `turnId` | Một lượt xử lý câu nói hoàn chỉnh trong phiên truyền tải. Một lượt mới làm lượt đang biên dịch hết hiệu lực. | Relay dùng identity của `AbortController` cho lượt; chưa xuất ID dạng chuỗi sang telemetry. |

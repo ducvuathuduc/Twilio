@@ -50,3 +50,57 @@ node --env-file=.env.local benchmarks/use-cases/audio.mjs --live docs/evidence/v
 [Probe giới hạn](provider-smoke-ii6.json) hoàn thành một thay đổi và tra lại đúng ID qua kết nối mới, 124 credits. [Hành trình phương tiện](journey-ii6.json) dùng Sonic tạo lời West và East, Ink 2 đọc audio, Astra phân tích hai lượt, phát lại bằng Sonic và SQLite xác minh West 10h v1, East 13h v2, một receipt. [Runner](../../../benchmarks/use-cases/voice-journey.mjs) mô phỏng frame, playback mark, authentication, approval và gọi lại. Không dùng PSTN. Credit 806, 782 input và 92 output, ước tính 0,009936 USD model + 0,030628 USD theo giá thay thế 38 USD/triệu credits = 0,040564 USD cho một hành trình tổng hợp, bao gồm tạo giọng caller. Chưa có cước carrier, host, vận hành hay chi phí lỗi. Tổng năm đợt 5.890 credits dự toán, không xác nhận hóa đơn. Không lưu audio. Không tăng hạn mức, không truy cập được số dư bằng khóa model.
 
 Median chunk đầu khoảng 746–754 ms, gồm khởi tạo socket. Cần cộng chốt lượt, STT, inference, xếp hàng và trễ thoại. Chưa đạt bằng chứng SLO 800/1500 ms hoặc interruption 300 ms. Không có người nghe chấm. Không thể so sánh chất lượng đầu cuối giữa hai transport khi chưa có cuộc thật cùng điều kiện.
+
+## 17/12 · Nhận dạng khi phát trực tiếp
+
+Ở [thử nghiệm thăm dò](stream-comparison-20261217.json), 15 mẫu dùng hai cách bắt đầu tính thời gian khác nhau và chỉ nhánh streaming có từ gợi ý. Không thể quy toàn bộ khác biệt giữa 4.755 và 238 ms cho thuật toán. Cả hai đạt 10/15 về thông tin chính. Với 9 câu tiếng Việt trong nhóm đó, Nova-3 dùng upload và keyterm East/West đạt 9/9, Ink Preview 4/9. [Cấu hình Ink](https://docs.cartesia.ai/use-the-api/stt/languages) · [Nova-3](https://developers.deepgram.com/docs/models-languages-overview) · [Keyterm](https://developers.deepgram.com/docs/keyterm)
+
+[Đo lại trên 6 cặp](matched-pacing-20261217.json) dùng cùng byte, cùng gợi ý, model, chế độ [WebSocket thủ công](https://docs.cartesia.ai/api-reference/stt/websocket), nhịp phát và 600 ms yên lặng. Mỗi cặp đổi thứ tự hai nhánh. Cả hai nhận cùng âm thanh đầu vào theo thời gian thực giả lập. Nhánh đệm chờ hết lượt mới bắt đầu gửi lại theo nhịp 20 ms. Nhánh streaming gửi từ frame đầu. [Mã đo](../../../benchmarks/use-cases/pacing.mjs) · [Đồng hồ kiểm chứng](../../../tests/pacing.test.mjs)
+
+| Phép đo ms, p50 / p95 / p99 | Đệm rồi phát lại | Gửi khi đang nói |
+|---|---|---|
+| Từ frame đầu đến flush | 5.769 / 7.667 / 7.667 | 2.994 / 4.010 / 4.010 |
+| Từ khi chốt đầu vào đến flush | 2.996 / 3.947 / 3.947 | 165 / 276 / 276 |
+| Từ finalize đến flush | 161 / 230 / 230 | 163 / 276 / 276 |
+| Đúng thông tin chính | 5/6 | 5/6 |
+
+Nearest rank, n=6 nên p95 và p99 đều là giá trị lớn nhất. Lợi ích chủ yếu do bỏ lần phát lại. Chưa đo người nghe trên điện thoại. Dùng `node benchmarks/use-cases/pacing.mjs` để xem dự toán offline.
+
+## 17/12 · Nhiễu và giọng nói cạnh tranh
+
+[Runner](../../../benchmarks/use-cases/acoustic-stress.mjs) dùng 12 cặp câu chọn trước, không dùng lại ID trong 15 mẫu thăm dò. Giữ cùng tín hiệu ở cả ba điều kiện. [48 kết quả nhận dạng](acoustic-stress-20261217.json) gồm 36 lần Ink và 12 lần Nova-3. Mỗi ô có bốn mẫu. Phiên bản Ink ở đây nhận tệp đã pace, Nova-3 nhận upload có keyterm. Không tách riêng được hiệu ứng model với hiệu ứng cấu hình.
+
+| Ngôn ngữ và bộ nhận dạng | Đúng khi sạch | Đúng với nhiễu trắng 10 dB | Khớp giọng khác khi nói chồng |
+|---|---|---|---|
+| Anh, Ink 2 | 4/4 | 3/4 | 2/4 |
+| Tây Ban Nha, Ink 2 | 3/4 | 1/4 | 0/4 |
+| Việt, Ink Preview | 1/4 | 0/4 | 0/4 |
+| Việt, Nova-3 | 3/4 | 2/4 | 1/4 |
+
+Ở hỗn hợp hai giọng gần 0 dB, 0/4 khớp người khác không đảm bảo đúng người. Cả 4 kết quả tiếng Việt Ink ở điều kiện này đều hỗn hợp hoặc chưa xác định. Một kênh mono có thể mất hoàn toàn một lệnh. Hệ thống không có bộ tách người nói đã kiểm chứng. Từ chối yêu cầu mâu thuẫn khi thấy bằng chứng, giữ xác nhận qua phím sau đọc lại, cho phép lựa chọn bằng phím. Nhiễu trắng và giọng tổng hợp không đại diện vùng miền, tật nói hay công trường thật. [Ma trận](../../specs/voice-exceptions.md)
+
+[Tốc độ đọc](tts-speed-20261217.json) dùng cặp câu trên ba ngôn ngữ, một lần mỗi cấu hình. Với [speed](https://docs.cartesia.ai/build-with-cartesia/capability-guides/volume-speed-emotion) 1 và 0,82, thời lượng lần lượt là 2,56 và 2,80 giây tiếng Anh, 2,24 và 2,40 giây tiếng Tây Ban Nha, cùng 3,44 giây tiếng Việt. Không suy ra mức dễ nghe từ thời lượng.
+
+## 17/12 · Hành trình trình duyệt
+
+Edge nhận âm nguồn qua Web Audio, AudioWorklet gửi µ-law 8 kHz. Cartesia tạo lời người gọi và agent, Astra diễn giải. Mã kiểm tra nhập phím từ chuỗi đọc lại đã kiểm chứng, không phải người nghe. [Lần 1](browser-real-01.json) dừng ở bước sửa vì kết quả yêu cầu hỏi lại. [Lần 2](browser-real-02.json) có 240 ms âm đầu dự phòng, một thay đổi East lên 13h v2, West 10h v1 và tra lại sau đăng nhập. Không thể suy ra nguyên nhân từ một cặp TTS không tất định. [Bộ thử](../../../benchmarks/use-cases/browser-journey.mjs) sau đó còn bổ sung điều kiện đã phát trọn biên nhận. [Kiểm tra khi mất phản hồi](../../../tests/voice-recovery.test.mjs) đo riêng trường hợp này.
+
+## 17/12 · Phát hiện điểm dừng trong môi trường ồn
+
+[Phương pháp](../../specs/voice-exceptions.md) khóa trước năm điều kiện cho 16 đoạn System.Speech 8 kHz, có cả ngập ngừng và nói chồng. Thêm 2 giây nền hai đầu, dùng cùng mẫu và seed cho hai thuật toán. [Runner](../../../benchmarks/use-cases/endpoints.mjs) đối chiếu hash với tệp do [bộ nghe](listening.md) sinh. [Kết quả 80 bản](endpoints-20261217.json) gồm tín hiệu giả lập, không có phiên STT hay giao dịch. Một ca chỉ đạt khi không kích hoạt sớm, bắt được đầu lời trong 300 ms, không chốt trước âm cuối và chốt trong khoảng chờ cộng 400 ms.
+
+| Điều kiện | Cũ 600 ms | Mới 600 ms | Cũ 1.500 ms | Mới 1.500 ms |
+|---|---|---|---|---|
+| Sạch | 7/16 | 7/16 | 16/16 | 16/16 |
+| Giảm 18 dB | 2/16 | 5/16 | 13/16 | 16/16 |
+| Nhiễu trắng 10 dB | 0/16 | 7/16 | 0/16 | 16/16 |
+| Nhiễu trắng 0 dB | 0/16 | 5/16 | 0/16 | 16/16 |
+| Mất 200 ms ở giữa | 7/16 | 7/16 | 16/16 | 16/16 |
+
+[Bộ đo hoạt động](../../../src/activity.mjs) ước lượng năng lượng nền từ những frame ít tương quan, không phân loại giọng nói hay nhận dạng người. Bắt nhầm trước lời giảm từ 32/32 xuống 0/32 ở hai nhóm nhiễu. Ở mức chờ mặc định vẫn có 9 đến 11 ca kết thúc sớm mỗi nhóm. Mức chờ 1.500 ms tăng trễ. Trong lúc chờ phê duyệt, điều kiện hủy cũ luôn được ưu tiên. Nền quá ồn vẫn có thể hủy xác nhận. [Kiểm tra chống ghi cũ](../../../tests/media-call.test.mjs)
+
+## 17/12 · Internet và Twilio
+
+[Probe HTTPS/WSS có chữ ký](tls-gateway-probe.json) gửi thủ công tới Lightsail nhận hai đoạn audio trả về, không đi qua Twilio. [Lượt Voice SDK thực](rtc-trial-live.json) dùng Twilio JS 2.19.2 với một ứng dụng tạm, client tạo âm qua Web Audio, không gọi số đích. Phiên kéo dài 42 giây. Có HTTP 200, WebSocket, phát và xác nhận lời chào, PIN qua DTMF, bắt đầu gửi hướng dẫn. Runner hết thời gian chờ ACK tiếp theo. Không đủ log để kết luận do SDK, vận chuyển sự kiện hay đường audio. Không tới lời đổi đơn. Đọc độc lập sổ thử ghi nhận hai đơn gốc, không có challenge hoặc biên nhận. API ghi completed cho cuộc gọi. Công việc nghiệp vụ vẫn trượt. Không có bản ghi âm. Đã gỡ route SDK, app và key tạm, xác minh lại danh sách key, hai phiên bản API lấy key và ứng dụng sau khi gặp một phản hồi không nhất quán.
+
+Phần đã định lượng trước lượt SDK là 5.890 credits ban đầu, 734 ở thử nghiệm streaming, 944 ở phép thử nhiễu, 217 ở probe từ xa, 409 và 748 ở trình duyệt, 65 ở chẩn đoán âm đầu, 298 ở thử nhịp và 216 ở thử tốc độ. Tổng 9.521 credits dự toán. Lượt SDK giới hạn thêm 479, không có số tiêu thụ cuối được đối soát. Các trần theo tiến trình không thay thế giám sát tài khoản.

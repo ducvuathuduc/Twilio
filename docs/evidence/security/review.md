@@ -1,5 +1,7 @@
 # Duyệt bảo mật độc lập cho PourShift V2
 
+**Bổ sung 17/12.** Review kỹ thuật riêng tìm thấy các lỗi giữ suất giữa webhook và upgrade, rớt socket trước start và kẽ hở sau commit trước khi phát xong biên nhận. [Kiểm thử có chữ ký](../../../tests/staging.test.mjs) bao gồm tranh chấp, hủy khi chưa bắt đầu, phát lại sau restart và suất cuối chỉ để tra cứu. [Khôi phục bền vững](../../../tests/voice-recovery.test.mjs) kiểm cả mất ACK từ adapter và mất kết nối trong lúc phát, gồm tham chiếu khác đã ghi hợp lệ. Không suy ra người gọi nghe hiểu từ ACK. Việc chặn dữ liệu nhạy cảm chỉ theo mẫu nhận biết, không đảm bảo ẩn danh transcript. Dùng duy nhất đơn thử. [Kết quả vận hành](../../operations/infrastructure.md) và [quyết định release](../releases/phase-ii-6.md) giữ riêng bằng chứng triển khai và phạm vi phát hành.
+
 14/12/2026 ICT. **Đạt một số kiểm soát trên demo synthetic cục bộ. Giữ release gate mở cho đến khi xác minh cơ chế dừng, hạ tầng công khai, privacy vận hành và khôi phục PSTN.** Phạm vi gồm voice gateway, Relay, compiler, Engine, SQLite và MCP stdio chỉ đọc. Các thử nghiệm dùng file tạm, chữ ký giả, loopback và model stub. Không truy cập secrets, số thật, khách hàng hoặc tài khoản cung cấp. [Threat model](../../security/threat-model.md) · [Hạ tầng](../../operations/infrastructure.md) · [Đối chiếu độc lập giai đoạn 1](../../archive/red-team-phase-i.md)
 
 ## Luồng tin cậy và hành động

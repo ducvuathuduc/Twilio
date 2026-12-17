@@ -1,0 +1,24 @@
+{
+  "type": "Signed synthetic Media Streams client against TLS staging, no Twilio phone call",
+  "tests": {
+    "health": 200,
+    "ready": 404,
+    "api/orders": 404,
+    "operator": 404,
+    ".env.local": 404,
+    "root": 404,
+    "unsigned": 403,
+    "twiml": true,
+    "invalidUpgrade": 403,
+    "signedUpgrade": true,
+    "greeting": {
+      "bytes": 41600,
+      "firstPacketMs": 737
+    },
+    "postAuth": {
+      "bytes": 84480,
+      "firstPacketMs": 444
+    }
+  },
+  "status": "PASS"
+}

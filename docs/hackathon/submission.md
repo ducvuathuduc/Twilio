@@ -1,6 +1,6 @@
 # PourShift — demo and submission package
 
-**Preparation status** · Draft for Twilio Voice AI Hackathon Track 1. The repository is public. Live API experiments used synthetic speech, local test data and simulated call events. No PSTN footage, hosted line or YouTube video exists yet. Only publish verified footage and claims.
+**Preparation status** · Draft for Twilio Voice AI Hackathon Track 1. The public repository has a private staging deployment on AWS with a US Twilio Voice number. The [first SDK call](../evidence/voice/rtc-trial-live.json) authenticated but did not complete the task. No verified PSTN footage or public YouTube video yet. The five-step `npm run replay` presentation is a supporting offline example with a real SQLite trace. Record the actual phone call for the opening.
 
 | Evidence for this draft | Status |
 |---|---|
@@ -9,7 +9,7 @@
 | Independent before/after read of SQLite in the offline demo | Captured in [the local example](../evidence/releases/sample.html). |
 | Signed HTTP and WebSocket loopback with redial | Exercised with synthetic input and a model fixture. [Gateway test](../../tests/gateway.test.mjs) |
 | Transaction Replay Suite | VTE and equally guarded B+ passed 108/108 semantic replays. [Local results](../../benchmarks/RESULTS.md) |
-| Real-model accuracy, real-audio quality, PSTN latency, hosted release | **NOT RUN** at the Phase I evidence baseline. Fill in observed release results before publishing. |
+| Later measurements | [Two independent text sets](../evidence/language/models.md), [matched audio timing and background speech](../evidence/voice/cartesia.md), [AWS checks](../operations/infrastructure.md). Human voice ratings and PSTN latency remain open. |
 
 ## Devpost copy
 
@@ -19,7 +19,7 @@ Use this copy after the claims in the release checklist have been verified. Keep
 PourShift
 
 **Tagline**  
-Reschedule a ready-mix concrete order by phone, and verify what changed after the call ends.
+Change one concrete delivery by phone. Call back to verify what moved.
 
 **Inspiration**  
 A dispatcher may have two concrete orders open when a jobsite changes its pour window. A caller can correct the order halfway through a confirmation, or hang up before hearing whether the change was saved. The dispatcher needs a reliable answer to a simple question when the line reconnects: which order changed?
@@ -28,13 +28,13 @@ A dispatcher may have two concrete orders open when a jobsite changes its pour w
 PourShift lets an authenticated caller move one pending order to an available delivery slot. When the caller changes their mind, the earlier proposal loses its authority. The agent reads back the current order and time. The caller notes the reference, then enters a fresh, single-use keypad code to approve that exact proposal. If the call ends before the caller hears the result, they can call again, authenticate, and ask for the recorded status. The demo writes to a SQLite order ledger seeded with synthetic orders for a US ready-mix producer.
 
 **How we built it**  
-Twilio Conversation Relay sends events to a signed Node.js gateway. GPT-6.3 Astra proposes one structured change. Server-side checks bind approval to the current order version after readback. SQLite records the change and receipt together. A private operator console independently reads the schedule and receipt. We also built an experimental Cartesia Media Streams adapter and exercised it with real API audio and synthetic transport events.
+Twilio Programmable Voice signs the incoming webhook and connects a bidirectional Media Stream to our Node.js gateway on AWS Lightsail. Cartesia Ink transcribes the caller, GPT-6.3 Astra proposes a structured change, and Sonic streams the readback. On interruption, PourShift revokes the draft and asks Twilio to clear queued audio. We check the playback mark against the current readback before accepting Twilio keypad events. SQLite commits the order and receipt together. A private operator console reads both independently.
 
 **Challenges**  
 Speech interruption and a change in business intent can happen in the same turn. We had to let the caller cut in naturally and ensure that a keypad response to the earlier draft could not authorize the replacement. We also needed a reliable status query when a call ended after a successful write but before the spoken receipt.
 
 **Accomplishments**  
-Release candidate target: show the caller correcting a proposal on a live Twilio call, one SQLite order changing, and a second authenticated call returning the matching receipt. In the [saved local report](../../benchmarks/RESULTS.md), VTE and the strongest B+ reference policy both passed all 108 semantic replays. Removing immediate invalidation and expiration checks caused 24 cases to execute stale intent. The separate language prefilter passed only 7 of 28 eligible held-out requests to a stub. Live speech performance remains unmeasured.
+In an [English browser rehearsal](../evidence/voice/browser-real-02.json), synthetic speech interrupted West, the updated proposal moved East, and a new session found the same receipt. On [48 previously unseen multilingual texts](../evidence/language/field-confirmation-20261217.json), the full system matched 40 intended decisions. All 17 recorded changes were recovered by reference. The [offline replay](../../benchmarks/RESULTS.md) passed 108 scenarios, as did the strongest guarded baseline. Removing freshness checks caused 24 stale changes. These tests cover different risks. Show the actual phone call separately.
 
 **What we learned**  
 A caller who misses the final message needs a way to look up the specific change. The demo gives each proposal a reference and links the committed result to it. The local replay also showed how much of the result a simpler baseline can reproduce once it revokes approval at the first sign of new speech.
@@ -60,18 +60,19 @@ Provide the actual demo number along with any secondary test route. Keep test ac
 
 ```mermaid
 flowchart LR
-    User["Caller on a real phone"] -->|"PSTN"| Voice["Twilio number and Conversation Relay"]
-    Voice -->|"Signed HTTPS webhook and WSS /relay/{nonce}"| App["Node.js 22 voice adapter"]
+    User["Caller on a real phone"] -->|"PSTN"| Voice["Twilio Voice number"]
+    Voice -->|"Signed HTTPS webhook and WSS"| App["AWS Lightsail · Node.js 22"]
+    Voice <-->|"Media Streams · audio, keypad, mark and clear"| App
+    App <-->|"English recognition and speech"| Audio["Cartesia Ink and Sonic"]
     App -->|"Final user turn"| Model["GPT-6.3 Astra structured proposal"]
     Model -->|"Proposed order and slot"| App
     App -->|"Current proposal and keypad confirmation"| Policy["Deterministic policy and version checks"]
     Policy -->|"Order update and receipt together"| DB[("SQLite demo ledger")]
     DB -->|"Authenticated status and receipt"| App
-    App -->|"Response tokens and status"| Voice
     DB -->|"Separate read-only connection"| Observer["npm run inspect"]
 ```
 
-The phone number uses a signed Twilio webhook for call setup and a signed WSS upgrade on a call-specific route under /relay/. Conversation Relay handles the voice transport and interruption events. The model proposes a change. The policy and ledger control the mutation and recorded receipt. The PSTN call writes only to the seeded demo ledger. The inspection CLI reads the same database used by the running call. [Conversation Relay WebSocket messages](https://www.twilio.com/docs/voice/conversationrelay/websocket-messages), [Twilio request security](https://www.twilio.com/docs/usage/security)
+Each signed upgrade uses a call-specific route under /relay/. The first sign of an interruption revokes the old approval. The server ignores playback marks returned after a clear. The inspection CLI must point at the same synthetic database used by that call. [Twilio Media Streams](https://www.twilio.com/docs/voice/media-streams/websocket-messages) · [Twilio request security](https://www.twilio.com/docs/usage/security)
 
 ### Testing instructions for judges
 
@@ -101,7 +102,7 @@ Capture an actual call and the independent ledger view, with English captions an
 | **1:10–1:28** | Show the caller entering the fresh code. Capture the disconnect between durable commit and audible receipt. Show the time of disconnect in the redacted trace. | **Narrator:** “I’ve confirmed East. I’m hanging up before I hear whether it went through.” Cut after hangup with a redacted capture marker. |
 | **1:28–2:02** | Redial and show the authenticated call separately. Query status. Then frame the CLI output from the same saved demo database next to the phone. | **Caller:** [enters star, spoken reference, pound] **Agent:** “Receipt for reference [number]. East moved from eleven AM to one PM. Order version two. Receipt ending [captured suffix].” **Narrator:** “The ledger shows one East update and the same receipt. West stayed at its original time and version.” |
 | **2:02–2:30** | Show release report and a chosen stale-confirmation or duplicate-event replay, then an order-and-receipt read. Use recorded output only. | **Narrator:** “Both our engine and a baseline with the same early invalidation rule passed 108 semantic replays. When we removed freshness checks, 24 cases acted on stale intent. The language test separately exposed how many requests get rejected before the model.” Read one actual observed value and note that replay exercises transaction behavior. If the report is unavailable, use the verified stale-confirmation trace from the captured release and omit numerical claims. |
-| **2:30–2:50** | Show diagram briefly, then the project name and actual judge access link in the entry. | **Narrator:** “Twilio connects the live phone call and handles interruptions. The model proposes a change. PourShift verifies what the caller approved and saves a receipt that survives the call. The submitted release includes a test number and the replay suite.” |
+| **2:30–2:50** | Show the four Twilio events from the verified trial, then the project name and judge access link. | “Twilio streams both sides of the conversation. When you interrupt, PourShift tells Twilio to clear the old audio. Only a playback mark for the new proposal unlocks keypad approval. Call back and check your receipt.” |
 
 Use the final timeline to confirm elapsed time, public visibility and accurate captions. The organizer recommends showing the functioning call during the first 10–15 seconds. [Twilio Voice AI Hackathon overview](https://twilio.devpost.com/)
 

@@ -1,8 +1,8 @@
 {
   "release-identity": {"status": "PENDING"},
-  "live-model-and-audio": {"status": "NOT RUN"},
-  "twilio-pstn": {"status": "NOT RUN"},
-  "persistent-deploy": {"status": "NOT RUN"},
+  "live-model-and-audio": {"status": "PARTIAL", "artifact": "docs/evidence/voice/cartesia.md"},
+  "twilio-pstn": {"status": "BLOCKED", "artifact": "docs/evidence/releases/phase-ii-6.md"},
+  "persistent-deploy": {"status": "PARTIAL", "artifact": "docs/operations/infrastructure.md"},
   "security-review": {"status": "PENDING"},
   "spend-and-approval": {"status": "PENDING"},
   "judge-access": {"status": "NOT RUN"},

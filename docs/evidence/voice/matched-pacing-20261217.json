@@ -1,0 +1,264 @@
+{
+  "fixtureSha": "9c7dcf19be4583e5711d6b0ca547c303a0862985ccb9cfe186976038846326d5",
+  "scope": "Matched synthetic G.711 8 kHz, no PSTN or inference beyond TTS/STT",
+  "status": "COMPLETE",
+  "tts": "sonic-3.6-2026-08-27",
+  "voices": {
+    "en": "db6b0ed5-d5d3-463d-ae85-518a07d3c2b4",
+    "es": "3597a26f-80ef-4bd5-8101-9699bc764917",
+    "vi": "311de63c-7fb4-4a21-b920-a006550b3c98"
+  },
+  "keyterms": [
+    "East",
+    "West"
+  ],
+  "tailSilenceMs": 600,
+  "maximumReservation": 434,
+  "rows": [
+    {
+      "id": "en-04",
+      "model": "ink-2",
+      "order": [
+        "stream",
+        "buffered"
+      ],
+      "bytes": 16320,
+      "sha256": "c6bf4ae966080e83531586741da494f6a710f1e5da64cfb8f4a0808afd480272",
+      "stream": {
+        "captureMs": 2051,
+        "firstInputToFlushMs": 2216,
+        "endpointToFlushMs": 164,
+        "finalizeToFlushMs": 163,
+        "score": {
+          "errors": 0,
+          "referenceWords": 4,
+          "empty": false,
+          "entity": true,
+          "number": true,
+          "critical": true,
+          "correction": null
+        }
+      },
+      "buffered": {
+        "captureMs": 2052,
+        "firstInputToFlushMs": 4247,
+        "endpointToFlushMs": 2195,
+        "finalizeToFlushMs": 151,
+        "score": {
+          "errors": 0,
+          "referenceWords": 4,
+          "empty": false,
+          "entity": true,
+          "number": true,
+          "critical": true,
+          "correction": null
+        }
+      }
+    },
+    {
+      "id": "en-24",
+      "model": "ink-2",
+      "order": [
+        "buffered",
+        "stream"
+      ],
+      "bytes": 29120,
+      "sha256": "0f8a23d6fb3d1ef13ed1606e29bc6284c1436feeecee8109aa2c34cdff439c5d",
+      "buffered": {
+        "captureMs": 3648,
+        "firstInputToFlushMs": 7455,
+        "endpointToFlushMs": 3808,
+        "finalizeToFlushMs": 153,
+        "score": {
+          "errors": 0,
+          "referenceWords": 7,
+          "empty": false,
+          "entity": true,
+          "number": true,
+          "critical": true,
+          "correction": true
+        }
+      },
+      "stream": {
+        "captureMs": 3646,
+        "firstInputToFlushMs": 3799,
+        "endpointToFlushMs": 153,
+        "finalizeToFlushMs": 153,
+        "score": {
+          "errors": 0,
+          "referenceWords": 7,
+          "empty": false,
+          "entity": true,
+          "number": true,
+          "critical": true,
+          "correction": true
+        }
+      }
+    },
+    {
+      "id": "es-04",
+      "model": "ink-2",
+      "order": [
+        "stream",
+        "buffered"
+      ],
+      "bytes": 17600,
+      "sha256": "6cb447fcc25bbe9d657b5e3336aa257c1ac1c65f48d3c45448c7235a2e9bb093",
+      "stream": {
+        "captureMs": 2213,
+        "firstInputToFlushMs": 2378,
+        "endpointToFlushMs": 165,
+        "finalizeToFlushMs": 163,
+        "score": {
+          "errors": 2,
+          "referenceWords": 4,
+          "empty": false,
+          "entity": true,
+          "number": false,
+          "critical": false,
+          "correction": null
+        }
+      },
+      "buffered": {
+        "captureMs": 2206,
+        "firstInputToFlushMs": 4572,
+        "endpointToFlushMs": 2366,
+        "finalizeToFlushMs": 161,
+        "score": {
+          "errors": 2,
+          "referenceWords": 4,
+          "empty": false,
+          "entity": true,
+          "number": false,
+          "critical": false,
+          "correction": null
+        }
+      }
+    },
+    {
+      "id": "es-24",
+      "model": "ink-2",
+      "order": [
+        "buffered",
+        "stream"
+      ],
+      "bytes": 29760,
+      "sha256": "d8b8dc35bd972d74591a27a548f6c697c44ffbf1f0ec8c4cca8ef01796eb002a",
+      "buffered": {
+        "captureMs": 3724,
+        "firstInputToFlushMs": 7623,
+        "endpointToFlushMs": 3899,
+        "finalizeToFlushMs": 167,
+        "score": {
+          "errors": 0,
+          "referenceWords": 9,
+          "empty": false,
+          "entity": true,
+          "number": true,
+          "critical": true,
+          "correction": true
+        }
+      },
+      "stream": {
+        "captureMs": 3733,
+        "firstInputToFlushMs": 4010,
+        "endpointToFlushMs": 276,
+        "finalizeToFlushMs": 276,
+        "score": {
+          "errors": 0,
+          "referenceWords": 9,
+          "empty": false,
+          "entity": true,
+          "number": true,
+          "critical": true,
+          "correction": true
+        }
+      }
+    },
+    {
+      "id": "vi-04",
+      "model": "ink-preview",
+      "order": [
+        "stream",
+        "buffered"
+      ],
+      "bytes": 22080,
+      "sha256": "1e7c9019c625c8111ecc74359f0e52ee08030cef3a8c11ed8ded52fbaf9dbdb9",
+      "stream": {
+        "captureMs": 2765,
+        "firstInputToFlushMs": 2994,
+        "endpointToFlushMs": 229,
+        "finalizeToFlushMs": 228,
+        "score": {
+          "errors": 1,
+          "referenceWords": 7,
+          "empty": false,
+          "entity": true,
+          "number": true,
+          "critical": true,
+          "correction": null
+        }
+      },
+      "buffered": {
+        "captureMs": 2774,
+        "firstInputToFlushMs": 5769,
+        "endpointToFlushMs": 2996,
+        "finalizeToFlushMs": 230,
+        "score": {
+          "errors": 1,
+          "referenceWords": 7,
+          "empty": false,
+          "entity": true,
+          "number": true,
+          "critical": true,
+          "correction": null
+        }
+      }
+    },
+    {
+      "id": "vi-24",
+      "model": "ink-preview",
+      "order": [
+        "buffered",
+        "stream"
+      ],
+      "bytes": 29760,
+      "sha256": "ad313c63cefb7282e38d50975d5264dc56ea03d1fa2852f3809b7ecf4cbed628",
+      "buffered": {
+        "captureMs": 3720,
+        "firstInputToFlushMs": 7667,
+        "endpointToFlushMs": 3947,
+        "finalizeToFlushMs": 224,
+        "score": {
+          "errors": 2,
+          "referenceWords": 9,
+          "empty": false,
+          "entity": true,
+          "number": true,
+          "critical": true,
+          "correction": true
+        }
+      },
+      "stream": {
+        "captureMs": 3727,
+        "firstInputToFlushMs": 3930,
+        "endpointToFlushMs": 202,
+        "finalizeToFlushMs": 202,
+        "score": {
+          "errors": 2,
+          "referenceWords": 9,
+          "empty": false,
+          "entity": true,
+          "number": true,
+          "critical": true,
+          "correction": true
+        }
+      }
+    }
+  ],
+  "usage": {
+    "attempts": 18,
+    "reservedCredits": 298,
+    "creditLimit": 10000
+  }
+}

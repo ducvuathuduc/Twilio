@@ -52,4 +52,23 @@ Mini có 128 quyết định không đạt schema/điều kiện normalize. Astr
 
 [Runner](../../../benchmarks/use-cases/dispatch.mjs) dùng cùng 48 câu cũ, thật sự gọi Astra khi cần và chỉ nhập phím mô phỏng sau khi đầu ra khớp nhãn độc lập. Mỗi ca có sổ mới và kết nối chỉ đọc riêng. [Lần đầu](dispatch-results.json) có 45/48 trạng thái đúng, 21 lần ghi, 31 request. Sau sửa phân biệt “đúng” với “đừng” và kiểm tra mệnh đề sửa cuối, [hồi quy](dispatch-regression.json) đạt 47/48, 23/24 thay đổi đúng, 24/24 câu âm không ghi, không đề xuất sai. Mất một ca trộn EN/VI. 32 request tốn ước tính 0,162296 USD, khoảng 0,00706 USD tiền model trên mỗi giao dịch đúng. Phép thử không đo giọng nói. Tập đã xem và model không tất định nên không khẳng định quan hệ nhân quả hay tổng quát hóa.
 
-Đối chứng echo lịch sử vẫn chưa đạt. Dùng `node benchmarks/language/paired.mjs` riêng. Không gộp kết quả cũ với provider thật. [Dataset](../../../benchmarks/use-cases/dataset.mjs) và [runner](../../../benchmarks/use-cases/models.mjs) cho phép kiểm tra phương pháp. Mọi lượt live mới cần hạn mức, khóa cục bộ và đường dẫn đầu ra chưa có.
+Tại mốc 14/12, đối chứng echo còn lỗi. Dùng `node benchmarks/language/paired.mjs` riêng. [Dataset](../../../benchmarks/use-cases/dataset.mjs) và [runner](../../../benchmarks/use-cases/models.mjs) cho phép kiểm tra phương pháp. Mọi lượt live mới cần hạn mức, khóa cục bộ và đường dẫn đầu ra chưa có.
+
+## 17/12 · Hai tập độc lập và hai lượt hồi quy
+
+Hai người viết ca thử là hai agent QA được giao riêng đặc tả nghiệp vụ trước khi đo, không xem parser hay output chạy trước khi khóa nhãn. Đây là câu tổng hợp. Không có người dùng thực địa gán nhãn. [Tập A](../../../benchmarks/use-cases/field-holdout.json) và [tập B](../../../benchmarks/use-cases/field-confirmation.json) có 16 câu mỗi ngôn ngữ, một nửa phải đề xuất và một nửa phải hỏi lại. So sánh sau NFKC, chữ thường và bỏ dấu câu, khoảng trắng. A trùng 0 câu với 1.592 đầu vào trước đó. B trùng 0 câu khi so cả 48 câu A. Các mẫu gần nghĩa vẫn có thể giống nhau.
+
+| Tập, lượt | Đúng ý định EN / ES / VI | Tổng đúng | Đúng sổ | Đúng biên nhận sau mở lại | Gọi model | Chi phí model ước tính USD |
+|---|---|---|---|---|---|---|
+| [A lần đầu](field-first-20261217.json) | 14 / 12 / 13 | 39/48 | 43/48 | Chưa đo | 34 | 0,172616 |
+| [A sau sửa](field-regression-20261217.json) | 16 / 16 / 16 | 48/48 | 48/48 | Chưa đo | 33 | 0,167128 |
+| [B lần đầu](field-confirmation-20261217.json) | 16 / 11 / 13 | 40/48 | 41/48 | 17/17 đã ghi | 32 | 0,162456 |
+| [B sau sửa](field-confirmation-regression-20261217.json) | 16 / 16 / 16 | 48/48 | 48/48 | 24/24 đã ghi | 32 | 0,162400 |
+
+Ở B lần đầu, 10/12 câu rõ, 2/6 câu sửa, 5/6 ca nói lại và 23/24 câu ngoài phạm vi đúng nhãn. Bảy câu hợp lệ không được đề xuất, một câu được hướng dẫn gặp điều phối thay vì hỏi rõ. Không có đề xuất thừa hoặc sai site/giờ trong cả bốn lượt. Một probe riêng ép model giả đồng ý đã phát hiện rủi ro mất dấu “mốt” và “một”. [Ca hồi quy](../../../tests/semantics.test.mjs) bảo vệ cách dùng ngày trong tiếng Việt, giữ giờ khi sửa site và mệnh lệnh có điều kiện. Không lấy hai lần 48/48 sau chỉnh để ước tính độ chính xác bên ngoài.
+
+Thử với [Astra](https://developers.openai.com/api/docs/models/gpt-6.3-astra), reasoning low, giới hạn 256 output token, không retry. Cả bốn lượt cộng 131 request và 0,664600 USD ước tính theo token, chưa đối soát hóa đơn. Các câu bị chặn cục bộ vẫn nằm trong mẫu số. Tính riêng nhóm thực sự gửi model ở B lần đầu, thời gian quyết định p50/p95/p99 theo nearest rank là 2.011/3.225/3.709 ms với n=32. Đây là thời gian phía client, chưa gồm chuyển tiếng, loa và mạng điện thoại. Nhóm này vượt mục tiêu phản hồi đầu cuối.
+
+[Runner](../../../benchmarks/use-cases/field-eval.mjs) chỉ tự nhập mã khi đề xuất đúng oracle, qua tín hiệu phát xong và DTMF mô phỏng. Đọc cả hai đơn, nhật ký ghi và receipt bằng kết nối SQLite độc lập. B kiểm tra thêm phiên mới có xác thực, nhập sai rồi đúng tham chiếu. Sau khi lưu kết quả B, điều kiện khôi phục còn được tăng lên để chờ cả tín hiệu đã phát biên nhận. Bảng trên phản ánh từng phiên bản theo hash, chưa chứng minh thay đổi cuối qua PSTN. Đối chứng B+ là chính sách ở lớp sự kiện, không phải model hiểu câu. [Bản echo](paired-20261217.json) đạt 24/24 cặp. [Kiểm thử bất lợi](adversarial-20261217.json) có 32 ca. Router trần vẫn đề xuất thừa 7/32 ca âm của bộ 56 lịch sử.
+
+Xác minh không tốn phí bằng `node benchmarks/use-cases/field-eval.mjs --validate` và `node benchmarks/use-cases/field-eval.mjs --confirmation --validate`. Muốn chạy lại có phép thì thay `--validate` bằng `--live artifacts/new-result.json`, chọn tên chưa tồn tại cho mỗi lần.

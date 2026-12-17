@@ -10,18 +10,28 @@ import { packs } from './locales.mjs'
 import { reason } from './reason.mjs'
 import { ready } from './readiness.mjs'
 import { MediaCall } from './media-call.mjs'
-import { createCartesiaLab } from './cartesia.mjs'
+import { createDeskSpeech } from './speech.mjs'
+import { trialAdmission } from './trial-admission.mjs'
 
 const reconnectable = new Set([1001,1006,1011,1012,1013])
 
 export function createGateway(env,request=fetch,record=()=>{},speech) {
   const transport=env.VOICE_TRANSPORT || 'relay'
   if(!['cartesia','relay'].includes(transport))throw Error('Unknown voice transport')
-  const lab=transport==='cartesia' ? speech??createCartesiaLab({apiKey:env.CARTESIA_API_KEY}) : null
+  const clientIdentity=env.VOICE_CLIENT_IDENTITY
+  if(clientIdentity!==undefined && (transport!=='cartesia'||!/^[a-zA-Z0-9_]{12,64}$/.test(clientIdentity)
+    ||[env.STAGING_CALL_LIMIT,env.STAGING_UNTIL,env.STAGING_DESTINATION].some(v=>v!==undefined))){
+    throw Error('Invalid Voice SDK client configuration')
+  }
+  const prefix=clientIdentity?'/sdk':''
+  const webhook=prefix+'/voice'
+  let clientUsed=false
+  const lab=transport==='cartesia' ? speech??createDeskSpeech(env) : null
   const {PUBLIC_ORIGIN:origin,TWILIO_ACCOUNT_SID:account,TWILIO_AUTH_TOKEN:token,
     DEMO_PIN:pin,LEDGER_PATH:path='pourshift.sqlite',OPENAI_API_KEY:apiKey} = env
   if (!/^https:\/\/[a-z0-9.-]+$/.test(origin) || !/^AC[0-9a-f]{32}$/i.test(account)
     || !token || !/^\d{6}$/.test(pin)) throw Error('Invalid gateway configuration')
+  const admit=trialAdmission(env,path)
   new Engine({path,pin}).close()
   const calls = new Map()
   function observe(call,event) {
@@ -29,6 +39,7 @@ export function createGateway(env,request=fetch,record=()=>{},speech) {
     try { record({...event,callId:call.id}) } catch { /* The operator view never controls writes. */ }
   }
   let stopped=env.STOP_CALLS==='1'
+  const measure=data=>{if(env.VOICE_METRICS==='1')console.info(JSON.stringify(data))}
   const relay = new WebSocketServer({noServer:true,maxPayload:16384,perMessageDeflate:false})
   function signed(req,url,body) {
     const header = req.headers['x-twilio-signature']
@@ -39,7 +50,7 @@ export function createGateway(env,request=fetch,record=()=>{},speech) {
     if (req.url === '/health' && req.method === 'GET') return res.end('ok')
     if (stopped) return res.writeHead(503).end()
     if (req.url === '/ready' && req.method === 'GET') return res.writeHead(ready(path)?200:503).end()
-    if (req.url !== '/voice' || req.method !== 'POST') return res.writeHead(404).end()
+    if (req.url !== webhook || req.method !== 'POST') return res.writeHead(404).end()
     try {
       let raw = ''
       req.setEncoding('utf8')
@@ -50,17 +61,30 @@ export function createGateway(env,request=fetch,record=()=>{},speech) {
       const form = parse(raw,'&','=',{maxKeys:0})
       if(stopped) return res.writeHead(503).end()
       const sid = form.CallSid
-      if (!signed(req,origin+'/voice',form) || form.AccountSid !== account ||
+      if (!signed(req,origin+webhook,form) || form.AccountSid !== account ||
         typeof sid !== 'string' || !/^CA[0-9a-f]{32}$/i.test(sid)) return res.writeHead(403).end()
+      // A separate private test listener can receive one SDK identity. It only
+      // returns Connect/Stream and cannot dial or transfer to a phone number.
+      if(clientIdentity && (form.From!=='client:'+clientIdentity || form.To))return res.writeHead(403).end()
       let call = calls.get(sid)
+      const occupied=admit && [...calls.values()].some(c=>c!==call && !c.ended)
+      const admission=admit && !occupied && admit(form,call)
+      if((admit && !admission) || (clientIdentity && clientUsed && (!call||call.ended))){
+        return res.writeHead(200,{'Content-Type':'text/xml','Cache-Control':'no-store'})
+          .end('<Response><Reject reason="busy"/></Response>')
+      }
       if (!call) {
         if (calls.size >= 12) return res.writeHead(429).end()
-        call = {route:'/relay/'+randomBytes(20).toString('hex'),sid,id:randomBytes(12).toString('hex'),
-          tries:0,turns:0,attempts:{count:0},locale:'en-US'}
+        if(clientIdentity)clientUsed=true
+        call = {route:prefix+'/relay/'+randomBytes(20).toString('hex'),sid,id:randomBytes(12).toString('hex'),
+          tries:0,turns:0,keys:0,attempts:{count:0},locale:'en-US',lookupOnly:admission?.lookupOnly??false}
         calls.set(sid,call)
+        if(admit)setTimeout(()=>{
+          if(!call.tries)call.ended=true
+        },15000).unref()
         setTimeout(()=>{
           calls.delete(sid)
-          if(call.socket) call.socket.close(1000)
+          if(call.socket) call.socket.terminate()
           else if(!call.ended) observe(call,{type:'ended',locale:call.locale,reason:'timeout'})
         },240000).unref()
       }
@@ -107,17 +131,26 @@ export function createGateway(env,request=fetch,record=()=>{},speech) {
         clearTimeout(authenticationDeadline)
         if(media) media.close()
         else session?.close()
+        if(media && lab.usage){
+          const {attempts,reservedCredits,viRequests,viSeconds}=lab.usage()
+          measure({stage:'process_speech_usage',attempts,reservedCredits,viRequests,viSeconds})
+        }
         call.socket = null
         if(session) {
           call.ended=!!lab || !reconnectable.has(code)
           observe(call,{type:call.ended?'ended':'disconnected',locale:call.locale})
+        }else if(lab || admit){
+          // An upgrade consumed its setup attempt, even if no start frame arrived.
+          call.ended=true
+          observe(call,{type:'ended',locale:call.locale,reason:'transport'})
         }
       })
       ws.on('message',async (raw,binary)=>{
         try {
-          if(stopped) return ws.terminate()
+          if(stopped || ws.readyState!==1) return ws.terminate()
           const input = JSON.parse(raw.toString())
           if (binary || !input || typeof input !== 'object') return ws.close(1008)
+          if ((lab?input.event:input.type)==='dtmf' && ++call.keys>100)return ws.close(1008)
           if(lab){
             if(input.event==='connected' && !media)return
             if(input.sequenceNumber!==String(++sequence))return ws.close(1008)
@@ -128,12 +161,17 @@ export function createGateway(env,request=fetch,record=()=>{},speech) {
                 format.sampleRate!==8000 || format.channels!==1)return ws.close(1008)
               clearTimeout(deadline)
               session=new Relay(new Engine({path,pin}),(text,signal,ctx)=>reason(text,{...ctx,apiKey,signal,request}),
-                {observe:event=>observe(call,event)})
+                {lookupOnly:call.lookupOnly,observe:event=>{
+                  if(event.type==='authenticated')clearTimeout(authenticationDeadline)
+                  if(event.type==='locked')authenticationDeadline=setTimeout(()=>ws.terminate(),30000)
+                  observe(call,event)
+                }})
+              authenticationDeadline=setTimeout(()=>ws.terminate(),30000)
               media=new MediaCall(input.streamSid,session,lab,frame=>{
                 if(ws.readyState!==1)return
                 if(ws.bufferedAmount>320000)return ws.close(1008)
                 ws.send(JSON.stringify(frame))
-              })
+              },measure)
               observe(call,{type:'connected',locale:call.locale})
               await media.greet()
               return
@@ -164,10 +202,15 @@ export function createGateway(env,request=fetch,record=()=>{},speech) {
               call.reconnectCodes.add(reconnectCode)
             }
             session = new Relay(new Engine({path,pin}), (text,signal,context)=>reason(text,{...context,apiKey,signal,request}),
-              {locale:call.locale,attempts:call.attempts,reconnectCode,observe:event=>{
+              {locale:call.locale,lookupOnly:call.lookupOnly,supportsLongPause:false,attempts:call.attempts,reconnectCode,observe:event=>{
                 if(event.type==='authenticated') {
                   awaitingAuth=false
                   clearTimeout(authenticationDeadline)
+                }
+                if(event.type==='locked'){
+                  awaitingAuth=true
+                  clearTimeout(authenticationDeadline)
+                  authenticationDeadline=setTimeout(()=>ws.terminate(),30000)
                 }
                 observe(call,event)
               }})
@@ -229,5 +272,5 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     server.close()
     operator?.close()
   })
-  server.listen(Number(process.env.PORT || 8080))
+  server.listen(Number(process.env.PORT || 8080),'127.0.0.1')
 }

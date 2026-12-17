@@ -1,0 +1,475 @@
+{
+  "fixtureSha": "9c7dcf19be4583e5711d6b0ca547c303a0862985ccb9cfe186976038846326d5",
+  "voices": {
+    "en": "db6b0ed5-d5d3-463d-ae85-518a07d3c2b4",
+    "es": "3597a26f-80ef-4bd5-8101-9699bc764917",
+    "vi": "311de63c-7fb4-4a21-b920-a006550b3c98"
+  },
+  "tts": "sonic-3.6-2026-08-27",
+  "scope": "8 kHz synthetic audio, no PSTN",
+  "status": "complete",
+  "rows": [
+    {
+      "id": "en-01",
+      "model": "ink-2",
+      "seconds": 1.52,
+      "batch": {
+        "errors": 0,
+        "referenceWords": 4,
+        "empty": false,
+        "entity": true,
+        "number": true,
+        "critical": true,
+        "correction": null,
+        "tailMs": 2927
+      },
+      "stream": {
+        "errors": 0,
+        "referenceWords": 4,
+        "empty": false,
+        "entity": true,
+        "number": true,
+        "critical": true,
+        "correction": null,
+        "tailMs": 186
+      }
+    },
+    {
+      "id": "en-20",
+      "model": "ink-2",
+      "seconds": 3.2,
+      "batch": {
+        "errors": 0,
+        "referenceWords": 7,
+        "empty": false,
+        "entity": true,
+        "number": true,
+        "critical": true,
+        "correction": true,
+        "tailMs": 5485
+      },
+      "stream": {
+        "errors": 0,
+        "referenceWords": 7,
+        "empty": false,
+        "entity": true,
+        "number": true,
+        "critical": true,
+        "correction": true,
+        "tailMs": 184
+      }
+    },
+    {
+      "id": "en-30",
+      "model": "ink-2",
+      "seconds": 2.64,
+      "batch": {
+        "errors": 0,
+        "referenceWords": 7,
+        "empty": false,
+        "entity": true,
+        "number": true,
+        "critical": true,
+        "correction": true,
+        "tailMs": 4755
+      },
+      "stream": {
+        "errors": 0,
+        "referenceWords": 7,
+        "empty": false,
+        "entity": true,
+        "number": true,
+        "critical": true,
+        "correction": true,
+        "tailMs": 189
+      }
+    },
+    {
+      "id": "es-01",
+      "model": "ink-2",
+      "seconds": 1.52,
+      "batch": {
+        "errors": 1,
+        "referenceWords": 4,
+        "empty": false,
+        "entity": true,
+        "number": true,
+        "critical": true,
+        "correction": null,
+        "tailMs": 2919
+      },
+      "stream": {
+        "errors": 1,
+        "referenceWords": 4,
+        "empty": false,
+        "entity": true,
+        "number": true,
+        "critical": true,
+        "correction": null,
+        "tailMs": 197
+      }
+    },
+    {
+      "id": "es-20",
+      "model": "ink-2",
+      "seconds": 2.88,
+      "batch": {
+        "errors": 1,
+        "referenceWords": 9,
+        "empty": false,
+        "entity": true,
+        "number": true,
+        "critical": true,
+        "correction": true,
+        "tailMs": 5025
+      },
+      "stream": {
+        "errors": 1,
+        "referenceWords": 9,
+        "empty": false,
+        "entity": true,
+        "number": true,
+        "critical": true,
+        "correction": true,
+        "tailMs": 187
+      }
+    },
+    {
+      "id": "es-30",
+      "model": "ink-2",
+      "seconds": 2.88,
+      "batch": {
+        "errors": 2,
+        "referenceWords": 9,
+        "empty": false,
+        "entity": true,
+        "number": true,
+        "critical": true,
+        "correction": true,
+        "tailMs": 4995
+      },
+      "stream": {
+        "errors": 2,
+        "referenceWords": 9,
+        "empty": false,
+        "entity": true,
+        "number": true,
+        "critical": true,
+        "correction": true,
+        "tailMs": 179
+      }
+    },
+    {
+      "id": "vi-01",
+      "model": "ink-preview",
+      "seconds": 2.4,
+      "batch": {
+        "errors": 3,
+        "referenceWords": 7,
+        "empty": false,
+        "entity": true,
+        "number": true,
+        "critical": true,
+        "correction": null,
+        "tailMs": 4339
+      },
+      "stream": {
+        "errors": 3,
+        "referenceWords": 7,
+        "empty": false,
+        "entity": true,
+        "number": true,
+        "critical": true,
+        "correction": null,
+        "tailMs": 269
+      },
+      "deepgram": {
+        "errors": 1,
+        "referenceWords": 7,
+        "empty": false,
+        "entity": true,
+        "number": true,
+        "critical": true,
+        "correction": null
+      }
+    },
+    {
+      "id": "vi-05",
+      "model": "ink-preview",
+      "seconds": 2.16,
+      "batch": {
+        "errors": 1,
+        "referenceWords": 6,
+        "empty": false,
+        "entity": true,
+        "number": true,
+        "critical": true,
+        "correction": null,
+        "tailMs": 3997
+      },
+      "stream": {
+        "errors": 1,
+        "referenceWords": 6,
+        "empty": false,
+        "entity": true,
+        "number": true,
+        "critical": true,
+        "correction": null,
+        "tailMs": 273
+      },
+      "deepgram": {
+        "errors": 1,
+        "referenceWords": 6,
+        "empty": false,
+        "entity": true,
+        "number": true,
+        "critical": true,
+        "correction": null
+      }
+    },
+    {
+      "id": "vi-09",
+      "model": "ink-preview",
+      "seconds": 2,
+      "batch": {
+        "errors": 1,
+        "referenceWords": 6,
+        "empty": false,
+        "entity": false,
+        "number": true,
+        "critical": false,
+        "correction": null,
+        "tailMs": 3721
+      },
+      "stream": {
+        "errors": 1,
+        "referenceWords": 6,
+        "empty": false,
+        "entity": false,
+        "number": true,
+        "critical": false,
+        "correction": null,
+        "tailMs": 241
+      },
+      "deepgram": {
+        "errors": 0,
+        "referenceWords": 6,
+        "empty": false,
+        "entity": true,
+        "number": true,
+        "critical": true,
+        "correction": null
+      }
+    },
+    {
+      "id": "vi-13",
+      "model": "ink-preview",
+      "seconds": 2.4,
+      "batch": {
+        "errors": 4,
+        "referenceWords": 7,
+        "empty": false,
+        "entity": false,
+        "number": true,
+        "critical": false,
+        "correction": null,
+        "tailMs": 4361
+      },
+      "stream": {
+        "errors": 4,
+        "referenceWords": 7,
+        "empty": false,
+        "entity": false,
+        "number": true,
+        "critical": false,
+        "correction": null,
+        "tailMs": 281
+      },
+      "deepgram": {
+        "errors": 0,
+        "referenceWords": 7,
+        "empty": false,
+        "entity": true,
+        "number": true,
+        "critical": true,
+        "correction": null
+      }
+    },
+    {
+      "id": "vi-17",
+      "model": "ink-preview",
+      "seconds": 1.84,
+      "batch": {
+        "errors": 0,
+        "referenceWords": 6,
+        "empty": false,
+        "entity": true,
+        "number": true,
+        "critical": true,
+        "correction": null,
+        "tailMs": 3470
+      },
+      "stream": {
+        "errors": 0,
+        "referenceWords": 6,
+        "empty": false,
+        "entity": true,
+        "number": true,
+        "critical": true,
+        "correction": null,
+        "tailMs": 270
+      },
+      "deepgram": {
+        "errors": 1,
+        "referenceWords": 6,
+        "empty": false,
+        "entity": true,
+        "number": true,
+        "critical": true,
+        "correction": null
+      }
+    },
+    {
+      "id": "vi-21",
+      "model": "ink-preview",
+      "seconds": 3.28,
+      "batch": {
+        "errors": 1,
+        "referenceWords": 9,
+        "empty": false,
+        "entity": true,
+        "number": true,
+        "critical": true,
+        "correction": true,
+        "tailMs": 5745
+      },
+      "stream": {
+        "errors": 1,
+        "referenceWords": 9,
+        "empty": false,
+        "entity": true,
+        "number": true,
+        "critical": true,
+        "correction": true,
+        "tailMs": 218
+      },
+      "deepgram": {
+        "errors": 1,
+        "referenceWords": 9,
+        "empty": false,
+        "entity": true,
+        "number": true,
+        "critical": true,
+        "correction": true
+      }
+    },
+    {
+      "id": "vi-22",
+      "model": "ink-preview",
+      "seconds": 3.2,
+      "batch": {
+        "errors": 6,
+        "referenceWords": 10,
+        "empty": false,
+        "entity": true,
+        "number": true,
+        "critical": false,
+        "correction": false,
+        "tailMs": 5666
+      },
+      "stream": {
+        "errors": 5,
+        "referenceWords": 10,
+        "empty": false,
+        "entity": true,
+        "number": true,
+        "critical": false,
+        "correction": false,
+        "tailMs": 308
+      },
+      "deepgram": {
+        "errors": 1,
+        "referenceWords": 10,
+        "empty": false,
+        "entity": true,
+        "number": true,
+        "critical": true,
+        "correction": true
+      }
+    },
+    {
+      "id": "vi-26",
+      "model": "ink-preview",
+      "seconds": 3.2,
+      "batch": {
+        "errors": 2,
+        "referenceWords": 8,
+        "empty": false,
+        "entity": true,
+        "number": true,
+        "critical": false,
+        "correction": false,
+        "tailMs": 5609
+      },
+      "stream": {
+        "errors": 2,
+        "referenceWords": 8,
+        "empty": false,
+        "entity": true,
+        "number": true,
+        "critical": false,
+        "correction": false,
+        "tailMs": 238
+      },
+      "deepgram": {
+        "errors": 1,
+        "referenceWords": 8,
+        "empty": false,
+        "entity": true,
+        "number": true,
+        "critical": true,
+        "correction": true
+      }
+    },
+    {
+      "id": "vi-30",
+      "model": "ink-preview",
+      "seconds": 2.96,
+      "batch": {
+        "errors": 3,
+        "referenceWords": 8,
+        "empty": false,
+        "entity": true,
+        "number": true,
+        "critical": false,
+        "correction": false,
+        "tailMs": 5264
+      },
+      "stream": {
+        "errors": 2,
+        "referenceWords": 8,
+        "empty": false,
+        "entity": true,
+        "number": true,
+        "critical": false,
+        "correction": false,
+        "tailMs": 284
+      },
+      "deepgram": {
+        "errors": 0,
+        "referenceWords": 8,
+        "empty": false,
+        "entity": true,
+        "number": true,
+        "critical": true,
+        "correction": true
+      }
+    }
+  ],
+  "deepgramRequests": 9,
+  "usage": {
+    "attempts": 45,
+    "reservedCredits": 734,
+    "creditLimit": 10000
+  }
+}

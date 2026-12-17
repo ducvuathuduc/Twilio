@@ -9,13 +9,13 @@ const speech=Buffer.alloc(160,0x90)
 const silence=Buffer.alloc(160,0xff)
 function setup(t){
   const engine=new Engine({path:':memory:',pin:'123456'})
-  const packets=[], spoken=[], inputs=['Move West to noon','Keep West. Move East to one PM']
+  const packets=[], spoken=[], metrics=[], inputs=['Move West to noon','Keep West. Move East to one PM']
   const relay=new Relay(engine,async source=>source.includes('East')?
     {type:'propose',site:'East',hour:13,source}:{type:'propose',site:'West',hour:12,source})
   const call=new MediaCall(streamSid,relay,{
     async synthesize({text,onChunk}){spoken.push(text);onChunk(speech)},
     async transcribe(){return {text:inputs.shift()}}
-  },frame=>packets.push(frame))
+  },frame=>packets.push(frame),event=>metrics.push(event))
   t.after(()=>call.close())
   const send=frame=>call.receive({streamSid,...frame})
   const digits=async s=>{for(const digit of s)await send({event:'dtmf',dtmf:{digit}})}
@@ -23,11 +23,11 @@ function setup(t){
     for(let i=0;i<50;i++)await send({event:'media',media:{track:'inbound',payload:(i<12?speech:silence).toString('base64')}})
   }
   const approve=()=>spoken.at(-1).match(/(\d \d \d \d)\.$/)[1].replaceAll(' ','')
-  return {send,call,engine,packets,spoken,talk,digits,approve}
+  return {send,call,engine,packets,spoken,talk,digits,approve,metrics}
 }
 
 test('Cartesia transport interrupts old audio and only the matching played mark permits approval',async t=>{
-  const {call,send,engine,packets,spoken,talk,digits,approve}=setup(t)
+  const {call,send,engine,packets,spoken,talk,digits,approve,metrics}=setup(t)
   await call.greet()
   await digits('123456')
   await talk()
@@ -43,6 +43,10 @@ test('Cartesia transport interrupts old audio and only the matching played mark 
   assert.match(spoken.at(-1),/Verified.*East/)
   assert.deepEqual(engine.db.prepare('SELECT site,hour FROM orders ORDER BY site').all().map(Object.values),[['East',13],['West',10]])
   assert.equal(engine.db.prepare('SELECT count(*) n FROM receipts').get().n,1)
+  const turns=metrics.filter(entry=>entry.stage==='voice_turn')
+  assert.equal(turns.length,2)
+  assert.ok(turns.every(m=>m.lastVoicedToEnqueueMs>=0 && m.ttsFirstMs>=0))
+  assert.ok(!JSON.stringify(metrics).match(/Move|East|West|123456|MZ/))
 })
 test('no recognition before authentication; reject wrong stream and missing playback',async t=>{
   const {send,engine,spoken,talk,digits,approve}=setup(t)
@@ -67,4 +71,97 @@ test('localized readbacks use reviewed stock voice IDs and stay on the same desk
   }
   assert.equal(new Set(voices).size,3)
   assert.ok(voices.every(v=>typeof v==='string'&&v.length===36))
+})
+
+test('audio starts streaming while the caller speaks and earlier STT cannot supersede a correction',async t=>{
+  const {digits,call,send,spoken,engine}=setup(t)
+  const active=[]
+  const first=Promise.withResolvers()
+  call.lab.transcribeStream=async({frames,signal})=>{
+    const n=active.push(signal)
+    for await(const bytes of frames) assert.ok(bytes.length)
+    if(n===1)await first.promise
+    return {text:n===1?'Move West to noon':'Keep West. Move East to one PM'}
+  }
+  await digits('123456')
+  const frame=audio=>send({event:'media',media:{track:'inbound',payload:audio.toString('base64')}})
+  await frame(speech)
+  assert.equal(active.length,1)
+  for(let i=0;i<29;i++)await frame(silence)
+  const pending=frame(silence)
+  await frame(speech)
+  assert.ok(active[0].aborted)
+  first.resolve()
+  await pending
+  for(let i=0;i<30;i++)await frame(silence)
+  assert.equal(active.length,2)
+  assert.match(spoken.at(-1),/East.*1 PM/)
+  assert.equal(engine.db.prepare('SELECT count(*) n FROM challenges').get().n,1)
+})
+
+test('a long-pause turn tolerates a gap, and the keypad can take over even with continuous noise',async t=>{
+  const {digits,call,send,spoken,engine}=setup(t)
+  const streams=[]
+  call.lab.transcribeStream=async({frames,signal})=>{
+    streams.push(signal)
+    for await(const data of frames)assert.ok(data.length>0)
+    return {text:'Move West to noon'}
+  }
+  await digits('123456#3')
+  const feed=bytes=>send({event:'media',media:{track:'inbound',payload:bytes.toString('base64')}})
+  await feed(speech)
+  for(let i=0;i<55;i++)await feed(silence)
+  assert.equal(engine.db.prepare('SELECT count(*) n FROM challenges').get().n,0)
+  await feed(speech)
+  for(let i=0;i<75;i++)await feed(silence)
+  assert.match(spoken.at(-1),/Move West/)
+  await feed(speech)
+  await digits('#')
+  assert.ok(streams.at(-1).aborted)
+  for(let i=0;i<65;i++)await feed(speech)
+  assert.equal(streams.length,2)
+  await digits('22')
+  assert.match(spoken.at(-1),/Move East.*1 PM/)
+  assert.equal(engine.db.prepare('SELECT count(*) n FROM receipts').get().n,0)
+})
+
+test('retain a bounded quiet consonant lead-in without retaining audio from before login or across keypad input',async t=>{
+  const {call,digits,send}=setup(t)
+  const captured=[]
+  call.lab.transcribeStream=async({frames})=>{
+    for await(const frame of frames)captured.push(frame)
+    return {text:'Move West to noon'}
+  }
+  const frame=byte=>send({event:'media',media:{track:'inbound',payload:Buffer.alloc(160,byte).toString('base64')}})
+  await frame(0xd5)
+  await digits('123456')
+  await frame(0xe0)
+  await digits('#0')
+  for(let i=0;i<18;i++)await frame(0xf0)
+  await frame(0xd8)
+  await frame(0x90)
+  for(let i=0;i<30;i++)await frame(0xff)
+  const input=Buffer.concat(captured)
+  assert.ok(input.indexOf(0x90)<=1920)
+  assert.ok(input.indexOf(0x90)>=160)
+  assert.equal(input[input.indexOf(0x90)-1],0xd8)
+  assert.ok(!input.includes(0xd5)&&!input.includes(0xe0))
+})
+
+test('continuous stationary noise can end a phrase but immediately cancels a pending approval',async t=>{
+  const {digits,call,send,engine,packets,approve}=setup(t)
+  const {condition}=await import('../benchmarks/use-cases/endpoints.mjs')
+  const input=condition(Buffer.alloc(8000,0xa0),'noise-10dB',24)
+  const emit=bytes=>send({event:'media',media:{track:'inbound',payload:bytes.toString('base64')}})
+  await digits('123456')
+  for(let i=0;i<16000;i+=160)await emit(input.subarray(i,i+160))
+  assert.equal(engine.db.prepare('SELECT count(*) n FROM challenges').get().n,0)
+  for(let i=16000;i<28800;i+=160)await emit(input.subarray(i,i+160))
+  assert.equal(call.relay.awaitingApproval,true)
+  const old=approve()
+  await send(packets.at(-1))
+  await emit(input.subarray(28800,28960))
+  assert.equal(call.relay.awaitingApproval,false)
+  await digits(old)
+  assert.equal(engine.db.prepare('SELECT count(*) n FROM receipts').get().n,0)
 })

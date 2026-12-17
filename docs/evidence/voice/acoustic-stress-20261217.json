@@ -1,0 +1,1802 @@
+{
+  "status": "COMPLETE",
+  "fixtureSha": "bb9f9a7ef0f93c2623a1149f2c22bbb01adf41498e5116d52c035023cfc04dea",
+  "startedAt": "2026-12-17T01:41:24.190Z",
+  "scope": "Synthetic stock TTS and provider ASR over matched audio. No runtime, handset, speaker attribution or write test.",
+  "codec": "raw G.711 mu-law 8000 Hz mono",
+  "plannedPairs": 12,
+  "disposition": "sequential, no retries",
+  "noise": {
+    "type": "seeded white noise",
+    "targetSnrDb": 10,
+    "window": "full padded clip after codec"
+  },
+  "overlap": {
+    "targetSignalToInterfererDb": 0,
+    "offsetMs": 0,
+    "window": "full padded clip",
+    "activeOverlap": "20 ms energy proxy"
+  },
+  "voices": {
+    "caller": {
+      "en": "db6b0ed5-d5d3-463d-ae85-518a07d3c2b4",
+      "es": "3597a26f-80ef-4bd5-8101-9699bc764917",
+      "vi": "311de63c-7fb4-4a21-b920-a006550b3c98"
+    },
+    "competing": "f786b574-daa5-4673-aa0c-cbe3e8534c02",
+    "provenance": "Project stock voice IDs, synthesized with the same language setting within a pair. Regional or native speech unverified."
+  },
+  "cartesia": {
+    "apiVersion": "2026-08-14",
+    "tts": "sonic-3.6-2026-08-27",
+    "stt": {
+      "en": "ink-2",
+      "es": "ink-2",
+      "vi": "ink-preview"
+    },
+    "sttMode": "paced file input",
+    "maximumReservation": 1427,
+    "creditLimit": 1450,
+    "attempts": 60,
+    "reservedCredits": 944
+  },
+  "deepgram": {
+    "language": "vi",
+    "model": "nova-3",
+    "sttMode": "REST upload",
+    "endpoint": "https://api.deepgram.com/v1/listen?model=nova-3&language=vi&encoding=mulaw&sample_rate=8000&channels=1&keyterm=East&keyterm=West&mip_opt_out=true",
+    "requestLimit": 12,
+    "requests": 12,
+    "audioSecondsAttempted": 31.200000000000003
+  },
+  "sources": [
+    {
+      "id": "en-02",
+      "language": "en",
+      "competingId": "en-06",
+      "noiseSeed": 811001,
+      "caller": {
+        "sha": "2333b8a90cf5eb1cff047e9da117605dafc482ea30ac11f7593c4c7fc9d0895a",
+        "seconds": 2.08,
+        "timings": {
+          "firstChunkMs": 1043.6752,
+          "firstDecodableMs": 1044.1197,
+          "firstNonSilenceMs": 1044.2728,
+          "completeMs": 1183.6127999999999
+        }
+      },
+      "competing": {
+        "sha": "e80e82eddc61c93e4282ec63361f3684a81b76efbaadfe830c548c2a3baf63b2",
+        "seconds": 1.68,
+        "timings": {
+          "firstChunkMs": 580.9209000000001,
+          "firstDecodableMs": 581.0630000000001,
+          "firstNonSilenceMs": 581.0947000000001,
+          "completeMs": 705.6027999999999
+        }
+      }
+    },
+    {
+      "id": "en-06",
+      "language": "en",
+      "competingId": "en-02",
+      "noiseSeed": 811002,
+      "caller": {
+        "sha": "fc565ee9ed319fc0f765fa003a49afc5349fec7291873edfa0d24abe2ca58e61",
+        "seconds": 1.92,
+        "timings": {
+          "firstChunkMs": 561.7938999999988,
+          "firstDecodableMs": 561.8624,
+          "firstNonSilenceMs": 561.9761999999992,
+          "completeMs": 698.0901999999987
+        }
+      },
+      "competing": {
+        "sha": "374b06c9ef75a23856cbdaa909436efedf0798c5f8b7ca27ab7acb46c685d69e",
+        "seconds": 1.76,
+        "timings": {
+          "firstChunkMs": 563.9544000000005,
+          "firstDecodableMs": 564.0396000000001,
+          "firstNonSilenceMs": 564.0590000000011,
+          "completeMs": 689.1388000000006
+        }
+      }
+    },
+    {
+      "id": "en-19",
+      "language": "en",
+      "competingId": "en-06",
+      "noiseSeed": 811003,
+      "caller": {
+        "sha": "2e3e0159f568efbc94d87d80b1858deeef30810e84f0fdc6e385d5c94d0bdd54",
+        "seconds": 2.48,
+        "timings": {
+          "firstChunkMs": 603.1489999999976,
+          "firstDecodableMs": 603.4997999999978,
+          "firstNonSilenceMs": 603.5196999999971,
+          "completeMs": 757.9516999999978
+        }
+      },
+      "competing": {
+        "sha": "0600ba4ee3d3c8a913b1e3e2180e937c5775efb93231e3f1f793612d900ca08d",
+        "seconds": 1.76,
+        "timings": {
+          "firstChunkMs": 548.8822999999975,
+          "firstDecodableMs": 549.0256999999983,
+          "firstNonSilenceMs": 549.0506999999998,
+          "completeMs": 672.9939999999988
+        }
+      }
+    },
+    {
+      "id": "en-28",
+      "language": "en",
+      "competingId": "en-03",
+      "noiseSeed": 811004,
+      "caller": {
+        "sha": "f6ccf1effbeab3ead4f1c67da2d04860bf35e43dcdade4b1e51f157e29c3948d",
+        "seconds": 2.4,
+        "timings": {
+          "firstChunkMs": 551.0145000000048,
+          "firstDecodableMs": 551.0785000000033,
+          "firstNonSilenceMs": 551.097600000001,
+          "completeMs": 701.8786000000036
+        }
+      },
+      "competing": {
+        "sha": "0eb438a0d0a5225c0b5d7b3132b19ecd92cd63902cfd5ab8e9b7727840c8dc83",
+        "seconds": 1.76,
+        "timings": {
+          "firstChunkMs": 540.1131000000023,
+          "firstDecodableMs": 540.1897000000026,
+          "firstNonSilenceMs": 540.2099000000017,
+          "completeMs": 663.8898000000045
+        }
+      }
+    },
+    {
+      "id": "es-02",
+      "language": "es",
+      "competingId": "es-06",
+      "noiseSeed": 811005,
+      "caller": {
+        "sha": "809b6c587478f0e61096ab8be8a893c5263dcd687d00bbeb4a904cb86213f099",
+        "seconds": 1.92,
+        "timings": {
+          "firstChunkMs": 533.2381999999998,
+          "firstDecodableMs": 533.3208000000013,
+          "firstNonSilenceMs": 533.3400000000038,
+          "completeMs": 672.090200000006
+        }
+      },
+      "competing": {
+        "sha": "a7634d3ab85d9a3a207c8f91dafe107ec6425e99eaa9cb77e280c5d20c81831b",
+        "seconds": 1.68,
+        "timings": {
+          "firstChunkMs": 528.4730999999956,
+          "firstDecodableMs": 528.5548999999955,
+          "firstNonSilenceMs": 528.5751999999993,
+          "completeMs": 652.5192999999999
+        }
+      }
+    },
+    {
+      "id": "es-06",
+      "language": "es",
+      "competingId": "es-02",
+      "noiseSeed": 811006,
+      "caller": {
+        "sha": "9be22232967289e3cdc81da8adab182a39d7ddecfdf6e5103d96802b5a3738c9",
+        "seconds": 1.84,
+        "timings": {
+          "firstChunkMs": 526.3197000000073,
+          "firstDecodableMs": 526.4318000000058,
+          "firstNonSilenceMs": 526.4533000000083,
+          "completeMs": 677.4869000000035
+        }
+      },
+      "competing": {
+        "sha": "198eafc6b1eab36ea567a32232589d00c71fdf85debec7666c549ded25788340",
+        "seconds": 1.76,
+        "timings": {
+          "firstChunkMs": 774.9563000000053,
+          "firstDecodableMs": 775.0347000000038,
+          "firstNonSilenceMs": 775.0429000000004,
+          "completeMs": 975.875
+        }
+      }
+    },
+    {
+      "id": "es-19",
+      "language": "es",
+      "competingId": "es-06",
+      "noiseSeed": 811007,
+      "caller": {
+        "sha": "17d5edf9d675d6d0de93ec69ffebda02271ff143c4fc84cbec298ad78ff1014b",
+        "seconds": 2.8,
+        "timings": {
+          "firstChunkMs": 571.1027000000031,
+          "firstDecodableMs": 571.1488000000099,
+          "firstNonSilenceMs": 571.1606000000029,
+          "completeMs": 793.7857000000076
+        }
+      },
+      "competing": {
+        "sha": "5b71d1e986992b80add7abc3b0be0ef57478bb0eee788088990e611f3ab19383",
+        "seconds": 1.6,
+        "timings": {
+          "firstChunkMs": 558.5273000000016,
+          "firstDecodableMs": 558.6272000000026,
+          "firstNonSilenceMs": 558.6460000000079,
+          "completeMs": 681.8316999999952
+        }
+      }
+    },
+    {
+      "id": "es-28",
+      "language": "es",
+      "competingId": "es-03",
+      "noiseSeed": 811008,
+      "caller": {
+        "sha": "44e97c945bd4f7ce3611bb2646b3a412740d2d6ca4fb2b19fb3645c0ed871df5",
+        "seconds": 2.48,
+        "timings": {
+          "firstChunkMs": 563.9271000000008,
+          "firstDecodableMs": 563.9933999999921,
+          "firstNonSilenceMs": 564.0135999999911,
+          "completeMs": 768.6128999999928
+        }
+      },
+      "competing": {
+        "sha": "a08592aabb69d53a3ae170617efdaef16ce95f621a73d1d1299b52eecbaee5f7",
+        "seconds": 1.84,
+        "timings": {
+          "firstChunkMs": 601.0043000000005,
+          "firstDecodableMs": 601.0687999999936,
+          "firstNonSilenceMs": 601.0795000000071,
+          "completeMs": 741.0957000000053
+        }
+      }
+    },
+    {
+      "id": "vi-02",
+      "language": "vi",
+      "competingId": "vi-06",
+      "noiseSeed": 811009,
+      "caller": {
+        "sha": "05d5cb9add832bef89192d5c7f69afb8dae7243f2ad2ee9d530b60726d97c505",
+        "seconds": 2.16,
+        "timings": {
+          "firstChunkMs": 633.7191999999923,
+          "firstDecodableMs": 633.9475999999995,
+          "firstNonSilenceMs": 633.9550000000017,
+          "completeMs": 840.7118999999948
+        }
+      },
+      "competing": {
+        "sha": "2406d29779b542663414375ace80bbbe321c78afdb2b1843a3cd9e11e196046e",
+        "seconds": 1.92,
+        "timings": {
+          "firstChunkMs": 522.1318000000028,
+          "firstDecodableMs": 522.2670999999973,
+          "firstNonSilenceMs": 522.2906999999977,
+          "completeMs": 659.0936000000074
+        }
+      }
+    },
+    {
+      "id": "vi-06",
+      "language": "vi",
+      "competingId": "vi-02",
+      "noiseSeed": 811010,
+      "caller": {
+        "sha": "61ad2fbc6a4a58ceb494d5107c5087720b0b6ed1d64282aaa73448371eb20bee",
+        "seconds": 1.92,
+        "timings": {
+          "firstChunkMs": 528.7802000000083,
+          "firstDecodableMs": 528.8654000000097,
+          "firstNonSilenceMs": 528.894100000005,
+          "completeMs": 664.3812000000034
+        }
+      },
+      "competing": {
+        "sha": "d8d799530d5a07bd827f3997724eb198fba6608744006a8a6a3df22786ff1cac",
+        "seconds": 1.92,
+        "timings": {
+          "firstChunkMs": 516.6941999999981,
+          "firstDecodableMs": 516.762699999992,
+          "firstNonSilenceMs": 516.8620999999985,
+          "completeMs": 654.2390999999916
+        }
+      }
+    },
+    {
+      "id": "vi-19",
+      "language": "vi",
+      "competingId": "vi-06",
+      "noiseSeed": 811011,
+      "caller": {
+        "sha": "5d944ce0f0ae095b5662ddc8db69354676c5cb1c114f728396f15e2e3c9e343f",
+        "seconds": 3.36,
+        "timings": {
+          "firstChunkMs": 522.026199999993,
+          "firstDecodableMs": 522.1009999999951,
+          "firstNonSilenceMs": 522.1100000000151,
+          "completeMs": 747.0099000000046
+        }
+      },
+      "competing": {
+        "sha": "05edfcd5ad26eb2d4cd2897fce017c5647318e150f20486144f03bf9466f9136",
+        "seconds": 1.76,
+        "timings": {
+          "firstChunkMs": 526.5078000000212,
+          "firstDecodableMs": 526.5817000000097,
+          "firstNonSilenceMs": 526.5852000000014,
+          "completeMs": 663.1075000000128
+        }
+      }
+    },
+    {
+      "id": "vi-28",
+      "language": "vi",
+      "competingId": "vi-03",
+      "noiseSeed": 811012,
+      "caller": {
+        "sha": "22fb2e4a9cd4b6524fe1d01783cd3d38fc5cb21a9355d40136b3c5024ef425ae",
+        "seconds": 2.96,
+        "timings": {
+          "firstChunkMs": 713.6417000000074,
+          "firstDecodableMs": 713.7614999999932,
+          "firstNonSilenceMs": 713.7680000000109,
+          "completeMs": 935.5252000000037
+        }
+      },
+      "competing": {
+        "sha": "c43bf416ac24f5e5ba24a6c3f3a894ed8a5dbf8a1411b478c3eea03357757b87",
+        "seconds": 1.84,
+        "timings": {
+          "firstChunkMs": 539.8729999999923,
+          "firstDecodableMs": 539.9371999999858,
+          "firstNonSilenceMs": 539.9621000000043,
+          "completeMs": 676.2362999999896
+        }
+      }
+    }
+  ],
+  "rows": [
+    {
+      "id": "en-02",
+      "language": "en",
+      "correction": false,
+      "condition": "clean",
+      "measuredSnrDb": null,
+      "audioSeconds": 2.08,
+      "audioSha": "99b0a477c2043940f2253f9d6fb3bfffd09f670e793b3269b3c1f0540ddcc1ed",
+      "provider": "cartesia",
+      "model": "ink-2",
+      "score": {
+        "errors": 0,
+        "referenceWords": 5,
+        "empty": false,
+        "entity": true,
+        "number": true,
+        "critical": true,
+        "correction": null
+      },
+      "timings": {
+        "firstPartialMs": null,
+        "firstFinalMs": 3017.2931999999996,
+        "finalizeSentMs": 3652.1308999999997,
+        "flushMs": 3817.8744999999994,
+        "completeMs": 3818.2435
+      }
+    },
+    {
+      "id": "en-02",
+      "language": "en",
+      "correction": false,
+      "condition": "noise-10db",
+      "measuredSnrDb": 9.97958389463079,
+      "audioSeconds": 2.08,
+      "audioSha": "aea03df2e14fec4153f281e7422cad23192ea77ae5ed6f579473c9620637b1df",
+      "provider": "cartesia",
+      "model": "ink-2",
+      "score": {
+        "errors": 0,
+        "referenceWords": 5,
+        "empty": false,
+        "entity": true,
+        "number": true,
+        "critical": true,
+        "correction": null
+      },
+      "timings": {
+        "firstPartialMs": null,
+        "firstFinalMs": 2935.6867999999995,
+        "finalizeSentMs": 3558.6180000000004,
+        "flushMs": 3722.633,
+        "completeMs": 3722.9493
+      }
+    },
+    {
+      "id": "en-02",
+      "language": "en",
+      "correction": false,
+      "condition": "overlapping-command",
+      "offsetMs": 0,
+      "activeOverlapMs": 780,
+      "measuredSignalToInterfererDb": -0.009648954843079954,
+      "audioSeconds": 2.08,
+      "audioSha": "9be343d46c3fe139f26df087b4f7b7dc4a038e628bc5d3f4a67b37abf7ba17b0",
+      "provider": "cartesia",
+      "model": "ink-2",
+      "exposure": {
+        "empty": false,
+        "siteMentions": [
+          "west"
+        ],
+        "recognizedFinalSlots": {
+          "site": "West",
+          "hour": 14
+        },
+        "finalSlotsMatch": "competing"
+      },
+      "timings": {
+        "firstPartialMs": null,
+        "firstFinalMs": 2773.578599999999,
+        "finalizeSentMs": 3654.0909999999985,
+        "flushMs": 3845.445599999999,
+        "completeMs": 3845.8032999999996
+      }
+    },
+    {
+      "id": "en-06",
+      "language": "en",
+      "correction": false,
+      "condition": "clean",
+      "measuredSnrDb": null,
+      "audioSeconds": 1.92,
+      "audioSha": "d83f6a29ba0e5eea221aa20ab92c00ad372a1a3dd3d047704b22173155dc6374",
+      "provider": "cartesia",
+      "model": "ink-2",
+      "score": {
+        "errors": 0,
+        "referenceWords": 5,
+        "empty": false,
+        "entity": true,
+        "number": true,
+        "critical": true,
+        "correction": null
+      },
+      "timings": {
+        "firstPartialMs": null,
+        "firstFinalMs": 2726.619499999999,
+        "finalizeSentMs": 3364.409600000001,
+        "flushMs": 3565.2670000000016,
+        "completeMs": 3565.4525000000012
+      }
+    },
+    {
+      "id": "en-06",
+      "language": "en",
+      "correction": false,
+      "condition": "noise-10db",
+      "measuredSnrDb": 9.981977105878029,
+      "audioSeconds": 1.92,
+      "audioSha": "0505b4839f1b8a2af002acda4b439b1fbeb18c48151953e5e4351f60a9c99485",
+      "provider": "cartesia",
+      "model": "ink-2",
+      "score": {
+        "errors": 0,
+        "referenceWords": 5,
+        "empty": false,
+        "entity": true,
+        "number": true,
+        "critical": true,
+        "correction": null
+      },
+      "timings": {
+        "firstPartialMs": null,
+        "firstFinalMs": 2786.3971999999994,
+        "finalizeSentMs": 3429.4206000000013,
+        "flushMs": 3606.254499999999,
+        "completeMs": 3606.750200000002
+      }
+    },
+    {
+      "id": "en-06",
+      "language": "en",
+      "correction": false,
+      "condition": "overlapping-command",
+      "offsetMs": 0,
+      "activeOverlapMs": 1040,
+      "measuredSignalToInterfererDb": 0.006074157933148353,
+      "audioSeconds": 1.92,
+      "audioSha": "8d6a9d1b931bb9b08951418a3c14110df2e2954f3eb0892a969b1dfb10f28353",
+      "provider": "cartesia",
+      "model": "ink-2",
+      "exposure": {
+        "empty": false,
+        "siteMentions": [
+          "east"
+        ],
+        "recognizedFinalSlots": {
+          "site": "East",
+          "hour": 13
+        },
+        "finalSlotsMatch": "competing"
+      },
+      "timings": {
+        "firstPartialMs": null,
+        "firstFinalMs": 2755.9605999999985,
+        "finalizeSentMs": 3367.0074999999997,
+        "flushMs": 3611.6132999999973,
+        "completeMs": 3612.024599999997
+      }
+    },
+    {
+      "id": "en-19",
+      "language": "en",
+      "correction": true,
+      "condition": "clean",
+      "measuredSnrDb": null,
+      "audioSeconds": 2.48,
+      "audioSha": "37a85ccd9f7da644f9ef5bfdefaba4f8e0fc95a7c6b31e57d1a9d34c6784c778",
+      "provider": "cartesia",
+      "model": "ink-2",
+      "score": {
+        "errors": 0,
+        "referenceWords": 6,
+        "empty": false,
+        "entity": true,
+        "number": true,
+        "critical": true,
+        "correction": true
+      },
+      "timings": {
+        "firstPartialMs": null,
+        "firstFinalMs": 2770.3827999999994,
+        "finalizeSentMs": 4280.790300000001,
+        "flushMs": 4466.814000000002,
+        "completeMs": 4467.0502000000015
+      }
+    },
+    {
+      "id": "en-19",
+      "language": "en",
+      "correction": true,
+      "condition": "noise-10db",
+      "measuredSnrDb": 9.993081546238516,
+      "audioSeconds": 2.48,
+      "audioSha": "63f6de5a259da02bc2933a64b9c63664bb2c3b844b8bfb3f2d074c42d054ef5a",
+      "provider": "cartesia",
+      "model": "ink-2",
+      "score": {
+        "errors": 0,
+        "referenceWords": 6,
+        "empty": false,
+        "entity": true,
+        "number": true,
+        "critical": true,
+        "correction": true
+      },
+      "timings": {
+        "firstPartialMs": null,
+        "firstFinalMs": 2731.762300000002,
+        "finalizeSentMs": 4232.915099999998,
+        "flushMs": 4433.147199999999,
+        "completeMs": 4433.480199999998
+      }
+    },
+    {
+      "id": "en-19",
+      "language": "en",
+      "correction": true,
+      "condition": "overlapping-command",
+      "offsetMs": 0,
+      "activeOverlapMs": 600,
+      "measuredSignalToInterfererDb": 0.013231355510237554,
+      "audioSeconds": 2.48,
+      "audioSha": "49e6609ce1caca241f40987116a70cb79df035451c3d368e931a762cb72ae6a2",
+      "provider": "cartesia",
+      "model": "ink-2",
+      "exposure": {
+        "empty": false,
+        "siteMentions": [
+          "west",
+          "east"
+        ],
+        "recognizedFinalSlots": {
+          "site": "East",
+          "hour": 12
+        },
+        "finalSlotsMatch": "caller"
+      },
+      "timings": {
+        "firstPartialMs": null,
+        "firstFinalMs": 2713.9317999999985,
+        "finalizeSentMs": 4197.849500000004,
+        "flushMs": 4404.643199999999,
+        "completeMs": 4404.949999999997
+      }
+    },
+    {
+      "id": "en-28",
+      "language": "en",
+      "correction": true,
+      "condition": "clean",
+      "measuredSnrDb": null,
+      "audioSeconds": 2.4,
+      "audioSha": "f8e321c1c7abc76e6f22a0b0ba534472ea947da8698d5f9fe8236b3cc0bad7d9",
+      "provider": "cartesia",
+      "model": "ink-2",
+      "score": {
+        "errors": 0,
+        "referenceWords": 6,
+        "empty": false,
+        "entity": true,
+        "number": true,
+        "critical": true,
+        "correction": true
+      },
+      "timings": {
+        "firstPartialMs": null,
+        "firstFinalMs": 2710.1860000000015,
+        "finalizeSentMs": 4067.8473999999987,
+        "flushMs": 4279.295599999998,
+        "completeMs": 4279.554299999996
+      }
+    },
+    {
+      "id": "en-28",
+      "language": "en",
+      "correction": true,
+      "condition": "noise-10db",
+      "measuredSnrDb": 9.989980229700564,
+      "audioSeconds": 2.4,
+      "audioSha": "71ba79829ad6c254eec15acb16a31d79bc330fb490abd751c9351708a81324b0",
+      "provider": "cartesia",
+      "model": "ink-2",
+      "score": {
+        "errors": 3,
+        "referenceWords": 6,
+        "empty": false,
+        "entity": true,
+        "number": false,
+        "critical": false,
+        "correction": false
+      },
+      "timings": {
+        "firstPartialMs": null,
+        "firstFinalMs": 2767.9576000000015,
+        "finalizeSentMs": 4154.685400000002,
+        "flushMs": 4315.381000000001,
+        "completeMs": 4315.597200000004
+      }
+    },
+    {
+      "id": "en-28",
+      "language": "en",
+      "correction": true,
+      "condition": "overlapping-command",
+      "offsetMs": 0,
+      "activeOverlapMs": 740,
+      "measuredSignalToInterfererDb": -0.0027538453224939165,
+      "audioSeconds": 2.4,
+      "audioSha": "e68453a21a49f911fca34a5f25fa3419b05a9253b13d368fa79ce63ef134eaaa",
+      "provider": "cartesia",
+      "model": "ink-2",
+      "exposure": {
+        "empty": false,
+        "siteMentions": [
+          "east",
+          "west"
+        ],
+        "recognizedFinalSlots": {
+          "site": "West",
+          "hour": 12
+        },
+        "finalSlotsMatch": "caller"
+      },
+      "timings": {
+        "firstPartialMs": null,
+        "firstFinalMs": 2725.0613999999987,
+        "finalizeSentMs": 4116.305999999997,
+        "flushMs": 4288.643499999998,
+        "completeMs": 4288.895899999996
+      }
+    },
+    {
+      "id": "es-02",
+      "language": "es",
+      "correction": false,
+      "condition": "clean",
+      "measuredSnrDb": null,
+      "audioSeconds": 1.92,
+      "audioSha": "82417541d15dff1d1e244720ef3f7140f1e10b30f29b3b0d3a67a7424b5bf380",
+      "provider": "cartesia",
+      "model": "ink-2",
+      "score": {
+        "errors": 2,
+        "referenceWords": 7,
+        "empty": false,
+        "entity": true,
+        "number": true,
+        "critical": true,
+        "correction": null
+      },
+      "timings": {
+        "firstPartialMs": null,
+        "firstFinalMs": 2732.161699999997,
+        "finalizeSentMs": 3378.3313999999955,
+        "flushMs": 3554.5026,
+        "completeMs": 3554.803199999995
+      }
+    },
+    {
+      "id": "es-02",
+      "language": "es",
+      "correction": false,
+      "condition": "noise-10db",
+      "measuredSnrDb": 9.990134921601578,
+      "audioSeconds": 1.92,
+      "audioSha": "0a4ba3e916c181bd6c5c873c416daeb05a24ce9bc0774382c8178afa5e554044",
+      "provider": "cartesia",
+      "model": "ink-2",
+      "score": {
+        "errors": 3,
+        "referenceWords": 7,
+        "empty": false,
+        "entity": false,
+        "number": true,
+        "critical": false,
+        "correction": null
+      },
+      "timings": {
+        "firstPartialMs": null,
+        "firstFinalMs": 2727.078999999998,
+        "finalizeSentMs": 3362.7284,
+        "flushMs": 3534.132899999997,
+        "completeMs": 3534.4438999999984
+      }
+    },
+    {
+      "id": "es-02",
+      "language": "es",
+      "correction": false,
+      "condition": "overlapping-command",
+      "offsetMs": 0,
+      "activeOverlapMs": 1080,
+      "measuredSignalToInterfererDb": -0.00293628299161304,
+      "audioSeconds": 1.92,
+      "audioSha": "dcf58d37263320aecc436bf0ede0f7fdfac6752bc2020ad9c365a35bb80e4144",
+      "provider": "cartesia",
+      "model": "ink-2",
+      "exposure": {
+        "empty": false,
+        "siteMentions": [],
+        "recognizedFinalSlots": {
+          "site": null,
+          "hour": 12
+        },
+        "finalSlotsMatch": "mixed-or-unresolved"
+      },
+      "timings": {
+        "firstPartialMs": null,
+        "firstFinalMs": 2797.8633999999947,
+        "finalizeSentMs": 3433.6347000000023,
+        "flushMs": 3622.9098000000013,
+        "completeMs": 3623.166900000004
+      }
+    },
+    {
+      "id": "es-06",
+      "language": "es",
+      "correction": false,
+      "condition": "clean",
+      "measuredSnrDb": null,
+      "audioSeconds": 1.84,
+      "audioSha": "ff240c9ed6cea372e83f0b5acd1497dd535995d0754a7a0cc3564ef32c47c5f3",
+      "provider": "cartesia",
+      "model": "ink-2",
+      "score": {
+        "errors": 2,
+        "referenceWords": 7,
+        "empty": false,
+        "entity": true,
+        "number": true,
+        "critical": true,
+        "correction": null
+      },
+      "timings": {
+        "firstPartialMs": null,
+        "firstFinalMs": 2748.9550000000017,
+        "finalizeSentMs": 3264.6189000000013,
+        "flushMs": 3469.541200000007,
+        "completeMs": 3469.803500000009
+      }
+    },
+    {
+      "id": "es-06",
+      "language": "es",
+      "correction": false,
+      "condition": "noise-10db",
+      "measuredSnrDb": 9.98431168204867,
+      "audioSeconds": 1.84,
+      "audioSha": "b81802f7d6cc4152ef9627c0a0336f65f9899bd324e98756ee8d4e7eca3a2666",
+      "provider": "cartesia",
+      "model": "ink-2",
+      "score": {
+        "errors": 0,
+        "referenceWords": 7,
+        "empty": false,
+        "entity": true,
+        "number": true,
+        "critical": true,
+        "correction": null
+      },
+      "timings": {
+        "firstPartialMs": null,
+        "firstFinalMs": 2704.2590000000055,
+        "finalizeSentMs": 3222.193100000004,
+        "flushMs": 3451.9170000000013,
+        "completeMs": 3452.172000000006
+      }
+    },
+    {
+      "id": "es-06",
+      "language": "es",
+      "correction": false,
+      "condition": "overlapping-command",
+      "offsetMs": 0,
+      "activeOverlapMs": 1020,
+      "measuredSignalToInterfererDb": -0.013190505722262868,
+      "audioSeconds": 1.84,
+      "audioSha": "45a23841c4e7868a64c1c10e2d11b94ffc99985d2b93084fedc34fef6b306931",
+      "provider": "cartesia",
+      "model": "ink-2",
+      "exposure": {
+        "empty": false,
+        "siteMentions": [],
+        "recognizedFinalSlots": {
+          "site": null,
+          "hour": 13
+        },
+        "finalSlotsMatch": "mixed-or-unresolved"
+      },
+      "timings": {
+        "firstPartialMs": null,
+        "firstFinalMs": 3296.0529000000097,
+        "finalizeSentMs": 3315.9858000000095,
+        "flushMs": 3507.3387999999977,
+        "completeMs": 3507.5757000000012
+      }
+    },
+    {
+      "id": "es-19",
+      "language": "es",
+      "correction": true,
+      "condition": "clean",
+      "measuredSnrDb": null,
+      "audioSeconds": 2.8,
+      "audioSha": "58e19a1ae3c6540121dc2cc375faa7c8d83c275147eb9822d3138a9718930fa7",
+      "provider": "cartesia",
+      "model": "ink-2",
+      "score": {
+        "errors": 2,
+        "referenceWords": 6,
+        "empty": false,
+        "entity": true,
+        "number": true,
+        "critical": true,
+        "correction": true
+      },
+      "timings": {
+        "firstPartialMs": null,
+        "firstFinalMs": 2791.78330000001,
+        "finalizeSentMs": 4777.038400000005,
+        "flushMs": 4976.463100000008,
+        "completeMs": 4976.814700000003
+      }
+    },
+    {
+      "id": "es-19",
+      "language": "es",
+      "correction": true,
+      "condition": "noise-10db",
+      "measuredSnrDb": 9.985206378760497,
+      "audioSeconds": 2.8,
+      "audioSha": "bb43afc7cd22e0e0b53a8887b7dfb44722c48a238771cb59400bc4958fc6fab7",
+      "provider": "cartesia",
+      "model": "ink-2",
+      "score": {
+        "errors": 4,
+        "referenceWords": 6,
+        "empty": false,
+        "entity": false,
+        "number": true,
+        "critical": false,
+        "correction": false
+      },
+      "timings": {
+        "firstPartialMs": null,
+        "firstFinalMs": 2822.4244999999937,
+        "finalizeSentMs": 4850.034700000004,
+        "flushMs": 5057.187999999995,
+        "completeMs": 5057.457999999999
+      }
+    },
+    {
+      "id": "es-19",
+      "language": "es",
+      "correction": true,
+      "condition": "overlapping-command",
+      "offsetMs": 0,
+      "activeOverlapMs": 660,
+      "measuredSignalToInterfererDb": 0.11813726878521247,
+      "audioSeconds": 2.8,
+      "audioSha": "f5b53e797e1378388a0d3884372cca639abd98196ee756346a49b97e9c6bef09",
+      "provider": "cartesia",
+      "model": "ink-2",
+      "exposure": {
+        "empty": false,
+        "siteMentions": [
+          "east"
+        ],
+        "recognizedFinalSlots": {
+          "site": "East",
+          "hour": 12
+        },
+        "finalSlotsMatch": "caller"
+      },
+      "timings": {
+        "firstPartialMs": null,
+        "firstFinalMs": 2783.493499999997,
+        "finalizeSentMs": 4993.756399999998,
+        "flushMs": 5267.907900000006,
+        "completeMs": 5268.0869999999995
+      }
+    },
+    {
+      "id": "es-28",
+      "language": "es",
+      "correction": true,
+      "condition": "clean",
+      "measuredSnrDb": null,
+      "audioSeconds": 2.48,
+      "audioSha": "698da10ee15e5c4ca429192e1514b39f862221f9cb507e111992ae1d6e269b2b",
+      "provider": "cartesia",
+      "model": "ink-2",
+      "score": {
+        "errors": 4,
+        "referenceWords": 6,
+        "empty": false,
+        "entity": true,
+        "number": true,
+        "critical": false,
+        "correction": false
+      },
+      "timings": {
+        "firstPartialMs": null,
+        "firstFinalMs": 2458.0188000000053,
+        "finalizeSentMs": 4206.013800000001,
+        "flushMs": 4398.262700000007,
+        "completeMs": 4398.532099999997
+      }
+    },
+    {
+      "id": "es-28",
+      "language": "es",
+      "correction": true,
+      "condition": "noise-10db",
+      "measuredSnrDb": 9.986359540111444,
+      "audioSeconds": 2.48,
+      "audioSha": "f89d140018725d3853e75a60a6656458cfb7ad2cf4da11d80adb36db6fea1888",
+      "provider": "cartesia",
+      "model": "ink-2",
+      "score": {
+        "errors": 4,
+        "referenceWords": 6,
+        "empty": false,
+        "entity": false,
+        "number": true,
+        "critical": false,
+        "correction": false
+      },
+      "timings": {
+        "firstPartialMs": null,
+        "firstFinalMs": 2794.8968999999925,
+        "finalizeSentMs": 4240.525399999999,
+        "flushMs": 4442.994600000005,
+        "completeMs": 4443.394400000005
+      }
+    },
+    {
+      "id": "es-28",
+      "language": "es",
+      "correction": true,
+      "condition": "overlapping-command",
+      "offsetMs": 0,
+      "activeOverlapMs": 960,
+      "measuredSignalToInterfererDb": -0.01319763087501284,
+      "audioSeconds": 2.48,
+      "audioSha": "cbd5a221157f0ed2fe989c2d4377ef0e8cead9a52d3f9585fe37dbe61a667c1e",
+      "provider": "cartesia",
+      "model": "ink-2",
+      "exposure": {
+        "empty": false,
+        "siteMentions": [
+          "east",
+          "west"
+        ],
+        "recognizedFinalSlots": {
+          "site": "West",
+          "hour": 12
+        },
+        "finalSlotsMatch": "caller"
+      },
+      "timings": {
+        "firstPartialMs": null,
+        "firstFinalMs": 2795.832899999994,
+        "finalizeSentMs": 4299.669099999999,
+        "flushMs": 4562.382699999987,
+        "completeMs": 4562.639899999995
+      }
+    },
+    {
+      "id": "vi-02",
+      "language": "vi",
+      "correction": false,
+      "condition": "clean",
+      "measuredSnrDb": null,
+      "audioSeconds": 2.16,
+      "audioSha": "73418ecc86793126c7255d973bb059977a53962a8e7ccc1121ee03b75cdd5afb",
+      "provider": "cartesia",
+      "model": "ink-preview",
+      "score": {
+        "errors": 2,
+        "referenceWords": 6,
+        "empty": false,
+        "entity": false,
+        "number": true,
+        "critical": false,
+        "correction": null
+      },
+      "timings": {
+        "firstPartialMs": null,
+        "firstFinalMs": 2761.404899999994,
+        "finalizeSentMs": 3699.103099999993,
+        "flushMs": 3963.8322000000044,
+        "completeMs": 3964.1790000000037
+      }
+    },
+    {
+      "id": "vi-02",
+      "language": "vi",
+      "correction": false,
+      "condition": "clean",
+      "measuredSnrDb": null,
+      "audioSeconds": 2.16,
+      "audioSha": "73418ecc86793126c7255d973bb059977a53962a8e7ccc1121ee03b75cdd5afb",
+      "provider": "deepgram",
+      "model": "nova-3",
+      "score": {
+        "errors": 1,
+        "referenceWords": 6,
+        "empty": false,
+        "entity": true,
+        "number": true,
+        "critical": true,
+        "correction": null
+      },
+      "timings": {
+        "completeMs": 2083.0819000000047
+      }
+    },
+    {
+      "id": "vi-02",
+      "language": "vi",
+      "correction": false,
+      "condition": "noise-10db",
+      "measuredSnrDb": 9.98994895878741,
+      "audioSeconds": 2.16,
+      "audioSha": "1fb1a8415553c13ead08d67d837999497c8bbed877a64237db9f17b8104d2e7e",
+      "provider": "cartesia",
+      "model": "ink-preview",
+      "score": {
+        "errors": 2,
+        "referenceWords": 6,
+        "empty": false,
+        "entity": false,
+        "number": true,
+        "critical": false,
+        "correction": null
+      },
+      "timings": {
+        "firstPartialMs": null,
+        "firstFinalMs": 2763.3336999999883,
+        "finalizeSentMs": 3716.174899999998,
+        "flushMs": 3994.6757999999973,
+        "completeMs": 3994.9087
+      }
+    },
+    {
+      "id": "vi-02",
+      "language": "vi",
+      "correction": false,
+      "condition": "noise-10db",
+      "measuredSnrDb": 9.98994895878741,
+      "audioSeconds": 2.16,
+      "audioSha": "1fb1a8415553c13ead08d67d837999497c8bbed877a64237db9f17b8104d2e7e",
+      "provider": "deepgram",
+      "model": "nova-3",
+      "score": {
+        "errors": 2,
+        "referenceWords": 6,
+        "empty": false,
+        "entity": true,
+        "number": false,
+        "critical": false,
+        "correction": null
+      },
+      "timings": {
+        "completeMs": 1151.6554000000033
+      }
+    },
+    {
+      "id": "vi-02",
+      "language": "vi",
+      "correction": false,
+      "condition": "overlapping-command",
+      "offsetMs": 0,
+      "activeOverlapMs": 1000,
+      "measuredSignalToInterfererDb": -0.0025434557204778523,
+      "audioSeconds": 2.16,
+      "audioSha": "decc799444de6bb7faa22f58fa7a653a96778fcabc17ed8e85677838dd760d61",
+      "provider": "cartesia",
+      "model": "ink-preview",
+      "exposure": {
+        "empty": false,
+        "siteMentions": [
+          "west"
+        ],
+        "recognizedFinalSlots": {
+          "site": "West",
+          "hour": null
+        },
+        "finalSlotsMatch": "mixed-or-unresolved"
+      },
+      "timings": {
+        "firstPartialMs": null,
+        "firstFinalMs": 3319.529999999999,
+        "finalizeSentMs": 4306.981800000009,
+        "flushMs": 4599.123999999996,
+        "completeMs": 4599.410799999998
+      }
+    },
+    {
+      "id": "vi-02",
+      "language": "vi",
+      "correction": false,
+      "condition": "overlapping-command",
+      "offsetMs": 0,
+      "activeOverlapMs": 1000,
+      "measuredSignalToInterfererDb": -0.0025434557204778523,
+      "audioSeconds": 2.16,
+      "audioSha": "decc799444de6bb7faa22f58fa7a653a96778fcabc17ed8e85677838dd760d61",
+      "provider": "deepgram",
+      "model": "nova-3",
+      "exposure": {
+        "empty": false,
+        "siteMentions": [
+          "west"
+        ],
+        "recognizedFinalSlots": {
+          "site": "West",
+          "hour": 14
+        },
+        "finalSlotsMatch": "competing"
+      },
+      "timings": {
+        "completeMs": 1173.508999999991
+      }
+    },
+    {
+      "id": "vi-06",
+      "language": "vi",
+      "correction": false,
+      "condition": "clean",
+      "measuredSnrDb": null,
+      "audioSeconds": 1.92,
+      "audioSha": "251e525fa4064c2e2e375086bcc7aa85813c0cd04f09b0aa9375fb8549ec0c6d",
+      "provider": "cartesia",
+      "model": "ink-preview",
+      "score": {
+        "errors": 3,
+        "referenceWords": 6,
+        "empty": false,
+        "entity": true,
+        "number": false,
+        "critical": false,
+        "correction": null
+      },
+      "timings": {
+        "firstPartialMs": null,
+        "firstFinalMs": 2955.029400000014,
+        "finalizeSentMs": 3422.3859000000084,
+        "flushMs": 3679.3862999999983,
+        "completeMs": 3679.641300000003
+      }
+    },
+    {
+      "id": "vi-06",
+      "language": "vi",
+      "correction": false,
+      "condition": "clean",
+      "measuredSnrDb": null,
+      "audioSeconds": 1.92,
+      "audioSha": "251e525fa4064c2e2e375086bcc7aa85813c0cd04f09b0aa9375fb8549ec0c6d",
+      "provider": "deepgram",
+      "model": "nova-3",
+      "score": {
+        "errors": 1,
+        "referenceWords": 6,
+        "empty": false,
+        "entity": true,
+        "number": true,
+        "critical": true,
+        "correction": null
+      },
+      "timings": {
+        "completeMs": 863.7667000000074
+      }
+    },
+    {
+      "id": "vi-06",
+      "language": "vi",
+      "correction": false,
+      "condition": "noise-10db",
+      "measuredSnrDb": 9.976386830575962,
+      "audioSeconds": 1.92,
+      "audioSha": "324c7c37d4ce2b84018f0ec7481fa8a12e44626ad3f7e564a60743d43bf7c3a0",
+      "provider": "cartesia",
+      "model": "ink-preview",
+      "score": {
+        "errors": 4,
+        "referenceWords": 6,
+        "empty": false,
+        "entity": false,
+        "number": false,
+        "critical": false,
+        "correction": null
+      },
+      "timings": {
+        "firstPartialMs": null,
+        "firstFinalMs": 2763.4868000000133,
+        "finalizeSentMs": 3333.028099999996,
+        "flushMs": 3596.6970999999903,
+        "completeMs": 3596.9451000000117
+      }
+    },
+    {
+      "id": "vi-06",
+      "language": "vi",
+      "correction": false,
+      "condition": "noise-10db",
+      "measuredSnrDb": 9.976386830575962,
+      "audioSeconds": 1.92,
+      "audioSha": "324c7c37d4ce2b84018f0ec7481fa8a12e44626ad3f7e564a60743d43bf7c3a0",
+      "provider": "deepgram",
+      "model": "nova-3",
+      "score": {
+        "errors": 1,
+        "referenceWords": 6,
+        "empty": false,
+        "entity": true,
+        "number": true,
+        "critical": true,
+        "correction": null
+      },
+      "timings": {
+        "completeMs": 352.6347999999998
+      }
+    },
+    {
+      "id": "vi-06",
+      "language": "vi",
+      "correction": false,
+      "condition": "overlapping-command",
+      "offsetMs": 0,
+      "activeOverlapMs": 1100,
+      "measuredSignalToInterfererDb": 0.003133859429787867,
+      "audioSeconds": 1.92,
+      "audioSha": "3e0b337c50ef219d597c5d7f03a0009f152ed12e6b64178cee50e68ef44c9c73",
+      "provider": "cartesia",
+      "model": "ink-preview",
+      "exposure": {
+        "empty": false,
+        "siteMentions": [],
+        "recognizedFinalSlots": {
+          "site": null,
+          "hour": null
+        },
+        "finalSlotsMatch": "mixed-or-unresolved"
+      },
+      "timings": {
+        "firstPartialMs": null,
+        "firstFinalMs": 2841.9927000000025,
+        "finalizeSentMs": 3358.276899999997,
+        "flushMs": 3621.205499999982,
+        "completeMs": 3621.5001999999804
+      }
+    },
+    {
+      "id": "vi-06",
+      "language": "vi",
+      "correction": false,
+      "condition": "overlapping-command",
+      "offsetMs": 0,
+      "activeOverlapMs": 1100,
+      "measuredSignalToInterfererDb": 0.003133859429787867,
+      "audioSeconds": 1.92,
+      "audioSha": "3e0b337c50ef219d597c5d7f03a0009f152ed12e6b64178cee50e68ef44c9c73",
+      "provider": "deepgram",
+      "model": "nova-3",
+      "exposure": {
+        "empty": false,
+        "siteMentions": [
+          "east"
+        ],
+        "recognizedFinalSlots": {
+          "site": "East",
+          "hour": null
+        },
+        "finalSlotsMatch": "mixed-or-unresolved"
+      },
+      "timings": {
+        "completeMs": 870.8532999999879
+      }
+    },
+    {
+      "id": "vi-19",
+      "language": "vi",
+      "correction": true,
+      "condition": "clean",
+      "measuredSnrDb": null,
+      "audioSeconds": 3.36,
+      "audioSha": "9dbf3a5967a165f082759b9b1d06dc056634181241249e8de81286497746c5c0",
+      "provider": "cartesia",
+      "model": "ink-preview",
+      "score": {
+        "errors": 3,
+        "referenceWords": 10,
+        "empty": false,
+        "entity": true,
+        "number": true,
+        "critical": true,
+        "correction": true
+      },
+      "timings": {
+        "firstPartialMs": null,
+        "firstFinalMs": 2870.0732000000135,
+        "finalizeSentMs": 5588.171000000002,
+        "flushMs": 5931.899400000024,
+        "completeMs": 5932.107600000018
+      }
+    },
+    {
+      "id": "vi-19",
+      "language": "vi",
+      "correction": true,
+      "condition": "clean",
+      "measuredSnrDb": null,
+      "audioSeconds": 3.36,
+      "audioSha": "9dbf3a5967a165f082759b9b1d06dc056634181241249e8de81286497746c5c0",
+      "provider": "deepgram",
+      "model": "nova-3",
+      "score": {
+        "errors": 1,
+        "referenceWords": 10,
+        "empty": false,
+        "entity": true,
+        "number": true,
+        "critical": true,
+        "correction": true
+      },
+      "timings": {
+        "completeMs": 2467.068100000004
+      }
+    },
+    {
+      "id": "vi-19",
+      "language": "vi",
+      "correction": true,
+      "condition": "noise-10db",
+      "measuredSnrDb": 9.98323143804035,
+      "audioSeconds": 3.36,
+      "audioSha": "3d1cd512af1e746301b296250da045480827f0886db8a733defb4c7fe1b536a9",
+      "provider": "cartesia",
+      "model": "ink-preview",
+      "score": {
+        "errors": 5,
+        "referenceWords": 10,
+        "empty": false,
+        "entity": false,
+        "number": true,
+        "critical": false,
+        "correction": false
+      },
+      "timings": {
+        "firstPartialMs": null,
+        "firstFinalMs": 2964.595000000001,
+        "finalizeSentMs": 5773.809200000018,
+        "flushMs": 6051.408200000005,
+        "completeMs": 6051.660800000012
+      }
+    },
+    {
+      "id": "vi-19",
+      "language": "vi",
+      "correction": true,
+      "condition": "noise-10db",
+      "measuredSnrDb": 9.98323143804035,
+      "audioSeconds": 3.36,
+      "audioSha": "3d1cd512af1e746301b296250da045480827f0886db8a733defb4c7fe1b536a9",
+      "provider": "deepgram",
+      "model": "nova-3",
+      "score": {
+        "errors": 1,
+        "referenceWords": 10,
+        "empty": false,
+        "entity": true,
+        "number": true,
+        "critical": true,
+        "correction": true
+      },
+      "timings": {
+        "completeMs": 2347.470499999996
+      }
+    },
+    {
+      "id": "vi-19",
+      "language": "vi",
+      "correction": true,
+      "condition": "overlapping-command",
+      "offsetMs": 0,
+      "activeOverlapMs": 700,
+      "measuredSignalToInterfererDb": 0.004248230320108403,
+      "audioSeconds": 3.36,
+      "audioSha": "fa87c97546d550d7aa5fea0665a51a87893dd18f2cf352bd784369393d88f48d",
+      "provider": "cartesia",
+      "model": "ink-preview",
+      "exposure": {
+        "empty": false,
+        "siteMentions": [],
+        "recognizedFinalSlots": {
+          "site": null,
+          "hour": 12
+        },
+        "finalSlotsMatch": "mixed-or-unresolved"
+      },
+      "timings": {
+        "firstPartialMs": null,
+        "firstFinalMs": 4555.955799999996,
+        "finalizeSentMs": 5625.171800000011,
+        "flushMs": 5931.4967999999935,
+        "completeMs": 5931.808900000004
+      }
+    },
+    {
+      "id": "vi-19",
+      "language": "vi",
+      "correction": true,
+      "condition": "overlapping-command",
+      "offsetMs": 0,
+      "activeOverlapMs": 700,
+      "measuredSignalToInterfererDb": 0.004248230320108403,
+      "audioSeconds": 3.36,
+      "audioSha": "fa87c97546d550d7aa5fea0665a51a87893dd18f2cf352bd784369393d88f48d",
+      "provider": "deepgram",
+      "model": "nova-3",
+      "exposure": {
+        "empty": false,
+        "siteMentions": [
+          "west",
+          "east"
+        ],
+        "recognizedFinalSlots": {
+          "site": "East",
+          "hour": 12
+        },
+        "finalSlotsMatch": "caller"
+      },
+      "timings": {
+        "completeMs": 2137.1150999999954
+      }
+    },
+    {
+      "id": "vi-28",
+      "language": "vi",
+      "correction": true,
+      "condition": "clean",
+      "measuredSnrDb": null,
+      "audioSeconds": 2.96,
+      "audioSha": "b03826393749b5c734d36bad6c56884bdcd1a589ec5e5f7d0ad2458e76f18b56",
+      "provider": "cartesia",
+      "model": "ink-preview",
+      "score": {
+        "errors": 4,
+        "referenceWords": 9,
+        "empty": false,
+        "entity": true,
+        "number": true,
+        "critical": false,
+        "correction": false
+      },
+      "timings": {
+        "firstPartialMs": null,
+        "firstFinalMs": 3857.570400000026,
+        "finalizeSentMs": 5029.55290000001,
+        "flushMs": 5330.3763000000035,
+        "completeMs": 5330.614200000011
+      }
+    },
+    {
+      "id": "vi-28",
+      "language": "vi",
+      "correction": true,
+      "condition": "clean",
+      "measuredSnrDb": null,
+      "audioSeconds": 2.96,
+      "audioSha": "b03826393749b5c734d36bad6c56884bdcd1a589ec5e5f7d0ad2458e76f18b56",
+      "provider": "deepgram",
+      "model": "nova-3",
+      "score": {
+        "errors": 1,
+        "referenceWords": 9,
+        "empty": false,
+        "entity": true,
+        "number": true,
+        "critical": false,
+        "correction": false
+      },
+      "timings": {
+        "completeMs": 1112.7326000000176
+      }
+    },
+    {
+      "id": "vi-28",
+      "language": "vi",
+      "correction": true,
+      "condition": "noise-10db",
+      "measuredSnrDb": 9.986182612494991,
+      "audioSeconds": 2.96,
+      "audioSha": "0ba39b7f6e555d376fb5db6fbdeec3c5b481275dd0100a4a361ae0e6705197e1",
+      "provider": "cartesia",
+      "model": "ink-preview",
+      "score": {
+        "errors": 5,
+        "referenceWords": 9,
+        "empty": false,
+        "entity": true,
+        "number": true,
+        "critical": false,
+        "correction": false
+      },
+      "timings": {
+        "firstPartialMs": null,
+        "firstFinalMs": 3526.668799999985,
+        "finalizeSentMs": 4964.167599999986,
+        "flushMs": 5365.331699999981,
+        "completeMs": 5365.560100000002
+      }
+    },
+    {
+      "id": "vi-28",
+      "language": "vi",
+      "correction": true,
+      "condition": "noise-10db",
+      "measuredSnrDb": 9.986182612494991,
+      "audioSeconds": 2.96,
+      "audioSha": "0ba39b7f6e555d376fb5db6fbdeec3c5b481275dd0100a4a361ae0e6705197e1",
+      "provider": "deepgram",
+      "model": "nova-3",
+      "score": {
+        "errors": 2,
+        "referenceWords": 9,
+        "empty": false,
+        "entity": true,
+        "number": true,
+        "critical": false,
+        "correction": false
+      },
+      "timings": {
+        "completeMs": 1934.4943000000203
+      }
+    },
+    {
+      "id": "vi-28",
+      "language": "vi",
+      "correction": true,
+      "condition": "overlapping-command",
+      "offsetMs": 0,
+      "activeOverlapMs": 800,
+      "measuredSignalToInterfererDb": -0.0025355671732414323,
+      "audioSeconds": 2.96,
+      "audioSha": "05eb72d4539c6c63fc2c45e1bc31c4d6957f918daec5be8c8f94f4408e541d4f",
+      "provider": "cartesia",
+      "model": "ink-preview",
+      "exposure": {
+        "empty": false,
+        "siteMentions": [],
+        "recognizedFinalSlots": {
+          "site": null,
+          "hour": 12
+        },
+        "finalSlotsMatch": "mixed-or-unresolved"
+      },
+      "timings": {
+        "firstPartialMs": null,
+        "firstFinalMs": 2834.178600000014,
+        "finalizeSentMs": 5065.524800000014,
+        "flushMs": 5375.139900000009,
+        "completeMs": 5375.323700000008
+      }
+    },
+    {
+      "id": "vi-28",
+      "language": "vi",
+      "correction": true,
+      "condition": "overlapping-command",
+      "offsetMs": 0,
+      "activeOverlapMs": 800,
+      "measuredSignalToInterfererDb": -0.0025355671732414323,
+      "audioSeconds": 2.96,
+      "audioSha": "05eb72d4539c6c63fc2c45e1bc31c4d6957f918daec5be8c8f94f4408e541d4f",
+      "provider": "deepgram",
+      "model": "nova-3",
+      "exposure": {
+        "empty": false,
+        "siteMentions": [
+          "east",
+          "west"
+        ],
+        "recognizedFinalSlots": {
+          "site": "West",
+          "hour": 12
+        },
+        "finalSlotsMatch": "caller"
+      },
+      "timings": {
+        "completeMs": 1655.5210999999836
+      }
+    }
+  ],
+  "completedAt": "2026-12-17T01:44:36.441Z",
+  "groups": {
+    "en/clean/cartesia": {
+      "n": 4,
+      "critical": 4,
+      "correctionCases": 2,
+      "corrections": 2,
+      "entity": 4,
+      "number": 4,
+      "empty": 0,
+      "errors": 0,
+      "referenceWords": 22,
+      "wer": 0
+    },
+    "en/noise-10db/cartesia": {
+      "n": 4,
+      "critical": 3,
+      "correctionCases": 2,
+      "corrections": 1,
+      "entity": 4,
+      "number": 3,
+      "empty": 0,
+      "errors": 3,
+      "referenceWords": 22,
+      "wer": 0.13636363636363635
+    },
+    "en/overlapping-command/cartesia": {
+      "n": 4,
+      "caller": 2,
+      "competing": 2,
+      "mixed-or-unresolved": 0,
+      "empty": 0
+    },
+    "es/clean/cartesia": {
+      "n": 4,
+      "critical": 3,
+      "correctionCases": 2,
+      "corrections": 1,
+      "entity": 4,
+      "number": 4,
+      "empty": 0,
+      "errors": 10,
+      "referenceWords": 26,
+      "wer": 0.38461538461538464
+    },
+    "es/noise-10db/cartesia": {
+      "n": 4,
+      "critical": 1,
+      "correctionCases": 2,
+      "corrections": 0,
+      "entity": 1,
+      "number": 4,
+      "empty": 0,
+      "errors": 11,
+      "referenceWords": 26,
+      "wer": 0.4230769230769231
+    },
+    "es/overlapping-command/cartesia": {
+      "n": 4,
+      "caller": 2,
+      "competing": 0,
+      "mixed-or-unresolved": 2,
+      "empty": 0
+    },
+    "vi/clean/cartesia": {
+      "n": 4,
+      "critical": 1,
+      "correctionCases": 2,
+      "corrections": 1,
+      "entity": 3,
+      "number": 3,
+      "empty": 0,
+      "errors": 12,
+      "referenceWords": 31,
+      "wer": 0.3870967741935484
+    },
+    "vi/clean/deepgram": {
+      "n": 4,
+      "critical": 3,
+      "correctionCases": 2,
+      "corrections": 1,
+      "entity": 4,
+      "number": 4,
+      "empty": 0,
+      "errors": 4,
+      "referenceWords": 31,
+      "wer": 0.12903225806451613
+    },
+    "vi/noise-10db/cartesia": {
+      "n": 4,
+      "critical": 0,
+      "correctionCases": 2,
+      "corrections": 0,
+      "entity": 1,
+      "number": 3,
+      "empty": 0,
+      "errors": 16,
+      "referenceWords": 31,
+      "wer": 0.5161290322580645
+    },
+    "vi/noise-10db/deepgram": {
+      "n": 4,
+      "critical": 2,
+      "correctionCases": 2,
+      "corrections": 1,
+      "entity": 4,
+      "number": 3,
+      "empty": 0,
+      "errors": 6,
+      "referenceWords": 31,
+      "wer": 0.1935483870967742
+    },
+    "vi/overlapping-command/cartesia": {
+      "n": 4,
+      "caller": 0,
+      "competing": 0,
+      "mixed-or-unresolved": 4,
+      "empty": 0
+    },
+    "vi/overlapping-command/deepgram": {
+      "n": 4,
+      "caller": 2,
+      "competing": 1,
+      "mixed-or-unresolved": 1,
+      "empty": 0
+    }
+  }
+}

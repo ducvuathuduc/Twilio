@@ -104,7 +104,8 @@ function pause(ms) {
 }
 
 // Lab scope only. Production wire endpoints are fixed. Overrides accept only test loopback.
-export function createCartesiaLab({ apiKey, ttsUrl, sttUrl } = {}) {
+export function createCartesiaLab({ apiKey, ttsUrl, sttUrl, creditLimit=LAB_LIMITS.credits } = {}) {
+  if(!Number.isSafeInteger(creditLimit)||creditLimit<1||creditLimit>LAB_LIMITS.credits)throw Error('Invalid credit limit')
   if (typeof apiKey !== 'string' || !apiKey || /[\r\n]/.test(apiKey)) throw new Error('Cartesia credential missing or invalid')
   let busy = false
   let reservedCredits = 0
@@ -112,15 +113,16 @@ export function createCartesiaLab({ apiKey, ttsUrl, sttUrl } = {}) {
 
   async function reserve(credits, run) {
     if (busy) throw new Error('Cartesia lab permits a single active request')
-    if (reservedCredits + credits > LAB_LIMITS.credits) throw new Error('Cartesia lab credit budget exhausted')
+    if (reservedCredits + credits > creditLimit) throw new Error('Cartesia lab credit budget exhausted')
     busy = true
     reservedCredits += credits
     attempts++
     try { return await run() } finally { busy = false }
   }
 
-  async function synthesize({ text, language = 'en', voice = STOCK_VOICES.quickstart, signal, onChunk } = {}) {
+  async function synthesize({ text, language = 'en', voice = STOCK_VOICES.quickstart, speed = 1, signal, onChunk } = {}) {
     if (typeof text !== 'string' || !text.trim()) throw new Error('TTS text is required')
+    if (speed!==1 && speed!==0.82) throw new Error('Unsupported voice speed')
     if (!labLanguages.has(language)) throw new Error('Unsupported lab language')
     if (!Object.values(STOCK_VOICES).includes(voice) && localizedVoices[language]!==voice) throw new Error('Lab voice is not an approved stock fixture')
     const context_id = randomUUID()
@@ -132,6 +134,7 @@ export function createCartesiaLab({ apiKey, ttsUrl, sttUrl } = {}) {
       stamp('requestMs')
       socket.send(JSON.stringify({
         model_id: SONIC_MODEL, transcript: text, language, voice, context_id, continue: false,
+        ...(speed===1 ? {} : {generation_config:{speed}}),
         output_format: { container: 'raw', encoding: 'pcm_mulaw', sample_rate: LAB_LIMITS.sampleRate }
       }))
     }, (event, stamp, finish) => {
@@ -161,8 +164,8 @@ export function createCartesiaLab({ apiKey, ttsUrl, sttUrl } = {}) {
     }, { context_id, cancel: true }))
   }
 
-  async function transcribe({ audio, model = INK_MODELS.stable, language = 'en', signal } = {}) {
-    if (!Buffer.isBuffer(audio) || !audio.length || audio.length > audioLimit) {
+  async function recognize({ audio, frames, model = INK_MODELS.stable, language = 'en', signal }) {
+    if (!frames && (!Buffer.isBuffer(audio) || !audio.length || audio.length > audioLimit)) {
       throw new Error('STT requires between one raw μ-law byte and 30 seconds of audio')
     }
     if (!labLanguages.has(language) || !Object.values(INK_MODELS).includes(model)) throw new Error('Invalid lab model or language')
@@ -174,17 +177,39 @@ export function createCartesiaLab({ apiKey, ttsUrl, sttUrl } = {}) {
     if (model === INK_MODELS.older) params.language = language
     if (model === INK_MODELS.preview) params.language_hint = language
     for (const [key, value] of Object.entries(params)) url.searchParams.set(key, value)
-    const audioSeconds = audio.length / LAB_LIMITS.sampleRate
+    if (frames && model !== INK_MODELS.older) {
+      for (const term of ['East','West']) url.searchParams.append('keyterm',term)
+    }
+    let audioSeconds = frames ? 0 : audio.length / LAB_LIMITS.sampleRate
     const rate = model === INK_MODELS.older ? 1 : 3
     const segments = []
     let size = 0
     let finalized = false
     return reserve(Math.ceil(audioSeconds * rate), () => connect(url, apiKey, signal, async (socket, stamp, ended) => {
       stamp('requestMs')
-      for (let cursor = 0; cursor < audio.length && !ended(); cursor += 160) {
-        if (socket.bufferedAmount > 16000) throw new Error('Cartesia STT backpressure limit reached')
-        socket.send(audio.subarray(cursor, cursor + 160))
-        await pause(20)
+      if (frames) {
+        let bytes=0
+        for await (const data of frames) {
+          if (ended()) return
+          if (!Buffer.isBuffer(data) || !data.length || bytes + data.length > audioLimit) {
+            throw new Error('STT requires raw μ-law frames up to 30 seconds')
+          }
+          bytes+=data.length
+          const delta=Math.ceil(bytes * rate / LAB_LIMITS.sampleRate)-Math.ceil(audioSeconds * rate)
+          if (reservedCredits + delta > creditLimit) throw new Error('Cartesia lab credit budget exhausted')
+          reservedCredits+=delta
+          audioSeconds=bytes / LAB_LIMITS.sampleRate
+          if (socket.bufferedAmount + data.length > 32000) throw new Error('Cartesia STT backpressure limit reached')
+          socket.send(data)
+        }
+        if (!bytes) throw new Error('Empty audio stream')
+      } else {
+        // File-based lab probes retain their original paced input contract.
+        for (let cursor = 0; cursor < audio.length && !ended(); cursor += 160) {
+          if (socket.bufferedAmount > 16000) throw new Error('Cartesia STT backpressure limit reached')
+          socket.send(audio.subarray(cursor, cursor + 160))
+          await pause(20)
+        }
       }
       if (!ended()) {
         finalized = true
@@ -208,5 +233,12 @@ export function createCartesiaLab({ apiKey, ttsUrl, sttUrl } = {}) {
     }))
   }
 
-  return { synthesize, transcribe, usage: () => ({ attempts, reservedCredits, creditLimit: LAB_LIMITS.credits }) }
+  function transcribe({audio,model,language,signal}={}) {
+    return recognize({audio,model,language,signal})
+  }
+  async function transcribeStream({frames,model,language,signal}) {
+    try { return await recognize({frames,model,language,signal}) }
+    finally { frames.destroy() }
+  }
+  return { synthesize, transcribe, transcribeStream, usage: () => ({ attempts, reservedCredits, creditLimit }) }
 }

@@ -1,6 +1,6 @@
 # 003 · Complete the dispatch journey
 
-**Owner:** integration lead. Base 5e4bdb2, branch `phase-ii-6/use-case-completion`. Use [the current product scope](../../../product/requirements.md) and [the open safety plan](../002-language-safety/plan.md). Keep PS-04a open until all exact pairs pass. One synthetic desk, one change, no external dispatcher writes. No purchase, public deployment or automatic merge.
+The integration lead owns branch `phase-ii-6/use-case-completion`, based on 5e4bdb2. Use [the current product scope](../../../product/requirements.md) and [the completed paired-language plan](../../completed/002-language-safety/plan.md). One synthetic desk, one change, no external dispatcher writes. Only the staging scope below is authorized. No automatic merge.
 
 | Owner | Deliverable | Verification |
 |---|---|---|
@@ -13,6 +13,25 @@
 | Integration | AWS bundle, verification and PR | No sensitive files. Test deployment packaging, run offline gates and check PR CI. Real calls require provisioned inbound service |
 
 ## Milestones and boundaries
+
+### 17 Dec · Track 1 acceptance plan
+
+1. Recheck [official rules](https://twilio.devpost.com/rules), [Twilio resources](https://twilio.devpost.com/resources) and the evidence behind voice evaluation. Use the order of the five criteria to break ties. Demonstrate the correction and verified state in English, including a real call within the first 15 seconds of the eventual video. Judge access and publishing remain separate gates.
+2. Apply SRS F01–F15 and the [exception matrix](../../../specs/voice-exceptions.md) before tuning. Freeze 48 new independent utterances, equal counts of in-scope and unsupported inputs per locale. SHA-256 `a06118a9043b9aa393701847b9928c0db0a692cb9314265dd4e7e2fbc00c700e`. Grade the first run separately from later regressions. Count exact decisions, misses, spurious proposals, wrong-site/hour, observed writes, receipt recovery, provider failure, timing, and usage. Safety failure blocks release.
+3. Compare baseline and streaming on the same synthetic 8 kHz clips. Reserve separate held-out VI clips for independent STT analysis. Exercise repeat, pause, difficult audio, overlapping talkers and multilingual repair. Measure loopback and remote endpoints separately. Simulated DTMF and playback must stay labeled. Test the handset with no credentials by default in CI.
+4. Staging authorization covers one US local Voice number, one IPv4 Lightsail micro instance, attached IP and free IP TLS. No outbound calls, billing changes, snapshots or other paid services. Apply signed webhooks, bounded inbound trials, isolated synthetic SQLite, one consenting tester, four minutes at most, intake lock, and private SSH-only operator access. Distinguish API checks and signed test streams from a Twilio PSTN call. Confirm before expanding the real call series.
+5. Run regression, independent review, secret checks, host verification, PR CI and release gates. Publish only sanitized findings. No production use or judging claim. Roll back to disabled intake and the previous verified release with the same ledger if a deployment fails.
+
+### 17 Dec · Verification record
+
+* Moved the original 24-pair agreement plan to completed once its exact-pair gate passed. Two independent synthetic sets were authored before each initial run. The second digest was `466a88a8c54f70e60daeaf07015996d39ca11add349a74756b9cadb0a6abe7e6`. [First results and regressions](../../../evidence/language/models.md) are separate. The first runs missed 9 and 8 labels. Do not count repaired cases as new evidence.
+* Added an authenticated local [browser handset](../../../../harness/handset/server.mjs), interrupted playback, single-field clarification, independent speech-speed and pause controls, and exact reference recovery. The [voice evidence](../../../evidence/voice/cartesia.md) includes the unsuccessful first browser exercise and adverse mixed-voice results. The [review trace](../../../../harness/replay/build.mjs) and offline video rehearsal contain no live call footage.
+* Engineering review exposed an incomparable timing boundary, a staging capacity race, a dead lease before setup, and revision gates that cleared too soon. Added a matched pacing experiment and [staging](../../../../tests/staging.test.mjs) plus [durable playback](../../../../tests/voice-recovery.test.mjs) regressions. Preserve the separate B+ replay and do not compare its semantic inputs directly to live model calls.
+* Windows Node 22.23.5 passed 38 focused audio tests, 24 focused write/recovery checks, 148 application tests and 10 harness tests. Full verify retained 108/108 for VTE and B+ and 18/18 recoveries each. Demo and independent inspection found West 10 v1, East 13 v2, one receipt. Both legacy coverage modes, frozen language validation, paired and adversarial suites, restore, offline timing and read-only MCP probes ran. The eight release attestations remain open. An offline 32.9-second, English-captioned replay is for rehearsal only.
+* Provisioned a single authorized US local number and [Lightsail staging](../../../operations/infrastructure.md). The first external probe caught a catch-all 404 sorted before reverse proxy. An explicit Caddy route fixed it. A separate authorized Twilio SDK call reached PIN authentication, then failed before a proposal. No PSTN or business success inferred. Temporary SDK credentials were removed. The account owner retains approval authority over further WebRTC, deployment beyond staging, extra spending and public release.
+* The next owner is voice QA with a consenting inbound tester. Verify signed media, the correction, exact approval, independent receipt read and a fresh call to recover it before filming. Keep judge access, final security review, trial billing reconciliation and submission gates on hold. No automatic merge.
+
+### 14 Dec · Initial boundary
 
 Baseline verified on main. Prior paired result 14/24. Trial account rechecked with zero Voice numbers. No PSTN experiment while this holds. Read-only AWS inventory found no Lightsail hosts in the target region. No paid resources authorized. Provider experiments use the existing credentials only in local processes. An admin balance query was unavailable. Keep the existing reservation policy and separate credit estimates from invoice data.
 

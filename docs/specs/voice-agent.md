@@ -2,7 +2,9 @@
 
 Subject: voice-agent
 
-**II.6** · [Operator](../operations/console.md) chỉ đọc trên loopback. Đường mặc định vẫn là Relay. [Nhánh Cartesia](../../src/media-call.mjs) chỉ bật khi cấu hình rõ, không chuyển nhà cung cấp giữa cuộc gọi.
+**17/12/2026** · [Operator](../operations/console.md) chỉ đọc trên loopback. Staging trên AWS dùng [Media Streams và Cartesia](../../src/media-call.mjs). Mã không cấu hình vẫn chọn Conversation Relay. Trong tài liệu, lớp nội bộ `Relay` quản lý phiên cho cả hai transport. Tên lớp này không thể hiện Twilio product đang chạy.
+
+Lời chào giới thiệu AI và yêu cầu PIN. Chỉ nhập qua phím. Sau xác thực, `#` mở menu, `1` chọn West hoặc `2` chọn East, tiếp theo `1`, `2`, `3` lần lượt chọn 12h, 13h, 14h. Phải nghe đọc lại và nhập mã mới. `#3` đổi khoảng lặng chờ kết thúc câu, `#4` đổi tốc độ đọc trên đường tự quản lý audio. `0` thoát menu. Tra cứu bằng `*<tham chiếu>#`. Khi đường truyền ngắt lúc đang phát biên nhận, phiên mới phải xác thực và tra đúng tham chiếu trước khi sửa tiếp. [Kiểm thử](../../tests/voice-recovery.test.mjs)
 
 **Quyết định 14/12/2026** giữ PourShift là ứng dụng, định vị kỹ thuật là runtime cho quy trình đổi lịch bằng giọng nói. Sản phẩm được đánh giá bằng đúng giao dịch và khả năng truy lại sau gián đoạn. [Giao thức nghĩa](intent-protocol.md), [Ghi sổ](transaction-protocol.md), [phương án kiến trúc](../architecture/adr/technology.md).
 
@@ -56,7 +58,7 @@ flowchart TB
   Probe["Private health monitoring"] --> Gateway
 ```
 
-Host và ingress chưa tạo. MCP là tiến trình operator riêng khi cần. Cùng giao thức đã chạy với sổ JSON và SQLite. Việc đổi adapter cần sửa cấu hình khởi tạo đáng tin cậy và kiểm tra contract. Không có API mạng chọn file hoặc tắt điều kiện ghi. Thiết kế hiện giới hạn một ngày và hai site. Muốn mở sang nghiệp vụ khác phải thay entity, chính sách, trường dữ liệu và kiểm tra domain. Chưa có SDK đa ngành đã chứng minh.
+Host và ingress đã chạy cho staging cá nhân. MCP là tiến trình operator riêng khi cần. Cùng giao thức đã chạy với sổ JSON và SQLite. Việc đổi adapter cần sửa cấu hình khởi tạo đáng tin cậy và kiểm tra contract. Không có API mạng chọn file hoặc tắt điều kiện ghi. Thiết kế giới hạn một ngày và hai site.
 
 ## Hành trình cuộc gọi
 

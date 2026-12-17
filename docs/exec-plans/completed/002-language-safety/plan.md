@@ -1,5 +1,9 @@
 # PS-04a · Disambiguate natural delivery changes
 
+## 17 Dec 2026 · Complete for the stated, frozen agreement test
+
+The [24-pair measurement](../../../evidence/language/paired-20261217.json) passed both halves of each pair, with no unsupported proposal. The [separate adversarial test](../../../evidence/language/adversarial-20261217.json) passed its 32 synthetic responses. The test double deliberately agrees with the local router. Preserve the two original failures below. [Plan 003](../../active/003-use-case-completion/plan.md) owns live inference, the new independent sets, speaker assessment and actual call testing. Nothing in this result authorizes an unguarded parser or a release.
+
 **Owner** Conversation intelligence. Independent QA owns frozen text and grading. Follow [the product backlog](../../../product/backlog.md), [intent protocol](../../../specs/intent-protocol.md) and [evaluation rules](../../../../benchmarks/AGENTS.md).
 
 **Goal.** Estimate how well the current agreement gate rejects deferred or compound changes while preserving valid paraphrases. The [prior 0/16](../../../evidence/language/evaluation.md) is a regression on already disclosed examples. Real PSTN, provider usage, engine changes and customer data are out of scope for this step.

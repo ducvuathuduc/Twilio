@@ -25,6 +25,9 @@ export class SqliteAdapter {
         new_hour INTEGER NOT NULL, version INTEGER NOT NULL, revision INTEGER UNIQUE,
         committed_at TEXT, source_hash TEXT, UNIQUE(site,version)
       ) STRICT;
+      CREATE TABLE IF NOT EXISTS voice_recovery (
+        desk INTEGER PRIMARY KEY CHECK (desk=1), revision INTEGER NOT NULL
+      ) STRICT;
       INSERT OR IGNORE INTO orders VALUES ('West',10,1,'pending'), ('East',11,1,'pending');
     `)
   }
@@ -38,9 +41,24 @@ export class SqliteAdapter {
 
   available(hour) { return !this.db.prepare('SELECT 1 FROM orders WHERE hour=?').get(hour) }
 
-  reserve(digest) {
-    const result = this.db.prepare('INSERT OR IGNORE INTO challenges(code_hash) VALUES (?)').run(digest)
+  reserve(digest, { voice = false } = {}) {
+    const sql = voice
+      ? 'INSERT OR IGNORE INTO challenges(code_hash) SELECT ? WHERE NOT EXISTS (SELECT 1 FROM voice_recovery)'
+      : 'INSERT OR IGNORE INTO challenges(code_hash) VALUES (?)'
+    const result = this.db.prepare(sql).run(digest)
     return result.changes ? result.lastInsertRowid : undefined
+  }
+
+  voiceRecovery() {
+    return this.db.prepare('SELECT revision FROM voice_recovery WHERE desk=1').get()?.revision
+  }
+
+  beginVoiceRecovery(revision) {
+    return this.db.prepare('INSERT OR IGNORE INTO voice_recovery VALUES (1,?)').run(revision).changes === 1
+  }
+
+  clearVoiceRecovery(revision) {
+    this.db.prepare('DELETE FROM voice_recovery WHERE desk=1 AND revision=?').run(revision)
   }
 
   receipt(revision) {

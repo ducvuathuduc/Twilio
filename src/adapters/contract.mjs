@@ -7,8 +7,12 @@
 /**
  * Trusted in-process adapter. The Engine owns approval and calls execute only after accepting a code.
  * The adapter atomically checks revision, deadline and business constraints and records a verified receipt.
+ * The voice recovery claim must be durable before beginVoiceRecovery returns true.
+ * Clearing a claim must compare its revision so a later claim cannot be removed accidentally.
  * @typedef {{manifest:Manifest, close:()=>void, read:(site:string)=>Order|undefined,
- * available:(hour:number)=>boolean, reserve:(digest:string)=>number|undefined,
+ * available:(hour:number)=>boolean, reserve:(digest:string,options?:{voice?:boolean})=>number|undefined,
+ * voiceRecovery:()=>number|undefined, beginVoiceRecovery:(revision:number)=>boolean,
+ * clearVoiceRecovery:(revision:number)=>void,
  * execute:(change:Approved,options:ExecutionOptions)=>Outcome, receipt:(revision?:number)=>Receipt|undefined}} Adapter
  */
 

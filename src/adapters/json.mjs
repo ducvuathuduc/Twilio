@@ -42,7 +42,8 @@ export class JsonAdapter {
 
   #load() {
     const state = JSON.parse(readFileSync(this.#path, 'utf8'))
-    if (state?.version !== 1 || ![state.orders, state.challenges, state.receipts].every(Array.isArray)) {
+    if (state?.version !== 1 || ![state.orders, state.challenges, state.receipts].every(Array.isArray)
+      || (state.voiceRecovery !== undefined && (!Number.isSafeInteger(state.voiceRecovery) || state.voiceRecovery < 1))) {
       throw Error('Unsupported test ledger version or shape')
     }
     return state
@@ -67,11 +68,23 @@ export class JsonAdapter {
 
   available(hour) { return !this.#state.orders.some(order => order.hour === hour) }
 
-  reserve(digest) {
-    if (this.#state.challenges.includes(digest)) return undefined
+  reserve(digest, { voice = false } = {}) {
+    if ((voice && this.voiceRecovery() !== undefined) || this.#state.challenges.includes(digest)) return undefined
     const challenges = [...this.#state.challenges, digest]
     this.#save({ ...this.#state, challenges })
     return challenges.length
+  }
+
+  voiceRecovery() { return this.#state.voiceRecovery }
+
+  beginVoiceRecovery(revision) {
+    if (this.voiceRecovery() !== undefined) return false
+    this.#save({ ...this.#state, voiceRecovery: revision })
+    return true
+  }
+
+  clearVoiceRecovery(revision) {
+    if (this.voiceRecovery() === revision) this.#save({ ...this.#state, voiceRecovery: undefined })
   }
 
   receipt(revision) {

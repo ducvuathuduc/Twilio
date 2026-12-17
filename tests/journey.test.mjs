@@ -101,7 +101,9 @@ test('corrects a live local draft, confirms once, redials and retrieves the orig
   unblockLate()
   assert.equal(await delayed, '', 'Late result must be silent even when the provider adapter returns it')
   await first.played(corrected)
-  assert.match(await first.press(revision.code), /Verificado.*East.*13:00/u)
+  const eastReceipt=await first.press(revision.code)
+  assert.match(eastReceipt, /Verificado.*East.*13:00/u)
+  await first.played(eastReceipt)
   const original = receipts()[0]
   assert(original)
   assert.deepEqual([original.revision, original.site, original.old_hour, original.new_hour, original.version],
@@ -129,7 +131,9 @@ test('corrects a live local draft, confirms once, redials and retrieves the orig
   const freshOffer = await second.say('Move West to two pm.')
   await second.played(freshOffer)
   const fresh = draft(freshOffer)
-  assert.match(await second.press(fresh.code), /Verified.*West.*2 PM/)
+  const westReceipt=await second.press(fresh.code)
+  assert.match(westReceipt, /Verified.*West.*2 PM/)
+  await second.played(westReceipt)
   assert.equal(await second.press(fresh.code), '')
   const newest = receipts()[1]
   assert(newest)

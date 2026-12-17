@@ -18,6 +18,8 @@ const engine = new Engine({ adapter, pin: configuredDemoPin })
 
 ## Capability, quyền sở hữu và dữ liệu
 
+Từ 17/12, adapter dùng với phiên thoại phải hỗ trợ `voiceRecovery()`, `beginVoiceRecovery(revision)`, `clearVoiceRecovery(revision)` và chặn `reserve(digest,{voice:true})` khi còn đối soát. Giữ số phiên bản manifest 1 cho hai adapter nội bộ. Tích hợp cũ ngoài repo chưa được kiểm tra với các phương thức mới. [Hành vi khi mất ACK](transaction-protocol.md) · [Test](../../tests/voice-recovery.test.mjs)
+
 | Capability | API triển khai | Hợp đồng |
 |---|---|---|
 | Discover | `manifest` | Tĩnh từ code được tin cậy. `version: 1`, `name`, `ownership`, `capabilities`. Adapter khai báo hành vi thực tế. |

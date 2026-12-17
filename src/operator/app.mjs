@@ -6,7 +6,7 @@ const labels = {
   invalidated: 'Superseded', committed: 'Committed', verified: 'Verified', unknown: 'Unverified',
   conflict: 'Conflict', failed: 'Failed', rejected: 'Rejected', error: 'Error',
   handoff: 'Escalated', ended: 'Ended', expired: 'Expired', authenticated: 'Authenticated',
-  connected: 'Connected', disconnected: 'Disconnected', reconnected: 'Reconnected', ready: 'Ready'
+  connected: 'Connected', disconnected: 'Disconnected', reconnected: 'Reconnected', ready: 'Ready', locked: 'Sign in again'
 }
 const display = value => labels[value] ?? value ?? '—'
 const time = hour => Number.isInteger(hour) ? `${String(hour).padStart(2, '0')}:00` : '—'

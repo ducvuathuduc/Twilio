@@ -2,7 +2,7 @@
 
 Windows, Node 22.23.5, npm 10.9.9, Codex CLI 0.172.0. Baseline independently reproduced before migration. No initial Git revision. The comparison uses source hashes and reruns without regenerating curated evidence. No paid inference, public deployment or PSTN request is part of these checks.
 
-**Subsequent product work.** After independent structural sign-off, PS-04a changed only the application calendar guard and added a test plus an independent benchmark. The final application run passed 62/62 and the harness 8/8. The experimental [paired language gate](../../active/002-language-safety/plan.md) still fails. These results are separate from the structural comparison.
+**Subsequent product work.** After independent structural sign-off, PS-04a changed only the application calendar guard and added a test plus an independent benchmark. The final application run passed 62/62 and the harness 8/8. The experimental [paired language gate](../002-language-safety/plan.md) still failed at this point. These results are separate from the structural comparison.
 
 ## Structural acceptance
 

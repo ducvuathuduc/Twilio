@@ -2,7 +2,7 @@
 
 Subject: audio-pipeline
 
-14/12/2026 · Conversation Relay primary giữ signed HTTP/WSS và giao dịch SQLite. Media Streams hai chiều là fallback có điều kiện. Lab Cartesia chạy provider trực tiếp bằng clip tổng hợp khi có phép. Mỗi kết quả phải ghi rõ lớp loopback, provider hay PSTN.
+17/12/2026 · Staging sử dụng Media Streams hai chiều với signed HTTP/WSS và giao dịch SQLite. Conversation Relay là phương án khác, cần xác minh onboarding riêng. Các phần lab ban đầu ghi nhận cấu hình 14/12. Mỗi kết quả phải ghi rõ lớp loopback, provider hay PSTN.
 
 ## Biên codec và transport
 
@@ -39,6 +39,8 @@ Lab ghi elapsed monotonic từ đầu kết nối cho connected, request, first 
 
 ## II.6 · Transport thử nghiệm
 
-Đặt `VOICE_TRANSPORT=cartesia` khi được phép để trả Connect Stream trên webhook đã ký. Mặc định dùng Relay. Kiểm start, AccountSid, CallSid, streamSid, sequence và codec 8 kHz mono. Xem [gateway](../../src/server.mjs) và [media session](../../src/media-call.mjs). Một socket Media Streams đồng thời, không tiếp tục socket cũ sau rớt mạng. Gọi lại và tra cứu reference. Không nhận dạng âm thanh trước PIN. Khi âm vượt ngưỡng, thu hồi đề xuất, hủy generation và phát clear. Tạm giữ tối đa 12 giây mỗi lượt và chốt sau 600 ms yên. STT phát lại buffer đã chốt theo nhịp 20 ms, gây trễ đáng kể. TTS trả chunk ngay sau khi xác minh đề nghị. Chỉ mark của generation hiện hành được ghi nhận. Giới hạn 16 lượt mỗi cuộc, 240 giây, 10.000 credit ước tính theo tiến trình. Không chuyển tự động giữa hai transport. Không có cơ chế echo cancellation hoặc VAD ngữ nghĩa chuyên biệt cho đường này.
+[Bộ đo nền](../../src/activity.mjs) làm việc với mẫu µ-law. Khi có đề xuất, chỉ cần lượng mẫu vượt ngưỡng cố định cũ là thu hồi mã, kể cả khi bộ đo nhận thấy đây có thể là nhiễu nền. Điều này có thể gây phải đọc lại. Khi chưa có quyền duyệt, có thêm bộ ước lượng nhiễu dải rộng và xử lý âm nhỏ. [Đo trên năm điều kiện](../evidence/voice/endpoints-20261217.json)
 
-Chọn Relay cho bản dự thi dự kiến vì quản lý lượt và ngắt, cần ít hạ tầng hơn. Cartesia có bằng chứng trực tiếp về chuỗi âm thanh tổng hợp, nhưng chưa thể đo chênh lệch trên điện thoại. [Báo cáo](../evidence/voice/cartesia.md).
+Đặt `VOICE_TRANSPORT=cartesia` để trả Connect Stream trên webhook đã ký. Mặc định mã nguồn dùng Relay. Kiểm start, AccountSid, CallSid, streamSid, sequence và codec 8 kHz mono. Xem [gateway](../../src/server.mjs) và [media session](../../src/media-call.mjs). Chỉ một socket Media Streams tại một thời điểm. Sau rớt mạng, gọi lại và tra cứu reference. Không nhận dạng trước PIN. Khi âm vượt ngưỡng, thu hồi đề xuất, hủy công việc cũ và phát clear. Thu tối đa 12 giây mỗi lượt, tính cả 240 ms âm đầu dự phòng và thời gian chờ. Chốt sau 600 ms yên hoặc 1.500 ms khi chọn `#3`. Chỉ chuyển frame cho Ink khi người dùng đã xác thực và không nhập menu hoặc tham chiếu. Chuyển luồng ngay khi phát hiện lời nói và gửi finalize sau khi kết thúc. Bản [Nova-3 cho VI](../../src/speech.mjs) đợi hết lượt để upload từ RAM. Không tự chuyển provider khi có lỗi. Chỉ các đường có điều khiển cục bộ hỗ trợ `#3` và `#4`.
+
+TTS phát từng chunk sau kiểm tra nghiệp vụ. [Twilio có thể trả lại mark khi clear](https://www.twilio.com/docs/voice/media-streams/websocket-messages), vì vậy chỉ nhận tên của lượt hiện hành đã gửi đủ byte. Giới hạn 16 lượt, 100 phím, 240 giây và tối đa 10.000 credit dự toán mỗi tiến trình. Cần đối soát nhiều tiến trình riêng. Chưa có VAD ngữ nghĩa, tách người nói hay so sánh hai transport qua PSTN. [Báo cáo](../evidence/voice/cartesia.md)

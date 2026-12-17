@@ -5,8 +5,12 @@ One private Node ESM package serves a single synthetic dispatch desk. The operat
 ```mermaid
 flowchart TD
   Phone["Twilio Voice"] --> Interface["server.mjs · signed HTTP and WS"]
-  Interface --> Application["relay.mjs · session and playback"]
-  Interface --> Model["reason.mjs · structured proposal"]
+  Interface --> Admission["trial-admission.mjs · optional private trial budget"]
+  Interface --> Stream["media-call.mjs · cancellation and playback marks"]
+  Stream <--> Speech["speech.mjs · Cartesia, optional Vietnamese Nova-3"]
+  Stream --> Application["relay.mjs · session, clarification and keypad"]
+  Interface -->|"Conversation Relay alternative"| Application
+  Application --> Model["reason.mjs · structured proposal"]
   Model --> Route["route.mjs → intent.mjs"]
   Application --> Domain["engine.mjs · authority and approval"]
   Domain --> Contract["adapters/contract.mjs"]
@@ -27,7 +31,8 @@ flowchart TD
 | [Engine](src/engine.mjs) | Transaction owner holds session authority and pending snapshot in RAM. The ledger owns revisions, availability, persisted changes and receipts. [Write rules](docs/specs/transaction-protocol.md) |
 | [Adapter contract](src/adapters/contract.mjs) | Trusted local SQLite is the default. The file adapter is a single-writer alternative. The constructor still imports SQLite directly for compatibility. Inject a different adapter through the existing contract. |
 | [Demo](src/demo.mjs), [inspector](src/inspect.mjs) and [MCP](src/mcp.mjs) | Local sample generator, read-only snapshot, separately launched scoped receipt reader. These do not represent separate released packages. |
-| [Cartesia](src/cartesia.mjs) and [playback](src/playback.mjs) | Streaming lab and alternative transport experiment. No automatic routing of live traffic. |
+| [Media Streams](src/media-call.mjs) and [playback](src/playback.mjs) | Explicit staging transport. Cartesia handles streaming recognition and synthesis. [Speech selection](src/speech.mjs) isolates optional Vietnamese transcription. |
+| [Private browser handset](harness/handset/server.mjs) | Loopback development tool with its own ledger. Web Audio emits playback acknowledgments only for completed sources. It cannot submit events to the public gateway. |
 
 ## Dependency and trust boundaries
 
