@@ -3,6 +3,7 @@ export const desk=Object.freeze({country:'US',zone:'America/Phoenix',unit:'yd3',
 export const packs={
   'en-US':{
     reference:'Reference',
+    readingEnd:n=>'End of reading '+n+'.',
     welcome:'Which order and time? Pound for keypad help. Star for a specific receipt by reference.',
     askTime:site=>'What time should I move '+site+' to? Noon, one or two PM?',
     askSite:'Which delivery, West or East?',
@@ -28,6 +29,7 @@ export const packs={
   },
   'es-US':{
     reference:'Referencia',
+    readingEnd:n=>'Fin de la lectura '+n+'.',
     welcome:'¿Qué pedido y a qué hora? Pulse numeral para el teclado o asterisco para buscar un recibo.',
     askTime:site=>'¿A qué hora quiere mover '+site+'? ¿Mediodía, una o dos de la tarde?',
     askSite:'¿Qué entrega, West o East?',
@@ -54,6 +56,7 @@ export const packs={
   },
   'vi-VN':{
     reference:'Mã tham chiếu',
+    readingEnd:n=>'Hết lần đọc thứ '+n+'.',
     welcome:'Anh chị muốn dời đơn nào, sang mấy giờ? Bấm thăng để dùng bàn phím, bấm sao để tra biên nhận.',
     askTime:site=>'Anh chị muốn dời đơn '+site+' sang mấy giờ? Mười hai giờ trưa, một hay hai giờ chiều?',
     askSite:'Anh chị muốn dời đơn West hay East?',

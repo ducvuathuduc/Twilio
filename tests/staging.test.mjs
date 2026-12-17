@@ -21,6 +21,8 @@ const id=()=>'CA'+randomBytes(16).toString('hex')
 async function start(env,speech={}) {
   const events=[]
   const server=createGateway(env,async()=>{throw Error('Unexpected model request')},event=>events.push(event),speech)
+  const peers=[]
+  server.on('upgrade',(_request,socket)=>peers.push(new Promise(resolve=>socket.once('close',resolve))))
   server.listen(0,'127.0.0.1')
   await once(server,'listening')
   const post=async(sid,{number=env.STAGING_DESTINATION,sign=true}={})=>{
@@ -29,9 +31,9 @@ async function start(env,speech={}) {
     const r=await fetch('http://127.0.0.1:'+server.address().port+'/voice',{method:'POST',headers,body:new URLSearchParams(fields)})
     return {status:r.status,xml:await r.text()}
   }
-  const stop=async()=>{server.stopCalls();server.close();await once(server,'close')}
+  const stop=async()=>{server.stopCalls();server.close();await Promise.all([once(server,'close'),...peers])}
   const host='127.0.0.1:'+server.address().port
-  return {post,stop,host,events,info:()=>server.intakeStatus(),ready:async()=>(await fetch('http://'+host+'/ready')).status}
+  return {post,stop,host,events,peerClosed:()=>peers.at(-1),info:()=>server.intakeStatus(),ready:async()=>(await fetch('http://'+host+'/ready')).status}
 }
 
 test('staging signed admissions are bounded, restart safe and cost no reservation for rejected calls',async t=>{
@@ -109,14 +111,17 @@ test('dropping a signed socket before start releases the pending media capacity 
   await once(socket,'open')
   const closed=once(socket,'close')
   socket.close()
-  await closed
+  await Promise.all([closed,app.peerClosed()])
   assert.match((await app.post(first)).xml,/<Reject/)
   assert.match((await app.post(id())).xml,/<Stream /)
 })
 
-test('a signed redial can read its exact receipt on the final slot but cannot make another draft', {timeout:10000},async t=>{
+for(const dropBeforePlayback of [false,true]){
+test(dropBeforePlayback ?
+  'signed Media Streams restarts before the receipt mark and blocks a write-capable redial until exact playback' :
+  'a signed redial can read its exact receipt on the final slot but cannot make another draft', {timeout:10000},async t=>{
   const dir=mkdtempSync(join(tmpdir(),'pourshift-final-'))
-  const env={...settings(),LEDGER_PATH:join(dir,'test.sqlite')}
+  const env={...settings(),LEDGER_PATH:join(dir,'test.sqlite'),STAGING_CALL_LIMIT:dropBeforePlayback?'4':'2'}
   let spoken
   const speech={async synthesize({text,onChunk}){spoken=text;onChunk(Buffer.alloc(160,0x90))}}
   let active=await start(env,speech)
@@ -138,12 +143,12 @@ test('a signed redial can read its exact receipt on the final slot but cannot ma
     const streamSid='MZ'+randomBytes(16).toString('hex')
     let sequence=0
     const send=data=>ws.send(JSON.stringify({...data,streamSid,sequenceNumber:String(++sequence)}))
-    const hear=async()=>{
+    const hear=async(ack=true)=>{
       for(;;){
         const {value:[data]}=await queue.next()
         const frame=JSON.parse(data)
         if(frame.event==='mark'){
-          send({event:'mark',mark:frame.mark})
+          if(ack)send({event:'mark',mark:frame.mark})
           return spoken
         }
       }
@@ -151,11 +156,11 @@ test('a signed redial can read its exact receipt on the final slot but cannot ma
     send({event:'start',start:{streamSid,accountSid:env.TWILIO_ACCOUNT_SID,callSid,
       mediaFormat:{encoding:'audio/x-mulaw',sampleRate:8000,channels:1}}})
     assert.match(await hear(),/PIN/)
-    const enter=async digits=>{
+    const enter=async (digits,ack=true)=>{
       for(const digit of digits)send({event:'dtmf',dtmf:{digit}})
-      return hear()
+      return hear(ack)
     }
-    const end=async()=>{const done=once(ws,'close');ws.close();await done}
+    const end=async()=>{const done=once(ws,'close');ws.close();await Promise.all([done,active.peerClosed()])}
     return {enter,end}
   }
   const first=await dial()
@@ -166,17 +171,43 @@ test('a signed redial can read its exact receipt on the final slot but cannot ma
   const readback=await first.enter('2')
   const ref=readback.match(/Reference (\d+)/)[1]
   const approval=readback.match(/(\d \d \d \d)\.$/)[1].replaceAll(' ','')
-  assert.match(await first.enter(approval),/Verified.*East/)
+  assert.match(await first.enter(approval,!dropBeforePlayback),/Verified.*East/)
   await first.end()
   await active.stop()
   assert.ok(active.events.every(e=>e.transport==='media-streams'))
   assert.ok(active.events.some(e=>e.type==='mark_sent'))
   assert.ok(active.events.some(e=>e.type==='playback_ack'))
-  assert.ok(active.events.some(e=>e.type==='receipt_playback_ack' && e.revision===Number(ref)))
+  assert.equal(active.events.some(e=>e.type==='receipt_playback_ack' && e.revision===Number(ref)),!dropBeforePlayback)
   const evidence=JSON.stringify(active.events)
   assert.ok(!evidence.includes(env.TWILIO_ACCOUNT_SID)&&!evidence.includes(env.STAGING_DESTINATION))
   assert.ok(!active.events.some(e=>'digit' in e||'mark' in e||'media' in e||'payload' in e||'code' in e))
   active=await start(env,speech)
+  if(dropBeforePlayback){
+    const read=new DatabaseSync(env.LEDGER_PATH,{readOnly:true})
+    try{
+      const pending=()=>read.prepare('SELECT revision FROM voice_recovery').get()?.revision
+      assert.equal(active.info().state,'available')
+      assert.equal(pending(),Number(ref))
+      const recovery=await dial()
+      assert.match(await recovery.enter(env.DEMO_PIN),/unverified change first/)
+      assert.match(await recovery.enter('#'),/unverified change first/)
+      await recovery.enter('*')
+      assert.match(await recovery.enter('99#'),/unverified change first/)
+      assert.equal(pending(),Number(ref))
+      await recovery.enter('*')
+      assert.match(await recovery.enter(ref+'#',false),/Receipt for reference .*East/)
+      assert.equal(pending(),Number(ref))
+      await recovery.end()
+      const retry=await dial()
+      assert.match(await retry.enter(env.DEMO_PIN),/unverified change first/)
+      await retry.enter('*')
+      assert.match(await retry.enter(ref+'#'),/Receipt for reference .*East/)
+      assert.match(await retry.enter('#'),/West.*East/)
+      assert.equal(pending(),undefined)
+      assert.equal(read.prepare('SELECT count(*) n FROM receipts').get().n,1)
+      await retry.end()
+    } finally{read.close()}
+  }
   const final=await dial()
   assert.match(await final.enter(env.DEMO_PIN),/receipt lookup/)
   assert.match(await final.enter('#'),/receipt lookup/)
@@ -192,3 +223,4 @@ test('a signed redial can read its exact receipt on the final slot but cannot ma
     assert.equal(read.prepare('SELECT count(*) n FROM challenges').get().n,1)
   }finally{read.close()}
 })
+}

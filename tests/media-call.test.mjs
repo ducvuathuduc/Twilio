@@ -219,3 +219,36 @@ test('a failed synthesis clears pending approval synchronously, before socket sh
   assert.equal(call.relay.awaitingApproval,false)
   assert.equal(engine.db.prepare('SELECT count(*) n FROM receipts').get().n,0)
 })
+
+test('speech interrupts a committed or recovered receipt in keypad fallback without restarting recognition',async t=>{
+  const {digits,call,send,engine,packets,approve,talk,spoken}=setup(t)
+  let attempts=0
+  call.lab.transcribe=async()=>{attempts++;throw Error('offline fixture')}
+  await digits('123456')
+  await talk()
+  await digits('#22')
+  await send(packets.at(-1))
+  await digits(approve())
+  assert.match(spoken.at(-1),/Verified.*East/)
+  const pending=()=>engine.db.prepare('SELECT revision FROM voice_recovery').get()?.revision
+  const interrupt=async()=>{
+    const mark=packets.at(-1)
+    assert.equal(mark.event,'mark')
+    const n=packets.length
+    await send({event:'media',media:{payload:speech.toString('base64'),track:'inbound'}})
+    assert.equal(packets[n].event,'clear')
+    await send(mark)
+    assert.equal(pending(),1)
+  }
+  await interrupt()
+  assert.equal(call.relay.authenticated,false)
+  assert.match(spoken.at(-1),/PIN/)
+  await digits('123456*1#')
+  assert.match(spoken.at(-1),/Receipt for reference .*East/)
+  await interrupt()
+  await digits('*1#')
+  await send(packets.at(-1))
+  assert.equal(pending(),undefined)
+  assert.equal(attempts,1)
+  assert.equal(engine.db.prepare('SELECT count(*) n FROM receipts').get().n,1)
+})

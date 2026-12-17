@@ -3,7 +3,6 @@ import { greeting } from './relay.mjs'
 import { INK_MODELS, localizedVoices } from './cartesia.mjs'
 import { PassThrough } from 'node:stream'
 import { activityDetector } from './activity.mjs'
-import { packs } from './locales.mjs'
 
 // Open recognition at first speech. End of turn only flushes already-sent frames.
 // Twilio's 8 kHz mu-law samples are forwarded unchanged. No recordings on disk.
@@ -72,9 +71,9 @@ export class MediaCall {
   #recognitionFailure(){
     this.#recognitionFailed=true
     this.#discardInput()
-    void this.relay.receive({type:'error'})
+    const message=this.relay.recognitionUnavailable()
     this.measure({stage:'recognition_failed'})
-    return this.#say(packs[this.relay.locale].keypadFallback)
+    return this.#say(message)
   }
   greet(text=greeting){return this.#say(text)}
   #discardInput(){
@@ -121,14 +120,15 @@ export class MediaCall {
     if(track!=='inbound'||typeof payload!=='string')throw Error('Bad media')
     let audio=Buffer.from(payload,'base64')
     if(!audio.length || audio.length>1600 || audio.toString('base64')!==payload)throw Error('Bad audio')
-    const voiced=this.#activity(audio,this.relay.awaitingApproval)
+    const protectedPlayback=this.relay.awaitingApproval || this.relay.awaitingReceipt
+    const voiced=this.#activity(audio,protectedPlayback)
     if(this.#recognitionFailed){
       // Do not resend audio to an unavailable recognizer. Speech still cancels
       // approval and never becomes a substitute for explicit keypad input.
-      if(voiced && this.relay.awaitingApproval){
-        void this.relay.receive({type:'interrupt'})
+      if(voiced && protectedPlayback){
+        const message=this.relay.recognitionUnavailable()
         this.player.interrupt()
-        return this.#say(packs[this.relay.locale].keypadFallback)
+        return this.#say(message)
       }
       return
     }

@@ -28,6 +28,7 @@ function report({status,receipt:r},reference) {
 export class Relay {
   get authenticated(){return this.#ready && !this.ended}
   get awaitingApproval(){return Boolean(this.#readback)}
+  get awaitingReceipt(){return Boolean(this.#receipt)}
   get keypadActive(){return this.#lookup || this.#menu!==undefined}
   get pauseMs(){return this.#longPause ? 1500 : 600}
   get voiceSpeed(){return this.#slow ? 0.82 : 1}
@@ -44,6 +45,7 @@ export class Relay {
   #readback = ''
   #played = ''
   #receipt
+  #recoveryReadings=0
   #turn
   #question
   #clock
@@ -71,14 +73,26 @@ export class Relay {
   #report(result,reference) {
     const recovery=this.#recoveryResponse(result)
     if (recovery) return recovery
-    const prompt=this.locale==='en-US' ? report(result,reference) : localized(this.locale,result,reference)
+    let prompt=this.locale==='en-US' ? report(result,reference) : localized(this.locale,result,reference)
     if(result.awaitPlayback){
+      // A delayed text-only playback event must not match a repeated reading
+      // of the same receipt. Put the distinguishing words at the very end.
+      if(reference!==undefined && ++this.#recoveryReadings>1)
+        prompt+=' '+packs[this.locale].readingEnd(this.#recoveryReadings)
       this.#receipt={revision:result.receipt.revision,expected:normal(prompt),played:''}
     }
     return result.status==='clarify' ? prompt+' '+packs[this.locale].keypadHelp : prompt
   }
 
   #step(event) { return this.engine.step({...event,voice:true}) }
+
+  recognitionUnavailable() {
+    if(!this.authenticated)return ''
+    this.#question=this.#active=undefined
+    void this.receive({type:'error'})
+    return this.#recoveryResponse(this.engine.voiceRecovery()) ??
+      (this.#lookupOnly ? packs[this.locale].lookupOnly : packs[this.locale].keypadFallback)
+  }
 
   #recoveryResponse(result) {
     const pack=packs[this.locale]

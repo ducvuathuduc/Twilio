@@ -14,6 +14,10 @@ Sau xác thực mới, chỉ truy vấn chính xác `*<tham chiếu>#` kèm bằ
 
 Đối chứng Engine trực tiếp trong replay lịch sử không đi qua Relay nên không có khái niệm biên nhận đã phát. Đối với Media Streams, mark hiện hành là bằng chứng transport, không chứng minh người nghe đã hiểu thông báo.
 
+Đường Conversation Relay nhận [thông tin về nội dung TTS đã phát](https://www.twilio.com/docs/voice/twiml/connect/conversationrelay#conversationrelay-attributes). Khi tra lại biên nhận còn chờ đối soát trên cùng phiên, từ lần đọc thứ hai dịch vụ thêm câu kết đánh số lần đọc theo ngôn ngữ. Phải nhận đủ phần kết hiện tại. Một bản sao callback cũ giống hệt nội dung chính không thể thay nó. Cách này giới hạn trường hợp đã tái hiện, không đảm bảo nguồn gốc từng đoạn TTS qua mọi lần reconnect. Media Streams có thêm tên mark riêng mỗi lần phát. Khi bộ nhận dạng hỏng, tín hiệu giọng vẫn ngắt cả lời đọc đề xuất lẫn biên nhận.
+
+Thử [rớt socket rồi khởi động lại](../../tests/staging.test.mjs) dùng WSS mô phỏng theo giao thức Media Streams trên loopback đã ký. Đường kiểm thử giữ lại một lượt còn quyền tạo đề nghị sau khởi động lại. Sai tham chiếu hoặc tra đúng nhưng chưa trả mark đều không gỡ chặn. Đọc đúng hoàn tất mới cho mở menu, giữ nguyên một giao dịch.
+
 | Định danh | Tạo và ràng buộc | Bằng chứng triển khai |
 |---|---|---|
 | `turnId` | Một lượt xử lý câu nói hoàn chỉnh trong phiên truyền tải. Một lượt mới làm lượt đang biên dịch hết hiệu lực. | Relay dùng identity của `AbortController` cho lượt; chưa xuất ID dạng chuỗi sang telemetry. |

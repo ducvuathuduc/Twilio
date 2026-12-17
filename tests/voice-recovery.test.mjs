@@ -69,6 +69,9 @@ test('a disconnect after durable commit but before full receipt playback fences 
     await second.relay.receive(played(receipt))
     assert.equal(reopened.voiceRecovery(),Number(ref))
     const replay=await keys(second.relay,'*'+ref+'#')
+    // A delayed callback for an identical lookup must not certify the later reading.
+    await second.relay.receive(played(receipt))
+    assert.equal(reopened.voiceRecovery(),Number(ref))
     await second.relay.receive(played(replay))
     assert.equal(reopened.voiceRecovery(),undefined)
     assert.match(await keys(second.relay,'#11'),/Move West/)
@@ -76,6 +79,31 @@ test('a disconnect after durable commit but before full receipt playback fences 
     assert.equal(reopened.read('West').version,1)
     assert.equal(reopened.receipt().revision,Number(ref))
   }finally{second.relay.close()}
+})
+
+test('an old receipt callback cannot finish a repeated lookup on the same signed text session in any locale',async t=>{
+  for(const locale of ['en-US','es-US','vi-VN']){
+    const adapter=new SqliteAdapter(':memory:')
+    const engine=new Engine({adapter,pin})
+    const {relay}=call(engine,{locale})
+    t.after(()=>relay.close())
+    await keys(relay,pin)
+    const draft=await keys(relay,'#22')
+    await relay.receive(played(draft))
+    loseAcknowledgement(engine)
+    await keys(relay,code(draft))
+    await keys(relay,pin)
+    const first=await keys(relay,'*1#')
+    await relay.receive({type:'interrupt'})
+    const next=await keys(relay,'*1#')
+    await relay.receive(played(first))
+    assert.equal(adapter.voiceRecovery(),1)
+    await relay.receive(played(next.slice(0,-12)))
+    assert.equal(adapter.voiceRecovery(),1)
+    await relay.receive(played(next.slice(-12)))
+    assert.equal(adapter.voiceRecovery(),undefined)
+    assert.equal(adapter.receipt().revision,1)
+  }
 })
 
 test('older voice authorization and later callers must perform exact recovery before a new draft', async t=>{
