@@ -13,4 +13,6 @@
 | judge-access | Private trial only. The rehearsal window, PIN and sample ledger are unsuitable for unrestricted judge access. [Instructions](../../hackathon/submission.md) | Judge proxy outside the development environment |
 | submission-assets | Draft. Repository and license available. Public English video and tested number outstanding. | Submission reviewer |
 
+The [Linux and Windows checks](https://github.com/ducvuathuduc/Twilio/actions/runs/49970131665) passed on a139974. The staging bundle built from its clean Git tree had SHA-256 `209bec6e6d3375ca3bf2108c24c9be4d08d84428f9a512cb7b53fdb4ce644e97`. The deployed gateway and engine matched the archive after restart. The authenticated staging desk showed West 10 v1, East 11 v1 and zero receipts. The separate WebRTC sample also retained both original orders. A successful deployment and a successful transaction remain independent checks.
+
 The offline release command remains intentionally blocked. Never change an attestation on the strength of a mocked transport. The branch review is separate from release approval. Keep the submitted service available through 17 February 2027 at 08:00 ICT if a release is later approved.

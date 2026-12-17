@@ -96,6 +96,8 @@ sequenceDiagram
 
 ## Gián đoạn và phục hồi
 
+[Callback trạng thái của Twilio](https://www.twilio.com/docs/voice/twiml/stream#statuscallback) cung cấp tín hiệu độc lập khi mở, đóng hoặc có lỗi Stream. Với `VOICE_METRICS=1` trên đường Media Streams, tiếp nhận POST riêng, xác minh chữ ký theo URL đích, ràng buộc cuộc gọi hiện hành, lọc lặp và chỉ đưa loại sự kiện vào màn hình nội bộ. Không lưu lỗi gốc, SID hoặc tham số nhà cung cấp. Callback không công nhận đã phát, không cấp quyền, không mở cuộc gọi hay ghi sổ. Mất callback không được chặn giao dịch hợp lệ. Kiểm tra bằng callback đến sai thứ tự, trùng, sai chữ ký, sai Stream và sai tài khoản. [Xác minh webhook](https://www.twilio.com/docs/usage/webhooks/webhooks-security)
+
 ```mermaid
 sequenceDiagram
   participant T as Transport

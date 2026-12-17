@@ -127,6 +127,7 @@ export class Relay {
         if(pending.played===pending.expected){
           this.engine.receiptPlayed(pending.revision)
           this.#receipt=undefined
+          this.observe('receipt_playback_ack',{revision:pending.revision})
           this.mark('receipt_playback_ack')
         }
       }
@@ -149,7 +150,10 @@ export class Relay {
     this.#reset()
     this.#step({type:'interrupt'})
     this.mark('cancellation_complete')
-    if(event.type==='error')this.#question=undefined
+    if(event.type==='error'){
+      this.#question=undefined
+      this.#active=undefined
+    }
     if (event.type !== 'prompt' || event.last !== true) return ''
     const question=this.#question
     this.#question=undefined

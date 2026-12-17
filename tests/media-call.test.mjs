@@ -165,3 +165,57 @@ test('continuous stationary noise can end a phrase but immediately cancels a pen
   await digits(old)
   assert.equal(engine.db.prepare('SELECT count(*) n FROM receipts').get().n,0)
 })
+
+test('a failed recognizer cancels prior permission and leaves a verified keypad path without retry',async t=>{
+  const {digits,call,send,engine,packets,approve,spoken,talk}=setup(t)
+  await digits('123456')
+  await talk()
+  const previous=approve()
+  await send(packets.at(-1))
+  let attempts=0
+  call.lab.transcribeStream=async({frames})=>{
+    attempts++
+    for await(const frame of frames)assert.ok(frame.length)
+    throw Error('private detail')
+  }
+  await talk()
+  assert.equal(call.relay.awaitingApproval,false)
+  assert.match(spoken.at(-1),/speech.*pound/i)
+  assert.doesNotMatch(spoken.at(-1),/private detail/)
+  await digits(previous)
+  await talk()
+  assert.equal(attempts,1)
+  assert.equal(engine.db.prepare('SELECT count(*) n FROM receipts').get().n,0)
+  await digits('#22')
+  const code=approve()
+  assert.notEqual(code,previous)
+  await send(packets.at(-1))
+  await digits(code)
+  assert.equal(engine.db.prepare('SELECT site FROM receipts').get().site,'East')
+})
+
+test('early stream failure allows no voice replay, even if speech immediately interrupts a keypad proposal',async t=>{
+  const {digits,call,send,engine,packets,approve,talk,spoken}=setup(t)
+  await digits('123456')
+  let attempts=0
+  call.lab.transcribeStream=async({frames})=>{attempts++;frames.destroy();throw Error('unavailable')}
+  await talk()
+  assert.match(spoken.at(-1),/speech.*pound/i)
+  await digits('#11')
+  const old=approve()
+  await send(packets.at(-1))
+  await talk()
+  await digits(old)
+  assert.equal(attempts,1)
+  assert.equal(call.relay.awaitingApproval,false)
+  assert.equal(engine.db.prepare('SELECT count(*) n FROM receipts').get().n,0)
+})
+
+test('a failed synthesis clears pending approval synchronously, before socket shutdown',async t=>{
+  const {digits,call,engine,talk}=setup(t)
+  await digits('123456')
+  call.lab.synthesize=async()=>{throw Error('fixture offline')}
+  await assert.rejects(talk(),/playback unavailable/i)
+  assert.equal(call.relay.awaitingApproval,false)
+  assert.equal(engine.db.prepare('SELECT count(*) n FROM receipts').get().n,0)
+})

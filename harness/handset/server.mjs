@@ -78,7 +78,9 @@ function attach(ws,{path,pin,lab,interpret,locale,attempts}){
     if(['rejected','invalidated','unknown','failed','conflict'].includes(type))send({event:type,revision})
   }
   const relay=new Relay(engine,interpret,{observe,locale,attempts})
-  const media=new MediaCall(streamSid,relay,lab,send)
+  const media=new MediaCall(streamSid,relay,lab,send,event=>{
+    if(event.stage==='recognition_failed')send({event:'keypad'})
+  })
   const limit=setTimeout(()=>ws.terminate(),240000).unref()
   const login=setTimeout(()=>{if(!relay.authenticated)ws.terminate()},60000).unref()
   let samples=0,keys=0

@@ -6,6 +6,13 @@ const labels = {
   invalidated: 'Superseded', committed: 'Committed', verified: 'Verified', unknown: 'Unverified',
   conflict: 'Conflict', failed: 'Failed', rejected: 'Rejected', error: 'Error',
   handoff: 'Escalated', ended: 'Ended', expired: 'Expired', authenticated: 'Authenticated',
+  'media-streams':'Twilio Media Streams', 'voice-sdk':'Twilio Voice SDK', 'conversation-relay':'Twilio Conversation Relay',
+  'lookup-only':'Receipt lookup only', available:'Open', stopped:'Intake paused', exhausted:'Trial limit reached',
+  unavailable:'Unavailable', busy:'Busy', voice_turn:'Response queued', clear_sent:'Clear sent',
+  mark_sent:'Mark sent', playback_ack:'Playback acknowledged', receipt_playback_ack:'Receipt playback confirmed',
+  stream_started:'Twilio stream started',stream_stopped:'Twilio stream stopped',stream_error:'Twilio stream error',observed:'Callback only',
+  interrupt:'New speech', final:'Final transcript', turn:'Speech', unauthorized:'Access denied',
+  recognition_failed:'Speech unavailable',playback_failed:'Playback unavailable',
   connected: 'Connected', disconnected: 'Disconnected', reconnected: 'Reconnected', ready: 'Ready', locked: 'Sign in again'
 }
 const display = value => labels[value] ?? value ?? '—'
@@ -27,8 +34,8 @@ function node(tag, className, text) {
 }
 
 function badge(status) {
-  const style = ['committed', 'verified', 'ready', 'authenticated'].includes(status) ? ' good'
-    : ['unknown', 'conflict', 'failed', 'rejected', 'error', 'handoff'].includes(status) ? ' attention' : ''
+  const style = ['committed', 'verified', 'ready', 'authenticated','available','receipt_playback_ack'].includes(status) ? ' good'
+    : ['unknown', 'conflict', 'failed', 'rejected', 'error', 'handoff','expired','exhausted','stopped','unavailable','lookup-only','invalidated','stream_error'].includes(status) ? ' attention' : ''
   return node('span', 'badge' + style, display(status))
 }
 
@@ -72,7 +79,7 @@ function changes(title, records) {
 const render = {
   overview({ overview: summary }) {
     const metrics = node('div', 'metrics')
-    for (const [label, value] of [['Service health', display(summary.service)], ['Active calls', summary.activeCalls], ['Orders requiring attention', summary.ordersRequiringAttention]]) {
+    for (const [label, value] of [['Ledger connection', display(summary.service)], ['Active calls', summary.activeCalls], ['Orders requiring attention', summary.ordersRequiringAttention]]) {
       const tile = node('div', 'metric')
       tile.append(node('p', '', label), node('strong', '', value))
       metrics.append(tile)
@@ -81,7 +88,26 @@ const render = {
     table(alerts, ['Time', 'Session', 'Event', 'Reason'], summary.alerts.map(event => [
       stamp(event.timestamp), eventId(event.callId), badge(event.type), display(event.reason)
     ]), 'No recent failure alerts.')
-    return [metrics, changes('Recent transactions', summary.recentTransactions), alerts]
+    const content=[metrics]
+    if(summary.intake){
+      const {transport,state,remaining,until}=summary.intake
+      const row=node('section','intake')
+      row.append(node('strong','',display(transport)),badge(state))
+      if(remaining!==undefined){
+        row.append(node('span','',remaining+' trial '+(remaining===1?'slot':'slots')+' left'),
+          node('span','', 'Cutoff '+stamp(until)))
+      }
+      content.push(row)
+    }
+    if(summary.recovery){
+      const {revision,receiptFound}=summary.recovery
+      const warning=node('section','recovery')
+      warning.append(node('strong','','Check reference '+ref(revision)),node('p','',receiptFound
+        ?'The change was saved. Receipt playback is unconfirmed. If the call ended, sign in again and check this reference before making another change.'
+        :'No receipt has been verified. Keep the desk on hold and reconcile with dispatch before retrying.'))
+      content.push(warning)
+    }
+    return [...content,changes('Recent transactions', summary.recentTransactions), alerts]
   },
   orders({ orders }) {
     const section = panel('Current schedule')
@@ -96,17 +122,24 @@ const render = {
   },
   calls({ calls }) {
     const section = panel('Sessions')
-    table(section, ['Session', 'Status', 'Language', 'Last event', 'Error', 'Escalation'], calls.map(call => [
-      eventId(call.callId), badge(call.status), display(call.locale), stamp(call.timestamp),
+    table(section, ['Session', 'Voice path', 'Status', 'Language', 'Last event', 'Error', 'Escalation'], calls.map(call => [
+      eventId(call.callId),display(call.transport), badge(call.status), display(call.locale), stamp(call.timestamp),
       display(call.error), call.escalated ? 'Requested' : '—'
     ]), 'No call sessions have been observed.')
-    for (const call of calls.filter(call => call.turns.length)) {
+    for (const call of calls.filter(call => call.timeline?.length)) {
       const details = node('details')
-      const heading = node('summary', '', `Session ${eventId(call.callId)} · turn history`)
+      const heading = node('summary', '', `Session ${eventId(call.callId)} · voice events`)
       details.append(heading)
-      table(details, ['Time', 'Language', 'Turn event'], call.turns.map(turn => [
-        stamp(turn.timestamp), display(turn.locale), display(turn.reason)
-      ]), '')
+      const timings=call.timeline.filter(event=>event.timing)
+      if(timings.length){
+        details.append(node('p','detail','Server time from the last detected speech to the first queued response. The caller’s speaker and carrier delay are outside this measurement.'))
+        table(details,['Event time','Pause','Transcription','Decision','First voice packet','Total'],timings.map(({timestamp,timing})=>[
+          stamp(timestamp),...['endpointMs','sttTailMs','decisionMs','ttsFirstMs','lastVoicedToEnqueueMs'].map(key=>timing[key]+' ms')
+        ]),'')
+      }
+      table(details, ['Time', 'Event', 'Reference', 'Order', 'Reason'],call.timeline.map(event=>[
+        event.timestamp.slice(11,23)+' UTC',badge(event.type),ref(event.revision),event.site??'—',display(event.reason)
+      ]),'')
       section.append(details)
     }
     return [section]

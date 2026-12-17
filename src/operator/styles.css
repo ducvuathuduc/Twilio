@@ -66,6 +66,13 @@ main { padding: clamp(1rem, 3.4vw, 3.3rem); width: 100%; max-width: 1450px; min-
 .metric p { font-size: .84rem; color: var(--muted); }
 .metric strong { display: block; margin-top: .12rem; font-size: clamp(1.4rem, 3vw, 2.2rem); letter-spacing: -.065em; }
 .panel { margin-bottom: .95rem; overflow: hidden; }
+.intake, .recovery { margin: 0 0 .95rem; padding: .95rem 1.1rem; border-radius: 12px; font-size: .9rem; }
+.intake { display: flex; flex-wrap: wrap; gap: .6rem 1rem; align-items: center; background: #183b32; color: #f8fff8; }
+.intake .badge { color: #255336; }
+.intake .attention { color: #733708; }
+.intake span:last-child:not(.badge) { margin-left: auto; font-size: .82rem; color: #cfe2d3; }
+.recovery { border: 1px solid #e9cc9e; color: #603a0d; background: #fff5df; }
+.recovery p { margin-top: .25rem; max-width: 83ch; }
 .panel h2 { padding: .85rem 1rem; border-bottom: 1px solid var(--line); }
 .empty, .detail { padding: .95rem 1rem; color: var(--muted); overflow-wrap: anywhere; }
 .scroll { overflow-x: auto; }
@@ -90,6 +97,7 @@ summary { cursor: pointer; font-weight: 700; padding: .8rem 1rem; }
   nav button span, .sidebar-note { display: none; }
 }
 @media (max-width: 470px) {
+  .intake span:last-child:not(.badge) { margin-left: 0; }
   .metrics { grid-template-columns: 1fr; }
   .metric { display: flex; justify-content: space-between; align-items: center; padding: .7rem .9rem; }
 }

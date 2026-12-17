@@ -41,6 +41,41 @@ const signed = (path,body={}) => ({
   'X-Twilio-Signature':twilio.getExpectedTwilioSignature(config.TWILIO_AUTH_TOKEN,config.PUBLIC_ORIGIN+path,body)
 })
 
+test('signed stream status is bounded telemetry only, independent of order, duplicates and playback',async t=>{
+  const events=[]
+  const env={...config,VOICE_TRANSPORT:'cartesia',VOICE_METRICS:'1'}
+  const service=createGateway(env,async()=>{throw Error('No inference expected')},e=>events.push(e),
+    {async synthesize({onChunk}){onChunk(Buffer.alloc(160,255))}})
+  service.listen(0,'127.0.0.1')
+  await once(service,'listening')
+  t.after(()=>{service.stopCalls();service.close()})
+  const local='http://127.0.0.1:'+service.address().port
+  const post=(path,form,signAs=path)=>fetch(local+path,{method:'POST',body:new URLSearchParams(form),headers:signed(signAs,form)})
+  const path='/stream-status'
+  const privateError=randomBytes(16).toString('hex')
+  const form={...params,StreamSid:'MZ'+randomBytes(16).toString('hex'),StreamEvent:'stream-started',
+    Timestamp:new Date().toISOString(),StreamError:privateError,ExtraProviderField:'ignored'}
+  assert.equal((await post(path,form)).status,204)
+  assert.equal(events.length,0)
+  const xml=await (await post('/voice',params)).text()
+  assert.match(xml,/statusCallback="https:\/\/example.invalid\/stream-status" statusCallbackMethod="POST"/)
+  assert.equal((await post(path,form,'/voice')).status,403)
+  assert.equal((await post(path,{...form,AccountSid:'AC'+'9'.repeat(32)})).status,403)
+  assert.equal((await post(path,{...form,StreamEvent:'playback_ack'})).status,400)
+  assert.equal((await post(path,{...form,StreamSid:'invalid'})).status,400)
+  assert.equal(events.length,0)
+  for(const type of ['stream-stopped','stream-started','stream-stopped','stream-error','stream-error']){
+    assert.equal((await post(path,{...form,StreamEvent:type})).status,204)
+  }
+  assert.equal((await post(path,{...form,StreamSid:'MZ'+'5'.repeat(32)})).status,403)
+  assert.deepEqual(events.map(e=>e.type),['stream_stopped','stream_started','stream_error'])
+  assert.ok(events.every(e=>e.transport==='media-streams'))
+  assert.equal(new Set(events.map(e=>e.callId)).size,1)
+  for(const value of [privateError,form.StreamSid,form.CallSid,form.AccountSid])
+    assert.ok(!JSON.stringify(events).includes(value))
+  assert.equal((await (await post('/voice',params)).text()),xml)
+})
+
 test('configuration rejects missing credentials and proxy-supplied origins',()=>{
   assert.throws(()=>createGateway({...config,TWILIO_AUTH_TOKEN:''}),/configuration/)
   assert.throws(()=>createGateway({...config,PUBLIC_ORIGIN:'http://example.invalid'}),/configuration/)

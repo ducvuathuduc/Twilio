@@ -39,6 +39,8 @@ Lab ghi elapsed monotonic từ đầu kết nối cho connected, request, first 
 
 ## II.6 · Transport thử nghiệm
 
+Khi nhận dạng báo lỗi, hủy dữ liệu đang chờ và chuyển sang hướng dẫn chọn bằng phím nếu còn phát được. Không chuyển audio sang provider khác. Vẫn theo dõi tín hiệu chen lời để thu hồi mã, kể cả lúc người gọi dùng phím. Khi phát không được, thu hồi bản nháp trước khi đóng phiên, giữ dấu đối soát nếu giao dịch đã ghi. [Kiểm thử lỗi đầu và cuối luồng](../../tests/media-call.test.mjs).
+
 [Bộ đo nền](../../src/activity.mjs) làm việc với mẫu µ-law. Khi có đề xuất, chỉ cần lượng mẫu vượt ngưỡng cố định cũ là thu hồi mã, kể cả khi bộ đo nhận thấy đây có thể là nhiễu nền. Điều này có thể gây phải đọc lại. Khi chưa có quyền duyệt, có thêm bộ ước lượng nhiễu dải rộng và xử lý âm nhỏ. [Đo trên năm điều kiện](../evidence/voice/endpoints-20261217.json)
 
 Đặt `VOICE_TRANSPORT=cartesia` để trả Connect Stream trên webhook đã ký. Mặc định mã nguồn dùng Relay. Kiểm start, AccountSid, CallSid, streamSid, sequence và codec 8 kHz mono. Xem [gateway](../../src/server.mjs) và [media session](../../src/media-call.mjs). Chỉ một socket Media Streams tại một thời điểm. Sau rớt mạng, gọi lại và tra cứu reference. Không nhận dạng trước PIN. Khi âm vượt ngưỡng, thu hồi đề xuất, hủy công việc cũ và phát clear. Thu tối đa 12 giây mỗi lượt, tính cả 240 ms âm đầu dự phòng và thời gian chờ. Chốt sau 600 ms yên hoặc 1.500 ms khi chọn `#3`. Chỉ chuyển frame cho Ink khi người dùng đã xác thực và không nhập menu hoặc tham chiếu. Chuyển luồng ngay khi phát hiện lời nói và gửi finalize sau khi kết thúc. Bản [Nova-3 cho VI](../../src/speech.mjs) đợi hết lượt để upload từ RAM. Không tự chuyển provider khi có lỗi. Chỉ các đường có điều khiển cục bộ hỗ trợ `#3` và `#4`.

@@ -14,17 +14,20 @@ const locales = ['en-US', 'es-US', 'vi-VN']
 const eventTypes = new Set([
   'connected', 'reconnected', 'authenticated', 'locked', 'disconnected', 'ended', 'turn',
   'awaiting_approval', 'invalidated', 'approved', 'pending', 'committed', 'verified',
+  'voice_turn', 'clear_sent', 'mark_sent', 'playback_ack', 'receipt_playback_ack',
+  'stream_started', 'stream_stopped', 'stream_error',
   'unknown', 'conflict', 'failed', 'handoff', 'rejected', 'error'
 ])
 const reasons = new Set([
   'correction', 'interrupt', 'clarify', 'final', 'silence', 'unauthorized', 'conflict',
-  'timeout', 'transport', 'invalid', 'not_found', 'unknown', 'unsupported', 'capacity'
+  'timeout', 'transport', 'invalid', 'not_found', 'unknown', 'unsupported', 'capacity',
+  'recognition_failed', 'playback_failed'
 ])
 const transactionStates = new Set([
   'awaiting_approval', 'invalidated', 'approved', 'pending', 'committed',
   'verified', 'unknown', 'conflict', 'failed', 'rejected'
 ])
-const problemStates = new Set(['unknown', 'conflict', 'failed', 'rejected', 'error', 'handoff'])
+const problemStates = new Set(['unknown', 'conflict', 'failed', 'rejected', 'error', 'handoff','stream_error'])
 const attentionStates = new Set(['awaiting_approval', 'approved', 'pending', 'unknown', 'conflict', 'failed'])
 const maxEvents = 240
 const maxSessions = 48
@@ -33,11 +36,26 @@ const historyWindow = 60 * 60_000
 const sha = value => createHash('sha256').update(value).digest()
 const hourValid = value => Number.isInteger(value) && value >= 0 && value < 24
 const revisionValid = value => Number.isSafeInteger(value) && value > 0
+const transports = new Set(['media-streams','conversation-relay','voice-sdk'])
+const intakeStates = new Set(['available','stopped','busy','lookup-only','expired','exhausted','unavailable'])
+const timingFields = ['endpointMs','sttTailMs','decisionMs','ttsFirstMs','lastVoicedToEnqueueMs']
+
+function intakeSummary(intake) {
+  if (!intake) return null
+  try {
+    const {state,remaining,until,transport}=intake()
+    if(!intakeStates.has(state)||!transports.has(transport))return null
+    if(remaining!==undefined && (!Number.isInteger(remaining)||remaining<0||remaining>6))return null
+    if(until!==undefined && new Date(until).toISOString()!==until)return null
+    return {state,remaining,until,transport}
+  }catch{return null}
+}
 
 function sanitize(input) {
   if (!input || !eventTypes.has(input.type) || typeof input.callId !== 'string' ||
     !/^[a-f0-9]{24}$/.test(input.callId) ||
     (input.locale !== undefined && !locales.includes(input.locale)) ||
+    (input.transport !== undefined && !transports.has(input.transport)) ||
     (input.reason !== undefined && !reasons.has(input.reason)) ||
     (input.site !== undefined && !siteNames.includes(input.site)) ||
     (input.revision !== undefined && !revisionValid(input.revision)) ||
@@ -45,8 +63,13 @@ function sanitize(input) {
     (input.newHour !== undefined && !hourValid(input.newHour))) return null
 
   // Local observation time is authoritative for expiry and cannot contain caller-supplied text.
-  const { type, callId, locale, reason, site, revision, oldHour, newHour } = input
-  return { type, callId, locale, reason, site, revision, oldHour, newHour, timestamp: new Date().toISOString() }
+  const { type, callId, transport, locale, reason, site, revision, oldHour, newHour } = input
+  let timing
+  if(type==='voice_turn'){
+    if(!timingFields.every(name=>Number.isInteger(input[name]) && input[name]>=0 && input[name]<=240000))return null
+    timing=Object.fromEntries(timingFields.map(name=>[name,input[name]]))
+  }
+  return { type, callId, transport, locale, reason, site, revision, oldHour, newHour, timing, timestamp: new Date().toISOString() }
 }
 
 function readLedger(path, ref) {
@@ -57,7 +80,9 @@ function readLedger(path, ref) {
     const fields = 'SELECT id,site,old_hour AS oldHour,new_hour AS newHour,version,revision,committed_at AS timestamp FROM receipts'
     const receipts = ref === undefined ? db.prepare(fields + ' ORDER BY rowid DESC LIMIT 60').all()
       : db.prepare(fields + ' WHERE revision=?').all(ref)
-    return { orders: orders.map(order => ({
+    const guard=db.prepare('SELECT v.revision,r.site FROM voice_recovery v LEFT JOIN receipts r ON v.revision=r.revision WHERE v.desk=1').get()
+    const recovery=guard?{revision:guard.revision,site:guard.site,receiptFound:guard.site!==null}:null
+    return { recovery, orders: orders.map(order => ({
       ...order, location: order.site + ' jobsite',
       availableSlots: order.status === 'pending' ? [12, 13, 14].filter(slot => !orders.some(candidate => candidate.hour === slot)) : []
     })), receipts }
@@ -105,7 +130,7 @@ function accessLimit(limit) {
   }
 }
 
-export function createOperator({ path, token, log = () => {} }) {
+export function createOperator({ path, token, log = () => {}, intake }) {
   if (typeof path !== 'string' || !path || path === ':memory:') throw Error('Operator requires a ledger file')
   if (typeof token !== 'string' || !/^[A-Za-z0-9._~-]{32,128}$/.test(token)) throw Error('Invalid operator token')
   const authHash = sha('Bearer ' + token)
@@ -186,8 +211,9 @@ export function createOperator({ path, token, log = () => {} }) {
       const now = Date.now()
       const calls = [...sessions.values()].reverse().map(call => {
         const expired = call.active && Date.parse(call.timestamp) + activeWindow < now
+        const history=journal.filter(event=>event.callId===call.callId)
         return { ...call, active: call.active && !expired, status: expired ? 'expired' : call.status,
-          turns: journal.filter(event => event.type === 'turn' && event.callId === call.callId).slice(-12) }
+          timeline:history.slice(-48),turns:history.filter(event=>event.type==='turn').slice(-12) }
       })
       return json(200, { calls })
     }
@@ -205,10 +231,13 @@ export function createOperator({ path, token, log = () => {} }) {
       ? (rows.length ? json(200, { transaction: rows[0] }) : fail(404, 'transaction_not_found'))
       : json(200, { transactions: rows })
     const alerts = journal.filter(event => problemStates.has(event.type)).slice(-8).reverse()
+    const attention=new Set(rows.filter(row=>row.site && attentionStates.has(row.status)).map(row=>row.site))
+    if(ledger.recovery?.site)attention.add(ledger.recovery.site)
     return json(200, { overview: {
+      intake:intakeSummary(intake),recovery:ledger.recovery,
       service: 'ready', activeCalls: [...sessions.values()].filter(call =>
         call.active && Date.parse(call.timestamp) + activeWindow >= Date.now()).length,
-      ordersRequiringAttention: new Set(rows.filter(row => row.site && attentionStates.has(row.status)).map(row => row.site)).size,
+      ordersRequiringAttention: attention.size,
       recentTransactions: rows.slice(0, 8), alerts
     } })
   })
@@ -225,9 +254,11 @@ export function createOperator({ path, token, log = () => {} }) {
     freshEvents().push(event)
     if (events.length > maxEvents) events.shift()
     const { callId, type, timestamp, reason, locale } = event
-    const session = sessions.get(callId) ?? { callId, status: 'connected', active: true, escalated: false }
+    const callback=type.startsWith('stream_')
+    const session = sessions.get(callId) ?? { callId, status: callback?'observed':'connected', active: !callback, escalated: false }
     sessions.delete(callId)
     session.timestamp = timestamp
+    session.transport = event.transport ?? session.transport
     session.locale = locale ?? session.locale
     if (['connected', 'reconnected', 'authenticated', 'locked', 'disconnected', 'ended'].includes(type)) {
       session.status = type

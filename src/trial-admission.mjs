@@ -16,7 +16,7 @@ export function trialAdmission(env,path){
   try {
     db.exec('CREATE TABLE IF NOT EXISTS trial_admissions (digest TEXT PRIMARY KEY) STRICT')
   } finally { db.close() }
-  return (form,existing)=>{
+  const admit=(form,existing)=>{
     if(Date.now()>=expires || form.Direction!=='inbound' || form.To!==destination)return false
     if(existing)return existing.ended?false:{lookupOnly:existing.lookupOnly}
     const handle=new DatabaseSync(path)
@@ -27,4 +27,14 @@ export function trialAdmission(env,path){
       return claim.changes===1?{lookupOnly:claim.lastInsertRowid===Number(limit)}:false
     } finally { handle.close() }
   }
+  admit.status=()=>{
+    const reader=new DatabaseSync(path,{readOnly:true,timeout:100})
+    try {
+      const used=reader.prepare('SELECT count(*) AS n FROM trial_admissions').get().n
+      const remaining=Math.max(0,Number(limit)-used)
+      const state=Date.now()>=expires?'expired':!remaining?'exhausted':remaining===1?'lookup-only':'available'
+      return {state,remaining,until}
+    } finally {reader.close()}
+  }
+  return admit
 }

@@ -11,14 +11,14 @@ import { createOperator } from '../src/operator/server.mjs'
 
 const secret = () => randomBytes(24).toString('hex')
 
-async function serve(t, initialize = true) {
+async function serve(t, initialize = true, intake) {
   const directory = mkdtempSync(join(tmpdir(), 'pourshift-operator-'))
   const path = join(directory, 'test.sqlite')
   const pin = String(810000 + 912)
   const engine = initialize ? new Engine({ path, pin }) : null
   const token = secret()
   const audit = []
-  const server = createOperator({ path, token, log: item => audit.push(item) })
+  const server = createOperator({ path, token, intake, log: item => audit.push(item) })
   server.listen(0)
   await once(server, 'listening')
   const { address, port } = server.address()
@@ -159,4 +159,64 @@ test('an expired offer stops showing as actionable even if the caller stays sile
   t.mock.timers.enable({apis:['Date'],now:Date.now()+61000})
   assert.equal((await read('/api/transactions/4')).json().transaction.status,'expired')
   assert.equal((await read('/api/overview')).json().overview.ordersRequiringAttention,0)
+})
+
+test('operator separates an expired line, a committed change and an unheard receipt',async t=>{
+  const privateValue=secret()
+  const until=new Date(Date.now()-8000).toISOString()
+  const {engine,pin,read}=await serve(t,true,()=>({transport:'media-streams',state:'expired',until,remaining:1,privateValue}))
+  engine.step({type:'auth',voice:true,pin})
+  const draft=engine.step({type:'propose',voice:true,site:'East',hour:13,source:'synthetic order'})
+  const result=engine.step({type:'confirm',voice:true,code:draft.code})
+  assert.equal(result.status,'committed')
+  const overview=async()=>(await read('/api/overview')).json().overview
+  const state=await overview()
+  assert.equal(state.service,'ready')
+  assert.deepEqual(state.intake,{transport:'media-streams',state:'expired',remaining:1,until})
+  assert.equal(state.recovery.revision,draft.revision)
+  assert.equal(state.recovery.receiptFound,true)
+  assert.equal(state.ordersRequiringAttention,1)
+  assert.equal(state.recentTransactions[0].execution,'committed')
+  assert.ok(!JSON.stringify(state).includes(privateValue))
+  engine.receiptPlayed(draft.revision)
+  assert.equal((await overview()).recovery,null)
+  assert.equal((await overview()).ordersRequiringAttention,0)
+})
+
+test('operator voice trace accepts only bounded stage metrics and never a transcript or digits',async t=>{
+  const {server,read}=await serve(t)
+  const callId=randomBytes(12).toString('hex')
+  const privateText=secret()
+  const timing={endpointMs:600,sttTailMs:150,decisionMs:1800,ttsFirstMs:530,lastVoicedToEnqueueMs:3080}
+  server.record({callId,type:'connected',transport:'media-streams',locale:'en-US'})
+  for(const type of ['clear_sent','playback_ack','receipt_playback_ack'])
+    assert.equal(server.record({callId,type,digit:privateText}),true)
+  assert.equal(server.record({callId,type:'voice_turn',...timing,transcript:privateText}),true)
+  for(const invalid of [-1,500000,NaN,privateText,23.5]){
+    assert.equal(server.record({callId,type:'voice_turn',...timing,endpointMs:invalid}),false)
+  }
+  assert.equal(server.record({callId,type:'connected',transport:privateText}),false)
+  const row=(await read('/api/calls')).json().calls[0]
+  assert.equal(row.transport,'media-streams')
+  assert.deepEqual(row.timeline.map(x=>x.type),['connected','clear_sent','playback_ack','receipt_playback_ack','voice_turn'])
+  assert.deepEqual(row.timeline.at(-1).timing,timing)
+  assert.ok(!JSON.stringify(row).includes(privateText))
+  assert.ok(!(await read('/api/audit')).body.includes(privateText))
+})
+
+test('Twilio status callbacks cannot create a connected session or reopen an ended one',async t=>{
+  const {server,read}=await serve(t)
+  const callId=randomBytes(12).toString('hex')
+  const observe=type=>server.record({callId,type,transport:'media-streams'})
+  const overview=async()=>(await read('/api/overview')).json().overview
+  observe('stream_started')
+  assert.equal((await overview()).activeCalls,0)
+  observe('connected')
+  assert.equal((await overview()).activeCalls,1)
+  observe('ended')
+  observe('stream_stopped')
+  observe('stream_error')
+  assert.equal((await overview()).activeCalls,0)
+  assert.equal((await overview()).alerts[0].type,'stream_error')
+  assert.equal((await read('/api/calls')).json().calls[0].status,'ended')
 })

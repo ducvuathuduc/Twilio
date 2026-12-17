@@ -19,7 +19,8 @@ const settings=()=>({
 })
 const id=()=>'CA'+randomBytes(16).toString('hex')
 async function start(env,speech={}) {
-  const server=createGateway(env,async()=>{throw Error('Unexpected model request')},()=>{},speech)
+  const events=[]
+  const server=createGateway(env,async()=>{throw Error('Unexpected model request')},event=>events.push(event),speech)
   server.listen(0,'127.0.0.1')
   await once(server,'listening')
   const post=async(sid,{number=env.STAGING_DESTINATION,sign=true}={})=>{
@@ -29,7 +30,8 @@ async function start(env,speech={}) {
     return {status:r.status,xml:await r.text()}
   }
   const stop=async()=>{server.stopCalls();server.close();await once(server,'close')}
-  return {post,stop,host:'127.0.0.1:'+server.address().port}
+  const host='127.0.0.1:'+server.address().port
+  return {post,stop,host,events,info:()=>server.intakeStatus(),ready:async()=>(await fetch('http://'+host+'/ready')).status}
 }
 
 test('staging signed admissions are bounded, restart safe and cost no reservation for rejected calls',async t=>{
@@ -38,20 +40,28 @@ test('staging signed admissions are bounded, restart safe and cost no reservatio
   let active
   t.after(async()=>{if(active)await active.stop();rmSync(dir,{recursive:true,force:true})})
   active=await start(env)
+  assert.equal((await active.ready()),200)
+  assert.deepEqual(active.info(),{state:'available',remaining:2,until:env.STAGING_UNTIL,transport:'media-streams'})
   assert.equal((await active.post(id(),{sign:false})).status,403)
   assert.match((await active.post(id(),{number:'+1202555'+'0111'})).xml,/<Reject/)
   const first=id()
   const accepted=await active.post(first)
+  assert.equal(active.info().state,'busy')
+  assert.equal(await active.ready(),503)
   assert.match(accepted.xml,/<Stream /)
   assert.deepEqual(await active.post(first),accepted)
   // The first webhook already reserved the only media session, before its WebSocket exists.
   assert.match((await active.post(id())).xml,/<Reject/)
   await active.stop()
   active=await start(env)
+  assert.equal(active.info().state,'lookup-only')
+  assert.equal(await active.ready(),200)
   assert.match((await active.post(first)).xml,/<Reject/)
   assert.match((await active.post(id())).xml,/<Stream /)
   await active.stop()
   active=await start(env)
+  assert.equal(active.info().state,'exhausted')
+  assert.equal(await active.ready(),503)
   assert.match((await active.post(id())).xml,/<Reject/)
   const db=new DatabaseSync(env.LEDGER_PATH,{readOnly:true})
   try {
@@ -64,6 +74,8 @@ test('staging signed admissions are bounded, restart safe and cost no reservatio
   env.STAGING_CALL_LIMIT='3'
   await active.stop()
   active=await start(env)
+  assert.equal(active.info().state,'expired')
+  assert.equal(await active.ready(),503)
   assert.match((await active.post(id())).xml,/<Reject/)
 })
 test('an incomplete, volatile or oversized staging configuration fails closed',t=>{
@@ -157,6 +169,13 @@ test('a signed redial can read its exact receipt on the final slot but cannot ma
   assert.match(await first.enter(approval),/Verified.*East/)
   await first.end()
   await active.stop()
+  assert.ok(active.events.every(e=>e.transport==='media-streams'))
+  assert.ok(active.events.some(e=>e.type==='mark_sent'))
+  assert.ok(active.events.some(e=>e.type==='playback_ack'))
+  assert.ok(active.events.some(e=>e.type==='receipt_playback_ack' && e.revision===Number(ref)))
+  const evidence=JSON.stringify(active.events)
+  assert.ok(!evidence.includes(env.TWILIO_ACCOUNT_SID)&&!evidence.includes(env.STAGING_DESTINATION))
+  assert.ok(!active.events.some(e=>'digit' in e||'mark' in e||'media' in e||'payload' in e||'code' in e))
   active=await start(env,speech)
   const final=await dial()
   assert.match(await final.enter(env.DEMO_PIN),/receipt lookup/)

@@ -16,13 +16,21 @@ All routes below require a Bearer token in the Authorization header. GET only. U
 | Route | Response |
 |---|---|
 | `/health`, `/ready` | Operator listener health and read-only ledger availability. Gateway readiness separately checks a write rollback. |
-| `/api/overview` | overview with local service state, counts, eight latest changes and eight alerts |
+| `/api/overview` | Local ledger state, call intake, trial expiry and slots when configured, pending recovery, counts, eight latest changes and eight alerts |
 | `/api/orders`, `/api/orders/East`, `/api/orders/West` | orders or one order, local hour, status, version and available hours |
 | `/api/transactions`, `/api/transactions/2` | recent transactions or a single revision, approval, execution and receipt when present |
 | `/api/receipts/2` | persisted receipt by positive integer revision |
-| `/api/calls` | recent sessions with up to twelve turn markers per session |
+| `/api/calls` | Recent sessions with up to twelve turn markers and the last 48 redacted events per session |
 | `/api/audit` | up to sixty receipts plus redacted event history |
 
 Errors carry `error.code`. Invalid shape 400, authentication 401, origin or host mismatch 403, unknown resource 404, wrong method 405, rate limit 429 with Retry-After and unavailable ledger 503. Maximum 24 connections, 20 failed authentications, 60 static requests and 180 authenticated requests per minute per listener. The in-memory journal keeps up to 240 events and 48 sessions for at most an hour. Session state disappears on restart. Only the durable receipt proves commit. The token grants desk-wide reads, unsuitable for multiple tenants. No call audio, spoken text, provider SID, PIN or credential belongs in the UI or audit sink.
 
 Run `node --test tests/operator.test.mjs tests/gateway.test.mjs tests/recovery.test.mjs`. See [operator source](../../src/operator/server.mjs) and [AWS runbook](infrastructure.md).
+
+## Reading an interruption
+
+The ledger may be ready while the trial is busy, expired or exhausted. Open **Call activity** and expand the specific session. For Media Streams, “Clear sent” means a request was queued on the socket. “Playback acknowledged” requires a matching current mark. A cleared mark cannot count. “Receipt playback confirmed” clears the outstanding revision after a successful ledger read. These events describe delivery by the transport. They cannot establish audibility or comprehension.
+
+The time breakdown covers the last detected voice frame through the endpoint decision, recognizer flush, semantic decision and first response packet queued by the gateway. It excludes device and return-path delay. Only bounded integer durations and enumerated transport labels are accepted. An unfinished receipt remains visible on **Overview** across restarts via the SQLite recovery marker, even after the transient session timeline expires. Never repeat a write when that warning is present.
+
+With `VOICE_METRICS=1`, Twilio can send [stream status callbacks](https://www.twilio.com/docs/voice/twiml/stream#statuscallback). The private timeline displays the received event type. The gateway validates each request at its own URL and discards the raw provider error. It ignores duplicate reports and does not infer an active connection from a callback alone. An authenticated keypad entry, the approval mark and the receipt's own playback are separate events.

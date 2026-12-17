@@ -3,6 +3,7 @@ import { greeting } from './relay.mjs'
 import { INK_MODELS, localizedVoices } from './cartesia.mjs'
 import { PassThrough } from 'node:stream'
 import { activityDetector } from './activity.mjs'
+import { packs } from './locales.mjs'
 
 // Open recognition at first speech. End of turn only flushes already-sent frames.
 // Twilio's 8 kHz mu-law samples are forwarded unchanged. No recordings on disk.
@@ -12,6 +13,7 @@ export class MediaCall {
   #quiet=0
   #turns=0
   #speech
+  #recognitionFailed=false
   #live
   #lastText=''
   #lastVoiced
@@ -29,6 +31,7 @@ export class MediaCall {
     if(!text || this.#closed)return
     const turn=this.player.start()
     this.#lastText=text
+    let invalidAudio=false
     try {
       // An interrupted provider releases its single slot in a finally callback.
       await Promise.resolve()
@@ -37,8 +40,14 @@ export class MediaCall {
       const start=performance.now()
       await this.lab.synthesize({text,language,voice:localizedVoices[language],speed:this.relay.voiceSpeed,signal:turn.signal,
         onChunk:chunk=>{
+          if(turn.signal.aborted)return
           const first=turn.bytes===0
-          if(this.player.push(turn,chunk) && first && timing){
+          if(!this.player.push(turn,chunk)){
+            invalidAudio=true
+            this.#playbackFailure()
+            return
+          }
+          if(first && timing){
             const now=performance.now()
             this.measure({stage:'voice_turn',language,endpointMs:Math.round(timing.end-timing.voice),
               sttTailMs:Math.round(timing.transcript-timing.end),decisionMs:Math.round(start-timing.transcript),
@@ -47,8 +56,25 @@ export class MediaCall {
         }})
       if(!turn.signal.aborted && !this.player.finish(turn)) throw Error('Incomplete playback')
     } catch(error) {
-      if(!turn.signal.aborted)throw error
+      if(!turn.signal.aborted){
+        this.#playbackFailure()
+        throw Error('Playback unavailable')
+      }
     }
+    if(invalidAudio)throw Error('Playback unavailable')
+  }
+  #playbackFailure(){
+    this.#lastText=''
+    void this.relay.receive({type:'error'})
+    this.player.interrupt()
+    this.measure({stage:'playback_failed'})
+  }
+  #recognitionFailure(){
+    this.#recognitionFailed=true
+    this.#discardInput()
+    void this.relay.receive({type:'error'})
+    this.measure({stage:'recognition_failed'})
+    return this.#say(packs[this.relay.locale].keypadFallback)
   }
   greet(text=greeting){return this.#say(text)}
   #discardInput(){
@@ -96,6 +122,16 @@ export class MediaCall {
     let audio=Buffer.from(payload,'base64')
     if(!audio.length || audio.length>1600 || audio.toString('base64')!==payload)throw Error('Bad audio')
     const voiced=this.#activity(audio,this.relay.awaitingApproval)
+    if(this.#recognitionFailed){
+      // Do not resend audio to an unavailable recognizer. Speech still cancels
+      // approval and never becomes a substitute for explicit keypad input.
+      if(voiced && this.relay.awaitingApproval){
+        void this.relay.receive({type:'interrupt'})
+        this.player.interrupt()
+        return this.#say(packs[this.relay.locale].keypadFallback)
+      }
+      return
+    }
     if(voiced)this.#lastVoiced=performance.now()
     if(!this.#bytes){
       if(!voiced){
@@ -123,7 +159,7 @@ export class MediaCall {
       }
     }
     if(this.#live){
-      if(this.#live.frames.destroyed || !this.#live.frames.write(audio))throw Error('Audio stream unavailable')
+      if(this.#live.frames.destroyed || !this.#live.frames.write(audio))return this.#recognitionFailure()
     }else this.#frames.push(audio)
     this.#bytes+=audio.length
     if(this.#bytes>8000*12 || this.#frames.length>1200)throw Error('Speech limit')
@@ -140,12 +176,18 @@ export class MediaCall {
     const turn=this.#speech
     const language=this.relay.locale.slice(0,2)
     try{
-      const {text,error}=live?await live.result:await this.lab.transcribe({audio:input,language,signal:turn.signal,
-        model:language==='vi'?INK_MODELS.preview:INK_MODELS.stable})
+      let result
+      try{
+        result=live?await live.result:await this.lab.transcribe({audio:input,language,signal:turn.signal,
+          model:language==='vi'?INK_MODELS.preview:INK_MODELS.stable})
+      }catch{
+        if(!turn.signal.aborted)return this.#recognitionFailure()
+        return
+      }
       if(turn.signal.aborted)return
-      if(error)throw error
+      if(result?.error||typeof result?.text!=='string')return this.#recognitionFailure()
       timing.transcript=performance.now()
-      const answer=await this.relay.receive({type:'prompt',last:true,voicePrompt:text})
+      const answer=await this.relay.receive({type:'prompt',last:true,voicePrompt:result.text})
       if(!turn.signal.aborted){
         this.#speech=undefined
         await this.#say(answer,timing)

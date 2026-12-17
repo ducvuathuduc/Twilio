@@ -14,6 +14,7 @@ import { createDeskSpeech } from './speech.mjs'
 import { trialAdmission } from './trial-admission.mjs'
 
 const reconnectable = new Set([1001,1006,1011,1012,1013])
+const streamSignals=new Map([['stream-started','stream_started'],['stream-stopped','stream_stopped'],['stream-error','stream_error']])
 
 export function createGateway(env,request=fetch,record=()=>{},speech) {
   const transport=env.VOICE_TRANSPORT || 'relay'
@@ -25,6 +26,8 @@ export function createGateway(env,request=fetch,record=()=>{},speech) {
   }
   const prefix=clientIdentity?'/sdk':''
   const webhook=prefix+'/voice'
+  const callback=prefix+'/stream-status'
+  const observeStream=transport==='cartesia'&&env.VOICE_METRICS==='1'
   let clientUsed=false
   const lab=transport==='cartesia' ? speech??createDeskSpeech(env) : null
   const {PUBLIC_ORIGIN:origin,TWILIO_ACCOUNT_SID:account,TWILIO_AUTH_TOKEN:token,
@@ -34,9 +37,10 @@ export function createGateway(env,request=fetch,record=()=>{},speech) {
   const admit=trialAdmission(env,path)
   new Engine({path,pin}).close()
   const calls = new Map()
+  const channel=clientIdentity?'voice-sdk':lab?'media-streams':'conversation-relay'
   function observe(call,event) {
     if (event.type==='awaiting_approval') call.reference=event.revision
-    try { record({...event,callId:call.id}) } catch { /* The operator view never controls writes. */ }
+    try { record({...event,transport:channel,callId:call.id}) } catch { /* The operator view never controls writes. */ }
   }
   let stopped=env.STOP_CALLS==='1'
   const measure=data=>{if(env.VOICE_METRICS==='1')console.info(JSON.stringify(data))}
@@ -49,8 +53,12 @@ export function createGateway(env,request=fetch,record=()=>{},speech) {
   const server = createServer(async (req,res) => {
     if (req.url === '/health' && req.method === 'GET') return res.end('ok')
     if (stopped) return res.writeHead(503).end()
-    if (req.url === '/ready' && req.method === 'GET') return res.writeHead(ready(path)?200:503).end()
-    if (req.url !== webhook || req.method !== 'POST') return res.writeHead(404).end()
+    if (req.url === '/ready' && req.method === 'GET') {
+      const open=['available','lookup-only'].includes(server.intakeStatus().state)
+      return res.writeHead(open && ready(path)?200:503).end()
+    }
+    const isStatus=observeStream && req.url===callback
+    if ((!isStatus && req.url !== webhook) || req.method !== 'POST') return res.writeHead(404).end()
     try {
       let raw = ''
       req.setEncoding('utf8')
@@ -61,12 +69,29 @@ export function createGateway(env,request=fetch,record=()=>{},speech) {
       const form = parse(raw,'&','=',{maxKeys:0})
       if(stopped) return res.writeHead(503).end()
       const sid = form.CallSid
-      if (!signed(req,origin+webhook,form) || form.AccountSid !== account ||
+      if (!signed(req,origin+(isStatus?callback:webhook),form) || form.AccountSid !== account ||
         typeof sid !== 'string' || !/^CA[0-9a-f]{32}$/i.test(sid)) return res.writeHead(403).end()
+      let call = calls.get(sid)
+      if(isStatus){
+        const type=streamSignals.get(form.StreamEvent)
+        if(!type || typeof form.StreamSid!=='string' || !/^MZ[0-9a-f]{32}$/i.test(form.StreamSid))
+          return res.writeHead(400).end()
+        // A callback can precede start or arrive after close. It cannot bind a
+        // socket, issue a lease, acknowledge playback or change the ledger.
+        if(!call)return res.writeHead(204).end()
+        const expected=call.streamSid??call.reportedStream
+        if(expected && expected!==form.StreamSid)return res.writeHead(403).end()
+        call.reportedStream=form.StreamSid
+        call.signals??=new Set()
+        if(!call.signals.has(type)){
+          call.signals.add(type)
+          observe(call,{type,locale:call.locale,...(type==='stream_error'?{reason:'transport'}:{})})
+        }
+        return res.writeHead(204).end()
+      }
       // A separate private test listener can receive one SDK identity. It only
       // returns Connect/Stream and cannot dial or transfer to a phone number.
       if(clientIdentity && (form.From!=='client:'+clientIdentity || form.To))return res.writeHead(403).end()
-      let call = calls.get(sid)
       const occupied=admit && [...calls.values()].some(c=>c!==call && !c.ended)
       const admission=admit && !occupied && admit(form,call)
       if((admit && !admission) || (clientIdentity && clientUsed && (!call||call.ended))){
@@ -90,7 +115,10 @@ export function createGateway(env,request=fetch,record=()=>{},speech) {
       }
       const url = origin.replace('https:','wss:') + call.route
       res.writeHead(200,{'Content-Type':'text/xml','Cache-Control':'no-store'})
-      if(lab)return res.end('<Response><Connect><Stream url="'+url+'"/></Connect></Response>')
+      if(lab){
+        const status=observeStream?' statusCallback="'+origin+callback+'" statusCallbackMethod="POST"':''
+        return res.end('<Response><Connect><Stream url="'+url+'"'+status+'/></Connect></Response>')
+      }
       res.end('<Response><Connect><ConversationRelay url="'+url+'" language="en-US" '+
         'partialPrompts="true" dtmfDetection="true" interruptible="speech" '+
         'reportInputDuringAgentSpeech="any" events="tokens-played" applicationReconnect="true" '+
@@ -100,6 +128,16 @@ export function createGateway(env,request=fetch,record=()=>{},speech) {
       res.writeHead(400).end()
     }
   })
+  server.intakeStatus=()=>{
+    try {
+      const status=admit?.status()??{state:'available'}
+      if(stopped)status.state='stopped'
+      else if(clientUsed)status.state='exhausted'
+      else if((admit && [...calls.values()].some(call=>!call.ended)) ||
+        (lab && [...calls.values()].some(call=>call.socket)) || calls.size>=12)status.state='busy'
+      return {...status,transport:channel}
+    }catch{return {state:'unavailable',transport:channel}}
+  }
   server.stopCalls=()=>{
     stopped=true
     for(const c of calls.values()) c.socket?.terminate()
@@ -160,6 +198,8 @@ export function createGateway(env,request=fetch,record=()=>{},speech) {
                 !/^MZ[0-9a-f]{32}$/i.test(input.streamSid) || format?.encoding!=='audio/x-mulaw' ||
                 format.sampleRate!==8000 || format.channels!==1)return ws.close(1008)
               clearTimeout(deadline)
+              call.streamSid=input.streamSid
+              if(call.reportedStream!==input.streamSid)call.signals=undefined
               session=new Relay(new Engine({path,pin}),(text,signal,ctx)=>reason(text,{...ctx,apiKey,signal,request}),
                 {lookupOnly:call.lookupOnly,observe:event=>{
                   if(event.type==='authenticated')clearTimeout(authenticationDeadline)
@@ -171,7 +211,15 @@ export function createGateway(env,request=fetch,record=()=>{},speech) {
                 if(ws.readyState!==1)return
                 if(ws.bufferedAmount>320000)return ws.close(1008)
                 ws.send(JSON.stringify(frame))
-              },measure)
+                if(frame.event==='clear')observe(call,{type:'clear_sent'})
+                if(frame.event==='mark')observe(call,{type:'mark_sent'})
+              },metric=>{
+                measure(metric)
+                if(metric.stage==='voice_turn')observe(call,{...metric,type:'voice_turn',locale:session.locale})
+                if(metric.stage==='playback_ack')observe(call,{type:'playback_ack'})
+                if(['recognition_failed','playback_failed'].includes(metric.stage))
+                  observe(call,{type:'error',reason:metric.stage,locale:session.locale})
+              })
               observe(call,{type:'connected',locale:call.locale})
               await media.greet()
               return
@@ -258,15 +306,15 @@ export function createGateway(env,request=fetch,record=()=>{},speech) {
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   if (!process.env.OPENAI_API_KEY) throw Error('OPENAI_API_KEY required for live proposal inference')
   let operator
+  const server=createGateway(process.env,fetch,event=>operator?.record(event))
   if(process.env.OPERATOR_PORT || process.env.OPERATOR_TOKEN) {
     const port=Number(process.env.OPERATOR_PORT)
     if(!Number.isInteger(port) || port<1 || port>65535 || !process.env.OPERATOR_TOKEN) throw Error('Invalid operator configuration')
     const {createOperator}=await import('./operator/server.mjs')
     operator=createOperator({path:process.env.LEDGER_PATH||'pourshift.sqlite',token:process.env.OPERATOR_TOKEN,
-      log:event=>console.info(JSON.stringify(event))})
+      intake:server.intakeStatus,log:event=>console.info(JSON.stringify(event))})
     operator.listen(port,'127.0.0.1')
   }
-  const server=createGateway(process.env,fetch,operator && (event=>operator.record(event)))
   for (const signal of ['SIGTERM','SIGINT']) process.once(signal,()=>{
     server.stopCalls()
     server.close()

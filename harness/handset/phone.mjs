@@ -22,6 +22,7 @@ const messages = {
   conflict: ['Slot unavailable', 'Listen for the latest schedule before requesting a different slot.'],
   unknown: ['Change status uncertain', 'Look up the exact reference before requesting another change.'],
   failed: ['Request incomplete', 'Listen for the next step from the agent.'],
+  keypad: ['Use the keypad', 'Speech recognition is unavailable. Press # to change an order or * for a receipt.'],
   retry: ['Please repeat the request', 'Say one site and its desired delivery time.'],
   ended: ['Call ended', 'Start a new call and enter your PIN to look up a receipt.'],
   disconnected: ['Disconnected', 'Reconnect with a new call. Look up the exact reference for an uncertain change.'],
@@ -233,6 +234,7 @@ function receive(session, raw) {
       break
     }
     case 'ready':
+    case 'keypad':
     case 'listening':
     case 'thinking':
       session.turnState = data.event
