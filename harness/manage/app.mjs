@@ -1,0 +1,185 @@
+// Only registered views may load a module. The URL never supplies an import path.
+const views=new Map([
+  ['#assistants',['assistants-ui','assistants','mountAssistants']],
+  ['#tools',['tools-ui','tools','mountTools']],
+  ['#files',['files','files','mountFiles']],
+  ['#squads',['showcase/squads','squads','mountSquad']],
+  ['#staff',['staff-ui','staff','mountStaff']],
+  ['#numbers',['provider-ui','provider','mountNumbers']],
+  ['#keys',['provider-ui','provider','mountKeys']],
+  ['#suites',['suites','suites','mountSuites']],
+  ['#boards',['boards-ui','boards','mountBoards']],
+  ['#cases',['cases-ui','cases','mountCases']],
+  ['#organization',['members-ui','members','mountMembers']],
+  ['#members',['members-ui','members','mountMembers']],
+  ['#issues',['monitors-ui','monitors','mountMonitors']],
+  ['#monitors',['monitors-ui','monitors','mountMonitors']],
+  ['#notifiers',['monitors-ui','monitors','mountMonitors']],
+  ['#calls',['activity-ui','activity','mountActivity']],
+  ['#integrations',['activity-ui','activity','mountActivity']],
+  ['#metrics',['activity-ui','activity','mountActivity']]
+])
+const styles=new Map()
+async function loadView(tab){
+  const [module,style,handler]=views.get(tab)
+  if(!styles.has(style)){
+    const link=document.createElement('link')
+    link.rel='stylesheet'
+    link.href='/'+style+'.css'
+    styles.set(style,new Promise((resolve,reject)=>{
+      link.onload=resolve
+      link.onerror=()=>{link.remove();styles.delete(style);reject(Error('Style unavailable'))}
+    }))
+    document.head.append(link)
+  }
+  const [exports]=await Promise.all([import('/'+module+'.mjs'),styles.get(style)])
+  return exports[handler]
+}
+const get = id => document.getElementById(id)
+let token, cleanup, generation = 0, expiry, session
+function clearView() {
+  generation++
+  cleanup?.()
+  cleanup = null
+  get('view').replaceChildren()
+}
+function lock() {
+  token = null
+  session = null
+  clearTimeout(expiry)
+  clearView()
+  get('workspace').hidden = true
+  get('org-name').textContent=''
+  get('role').textContent=''
+  for(const id of ['studio','talk'])get(id).removeAttribute('href')
+  get('unlock').hidden = false
+  get('access').focus()
+}
+async function api(path,body) {
+  if (!token) throw Error('locked')
+  const credential=token
+  const headers = {Authorization:'Bearer '+credential}
+  if (body) headers['Content-Type']='application/json'
+  const response = await fetch(path,{method:body?'POST':'GET',headers,body:JSON.stringify(body),redirect:'error',cache:'no-store'})
+  const data = await response.json()
+  if (token!==credential) throw Error('locked')
+  if (response.status===401) lock()
+  if (!response.ok) throw Error(data.error)
+  return data
+}
+async function render() {
+  clearView()
+  get('rail-toggle').setAttribute('aria-expanded','false')
+  if (!token) return
+  const version=generation
+  const mount=document.createElement('div')
+  get('view').append(mount)
+  if (!session) return
+  const links=[...document.querySelectorAll('#rail a[href^="#"]')]
+  const tab=links.some(link=>!link.hidden && link.hash===location.hash)?location.hash:'#assistants'
+  for (const link of links) {
+    if (link.hash===tab) link.setAttribute('aria-current','page')
+    else link.removeAttribute('aria-current')
+  }
+  const scopedApi=(path,body)=>{
+    if(version!==generation)throw Error('View closed')
+    return api(path,body)
+  }
+  try {
+    const screen=await loadView(tab)
+    if(version!==generation)return
+    if (tab==='#squads') {
+      mount.id='squads'
+      const data=await api('/squad')
+      if (version!==generation) return
+      screen(mount,data,{save:session.role==='viewer'?undefined:body=>scopedApi('/squad',body),
+        refresh:()=>scopedApi('/squad'),tryRoute:text=>scopedApi('/route',{text})})
+    } else {
+      const current=tab.slice(1)
+      const dispose=await screen(mount,scopedApi,{...session,activityTab:current,memberTab:current,monitorTab:current})
+      if (generation===version) cleanup=dispose
+      else dispose?.()
+    }
+  } catch {
+    if(version!==generation)return
+    mount.className='note'
+    mount.textContent='Unable to open this view. Check your connection and unlock the workspace again.'
+  }
+}
+async function login(value) {
+  get('error').textContent=''
+  get('access').value=''
+  get('file').value=''
+  token=value.trim()
+  try {
+    const intended=views.has(location.hash)?location.hash:'#assistants'
+    void loadView(intended).catch(()=>{})
+    session=await api('/session')
+    const root=session.memberId==='root'
+    get('org-name').textContent=session.organizationName
+    get('role').textContent=session.role
+    for(const link of document.querySelectorAll('#rail a[href^="#"]')){
+      link.hidden=(!root && ['#numbers','#keys','#integrations'].includes(link.hash))
+        ||(!['admin','owner'].includes(session.role) && ['#members','#staff'].includes(link.hash))
+        ||(session.role==='viewer' && link.hash==='#suites')
+    }
+    for (const [id,url] of [['talk',root&&session.handset],['studio',root&&session.studio]]) {
+      get(id).hidden=!url
+      if(url)get(id).href=url+(id==='studio'?'assistants':'')
+    }
+    get('unlock').hidden=true
+    get('nav-query').value=''
+    filterRail()
+    get('workspace').hidden=false
+    clearTimeout(expiry)
+    expiry=setTimeout(lock,15*60*1000)
+    await render()
+  } catch {
+    lock()
+    get('error').textContent='Unable to unlock. Check the studio token and try again.'
+  }
+}
+get('rail-toggle').onclick=event=>{
+  const button=event.currentTarget
+  button.setAttribute('aria-expanded',String(button.getAttribute('aria-expanded')!=='true'))
+}
+get('lock').onclick=lock
+get('login').onclick=()=>login(get('access').value)
+get('access').onkeydown=e=>{if(e.key==='Enter')login(get('access').value)}
+get('file').onchange=async e=>{
+  const file=e.target.files[0]
+  if(file && file.size<=256) await login(await file.text())
+  else get('error').textContent='Select the small token file created by this studio.'
+}
+window.addEventListener('hashchange',render)
+window.addEventListener('pagehide',lock)
+
+const query=get('nav-query')
+const links=[...document.querySelectorAll('#rail-nav a')]
+for(const link of links){
+  link.title=link.textContent.trim()
+  link.addEventListener('click',()=>{get('rail-toggle').setAttribute('aria-expanded','false')})
+}
+function filterRail(){
+  const search=query.value.toLowerCase().trim()
+  for(const link of links)link.classList.toggle('filtered',!link.title.toLowerCase().includes(search))
+}
+query.oninput=filterRail
+query.onkeydown=e=>{
+  if(e.key==='Escape'){query.value='';filterRail()}
+  if(e.key==='Enter')links.find(a=>!a.hidden&&!a.classList.contains('filtered'))?.click()
+}
+function collapse(value){
+  get('workspace').classList.toggle('compact',value)
+  const label=value?'Expand sidebar':'Collapse sidebar'
+  get('collapse').setAttribute('aria-label',label)
+  get('collapse').title=label
+}
+get('collapse').onclick=()=>collapse(!get('workspace').classList.contains('compact'))
+document.addEventListener('keydown',event=>{
+  if(!token || !(event.ctrlKey||event.metaKey)||event.key.toLowerCase()!=='k'||document.querySelector('dialog[open]'))return
+  event.preventDefault()
+  collapse(false)
+  get('rail-toggle').setAttribute('aria-expanded','true')
+  query.focus()
+})

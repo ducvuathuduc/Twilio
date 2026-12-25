@@ -1,0 +1,334 @@
+{
+  "scope": "One synthetic Twilio Voice SDK WebRTC call to a private TwiML app on Lightsail. No PSTN destination, microphone or recorded audio. Independent SQLite read from the isolated SDK listener. Public inbound uses a separate, per-call memory ledger.",
+  "runtimeSha256": "78aaa108d4183839ced421841123ce06db6809de265198884d7060125937fbea",
+  "sdk": "2.19.2",
+  "status": "VERIFIED",
+  "startedAt": "2026-12-23T17:30:52.821Z",
+  "completedAt": "2026-12-23T17:32:07.035Z",
+  "cleanup": {
+    "key": true,
+    "app": true
+  },
+  "providerCall": {
+    "status": "completed",
+    "durationSeconds": 57,
+    "price": null,
+    "currency": "USD",
+    "voiceSDK": true,
+    "phoneDestination": false
+  },
+  "firstAudioAfterSyntheticClipMs": [
+    4780,
+    3082
+  ],
+  "overlapTailMs": 533,
+  "events": [
+    {
+      "stage": "stream_started"
+    },
+    {
+      "stage": "mark_sent"
+    },
+    {
+      "stage": "playback_ack"
+    },
+    {
+      "stage": "authenticated"
+    },
+    {
+      "stage": "mark_sent"
+    },
+    {
+      "stage": "playback_ack"
+    },
+    {
+      "stage": "agent_routed",
+      "agent": "scheduler"
+    },
+    {
+      "stage": "awaiting_approval",
+      "site": "West",
+      "revision": 1
+    },
+    {
+      "stage": "voice_turn",
+      "endpointMs": 600,
+      "sttTailMs": 127,
+      "decisionMs": 3457,
+      "ttsFirstMs": 194,
+      "lastVoicedToEnqueueMs": 4378
+    },
+    {
+      "stage": "mark_sent"
+    },
+    {
+      "stage": "invalidated",
+      "revision": 1
+    },
+    {
+      "stage": "clear_sent"
+    },
+    {
+      "stage": "awaiting_approval",
+      "site": "East",
+      "revision": 2
+    },
+    {
+      "stage": "voice_turn",
+      "endpointMs": 600,
+      "sttTailMs": 109,
+      "decisionMs": 1745,
+      "ttsFirstMs": 235,
+      "lastVoicedToEnqueueMs": 2689
+    },
+    {
+      "stage": "mark_sent"
+    },
+    {
+      "stage": "playback_ack"
+    },
+    {
+      "stage": "committed",
+      "site": "East",
+      "revision": 2
+    },
+    {
+      "stage": "mark_sent"
+    },
+    {
+      "stage": "playback_ack"
+    },
+    {
+      "stage": "receipt_playback_ack",
+      "revision": 2
+    },
+    {
+      "stage": "stream_stopped"
+    }
+  ],
+  "ledger": {
+    "orderColumns": [
+      "site",
+      "hour",
+      "version"
+    ],
+    "orders": [
+      [
+        "East",
+        13,
+        2
+      ],
+      [
+        "West",
+        10,
+        1
+      ]
+    ],
+    "receiptColumns": [
+      "site",
+      "previous",
+      "current",
+      "version",
+      "revision"
+    ],
+    "receipts": [
+      [
+        "East",
+        11,
+        13,
+        2,
+        2
+      ]
+    ],
+    "unacknowledged": 0,
+    "model": {
+      "apiCalls": 2,
+      "input": 782,
+      "output": 92
+    },
+    "cartesiaEstimate": {
+      "attempts": 7,
+      "reservedCredits": 522,
+      "creditLimit": 4000
+    }
+  },
+  "localComparison": {
+    "scope": "Separate local timing exercise, one sample per site and time. Alternating order. Wall time around reason(), unchanged decision schema, no phone, API billed only for the six scheduling phrases per profile. Two local safety rejections excluded from timing. Not a general quality benchmark.",
+    "texts": [
+      "Move West to noon.",
+      "Move East to one PM.",
+      "Move West to two PM.",
+      "Move East to noon.",
+      "Move West to one PM.",
+      "Move East to two PM.",
+      "Move West to one PM tomorrow.",
+      "Move East to one PM if the batch is ready."
+    ],
+    "results": [
+      {
+        "i": 0,
+        "model": "gpt-6.3-astra",
+        "effort": "low",
+        "ms": 3277,
+        "status": 200,
+        "requested": true,
+        "type": "propose",
+        "site": "West",
+        "hour": 12
+      },
+      {
+        "i": 0,
+        "model": "gpt-5.4-mini-2026-03-17",
+        "effort": "none",
+        "ms": 1036,
+        "status": 200,
+        "requested": true,
+        "type": "propose",
+        "site": "West",
+        "hour": 12
+      },
+      {
+        "i": 1,
+        "model": "gpt-5.4-mini-2026-03-17",
+        "effort": "none",
+        "ms": 1508,
+        "status": 200,
+        "requested": true,
+        "type": "propose",
+        "site": "East",
+        "hour": 13
+      },
+      {
+        "i": 1,
+        "model": "gpt-6.3-astra",
+        "effort": "low",
+        "ms": 2056,
+        "status": 200,
+        "requested": true,
+        "type": "propose",
+        "site": "East",
+        "hour": 13
+      },
+      {
+        "i": 2,
+        "model": "gpt-6.3-astra",
+        "effort": "low",
+        "ms": 1907,
+        "status": 200,
+        "requested": true,
+        "type": "propose",
+        "site": "West",
+        "hour": 14
+      },
+      {
+        "i": 2,
+        "model": "gpt-5.4-mini-2026-03-17",
+        "effort": "none",
+        "ms": 1266,
+        "status": 200,
+        "requested": true,
+        "type": "propose",
+        "site": "West",
+        "hour": 14
+      },
+      {
+        "i": 3,
+        "model": "gpt-5.4-mini-2026-03-17",
+        "effort": "none",
+        "ms": 1131,
+        "status": 200,
+        "requested": true,
+        "type": "propose",
+        "site": "East",
+        "hour": 12
+      },
+      {
+        "i": 3,
+        "model": "gpt-6.3-astra",
+        "effort": "low",
+        "ms": 2354,
+        "status": 200,
+        "requested": true,
+        "type": "propose",
+        "site": "East",
+        "hour": 12
+      },
+      {
+        "i": 4,
+        "model": "gpt-6.3-astra",
+        "effort": "low",
+        "ms": 2186,
+        "status": 200,
+        "requested": true,
+        "type": "propose",
+        "site": "West",
+        "hour": 13
+      },
+      {
+        "i": 4,
+        "model": "gpt-5.4-mini-2026-03-17",
+        "effort": "none",
+        "ms": 1527,
+        "status": 200,
+        "requested": true,
+        "type": "propose",
+        "site": "West",
+        "hour": 13
+      },
+      {
+        "i": 5,
+        "model": "gpt-5.4-mini-2026-03-17",
+        "effort": "none",
+        "ms": 1233,
+        "status": 200,
+        "requested": true,
+        "type": "propose",
+        "site": "East",
+        "hour": 14
+      },
+      {
+        "i": 5,
+        "model": "gpt-6.3-astra",
+        "effort": "low",
+        "ms": 2139,
+        "status": 200,
+        "requested": true,
+        "type": "propose",
+        "site": "East",
+        "hour": 14
+      },
+      {
+        "i": 6,
+        "model": "gpt-6.3-astra",
+        "effort": "low",
+        "ms": 0,
+        "requested": false,
+        "type": "clarify"
+      },
+      {
+        "i": 6,
+        "model": "gpt-5.4-mini-2026-03-17",
+        "effort": "none",
+        "ms": 0,
+        "requested": false,
+        "type": "clarify"
+      },
+      {
+        "i": 7,
+        "model": "gpt-5.4-mini-2026-03-17",
+        "effort": "none",
+        "ms": 0,
+        "requested": false,
+        "type": "clarify"
+      },
+      {
+        "i": 7,
+        "model": "gpt-6.3-astra",
+        "effort": "low",
+        "ms": 0,
+        "requested": false,
+        "type": "clarify"
+      }
+    ]
+  }
+}

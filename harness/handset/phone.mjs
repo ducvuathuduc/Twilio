@@ -6,6 +6,13 @@ const elements = Object.fromEntries(
 const keys = [...document.querySelectorAll('[data-digit]')]
 const silence = new Uint8Array(160).fill(0xff)
 let call = null
+const voiceChoice = elements['voice-choice']
+let grant = new URLSearchParams(location.hash.slice(1)).get('launch')
+const business = grant!==null
+if (business) history.replaceState(null,'',location.pathname)
+const selectedVoice = new URLSearchParams(location.hash.slice(1)).get('voice')
+if ([...voiceChoice.options].some(o=>o.value===selectedVoice)) voiceChoice.value=selectedVoice
+elements.language.addEventListener('change',updateControls)
 
 const messages = {
   connecting: ['Connecting…', 'Allow the microphone in your browser to continue.'],
@@ -30,6 +37,30 @@ const messages = {
   microphone: ['Microphone unavailable', 'Check your browser microphone permission and start a new call.']
 }
 
+function prepareAssistant() {
+  document.querySelector('.intro h1').textContent='Talk to your assistant'
+  document.querySelector('.intro p').textContent='Ask a question about the business.'
+  document.querySelector('.language').hidden=true
+  document.querySelector('.guide').hidden=true
+  document.querySelector('#desk-heading + p').textContent='Suggested questions'
+  elements['desk-heading'].textContent='Business knowledge'
+  elements['desk-status'].querySelector('strong').textContent='Assistant locked'
+  elements['desk-status'].querySelector('p').textContent='Enter the temporary code shown in your assistant editor.'
+  elements['change-heading'].textContent='Latest answer'
+  elements['audio-note'].querySelector('p').textContent='Use public information only. Cartesia processes speech. OpenAI can match approved vocabulary to saved questions.'
+  change('idle','Waiting for a question','Answers come from the saved version of this assistant.')
+  Object.assign(messages,{
+    pin:['Enter call code','Use the six digits shown in the assistant editor.'],
+    ready:['Ready for questions','Ask a question. Press #3 for longer pauses or #4 for slower speech.'],
+    listening:['Listening','Speak naturally.'],
+    thinking:['Looking it up','Checking saved answers.'],
+    speaking:['Assistant speaking','Speak to interrupt.'],
+    ended:['Call ended','Open the assistant editor for a new call code.'],
+    disconnected:['Disconnected','Check that the assistant is still available.'],
+    keypad:['Speech unavailable','End this call and try again.']
+  })
+}
+
 function show(state) {
   const [title, detail] = messages[state]
   elements['call-display'].dataset.state = state === 'speaking' || state === 'listening' ? 'live' : state
@@ -42,12 +73,15 @@ function updateControls() {
   elements.connection.textContent = connected ? 'Connected' : call ? 'Connecting' : 'Offline'
   elements['connection-dot'].classList.toggle('live', connected)
   elements.language.disabled = Boolean(call)
+  voiceChoice.disabled = Boolean(call) || elements.language.value !== 'en'
   elements['consent-row'].hidden = Boolean(call)
-  elements.call.disabled = !call && !elements.consent.checked
+  elements.call.disabled = !call && (!elements.consent.checked || (business && !grant))
+  if (!call && business && !grant) elements['consent-row'].hidden=true
   elements.call.querySelector('span').textContent = call ? 'Hang up' : 'Start call'
   elements.call.classList.toggle('ended', Boolean(call))
+  elements['case-form'].hidden=!business||!call?.authenticated
   elements.mute.hidden = !call?.authenticated
-  elements['keypad-help'].hidden = !call?.authenticated
+  elements['keypad-help'].hidden = business || !call?.authenticated
   elements.mute.setAttribute('aria-pressed', String(Boolean(call?.muted)))
   elements.mute.setAttribute('aria-label', call?.muted ? 'Unmute microphone' : 'Mute microphone')
   elements.mute.querySelector('span').textContent = call?.muted ? 'Unmute' : 'Mute'
@@ -178,6 +212,7 @@ function receive(session, raw) {
         acknowledge(session)
       }
       return
+    case 'assistant':
     case 'desk':
       if (!session.authenticated) {
         session.authenticated = true
@@ -185,6 +220,23 @@ function receive(session, raw) {
         if(!session.capture)startCapture(session)
         show('ready')
         updateControls()
+      }
+      if (business) {
+        document.querySelector('.intro h1').textContent=data.name
+        const languageLabel = { 'vi-VN':'Tiếng Việt', 'es-US':'Español' }[data.locale]
+        document.querySelector('.intro p').textContent=(data.voice ?? languageLabel)+' · Version '+data.revision
+        elements['desk-status'].hidden=true
+        const prompts=elements['desk-orders']
+        prompts.classList.add('suggestions')
+        prompts.hidden=false
+        prompts.replaceChildren(...data.examples.map((example,index)=>{
+          const p=document.createElement('button')
+          p.type='button'
+          p.onclick=()=>send(session,JSON.stringify({event:'select-topic',index}))
+          p.textContent=example
+          return p
+        }))
+        return
       }
       return updateDesk(data.orders)
     case 'locked':
@@ -207,6 +259,28 @@ function receive(session, raw) {
   }
 
   switch (data.event) {
+    case 'topic-busy':
+      change('idle','Please wait','Select a question once the current reply has finished.')
+      break
+    case 'case-created':
+      elements['case-message'].textContent='Case #'+data.reference+' is in the team queue.'
+      elements['case-reason'].disabled=true
+      elements['case-send'].disabled=true
+      break
+    case 'case-unavailable':
+      elements['case-message'].textContent='Could not confirm the case. Check the queue before trying again.'
+      elements['case-send'].disabled=false
+      break
+    case 'answer':
+      if (business) {
+        session.turnState='ready'
+        if(!session.manualCategory && !data.matched && data.suggestedReason && !elements['case-reason'].disabled){
+          elements['case-reason'].value=data.suggestedReason
+          elements['case-message'].textContent='Check the category before you open a case. No request has been sent.'
+        }
+        change('idle',data.matched ? data.question : 'No matching answer',data.answer)
+      }
+      break
     case 'proposal':
       session.proposal = data
       change('proposal', 'Proposed change', data.site + ' delivery · Reference ' + data.revision, data)
@@ -259,6 +333,7 @@ function endCall(session, reason = 'ended') {
 
   updateDesk(null)
   change('idle', 'Waiting for a request', 'Proposal and receipt details will appear here during the call.')
+  if (business) prepareAssistant()
   updateControls()
   show(reason)
   if (reason === 'ended') elements.call.focus()
@@ -300,8 +375,12 @@ async function startCall() {
   try {
     const url = new URL('/call', location.href)
     url.protocol = 'ws:'
-    if (locale !== 'en') url.searchParams.set('language', locale)
-    const socket = new WebSocket(url)
+    if (business) url.pathname='/assistant'
+    else if (locale !== 'en') url.searchParams.set('language', locale)
+    else url.searchParams.set('voice',voiceChoice.value)
+    if (business && !grant) return endCall(session,'unavailable')
+    const socket = business ? new WebSocket(url,grant) : new WebSocket(url)
+    grant=null
     session.socket = socket
     socket.onopen = () => {
       if (session !== call) return
@@ -320,6 +399,15 @@ async function startCall() {
   } catch {
     endCall(session, 'unavailable')
   }
+}
+
+elements['case-reason'].onchange=()=>{if(call)call.manualCategory=true}
+elements['case-form'].onsubmit=event=>{
+  event.preventDefault()
+  if(!business||!call?.authenticated||elements['case-send'].disabled)return
+  elements['case-send'].disabled=true
+  elements['case-message'].textContent='Saving…'
+  send(call,JSON.stringify({event:'request-service',reason:elements['case-reason'].value}))
 }
 
 function dial(digit) {
@@ -342,3 +430,4 @@ elements.mute.addEventListener('click', () => {
   updateControls()
 })
 addEventListener('pagehide', () => { if (call) endCall(call) })
+if (business) prepareAssistant()

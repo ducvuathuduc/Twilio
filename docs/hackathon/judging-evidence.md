@@ -1,8 +1,24 @@
 # Ma trận bằng chứng chấm thi
 
-Track 1 — The Voice AI Agent. Official Rules §6 công bố vòng 1 pass/fail và năm tiêu chí có trọng số bằng nhau ở vòng 2. Bảng 100 điểm dưới đây là công cụ kiểm duyệt nội bộ. Chưa chấm điểm bản dự thi. Đã có [replay cục bộ](../../benchmarks/RESULTS.md), còn thiếu video và dữ liệu cuộc gọi thật. [Official Rules §6](https://twilio.devpost.com/rules)
+Track 1 — The Voice AI Agent. Official Rules §6 công bố vòng 1 pass/fail và năm tiêu chí có trọng số bằng nhau ở vòng 2. Bảng 100 điểm dưới đây là công cụ kiểm duyệt nội bộ. Đã diễn tập nội bộ trên bản web và mã cục bộ. Đã có [replay cục bộ](../../benchmarks/RESULTS.md), còn thiếu video và dữ liệu cuộc gọi thật. [Official Rules §6](https://twilio.devpost.com/rules)
 
 Đối chiếu ngày 17/12/2026 ICT. Thứ tự phá hòa là Technological Implementation → Design → Potential Impact → Innovation/Idea → Presentation, sau đó hội đồng bỏ phiếu nếu vẫn hòa. Giám khảo có thể chấm từ hồ sơ và video. Hạn nộp là **08:00 ICT ngày 26/01/2027**, hạn giữ quyền truy cập kiểm thử miễn phí là **08:00 ICT ngày 17/02/2027**, công bố giải lúc **05:00 ICT ngày 20/02/2027**. Thể lệ mở chấm lúc 00:00 ICT ngày 05/02, sớm hơn một giờ so với Schedule. Chuẩn bị theo giờ thể lệ. [Official Rules §§1, 4, 6, 8, 11](https://twilio.devpost.com/rules), [Schedule](https://twilio.devpost.com/details/dates)
+
+## Diễn tập Yardline ngày 23/12/2026
+
+Đánh giá có ngữ cảnh của người triển khai. Không có giám khảo hay người nghe độc lập tham gia. Thang nội bộ 0, 3 hoặc 5 cho mỗi mục theo ma trận phía dưới. [Thể lệ §4 và §6](https://twilio.devpost.com/rules) chỉ quy định hai vòng, năm tiêu chí ngang trọng số và thứ tự phân xử hòa. **Chưa đủ hồ sơ nộp.** Phù hợp Track 1 về đề tài và công nghệ. Chưa xác minh số gọi dành cho giám khảo hoạt động hết hành trình, video công khai, quyền truy cập suốt kỳ chấm hoặc mã nguồn công khai đúng phiên bản.
+
+| Tiêu chí | Từng mục theo thứ tự ma trận | Điểm | Căn cứ |
+|---|---|---|---|
+| Công nghệ | 0 + 3 + 5 + 0 | 8/20 | [Gateway](../../harness/voice-check.mjs) có dấu hiệu ngắt, thu hồi phê duyệt và đọc sổ. [Đo ghép cặp](../evidence/voice/yardline-20261223.json) đo riêng TTS. Thiếu độ trễ nghe đầu cuối trên số thật. |
+| Thiết kế | 3 + 3 + 3 + 3 | 12/20 | [Lời thoại](https://yardline-studio.vtech-studio-0628.chatgpt.site/calls) và [ca kiểm thử](../../tests/dispatch-voice.test.mjs) cho thấy sửa địa điểm, giờ bận và gọi lại. Không chấm 5 cho âm thanh khi chưa có người nghe độc lập. |
+| Tác động | 5 + 3 + 5 + 5 | 18/20 | Người phụ trách công trường, [ràng buộc trước khi trộn](../product/requirements.md), trạng thái trước/sau và [baseline](../../benchmarks/RESULTS.md) rõ. Điểm này chỉ xét bằng chứng tác vụ. Chưa đo tần suất, thời gian tiết kiệm hay ý định trả tiền tại trạm thật. |
+| Sáng tạo | 5 + 5 + 5 + 0 | 15/20 | [Tra đúng biên nhận sau ngắt](../../tests/voice-recovery.test.mjs), [phục hồi và gửi trùng](../../tests/receipt-feed.test.mjs). Chưa có thử nghiệm ngang điều kiện với đối thủ gần nhất. B+ ngang VTE. |
+| Trình bày | 0 + 0 + 3 + 0 | 3/20 | Trang hướng dẫn cho thấy vai trò của Twilio. Chưa có video cuộc gọi trực tiếp, toàn hành trình thật hoặc bản công khai chứa các thay đổi hiện tại trong repo dự thi. |
+
+**Tổng 56/100 theo thang bằng chứng nội bộ.** Không phải xác suất thắng. Ba ưu tiên là kiểm tra số inbound và quay cuộc gọi hoàn chỉnh, đo barge-in và chất lượng nghe với người mới, sau đó đóng phiên bản nguồn kèm hướng dẫn và video tiếng Anh dưới ba phút. Không dùng demo dựng sẵn làm bằng chứng cuộc gọi thật.
+
+Phản ví dụ để giám khảo tự thử trên [simulator](https://yardline-studio.vtech-studio-0628.chatgpt.site/studio) là West lúc 2 PM và một công trường khác chiếm giờ. West phải ở 10 AM, không có biên nhận cho đề nghị này. Khi chọn rớt cuộc gọi sau phê duyệt, West phải ở 2 PM với một biên nhận. Thử [đẩy sự kiện hai lần](https://yardline-studio.vtech-studio-0628.chatgpt.site/integrations). Lần hai không tăng phiên bản. Trường hợp có bản mới hơn phải trả về xung đột.
 
 ## Vòng 1 và checklist nộp
 

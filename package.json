@@ -3,7 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=22.23.0" },
+  "engines": {
+    "node": ">=22.23.0"
+  },
   "scripts": {
     "test": "node --test tests/*.test.mjs",
     "test:unit": "node --test tests/compiler.test.mjs tests/intent.test.mjs tests/route.test.mjs tests/playback.test.mjs",
@@ -17,9 +19,16 @@
     "bench": "node benchmarks/run.mjs",
     "inspect": "node src/inspect.mjs",
     "try:voice": "node --env-file-if-exists=.env.local harness/handset/start.mjs",
+    "manage": "node --env-file-if-exists=.env.local harness/handset/start.mjs --studio --manage",
+    "studio": "node --env-file-if-exists=.env.local harness/handset/start.mjs --studio",
     "demo": "node src/demo.mjs",
+    "showcase": "node harness/showcase/preview.mjs",
     "replay": "node harness/replay/build.mjs",
     "start": "node src/server.mjs"
   },
-  "dependencies": { "twilio": "6.4.0", "ws": "8.23.2" }
+  "dependencies": {
+    "@twilio/voice-sdk": "2.19.2",
+    "twilio": "6.4.0",
+    "ws": "8.23.2"
+  }
 }

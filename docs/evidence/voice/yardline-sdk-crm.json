@@ -1,0 +1,81 @@
+{
+  "scope": "One signed Twilio SDK WebRTC session using a synthetic caller on an isolated desk. After hangup the test runner passed the verified synthetic receipt to the deployed practice queue. Public phone menu and PSTN ingress were not exercised.",
+  "archive": "f09bf46975d53ce2b9ea3bbb81586530b6d95194acc53bd45954297e4d2997ef",
+  "manifest": "98ed54af417258f49a63230161e32e70ccb9211a2fc13477805c7d316267ac71",
+  "startedAt": "2026-12-24T12:08:02.462Z",
+  "completedAt": "2026-12-24T12:09:06.037Z",
+  "provider": {
+    "status": "completed",
+    "durationSeconds": 45,
+    "price": null,
+    "currency": "USD",
+    "voiceSDK": true,
+    "phoneDestination": false
+  },
+  "turns": [
+    {
+      "language": "en",
+      "endpointMs": 602,
+      "endpointAudioMs": 600,
+      "sttTailMs": 116,
+      "decisionMs": 38,
+      "ttsFirstMs": 168,
+      "lastVoicedToEnqueueMs": 923,
+      "browserAfterClipMs": 1392
+    },
+    {
+      "language": "en",
+      "endpointMs": 603,
+      "endpointAudioMs": 600,
+      "sttTailMs": 103,
+      "decisionMs": 2149,
+      "ttsFirstMs": 192,
+      "lastVoicedToEnqueueMs": 3046,
+      "browserAfterClipMs": 3485
+    }
+  ],
+  "observedOverlapTailMs": 606,
+  "model": {
+    "apiCalls": 1,
+    "input": 398,
+    "output": 46
+  },
+  "orders": [
+    [
+      "East",
+      13,
+      2
+    ],
+    [
+      "West",
+      10,
+      1
+    ]
+  ],
+  "receipts": [
+    [
+      "East",
+      11,
+      13,
+      2,
+      2
+    ]
+  ],
+  "pending": 0,
+  "hubspot": {
+    "dailyLimit": 50,
+    "state": "sent",
+    "readBackMatches": true
+  },
+  "cleanup": {
+    "key": true,
+    "app": true,
+    "appLookup": 404,
+    "keyLookup": 404,
+    "temporaryRuleRemoved": true,
+    "health": 200,
+    "unsignedVoice": 403,
+    "sdkVoice": 404,
+    "publicDelivery": 404
+  }
+}

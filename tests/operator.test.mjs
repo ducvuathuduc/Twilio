@@ -11,14 +11,14 @@ import { createOperator } from '../src/operator/server.mjs'
 
 const secret = () => randomBytes(24).toString('hex')
 
-async function serve(t, initialize = true, intake) {
+async function serve(t, initialize = true, intake, delivery) {
   const directory = mkdtempSync(join(tmpdir(), 'pourshift-operator-'))
   const path = join(directory, 'test.sqlite')
   const pin = String(810000 + 912)
   const engine = initialize ? new Engine({ path, pin }) : null
   const token = secret()
   const audit = []
-  const server = createOperator({ path, token, intake, log: item => audit.push(item) })
+  const server = createOperator({ path, token, intake, delivery, log: item => audit.push(item) })
   server.listen(0)
   await once(server, 'listening')
   const { address, port } = server.address()
@@ -46,6 +46,18 @@ async function serve(t, initialize = true, intake) {
   return { server, read, engine, pin, token, audit }
 }
 
+test('only authenticated operators see sanitized delivery counts, with no HubSpot data',async t=>{
+  const states={pending:3,sending:0,sent:1,uncertain:1}
+  let queue=null
+  const {read}=await serve(t,false,null,()=>({queue,deliveryErrors:0}))
+  assert.equal((await read('/api/delivery',{authorized:false})).status,401)
+  assert.deepEqual((await read('/api/delivery')).json(),{configured:false,deliveryErrors:0})
+  queue={states:{...states,privateField:'credential'},account:'not for export'}
+  assert.deepEqual((await read('/api/delivery')).json(),{configured:true,states,deliveryErrors:0})
+  queue.states.sent=-1
+  assert.equal((await read('/api/delivery')).status,503)
+})
+
 test('operator serves the five-view shell and protects all operational endpoints', async t => {
   const { read, token, server, audit } = await serve(t)
   assert.throws(() => server.listen(12345, '0.0.0.0'), /loopback/)
@@ -59,6 +71,7 @@ test('operator serves the five-view shell and protects all operational endpoints
   assert.match(page.headers['content-security-policy'], /frame-ancestors 'none'/)
   assert.equal(page.headers['cache-control'], 'no-store')
   assert.equal((await read('/app.mjs', { authorized: false })).status, 200)
+  assert.equal((await read('/desk.mjs', { authorized: false })).status, 200)
   assert.equal((await read('/styles.css', { authorized: false })).status, 200)
   for (const route of ['/health', '/ready', '/api/overview', '/api/orders', '/api/transactions', '/api/calls', '/api/audit', '/api/orders/East', '/api/transactions/1', '/api/receipts/1']) {
     assert.equal((await read(route, { authorized: false })).status, 401, route)
@@ -85,6 +98,9 @@ test('committed history, receipt lookup and audit come from the ledger', async t
   const { receipt } = engine.step({ type: 'confirm', code: proposed.code })
   assert.equal(receipt.new_hour, 13)
   const orders = (await read('/api/orders')).json().orders
+  const { overview } = (await read('/api/overview')).json()
+  assert.deepEqual(overview.orders, orders)
+  assert.equal(overview.recentTransactions[0].newHour, overview.orders.find(order => order.site === 'East').hour)
   assert.deepEqual(orders.find(o => o.site === 'East').availableSlots, [12, 14])
   assert.equal(orders.find(o => o.site === 'East').hour, 13)
   assert.equal(orders.find(o => o.site === 'West').hour, 10)
@@ -107,6 +123,8 @@ test('sanitized transient events feed live views without becoming durable receip
   const callId = randomBytes(12).toString('hex')
   const privateText = randomBytes(20).toString('hex')
   assert.equal(server.record({ type: 'connected', callId, locale: 'en-US', transcript: privateText }), true)
+  assert.equal(server.record({ type:'agent_routed', callId, agent:'lookup' }),true)
+  assert.equal(server.record({ type:'agent_routed', callId, agent:privateText }),false)
   assert.equal(server.record({ type: 'turn', callId, locale: 'vi-VN', reason: 'correction', text: privateText }), true)
   assert.equal(server.record({ type: 'awaiting_approval', callId, site: 'East', oldHour: 11, newHour: 13, revision: 27 }), true)
   assert.equal(server.record({ type: 'turn', callId, reason: privateText }), false)
@@ -127,6 +145,7 @@ test('sanitized transient events feed live views without becoming durable receip
   assert.equal(unverified.execution, 'unknown')
   const calls = (await read('/api/calls')).json().calls
   assert.equal(calls[0].locale, 'vi-VN')
+  assert.equal(calls[0].agent,'lookup')
   assert.ok(calls[0].turns.some(turn => turn.reason === 'correction'))
   assert.ok(!JSON.stringify(calls).includes(privateText))
   server.record({ type: 'error', callId, reason: 'transport' })

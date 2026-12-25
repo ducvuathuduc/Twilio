@@ -208,3 +208,18 @@ test('live STT refuses oversized and empty streams and releases the input on can
   await assert.rejects(task,/canceled/)
   assert.equal(stream.destroyed,true)
 })
+
+test('public vocabulary is bounded, ignores unknown text and never leaks custom terms',async t=>{
+  const {knowledgeTerms}=await import('../src/recognition-vocabulary.mjs')
+  const terms=knowledgeTerms([{question:'Tôi có thể trả hàng ở điểm riêng không?'}],'vi')
+  assert.deepEqual(terms,['trả hàng'])
+  const lab=await fixture(t,(socket,request)=>{
+    const params=new URL(request.url,'http://localhost').searchParams
+    assert.deepEqual(params.getAll('keyterm'),['trả hàng'])
+    socket.on('message',(_,binary)=>{if(!binary)socket.send(JSON.stringify({type:'flush_done'}))})
+  })
+  const audio=Buffer.alloc(160,255)
+  await assert.rejects(lab.transcribe({audio,terms:['customer supplied']}),/vocabulary/)
+  await lab.transcribe({audio,language:'vi',model:'ink-preview',terms})
+  assert.equal(lab.usage().attempts,1)
+})

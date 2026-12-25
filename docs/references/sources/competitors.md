@@ -177,3 +177,45 @@ Tra cứu 13/12/2026 giờ Việt Nam. Ngày không ghi nghĩa là bản nguồn
 ### C44 — Twilio/AWS Blueprint
 
 **VERIFIED FACT · cao.** Blueprint 25/11/2026 theo ngày UTC mô tả deterministic front door, caller verification theo cấp, scripted payment readback, gửi lại tool request một lần với cùng idempotency key, handoff và đưa kết quả vào conversation history. **Giới hạn:** Twilio nói rõ đây là mock bank với dữ liệu hư cấu và là reference demo. **Hàm ý:** phân quyền LLM khỏi lúc thực thi, xác minh caller và idempotent retry là tiền lệ công khai. Giá trị đề xuất nằm ở việc chứng minh trạng thái cuối của lệnh sửa nhiều đơn, sau xung đột và mất phản hồi. [Blueprint Twilio x AWS](https://www.twilio.com/en-us/blog/developers/tutorials/integrations/blueprint-voice-ai-agent-guardrails-twilio-aws)
+
+## Mẫu giao diện Yardline · 23/12/2026
+
+Các liên kết dưới đây trỏ đến ảnh hoặc luồng đã xem trong Mobbin. Đây là lựa chọn theo tác vụ của Yardline. Không có dữ liệu xếp hạng thị phần hay đánh giá độ tin cậy của nhà cung cấp. Chỉ xem những màn hình liên quan. Không phát hành ảnh Mobbin, logo hãng hoặc dữ liệu người dùng trong bản demo.
+
+| Mẫu đã xem | Chi tiết quan sát và quyết định |
+|---|---|
+| [Cartesia](https://mobbin.com/sites/sections/f84356f3-5c58-4bde-9e9a-5b3515d14d6e) | Chọn trang giới thiệu có nền xanh, tiêu đề serif và hai thao tác trên cùng hàng. Màu RGB phổ biến nhất trong vùng nút chính của ảnh là 1, 78, 34. Chọn #014E22 cho Yardline. |
+| [ElevenAgents](https://mobbin.com/flows/b2b7790e-7c56-495f-8d9d-8b92d2448546) | Giữ thanh điều hướng, hàng chỉ số và vị trí bảng chính. Dùng lịch giao và trạng thái sổ thay các chỉ số chi phí thiếu dữ liệu. |
+| [Vapi](https://mobbin.com/flows/425594d2-6a44-4f67-bbe0-fae34d4f43f2) | Danh sách phiên có nhãn kết quả. Chỉ hiện mã rút gọn, không hiện số điện thoại. |
+| [Quo](https://mobbin.com/screens/059586d9-7bc8-47dd-b3e5-2a4d9c16e3ad) | Hội thoại bên cạnh thông tin liên quan, áp dụng cho minh họa cuộc gọi. |
+| [Dialpad](https://mobbin.com/screens/b7d1b149-5b31-4c7b-987a-48c90098eb42) | Nhiều thao tác khởi tạo. Bản hướng dẫn của Yardline chỉ có một luồng đổi lịch. |
+| [Front](https://mobbin.com/screens/93a5528b-ea4d-459d-95df-a967881c4874) | Hộp thư nhiều cột. Thu gọn sự kiện theo phiên để dùng trên điện thoại. |
+| [Intercom](https://mobbin.com/screens/c9b71ba0-6b38-4aeb-96e4-26e9f9a8cab1) | Khung nhập trống phù hợp khi có chatbot. Demo dùng thao tác theo bước để không mời nhập dữ liệu thật. |
+| [Calendly](https://mobbin.com/screens/e3f89af4-9711-4a76-b0ed-7d31bd33920f) | Dùng khung giờ đọc nhanh và tên địa điểm. Phân biệt giờ trống, đã có đơn và không khả dụng. |
+| [Attio](https://mobbin.com/screens/4adb35f8-087c-4123-90f1-da4620dbe159) | Nhãn nhóm trong thanh điều hướng và vùng thông tin chính thoáng. |
+| [Otter AI](https://mobbin.com/screens/aeb8b216-b50d-4520-a779-eb87a2c07a0e) | Lịch và hoạt động trên cùng trang. Bỏ thao tác ghi âm trong bản công khai. |
+| [Voiceflow](https://mobbin.com/sites/sections/5a1a4f1d-10db-4f12-8f3b-e47f9fafff1f) | Đã thử trang giới thiệu kiểu này trước khi chọn Cartesia. Giữ ảnh minh họa xe trộn do AI tạo ở phần kịch bản tương tác. |
+
+### Bổ sung giao diện và giọng nói · 23/12/2026
+
+MCP Mobbin cung cấp các ảnh web và luồng tham chiếu sau. Chỉ dùng cấu trúc thao tác. Trang dùng ảnh và nội dung riêng cho Yardline.
+
+* [Grok](https://mobbin.com/sites/sections/a8d43438-943f-4b9f-9642-18bb0d9b3f9d?utm_source=chatgpt&utm_medium=ai-assistant&utm_source_platform=mcp) và [PlayAI](https://mobbin.com/sites/sections/2725f4b1-9618-4f61-ac93-d10c300122b8?utm_source=chatgpt&utm_medium=ai-assistant&utm_source_platform=mcp) đặt thao tác thử giọng cạnh hình sản phẩm. Bản mới cho nghe ngay trên ảnh công trường.
+* [Otter AI](https://mobbin.com/screens/d770d880-e9c3-4b63-a009-a568d821aff3?utm_source=chatgpt&utm_medium=ai-assistant&utm_source_platform=mcp) và [ElevenLabs](https://mobbin.com/screens/0ce2e993-4b26-4e04-bfeb-ac0a44dc226c?utm_source=chatgpt&utm_medium=ai-assistant&utm_source_platform=mcp) cho thấy phát âm thanh và lời từng bên. Yardline chỉ hiển thị kịch bản mẫu.
+* [Vapi](https://mobbin.com/flows/544b0215-0db4-4ae9-8a20-c4cb885dabf8?tab=screens&utm_source=chatgpt&utm_medium=ai-assistant&utm_source_platform=mcp) và [ElevenLabs](https://mobbin.com/screens/0789dbd3-fe46-4b20-8766-4d34449bf9ca?utm_source=chatgpt&utm_medium=ai-assistant&utm_source_platform=mcp) tách đầu vào thử với kết quả. Bản mô phỏng có 30 tổ hợp xác định trước.
+* [Anchor](https://mobbin.com/sites/sections/977d5ff4-6788-4b46-84db-4a281538dba9?utm_source=chatgpt&utm_medium=ai-assistant&utm_source_platform=mcp) cho cấu trúc ví dụ dữ liệu bên cạnh giải thích, [Linear](https://mobbin.com/sites/sections/d6c2b93f-12e3-4d57-88c9-0753507e3abc?utm_source=chatgpt&utm_medium=ai-assistant&utm_source_platform=mcp) cho cách nhóm kiểm soát quyền và [V7](https://mobbin.com/sites/sections/bac4b9ac-b6a8-4f6e-bbc8-edf7e3fbc990?utm_source=chatgpt&utm_medium=ai-assistant&utm_source_platform=mcp) cho các nhóm điều hướng cuối trang. Không kế thừa chứng nhận hoặc khách hàng của các bên.
+
+### Yardline · Tham chiếu Vapi nền sáng
+
+Đối chiếu ngày 23/12/2026. [Trang chủ Vapi](https://vapi.ai/) tại 1440 px dùng thanh thông báo 40 px, thanh điều hướng 72 px, khối giới thiệu cao 620 px, chữ tiêu đề Avantt 80 px với chiều cao dòng 81,6 px. Bản Yardline đo cùng kích thước ba phần, đầu văn bản x 128 và bộ chọn tại y 549. Bản này dùng Manrope do chưa có tệp và quyền nhúng [Avantt](https://displaay.net/typeface/avantt). Ứng dụng dùng Inter. Các ảnh giao diện tối được chuyển sang giao diện sáng. Không dùng lại logo, tệp ảnh, video hay lời chứng thực của nhà cung cấp.
+
+| Màn hình Mobbin đã xem | Hành vi áp dụng |
+|---|---|
+| [Vapi Assistants](https://mobbin.com/screens/f6b03c24-1c95-4e8f-b8c9-1260b1583121?utm_source=chatgpt&utm_medium=ai-assistant&utm_source_platform=mcp) | Thanh điều hướng 239 px, danh sách 266 px, khu vực cấu hình, chuyển thẻ và thử giọng. |
+| [Vapi Voice Library](https://mobbin.com/flows/f2effd69-ad25-4e5d-a923-338758675d30?tab=screens&utm_source=chatgpt&utm_medium=ai-assistant&utm_source_platform=mcp) | Tìm, nghe, dừng và chọn một giọng trong tám giọng sẵn có. |
+| [Vapi Call Logs](https://mobbin.com/screens/fe07a1db-3fb1-45ed-ba5e-54aecdc9aed7?utm_source=chatgpt&utm_medium=ai-assistant&utm_source_platform=mcp) | Lọc kết quả, mở chi tiết, xuất JSON mẫu. |
+| [Vapi Metrics](https://mobbin.com/screens/fbd362c9-f7fe-46a4-a8cf-bc676e25ffdc?utm_source=chatgpt&utm_medium=ai-assistant&utm_source_platform=mcp) | Bốn biểu đồ từ 24 cặp đo của dự án. |
+| [Vapi Workflows](https://mobbin.com/flows/fbfd8808-914e-49d1-bcc3-b2b0203f32cc?tab=screens&utm_source=chatgpt&utm_medium=ai-assistant&utm_source_platform=mcp) | Sơ đồ thực thi có chi tiết từng bước. Luồng phê duyệt cố định. |
+| [Vapi Evaluations](https://mobbin.com/screens/de2ecd9a-738a-4333-b90b-3ce43a12ed14?utm_source=chatgpt&utm_medium=ai-assistant&utm_source_platform=mcp) | Chạy kiểm tra trạng thái, lọc và xuất kết quả. |
+| [Vapi Tools](https://mobbin.com/screens/cea436b7-66d8-48e6-b6d5-3f2a4cfed022?utm_source=chatgpt&utm_medium=ai-assistant&utm_source_platform=mcp) | Đưa công cụ và kiểm thử sự kiện vào cùng sidebar. |
+| [Vapi Phone Numbers](https://mobbin.com/screens/5ea9eb1c-22c7-46e5-b362-e0aa8d7c1a8a?utm_source=chatgpt&utm_medium=ai-assistant&utm_source_platform=mcp) | Chỉ tham khảo bố cục. Chưa cấp số, gọi ra hoặc lưu thông tin liên hệ từ web. |

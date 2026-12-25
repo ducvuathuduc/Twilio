@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>PourShift | Voice rehearsal</title>
+  <title>Yardline | Voice rehearsal</title>
   <link rel="stylesheet" href="./styles.css">
   <script type="module" src="./phone.mjs"></script>
 </head>
@@ -15,27 +15,30 @@
     <symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3M12 14v3"/></symbol>
     <symbol id="clipboard" viewBox="0 0 24 24"><path d="M8 5H5v16h14V5h-3M9 12h6m-6 4h4"/><rect x="8" y="3" width="8" height="4" rx="1"/></symbol>
     <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
-    <symbol id="signal" viewBox="0 0 24 24"><path d="M3 12h3l2-5 3 10 3-13 3 13 2-5h2"/></symbol>
-    <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
     <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></symbol>
     <symbol id="truck" viewBox="0 0 24 24"><path d="M2 5h13v12H2V5Zm13 5h4l3 4v3h-7"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></symbol>
-    <symbol id="brand" viewBox="0 0 24 24"><path d="M3 18 8.5 6h3L6 18H3Zm7 0 5.5-12h3L13 18h-3Z" fill="currentColor" stroke="none"/><path d="m17 18 3-6h1l-3 6h-1Z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="brand" viewBox="0 0 24 24"><path d="M1 3h5l6 9 6-9h5l-8.7 13v5H9.7v-5zM9.5 2.5h5V5L12 8.75 9.5 5z" fill="currentColor" stroke="none"/></symbol>
   </svg>
 
   <header class="topbar">
     <div class="shell topbar-inner">
-      <a class="brand" href="./" aria-label="PourShift home"><span class="brand-icon"><svg><use href="#brand"/></svg></span><span>Pour<span>Shift</span></span></a>
-      <p class="environment"><span></span>Local rehearsal</p>
+      <a class="brand" href="./" aria-label="Yardline home"><svg aria-hidden="true"><use href="#brand"/></svg><span>Yardline</span></a>
+      <p class="environment"><span aria-hidden="true"></span>Local rehearsal</p>
     </div>
   </header>
 
   <main class="shell">
     <div class="intro">
       <div>
-        <h1>Voice rehearsal</h1>
-        <p>Practice rescheduling a ready-mix delivery with the PourShift voice agent.</p>
+        <h1>Talk to Yardline</h1>
+        <p>Reschedule a sample delivery and check the receipt.</p>
       </div>
       <div class="language">
+        <label for="voice-choice">Voice</label>
+        <select id="voice-choice">
+          <option>Savannah</option><option>Jameson</option><option>Cathy</option><option>Jo</option>
+          <option>Dorothy</option><option>Henry</option><option>Kira</option><option>Jordan</option>
+        </select>
         <svg aria-hidden="true"><use href="#globe"/></svg>
         <label for="language">Call language</label>
         <select id="language">
@@ -50,13 +53,13 @@
       <section class="handset" aria-labelledby="handset-heading">
         <div class="handset-heading">
           <div class="handset-title"><svg aria-hidden="true"><use href="#phone"/></svg><h2 id="handset-heading">Handset</h2></div>
-          <div class="connection"><span id="connection-dot"></span><span id="connection">Offline</span></div>
+          <div class="connection"><span id="connection-dot" aria-hidden="true"></span><span id="connection">Offline</span></div>
         </div>
         <div class="call-display" data-state="idle" id="call-display">
-          <div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <span class="voice-orb" aria-hidden="true"><span></span></span>
           <div class="call-copy" role="status" aria-atomic="true">
             <h3 id="call-title">Ready to call</h3>
-            <p id="call-detail">Start a call to connect to the rehearsal desk.</p>
+            <p id="call-detail">Enable your microphone to start.</p>
           </div>
         </div>
         <div class="dial" role="group" aria-label="Telephone keypad">
@@ -84,8 +87,7 @@
         <section class="panel" aria-labelledby="desk-heading">
           <div class="panel-heading">
             <span class="panel-icon"><svg aria-hidden="true"><use href="#truck"/></svg></span>
-            <div><h2 id="desk-heading">Dispatch board</h2><p>Current ready-mix delivery slots</p></div>
-            <span class="pill">Sample data</span>
+            <div><h2 id="desk-heading">Dispatch board</h2><p>Sample delivery slots · Plant local time</p></div>
           </div>
           <div id="desk-status" class="desk-locked">
             <span class="lock-icon"><svg aria-hidden="true"><use href="#lock"/></svg></span>
@@ -93,15 +95,25 @@
             <p>Enter your demo PIN on the handset to see the schedule.</p>
           </div>
           <div id="desk-orders" class="desk-orders" hidden></div>
+          <form id="case-form" hidden>
+            <label for="case-reason">Need help from the team?</label>
+            <select id="case-reason">
+              <option value="appointment">Appointment</option><option value="order-status">Order status</option>
+              <option value="billing">Billing</option><option value="technical-support">Technical support</option>
+              <option value="returns">Returns</option><option value="complaint">Complaint</option><option value="other">Other</option>
+            </select>
+            <button type="submit" id="case-send">Open service case</button>
+            <small role="status" id="case-message">One request per call. No phone number or recording is attached.</small>
+          </form>
         </section>
 
         <section class="panel" aria-labelledby="change-heading">
           <div class="panel-heading">
             <span class="panel-icon"><svg aria-hidden="true"><use href="#clipboard"/></svg></span>
-            <div><h2 id="change-heading">Change &amp; receipt</h2><p>Follow the current proposal or look up a confirmed change.</p></div>
+            <h2 id="change-heading">Change &amp; receipt</h2>
           </div>
           <div id="change" class="change" role="status" aria-atomic="true">
-            <span id="change-status" class="change-status"><i></i><span>Waiting for a request</span></span>
+            <span id="change-status" class="change-status"><i aria-hidden="true"></i><span>Waiting for a request</span></span>
             <p id="change-info">Proposal and receipt details will appear here during the call.</p>
             <div id="change-times" class="change-times" hidden>
               <span id="old-slot"></span><svg aria-hidden="true"><use href="#arrow"/></svg><span id="new-slot"></span>
@@ -110,11 +122,11 @@
         </section>
 
         <section class="guide" aria-labelledby="guide-heading">
-          <h2 id="guide-heading">Try the dispatch flow</h2>
+          <h2 id="guide-heading">Rehearsal steps</h2>
           <ol>
             <li><div><strong>Connect</strong><p>Start a call and enter the six-digit demo PIN.<span id="keypad-help" hidden> Use <kbd>#</kbd> for the keypad, <kbd>#3</kbd> for longer pauses or <kbd>#4</kbd> to change speech speed.</span></p></div></li>
-            <li><div><strong>Request a move</strong><p>Say “Move West to noon.” Interrupt with “Keep West. Move East to one PM.”</p></div></li>
-            <li><div><strong>Approve or recover</strong><p>Hear the complete readback, then key in the spoken approval code. After redialing and entering your PIN, use <kbd>*</kbd> <em>reference</em> <kbd>#</kbd> to look up the receipt.</p></div></li>
+            <li><div><strong>Request and correct</strong><p>Say “Move West to noon.” Interrupt with “Keep West. Move East to one PM.”</p></div></li>
+            <li><div><strong>Approve and recover</strong><p>Hear the complete readback, then enter the spoken approval code. To recover the receipt, redial, enter your PIN, then press <kbd>*</kbd> <em>reference</em> <kbd>#</kbd>.</p></div></li>
           </ol>
         </section>
       </div>
@@ -126,6 +138,5 @@
     </aside>
   </main>
 
-  <footer class="shell footer"><span>PourShift</span><span>Synthetic dispatch sandbox</span></footer>
 </body>
 </html>

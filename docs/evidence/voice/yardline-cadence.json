@@ -1,0 +1,1056 @@
+{
+ "scope": "Lightsail Cartesia loopback, synthetic commands, in-memory desk, no real calls, approvals or CRM writes. One clip per phrase repeated 16 times.",
+ "archive": "451d896b0b4cb61098dc7e447e6613836ccdf40a2fe31416e27364642f01fb73",
+ "columns": [
+  "optimized",
+  "correction",
+  "status",
+  "modelCalls",
+  "lastVoicedToEnqueueMs",
+  "endpointMs",
+  "sttTailMs",
+  "decisionMs",
+  "ttsFirstMs",
+  "firstSignalAfterClipMs"
+ ],
+ "turns": [
+  [
+   false,
+   false,
+   "correct_proposal",
+   0,
+   1116,
+   602,
+   122,
+   28,
+   365,
+   995
+  ],
+  [
+   true,
+   false,
+   "correct_proposal",
+   0,
+   574,
+   399,
+   0,
+   4,
+   171,
+   454
+  ],
+  [
+   true,
+   false,
+   "correct_proposal",
+   0,
+   573,
+   401,
+   0,
+   1,
+   171,
+   452
+  ],
+  [
+   true,
+   false,
+   "correct_proposal",
+   0,
+   572,
+   400,
+   0,
+   4,
+   167,
+   451
+  ],
+  [
+   true,
+   false,
+   "correct_proposal",
+   0,
+   550,
+   381,
+   3,
+   2,
+   163,
+   430
+  ],
+  [
+   false,
+   false,
+   "correct_proposal",
+   0,
+   1063,
+   599,
+   112,
+   1,
+   350,
+   943
+  ],
+  [
+   true,
+   false,
+   "correct_proposal",
+   0,
+   552,
+   380,
+   0,
+   1,
+   171,
+   431
+  ],
+  [
+   true,
+   false,
+   "correct_proposal",
+   0,
+   547,
+   381,
+   0,
+   1,
+   165,
+   427
+  ],
+  [
+   true,
+   false,
+   "correct_proposal",
+   0,
+   567,
+   400,
+   0,
+   1,
+   165,
+   446
+  ],
+  [
+   true,
+   false,
+   "correct_proposal",
+   0,
+   552,
+   379,
+   0,
+   1,
+   172,
+   432
+  ],
+  [
+   false,
+   false,
+   "correct_proposal",
+   0,
+   1071,
+   601,
+   111,
+   1,
+   359,
+   951
+  ],
+  [
+   true,
+   false,
+   "correct_proposal",
+   0,
+   551,
+   382,
+   0,
+   0,
+   169,
+   431
+  ],
+  [
+   true,
+   false,
+   "correct_proposal",
+   0,
+   570,
+   400,
+   0,
+   1,
+   169,
+   450
+  ],
+  [
+   true,
+   false,
+   "correct_proposal",
+   0,
+   562,
+   400,
+   0,
+   1,
+   161,
+   442
+  ],
+  [
+   true,
+   false,
+   "correct_proposal",
+   0,
+   562,
+   401,
+   0,
+   1,
+   161,
+   442
+  ],
+  [
+   false,
+   false,
+   "correct_proposal",
+   0,
+   1060,
+   600,
+   107,
+   1,
+   352,
+   940
+  ],
+  [
+   false,
+   true,
+   "correct_proposal",
+   0,
+   1073,
+   601,
+   114,
+   3,
+   355,
+   892
+  ],
+  [
+   true,
+   true,
+   "correct_proposal",
+   0,
+   639,
+   441,
+   0,
+   1,
+   196,
+   459
+  ],
+  [
+   true,
+   true,
+   "correct_proposal",
+   0,
+   644,
+   460,
+   0,
+   1,
+   183,
+   464
+  ],
+  [
+   true,
+   true,
+   "correct_proposal",
+   0,
+   641,
+   460,
+   0,
+   1,
+   180,
+   461
+  ],
+  [
+   true,
+   true,
+   "correct_proposal",
+   0,
+   622,
+   441,
+   0,
+   1,
+   180,
+   442
+  ],
+  [
+   false,
+   true,
+   "correct_proposal",
+   0,
+   1115,
+   600,
+   112,
+   1,
+   402,
+   935
+  ],
+  [
+   true,
+   true,
+   "correct_proposal",
+   0,
+   624,
+   439,
+   0,
+   1,
+   184,
+   444
+  ],
+  [
+   true,
+   true,
+   "correct_proposal",
+   0,
+   638,
+   461,
+   0,
+   1,
+   176,
+   458
+  ],
+  [
+   true,
+   true,
+   "correct_proposal",
+   0,
+   667,
+   461,
+   1,
+   1,
+   204,
+   487
+  ],
+  [
+   true,
+   true,
+   "correct_proposal",
+   0,
+   649,
+   460,
+   0,
+   1,
+   188,
+   468
+  ],
+  [
+   false,
+   true,
+   "correct_proposal",
+   0,
+   1091,
+   600,
+   118,
+   1,
+   373,
+   911
+  ],
+  [
+   true,
+   true,
+   "correct_proposal",
+   0,
+   649,
+   460,
+   0,
+   1,
+   188,
+   469
+  ],
+  [
+   true,
+   true,
+   "correct_proposal",
+   0,
+   677,
+   460,
+   0,
+   1,
+   216,
+   496
+  ],
+  [
+   true,
+   true,
+   "correct_proposal",
+   0,
+   645,
+   460,
+   0,
+   1,
+   184,
+   465
+  ],
+  [
+   true,
+   true,
+   "correct_proposal",
+   0,
+   632,
+   440,
+   0,
+   1,
+   191,
+   452
+  ],
+  [
+   false,
+   true,
+   "correct_proposal",
+   0,
+   1084,
+   600,
+   115,
+   1,
+   368,
+   903
+  ]
+ ],
+ "replay": {
+  "playback": [
+   {
+    "id": "en_us-1",
+    "condition": "clean",
+    "onset": 0,
+    "cleared": 0,
+    "revoked": 0,
+    "turns": 1,
+    "overrun": false
+   },
+   {
+    "id": "en_us-2",
+    "condition": "clean",
+    "onset": 0,
+    "cleared": 120,
+    "revoked": 120,
+    "turns": 1,
+    "overrun": false
+   },
+   {
+    "id": "en_us-3",
+    "condition": "clean",
+    "onset": 0,
+    "cleared": 320,
+    "revoked": 320,
+    "turns": 1,
+    "overrun": false
+   },
+   {
+    "id": "es_419-1",
+    "condition": "clean",
+    "onset": 350,
+    "cleared": 360,
+    "revoked": 360,
+    "turns": 3,
+    "overrun": false
+   },
+   {
+    "id": "es_419-2",
+    "condition": "clean",
+    "onset": 347,
+    "cleared": 1660,
+    "revoked": 1660,
+    "turns": 0,
+    "overrun": true
+   },
+   {
+    "id": "es_419-3",
+    "condition": "clean",
+    "onset": 359,
+    "cleared": 360,
+    "revoked": 360,
+    "turns": 2,
+    "overrun": false
+   },
+   {
+    "id": "vi_vn-1",
+    "condition": "clean",
+    "onset": 0,
+    "cleared": 0,
+    "revoked": 0,
+    "turns": 1,
+    "overrun": false
+   },
+   {
+    "id": "vi_vn-2",
+    "condition": "clean",
+    "onset": 152,
+    "cleared": 160,
+    "revoked": 160,
+    "turns": 1,
+    "overrun": false
+   },
+   {
+    "id": "vi_vn-3",
+    "condition": "clean",
+    "onset": 0,
+    "cleared": 0,
+    "revoked": 0,
+    "turns": 1,
+    "overrun": false
+   },
+   {
+    "id": "en_ie-1",
+    "condition": "clean",
+    "onset": 570,
+    "cleared": 1060,
+    "revoked": 1060,
+    "turns": 2,
+    "overrun": false
+   },
+   {
+    "id": "en_ie-2",
+    "condition": "clean",
+    "onset": 822,
+    "cleared": 820,
+    "revoked": 820,
+    "turns": 2,
+    "overrun": false
+   },
+   {
+    "id": "en_ie-3",
+    "condition": "clean",
+    "onset": 1046,
+    "cleared": 1040,
+    "revoked": 1040,
+    "turns": 1,
+    "overrun": false
+   },
+   {
+    "id": "es_cl-1",
+    "condition": "clean",
+    "onset": 1866,
+    "cleared": 1920,
+    "revoked": 1920,
+    "turns": 1,
+    "overrun": false
+   },
+   {
+    "id": "es_cl-2",
+    "condition": "clean",
+    "onset": 1046,
+    "cleared": 1100,
+    "revoked": 1100,
+    "turns": 2,
+    "overrun": false
+   },
+   {
+    "id": "es_co-1",
+    "condition": "clean",
+    "onset": 728,
+    "cleared": 720,
+    "revoked": 720,
+    "turns": 2,
+    "overrun": false
+   },
+   {
+    "id": "es_co-2",
+    "condition": "clean",
+    "onset": 712,
+    "cleared": 700,
+    "revoked": 700,
+    "turns": 2,
+    "overrun": false
+   },
+   {
+    "id": "en_us-1",
+    "condition": "competing-speech",
+    "onset": 0,
+    "cleared": 0,
+    "revoked": 0,
+    "turns": 1,
+    "overrun": false
+   },
+   {
+    "id": "en_us-2",
+    "condition": "competing-speech",
+    "onset": 0,
+    "cleared": 120,
+    "revoked": 120,
+    "turns": 1,
+    "overrun": false
+   },
+   {
+    "id": "en_us-3",
+    "condition": "competing-speech",
+    "onset": 0,
+    "cleared": 320,
+    "revoked": 320,
+    "turns": 1,
+    "overrun": false
+   },
+   {
+    "id": "es_419-1",
+    "condition": "competing-speech",
+    "onset": 350,
+    "cleared": 320,
+    "revoked": 320,
+    "turns": 0,
+    "overrun": true
+   },
+   {
+    "id": "es_419-2",
+    "condition": "competing-speech",
+    "onset": 347,
+    "cleared": 300,
+    "revoked": 300,
+    "turns": 0,
+    "overrun": true
+   },
+   {
+    "id": "es_419-3",
+    "condition": "competing-speech",
+    "onset": 359,
+    "cleared": 320,
+    "revoked": 320,
+    "turns": 1,
+    "overrun": false
+   },
+   {
+    "id": "vi_vn-1",
+    "condition": "competing-speech",
+    "onset": 0,
+    "cleared": 0,
+    "revoked": 0,
+    "turns": 1,
+    "overrun": false
+   },
+   {
+    "id": "vi_vn-2",
+    "condition": "competing-speech",
+    "onset": 152,
+    "cleared": 160,
+    "revoked": 160,
+    "turns": 1,
+    "overrun": false
+   },
+   {
+    "id": "vi_vn-3",
+    "condition": "competing-speech",
+    "onset": 0,
+    "cleared": 0,
+    "revoked": 0,
+    "turns": 1,
+    "overrun": false
+   },
+   {
+    "id": "en_us-1",
+    "condition": "kitchen-noise",
+    "onset": 0,
+    "cleared": 300,
+    "revoked": 0,
+    "turns": 1,
+    "overrun": false
+   },
+   {
+    "id": "en_us-2",
+    "condition": "kitchen-noise",
+    "onset": 0,
+    "cleared": 300,
+    "revoked": 0,
+    "turns": 1,
+    "overrun": false
+   },
+   {
+    "id": "en_us-3",
+    "condition": "kitchen-noise",
+    "onset": 0,
+    "cleared": 0,
+    "revoked": 0,
+    "turns": 0,
+    "overrun": true
+   },
+   {
+    "id": "es_419-1",
+    "condition": "kitchen-noise",
+    "onset": 350,
+    "cleared": 300,
+    "revoked": 0,
+    "turns": 0,
+    "overrun": true
+   },
+   {
+    "id": "es_419-2",
+    "condition": "kitchen-noise",
+    "onset": 347,
+    "cleared": 300,
+    "revoked": 0,
+    "turns": 1,
+    "overrun": true
+   },
+   {
+    "id": "es_419-3",
+    "condition": "kitchen-noise",
+    "onset": 359,
+    "cleared": 300,
+    "revoked": 0,
+    "turns": 1,
+    "overrun": false
+   },
+   {
+    "id": "vi_vn-1",
+    "condition": "kitchen-noise",
+    "onset": 0,
+    "cleared": 300,
+    "revoked": 0,
+    "turns": 1,
+    "overrun": false
+   },
+   {
+    "id": "vi_vn-2",
+    "condition": "kitchen-noise",
+    "onset": 152,
+    "cleared": 280,
+    "revoked": 0,
+    "turns": 1,
+    "overrun": false
+   },
+   {
+    "id": "vi_vn-3",
+    "condition": "kitchen-noise",
+    "onset": 0,
+    "cleared": 0,
+    "revoked": 0,
+    "turns": 1,
+    "overrun": false
+   }
+  ],
+  "restarts": [
+   {
+    "row": 31,
+    "pause": 600,
+    "cleared": 60,
+    "revoked": 60,
+    "turns": 2,
+    "overrun": false
+   },
+   {
+    "row": 31,
+    "pause": 1500,
+    "cleared": 60,
+    "revoked": 60,
+    "turns": 1,
+    "overrun": false
+   },
+   {
+    "row": 37,
+    "pause": 600,
+    "cleared": 100,
+    "revoked": 100,
+    "turns": 2,
+    "overrun": false
+   },
+   {
+    "row": 37,
+    "pause": 1500,
+    "cleared": 100,
+    "revoked": 100,
+    "turns": 1,
+    "overrun": false
+   },
+   {
+    "row": 41,
+    "pause": 600,
+    "cleared": 40,
+    "revoked": 40,
+    "turns": 1,
+    "overrun": false
+   },
+   {
+    "row": 41,
+    "pause": 1500,
+    "cleared": 40,
+    "revoked": 40,
+    "turns": 1,
+    "overrun": false
+   },
+   {
+    "row": 52,
+    "pause": 600,
+    "cleared": 40,
+    "revoked": 40,
+    "turns": 2,
+    "overrun": false
+   },
+   {
+    "row": 52,
+    "pause": 1500,
+    "cleared": 40,
+    "revoked": 40,
+    "turns": 1,
+    "overrun": false
+   },
+   {
+    "row": 55,
+    "pause": 600,
+    "cleared": 40,
+    "revoked": 40,
+    "turns": 1,
+    "overrun": false
+   },
+   {
+    "row": 55,
+    "pause": 1500,
+    "cleared": 40,
+    "revoked": 40,
+    "turns": 1,
+    "overrun": false
+   }
+  ]
+ },
+ "regional": [
+  {
+   "id": "north-viet-nam",
+   "model": "ink-whisper-2025-06-04",
+   "region": "North",
+   "referenceTokens": 2,
+   "errors": 2,
+   "tailMs": 122
+  },
+  {
+   "id": "north-viet-nam",
+   "model": "ink-preview",
+   "region": "North",
+   "referenceTokens": 2,
+   "errors": 1,
+   "tailMs": 239
+  },
+  {
+   "id": "north-full-name",
+   "model": "ink-whisper-2025-06-04",
+   "region": "North",
+   "referenceTokens": 8,
+   "errors": 5,
+   "tailMs": 177
+  },
+  {
+   "id": "north-full-name",
+   "model": "ink-preview",
+   "region": "North",
+   "referenceTokens": 8,
+   "errors": 0,
+   "tailMs": 317
+  },
+  {
+   "id": "north-ba-ria",
+   "model": "ink-whisper-2025-06-04",
+   "region": "North",
+   "referenceTokens": 4,
+   "errors": 2,
+   "tailMs": 163
+  },
+  {
+   "id": "north-ba-ria",
+   "model": "ink-preview",
+   "region": "North",
+   "referenceTokens": 4,
+   "errors": 1,
+   "tailMs": 335
+  },
+  {
+   "id": "south-opening-question",
+   "model": "ink-whisper-2025-06-04",
+   "region": "South",
+   "referenceTokens": 6,
+   "errors": 0,
+   "tailMs": 159
+  },
+  {
+   "id": "south-opening-question",
+   "model": "ink-preview",
+   "region": "South",
+   "referenceTokens": 6,
+   "errors": 4,
+   "tailMs": 332
+  },
+  {
+   "id": "south-station",
+   "model": "ink-whisper-2025-06-04",
+   "region": "South",
+   "referenceTokens": 9,
+   "errors": 2,
+   "tailMs": 165
+  },
+  {
+   "id": "south-station",
+   "model": "ink-preview",
+   "region": "South",
+   "referenceTokens": 9,
+   "errors": 0,
+   "tailMs": 307
+  },
+  {
+   "id": "south-also-station",
+   "model": "ink-whisper-2025-06-04",
+   "region": "South",
+   "referenceTokens": 10,
+   "errors": 3,
+   "tailMs": 154
+  },
+  {
+   "id": "south-also-station",
+   "model": "ink-preview",
+   "region": "South",
+   "referenceTokens": 10,
+   "errors": 1,
+   "tailMs": 325
+  }
+ ],
+ "regionalSources": [
+  {
+   "id": "north-viet-nam",
+   "file": "north-viet-nam.ulaw",
+   "format": "8 kHz mono G.711 mu-law, raw",
+   "seconds": 2.1815,
+   "sha256": "54d83d9bcf86f7c794394ef37ff3046321c8820e4449219f297b1949d0f952a4",
+   "credit": "Grenouille vert",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "region": "North",
+   "source": "https://commons.wikimedia.org/wiki/File:Vietnam.ogg",
+   "priorEdit": "Fish bowl trimmed silence and removed noise"
+  },
+  {
+   "id": "north-full-name",
+   "file": "north-full-name.ulaw",
+   "format": "8 kHz mono G.711 mu-law, raw",
+   "seconds": 6.531,
+   "sha256": "2ff77668c43799dfba2dcbe90e4f9fbf35d50b460c3f5c741e610d179b06fc56",
+   "credit": "Grenouille vert",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "region": "North",
+   "source": "https://commons.wikimedia.org/wiki/File:C%C3%B4ng_ho%C3%A0_xa_hoi_chu_nghia_Vi%C3%AAt_Nam.oga",
+   "priorEdit": "McZusatz adjusted loudness"
+  },
+  {
+   "id": "north-ba-ria",
+   "file": "north-ba-ria.ulaw",
+   "format": "8 kHz mono G.711 mu-law, raw",
+   "seconds": 2.0295,
+   "sha256": "ace644857651403eb4d7e862285bc1a8c0a4592777f375b32ee13ba9b504312d",
+   "credit": "Vutuan202",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "region": "North",
+   "source": "https://commons.wikimedia.org/wiki/File:Ba_Ria_Vung_Tau_Northern.ogg"
+  },
+  {
+   "id": "south-opening-question",
+   "file": "south-opening-question.ulaw",
+   "format": "8 kHz mono G.711 mu-law, raw",
+   "seconds": 1.28,
+   "sha256": "de8a13571d61495326fa245b529c37c03f1cfd35510ba8f30a373ffbba60a24b",
+   "credit": "Eleanor H. Jorden, Charles R. Sheehan, Nguyen-Hy-Quang and the FSI Vietnamese staff, U.S. Department of State, 1967",
+   "license": "U.S. public domain",
+   "source": "https://www.fsi-language-courses.org/fsi-vietnamese-basic-course/",
+   "alignment": "https://www.clozemaster.com/fsi-courses/vietnamese-basic/lessons/1/transcript",
+   "region": "South",
+   "startSeconds": 16.6,
+   "endSeconds": 17.88
+  },
+  {
+   "id": "south-station",
+   "file": "south-station.ulaw",
+   "format": "8 kHz mono G.711 mu-law, raw",
+   "seconds": 2.1,
+   "sha256": "2eb95f57ca3913591e3493616a42010d06ade5d1dba870b2b4d1f3e20c8f8a4a",
+   "credit": "Eleanor H. Jorden, Charles R. Sheehan, Nguyen-Hy-Quang and the FSI Vietnamese staff, U.S. Department of State, 1967",
+   "license": "U.S. public domain",
+   "source": "https://www.fsi-language-courses.org/fsi-vietnamese-basic-course/",
+   "alignment": "https://www.clozemaster.com/fsi-courses/vietnamese-basic/lessons/1/transcript",
+   "region": "South",
+   "startSeconds": 21.8,
+   "endSeconds": 23.9
+  },
+  {
+   "id": "south-also-station",
+   "file": "south-also-station.ulaw",
+   "format": "8 kHz mono G.711 mu-law, raw",
+   "seconds": 2.4,
+   "sha256": "565d569c33dc4fc58972fb98befd0662a47715b6346919cb7b738c0b7cc38b44",
+   "credit": "Eleanor H. Jorden, Charles R. Sheehan, Nguyen-Hy-Quang and the FSI Vietnamese staff, U.S. Department of State, 1967",
+   "license": "U.S. public domain",
+   "source": "https://www.fsi-language-courses.org/fsi-vietnamese-basic-course/",
+   "alignment": "https://www.clozemaster.com/fsi-courses/vietnamese-basic/lessons/1/transcript",
+   "region": "South",
+   "startSeconds": 24.12,
+   "endSeconds": 26.52
+  }
+ ],
+ "spontaneous": [
+  {
+   "id": "ami-31",
+   "referenceTokens": 15,
+   "errors": 1,
+   "empty": false
+  },
+  {
+   "id": "ami-37",
+   "referenceTokens": 20,
+   "errors": 1,
+   "empty": false
+  },
+  {
+   "id": "ami-41",
+   "referenceTokens": 15,
+   "errors": 2,
+   "empty": false
+  },
+  {
+   "id": "ami-52",
+   "referenceTokens": 14,
+   "errors": 1,
+   "empty": false
+  },
+  {
+   "id": "ami-55",
+   "referenceTokens": 5,
+   "errors": 0,
+   "empty": false
+  }
+ ],
+ "copy": [
+  {
+   "name": "greet",
+   "mode": "base",
+   "seconds": 6.96,
+   "firstMs": 644
+  },
+  {
+   "name": "greet",
+   "mode": "natural",
+   "seconds": 6,
+   "firstMs": 191
+  },
+  {
+   "name": "initial",
+   "mode": "natural",
+   "seconds": 4,
+   "firstMs": 182
+  },
+  {
+   "name": "initial",
+   "mode": "base",
+   "seconds": 4.24,
+   "firstMs": 168
+  },
+  {
+   "name": "hour",
+   "mode": "base",
+   "seconds": 4.32,
+   "firstMs": 187
+  },
+  {
+   "name": "hour",
+   "mode": "natural",
+   "seconds": 4.56,
+   "firstMs": 188
+  },
+  {
+   "name": "occupied",
+   "mode": "natural",
+   "seconds": 3.68,
+   "firstMs": 163
+  },
+  {
+   "name": "occupied",
+   "mode": "base",
+   "seconds": 4.56,
+   "firstMs": 184
+  }
+ ]
+}

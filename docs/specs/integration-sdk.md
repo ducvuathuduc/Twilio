@@ -62,3 +62,21 @@ Các nguồn chính thức được kiểm ngày 14/12/2026. Độ tin cậy cao
 `node --test tests/adapters.test.mjs tests/order.test.mjs` dùng cùng pattern cho hai adapter. Thêm backend mới bằng cách triển khai `Adapter` rồi đăng ký constructor vào bộ contract test, giữ fixtures, oracle và trạng thái như cũ. Các ca hiện có kiểm read, proposal, commit, chống lặp, rollback trước publish, mất ACK mô phỏng và receipt qua mở lại sổ. Cần thêm test provider, scope và lease trước khi chạy adapter có quyền bên ngoài.
 
 `node benchmarks/adapter-mcp.mjs` đo khởi tạo và commit đầu tiên bằng cùng mã nghiệp vụ. Một lần chạy Windows Node 22.23.5 đo 42,38 ms cho SQLite và 14,39 ms cho JSON. Mỗi backend có một mẫu thời gian, bao gồm I/O cục bộ. Thay backend chỉ đổi constructor đã cấu hình. Thời gian kỹ sư thiết kế và tích hợp vendor ở trạng thái NOT MEASURED.
+
+## 23/12/2026 · Luồng sự kiện sau khi ghi
+
+[Đầu đọc](../../src/receipt-store.mjs) mở kết nối SQLite chỉ đọc với danh sách công trường do người vận hành cấu hình. MCP giữ đúng một công cụ tra theo tham chiếu. [Chương trình xuất sự kiện](../../src/receipt-feed.mjs) là tiến trình riêng dùng chung lớp đọc. Ví dụ dưới đây chọn đúng sổ do lần chạy demo gần nhất tạo ra.
+
+```powershell
+npm.cmd run demo
+$sample = (Get-Content -Raw -LiteralPath .samples/latest).Trim()
+$env:LEDGER_PATH = (Resolve-Path -LiteralPath ".samples/$sample.sqlite").Path
+$env:VTE_MCP_TENANT = 'sample'
+$env:VTE_MCP_PRINCIPAL = 'reviewer'
+$env:VTE_MCP_SITES = 'East'
+node src/receipt-feed.mjs 0 25
+```
+
+Đối số đầu là revision cuối bên nhận đã lưu. Đối số sau là số dòng, từ 1 đến 100. Chỉ cấp dữ liệu đã có biên nhận. Revision bị bỏ qua sau hủy, rollback hoặc lọc quyền là hợp lệ. Dùng một cursor cho mỗi sổ và tập quyền cố định. Đổi phạm vi phải kiểm lại điểm bắt đầu. Lưu cursor sau khi phía nhận ghi bền vững. Nếu mất phản hồi, đọc lại cùng cursor.
+
+Dùng trường chuẩn của [CloudEvents 1.0.2](https://github.com/cloudevents/spec/blob/v1.0.2/cloudevents/spec.md) với ID biên nhận và nguồn của bàn. [Bộ xử lý mẫu](../../src/dispatch-events.mjs) kiểm phiên bản, thời điểm trước thay đổi và ID gần nhất. Trùng ngay lập tức được bỏ qua. Sự kiện cũ hơn sau một phiên bản mới được đưa về đối soát. [Kiểm thử](../../tests/receipt-feed.test.mjs) bao phủ lặp, sai nguồn, mất ACK, rollback và giới hạn theo công trường. Để tích hợp ERP thật cần xác thực bên gửi, quyền trên từng sổ, lưu quyết định và cursor trong cùng giao dịch, cùng đường xử lý lỗi riêng theo vendor. Không coi ID trong payload là chứng cứ xác thực.

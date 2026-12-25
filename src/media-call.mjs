@@ -3,6 +3,19 @@ import { greeting } from './relay.mjs'
 import { INK_MODELS, localizedVoices } from './cartesia.mjs'
 import { PassThrough } from 'node:stream'
 import { activityDetector } from './activity.mjs'
+import { route, routingWords } from './route.mjs'
+import { completeDirectChange } from './voice-policy.mjs'
+import { parseDirectRequest } from './direct-request.mjs'
+
+const samplesPerMs=8
+const normalPauseMs=600
+const responsivePauseMs=400
+const hesitationMs=200
+const shorterTurn={
+  en:'I missed part of that. Could you try a shorter question?',
+  vi:'Mình chưa nghe trọn câu. Bạn hỏi lại ngắn hơn một chút nhé?',
+  es:'No escuché todo. ¿Podrías repetirlo con una frase más corta?'
+}
 
 // Open recognition at first speech. End of turn only flushes already-sent frames.
 // Twilio's 8 kHz mu-law samples are forwarded unchanged. No recordings on disk.
@@ -10,6 +23,7 @@ export class MediaCall {
   #frames=[]
   #bytes=0
   #quiet=0
+  #discardUntilPause=false
   #turns=0
   #speech
   #recognitionFailed=false
@@ -19,10 +33,18 @@ export class MediaCall {
   #activity=activityDetector()
   #lead=Buffer.alloc(0)
   #closed=false
-  constructor(streamSid,relay,lab,send,metrics=()=>{}) {
+  #voice
+  #englishVoice
+  #responsiveEndpoint
+  #quickCommands
+  constructor(streamSid,relay,lab,send,metrics=()=>{},englishVoice=localizedVoices.en,{responsiveEndpoint=false,quickCommands=false}={}) {
     this.streamSid=streamSid
     this.relay=relay
     this.lab=lab
+    this.#voice=lab.openVoice?.()
+    this.#englishVoice=englishVoice
+    this.#responsiveEndpoint=responsiveEndpoint===true
+    this.#quickCommands=quickCommands===true
     this.measure=data=>{try{metrics(data)}catch{/* Measurement cannot authorize a change. */}}
     this.player=new Playback(streamSid,send,name=>this.measure({stage:name,at:Math.round(performance.now())}))
   }
@@ -37,7 +59,7 @@ export class MediaCall {
       if(turn.signal.aborted)return
       const language=this.relay.locale.slice(0,2)
       const start=performance.now()
-      await this.lab.synthesize({text,language,voice:localizedVoices[language],speed:this.relay.voiceSpeed,signal:turn.signal,
+      await (this.#voice ?? this.lab).synthesize({text,language,voice:language==='en'?this.#englishVoice:localizedVoices[language],speed:this.relay.voiceSpeed,signal:turn.signal,
         onChunk:chunk=>{
           if(turn.signal.aborted)return
           const first=turn.bytes===0
@@ -49,6 +71,7 @@ export class MediaCall {
           if(first && timing){
             const now=performance.now()
             this.measure({stage:'voice_turn',language,endpointMs:Math.round(timing.end-timing.voice),
+              endpointAudioMs:timing.endpointAudioMs,
               sttTailMs:Math.round(timing.transcript-timing.end),decisionMs:Math.round(start-timing.transcript),
               ttsFirstMs:Math.round(now-start),lastVoicedToEnqueueMs:Math.round(now-timing.voice)})
           }
@@ -76,6 +99,11 @@ export class MediaCall {
     return this.#say(message)
   }
   greet(text=greeting){return this.#say(text)}
+  get canTransfer() {
+    const session = this.relay
+    return !this.#closed && session.authenticated && !session.keypadActive && !session.awaitingApproval &&
+      !session.awaitingReceipt && !this.#discardUntilPause && !this.#bytes && !this.#speech && !this.#lastText && !session.engine?.voiceRecovery()
+  }
   #discardInput(){
     this.#speech?.abort()
     this.#speech=undefined
@@ -83,6 +111,7 @@ export class MediaCall {
     this.#live=undefined
     this.#frames=[]
     this.#bytes=this.#quiet=0
+    this.#discardUntilPause=false
     this.#lead=Buffer.alloc(0)
   }
   close(){
@@ -92,13 +121,16 @@ export class MediaCall {
     this.#discardInput()
     this.#lastText=''
     this.player.interrupt()
+    this.#voice?.release()
   }
-  async receive(frame){
+  async receive(frame,onPlayed){
     if(this.#closed || frame.streamSid!==this.streamSid)throw Error('Unexpected stream')
     if(frame.event==='mark'){
       if(this.player.ack(frame.mark?.name)){
         const value=this.#lastText
         this.#lastText=''
+        // Preserve wire order if the next keypad event arrives in this same TCP read.
+        onPlayed?.(frame.mark.name)
         await this.relay.receive({type:'info',name:'tokensPlayed',value})
       }
       return
@@ -106,7 +138,7 @@ export class MediaCall {
     if(frame.event==='dtmf'){
       this.#lead=Buffer.alloc(0)
       const digit=frame.dtmf?.digit
-      if(this.#bytes || this.#speech){
+      if(this.#bytes || this.#speech || this.#discardUntilPause){
         // Menu and lookup are explicit cancellations, even in constant noise.
         // Numeric keys never approve a pending recognition.
         if(digit!=='#' && digit!=='*')return
@@ -121,7 +153,18 @@ export class MediaCall {
     let audio=Buffer.from(payload,'base64')
     if(!audio.length || audio.length>1600 || audio.toString('base64')!==payload)throw Error('Bad audio')
     const protectedPlayback=this.relay.awaitingApproval || this.relay.awaitingReceipt
-    const voiced=this.#activity(audio,protectedPlayback)
+    const detected=this.#activity(audio,protectedPlayback)
+    const rumble=detected && this.#activity.suspectedNoise && !this.#bytes && !this.#speech && !this.relay.awaitingReceipt
+    // Rumble must still revoke a pending approval synchronously. Only delay
+    // playback cancellation and recognition until there is speech evidence.
+    if(rumble && protectedPlayback)void this.relay.receive({type:'interrupt'})
+    const voiced=detected && !rumble
+    if(this.#discardUntilPause){
+      this.#quiet=voiced?0:this.#quiet+audio.length
+      if(this.#quiet<samplesPerMs*(this.relay.pauseMs??normalPauseMs))return
+      this.#discardInput()
+      return this.#say(shorterTurn[this.relay.locale.slice(0,2)]??shorterTurn.en)
+    }
     if(this.#recognitionFailed){
       // Do not resend audio to an unavailable recognizer. Speech still cancels
       // approval and never becomes a substitute for explicit keypad input.
@@ -140,6 +183,7 @@ export class MediaCall {
         this.#lead=Buffer.concat([this.#lead,audio]).subarray(-1920)
         return
       }
+      this.measure({stage:'speech_started'})
       void this.relay.receive({type:'interrupt'})
       this.#speech?.abort()
       this.player.interrupt()
@@ -147,25 +191,114 @@ export class MediaCall {
       audio=Buffer.concat([this.#lead,audio])
       this.#lead=Buffer.alloc(0)
       if(++this.#turns>16)throw Error('Turn limit')
+      // Start a replacement handshake during recognition if barge-in retired
+      // the previous TTS socket. Existing warm sockets need no extra connection.
+      if(this.#responsiveEndpoint){
+        try { this.#voice?.preconnect?.() } catch { /* Use the normal synthesis path. */ }
+      }
       const turn=this.#speech=new AbortController()
       if(this.lab.transcribeStream){
         const frames=new PassThrough({highWaterMark:32000})
-        const language=this.relay.locale.slice(0,2)
+        const locale=this.relay.locale
+        const language=locale.slice(0,2)
+        const live={frames}
+        this.#live=live
+        const dispatch=this.relay.engine && locale==='en-US'
+        const faq=typeof this.relay.isExactQuestion==='function'
+        const endpoint=this.#responsiveEndpoint && !protectedPlayback &&
+          (dispatch || faq) && this.relay.pauseMs===normalPauseMs
+          ? {locale,quiet:0,complete:false,hesitated:false} : undefined
+        live.endpoint=endpoint
+        // A checkpoint obtains final STT evidence without closing the turn.
+        // Only a complete, independently parsed request can shorten the pause.
+        if(this.#responsiveEndpoint && (dispatch || (this.#quickCommands && this.relay.engine && locale==='vi-VN')) && !this.relay.awaitingReceipt &&
+           this.relay.pauseMs===normalPauseMs && typeof this.relay.completeRequest==='function'){
+          live.languageAtStart=locale
+          live.checkpoint={onFlushed:text=>{
+            if(this.#live===live && !turn.signal.aborted && live.holding)
+              live.complete=this.relay.completeRequest(text)
+          }}
+        }
         // Give a just-aborted generation the chance to release its provider slot.
-        const result=Promise.resolve().then(()=>this.lab.transcribeStream({
-          frames,language,signal:turn.signal,model:language==='vi'?INK_MODELS.preview:INK_MODELS.stable
+        live.result=Promise.resolve().then(()=>this.lab.transcribeStream({
+          frames,language,checkpoint:live.checkpoint,terms:this.relay.recognitionTerms,signal:turn.signal,model:language==='vi'?INK_MODELS.preview:INK_MODELS.stable,
+          ...(endpoint && {onTranscript:({text,final})=>{
+            if(this.#live!==live || turn.signal.aborted)return
+            // A hypothesis changes when to flush. Only the final transcript is routed.
+            endpoint.complete=false
+            if(typeof text!=='string' || !text || text.length>320)return
+            if(faq){
+              endpoint.complete=final===true && this.relay.isExactQuestion(text)
+              return
+            }
+            const words=routingWords(text).replace(/\bp\.?\s*m\.?/g,'pm').replace(/\b([12]):00(?= ?pm)/g,'$1')
+            endpoint.complete=(completeDirectChange(words) || Boolean(parseDirectRequest(text,{locale}))) &&
+              route(text).type==='propose'
+          }})
         })).catch(error=>({error}))
-        this.#live={frames,result}
       }
     }
+    const endpoint=this.#live?.endpoint
+    if(endpoint){
+      if(voiced){
+        endpoint.hesitated ||= this.#quiet>=hesitationMs*samplesPerMs
+        endpoint.complete=false
+        endpoint.quiet=0
+      }else{
+        // Keep the ordinary pause for quiet consonants and a noisy tail, even
+        // when the activity detector judges those frames below speech level.
+        const quiet=audio.every(value=>(value&0x7f)>=0x70)
+        endpoint.quiet=quiet?endpoint.quiet+audio.length:0
+      }
+    }
+    // Drop the whole utterance before forwarding an over-limit frame. Never
+    // reinterpret a suffix of a rejected request as a fresh instruction.
+    if(this.#bytes+audio.length>8000*12 || this.#frames.length>=1200){
+      this.#discardInput()
+      this.#discardUntilPause=true
+      this.measure({stage:'input_too_long'})
+      await this.relay.receive({type:'error'})
+      return
+    }
+    const receivedBytes=audio.length
     if(this.#live){
-      if(this.#live.frames.destroyed || !this.#live.frames.write(audio))return this.#recognitionFailure()
+      const current=this.#live
+      const clean=!voiced && audio.every(value=>(value&127)>=0x70)
+      if(voiced && this.#quiet>=hesitationMs*samplesPerMs)current.hesitated=true
+      if(!clean){
+        if(current.holding){
+          current.holding=false
+          current.complete=false
+          audio=Buffer.concat([...current.trailing,audio])
+          current.trailing=[]
+        }
+        current.cleanBytes=0
+      }else current.cleanBytes=(current.cleanBytes??0)+audio.length
+      if(current.holding)current.trailing.push(audio)
+      else{
+        // Require sustained input and a clean tail. An early STT flush
+        // cannot by itself end a turn or create a proposal.
+        const quick=this.#quickCommands && this.#bytes-this.#quiet>=700*samplesPerMs
+        if(current.checkpoint && !current.checkpoint.afterBytes && !current.hesitated &&
+           this.#bytes-this.#quiet>=400*samplesPerMs && this.#quiet+audio.length>=(quick?120:240)*samplesPerMs &&
+           current.cleanBytes>=(quick?40:160)*samplesPerMs){
+          current.confirmedPause=quick?260:360
+          current.holding=true
+          current.trailing=[]
+          current.checkpoint.afterBytes=this.#bytes+audio.length
+        }
+        if(current.frames.destroyed || !current.frames.write(audio))return this.#recognitionFailure()
+      }
     }else this.#frames.push(audio)
-    this.#bytes+=audio.length
-    if(this.#bytes>8000*12 || this.#frames.length>1200)throw Error('Speech limit')
-    this.#quiet=voiced?0:this.#quiet+audio.length
-    if(this.#quiet<8*(this.relay.pauseMs??600))return
-    const timing={voice:this.#lastVoiced,end:performance.now()}
+    this.#bytes+=receivedBytes
+    this.#quiet=voiced?0:this.#quiet+receivedBytes
+    const pause=this.relay.pauseMs??normalPauseMs
+    const responsive=endpoint?.complete && !endpoint.hesitated && endpoint.quiet===this.#quiet &&
+      pause===normalPauseMs && this.relay.locale===endpoint.locale
+    const confirmed=this.#live?.complete && this.#live.holding && !this.#live.hesitated &&
+      this.relay.locale===this.#live.languageAtStart && pause===normalPauseMs
+    if(this.#quiet<samplesPerMs*(confirmed?this.#live.confirmedPause:responsive?responsivePauseMs:pause))return
+    const timing={voice:this.#lastVoiced,end:performance.now(),endpointAudioMs:this.#quiet/samplesPerMs}
     const live=this.#live
     this.#live=undefined
     live?.frames.end()

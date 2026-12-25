@@ -45,9 +45,12 @@ export function route(text,context={}) {
   if (!safeUtterance(text)) return {type:'clarify'}
   let words=routingWords(text)
   if (additionalScope(words)) return {type:'clarify'}
-  if (/\b(?:dispatcher|agent please|encargado|despachador|persona real|noi may|gap nguoi|dieu do vien|nhan vien)\b/.test(words)) return {type:'escalate'}
+  if (/\b(?:dispatcher|agent please|encargado|despachador|persona real|noi may|gap nguoi|dieu do vien|nhan vien)\b/.test(words)
+    || /^(?:(?:can|could|may) i |i (?:need|want) to )?(?:please )?(?:speak|talk) (?:to|with) (?:a |an )?(?:real |live )?(?:person|human(?: being)?|agent)(?: please)?[.?!]*$/.test(words)) return {type:'escalate'}
   if (/\b(?:go through|receipt|saved|guardo|recibo|estado|bien nhan|da luu|trang thai)\b/.test(words)) return {type:'status'}
-  if (/^(?:mm[ -]?hmm?|uh[ -]?huh|aja|vale|u|vang|da|okay)(?:[, ]+(?:i hear you|le escucho|em (?:dang )?nghe (?:day|roi)))?[.! ]*$/.test(words)) return {type:'noop'}
+  if (/^(?:mm[ -]?hmm?|uh[ -]?huh|aja|vale|u|vang|da|okay)(?:[, ]+(?:i hear you|le escucho|(?:em|toi) (?:dang )?nghe (?:day|roi)))?[.! ]*$/.test(words)) return {type:'noop'}
+  // A second, unqualified clock after a repair must never inherit the earlier slot.
+  if (/\b(?:a nham|dinh chinh|y (?:em|minh) la)\b.*\b(?:mot|hai|1|2) gio(?! (?:chieu|sang))\b/.test(words)) return {type:'clarify'}
   for (const [pattern,replacement] of vocabulary) words=words.replace(pattern,replacement)
   return interpret(words,context)
 }

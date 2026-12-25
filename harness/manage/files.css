@@ -1,0 +1,56 @@
+.fu-ui { --fu-rule:#deebe7; --fu-ink:#192c29; --fu-muted:#5a706a; --fu-accent:#08695d; --fu-soft:#f0f8f5; color:var(--fu-ink) }
+.fu-ui svg { flex:none; fill:none; stroke:currentColor; stroke-width:1.65; stroke-linecap:round; stroke-linejoin:round }
+.fu-header { display:flex; align-items:center; justify-content:space-between; gap:12px; min-height:65px; padding:12px clamp(14px,2.6vw,32px); border-bottom:1px solid var(--fu-rule) }
+.fu-header h1 { display:flex; align-items:center; gap:8px; font-size:21px; line-height:1.25; letter-spacing:-.035em }
+.fu-header h1 svg,.fu-filename svg,.fu-drop svg { color:var(--fu-accent) }
+.fu-button { display:inline-flex; flex:none; align-items:center; justify-content:center; gap:6px; min-height:35px; padding:6px 10px; border:1px solid var(--fu-rule); border-radius:7px; background:white; color:var(--fu-accent); font-size:12px; font-weight:600; cursor:pointer }
+.fu-button:hover:not(:disabled),.fu-row:hover:not(:disabled) { background:#eaf7f2 }
+.fu-button.fu-primary { color:white; background:var(--fu-accent); border-color:var(--fu-accent) }
+.fu-button.fu-primary:hover:not(:disabled) { background:#09574e }
+.fu-button:disabled,.fu-drop:disabled { color:#627971; border-color:var(--fu-rule); background:#f0f4f2; cursor:default }
+.fu-icon { min-width:35px; padding:5px }
+.fu-icon svg,.fu-button svg { width:16px; height:16px }
+.fu-layout { display:grid; grid-template-columns:minmax(0,1.4fr) minmax(270px,1fr); min-height:calc(100svh - 65px); align-items:stretch }
+.fu-library { min-width:0; padding:20px clamp(14px,2.5vw,30px) 36px }
+.fu-search,.fu-target { display:grid; gap:5px; font-size:12px; color:var(--fu-muted); font-weight:550 }
+.fu-search { width:min(100%,380px) }
+.fu-ui :is(input[type=search],select) { min-width:0; width:100%; min-height:37px; padding:7px 10px; border:1px solid #d4e4de; border-radius:7px; background:white; color:var(--fu-ink); font-size:13px }
+.fu-count,.fu-empty { color:var(--fu-muted); font-size:12px; margin:10px 0 }
+.fu-table { border:1px solid var(--fu-rule); border-radius:8px; overflow:hidden }
+.fu-columns,.fu-row { display:grid; grid-template-columns:minmax(0,1fr) minmax(50px,.23fr) minmax(53px,.2fr); align-items:center; gap:8px; width:100%; padding:9px 10px }
+.fu-columns { color:var(--fu-muted); background:var(--fu-soft); font-size:11px; font-weight:640 }
+.fu-row { min-height:43px; text-align:left; border-top:1px solid var(--fu-rule); font-size:12px }
+.fu-row[aria-pressed=true] { background:#ebf8f3; color:#065749; box-shadow:inset 3px 0 var(--fu-accent) }
+.fu-filename { display:flex; align-items:center; gap:7px; min-width:0 }
+.fu-filename strong { overflow-wrap:anywhere; font-weight:600 }
+.fu-filename svg { width:15px; height:15px }
+.fu-drop { display:flex; align-items:center; justify-content:center; gap:10px; width:100%; min-height:94px; margin:16px 0 0; padding:14px; border:1px dashed #b5d6cc; border-radius:9px; background:#f8fcfa; color:var(--fu-accent); text-align:left; cursor:pointer }
+.fu-drop strong,.fu-drop small { display:block }
+.fu-drop small { margin-top:3px; color:var(--fu-muted); font-size:12px }
+.fu-drop:hover:not(:disabled),.fu-drag .fu-drop:not(:disabled) { background:#e8f7f0; border-color:#08796c }
+.fu-status { margin:10px 0 0; color:var(--fu-accent); font-size:12px }
+.fu-status.fu-error { color:#98382d }
+.fu-inspector { min-width:0; padding:16px 16px 28px; border-left:1px solid var(--fu-rule); background:#fbfefd }
+.fu-panel-head { display:flex; align-items:center; flex-wrap:wrap; gap:6px; min-height:40px }
+.fu-panel-head h2,.fu-panel-head>div { flex:1; min-width:130px }
+.fu-panel-head h2 { font-size:15px; line-height:1.3; letter-spacing:-.025em; overflow-wrap:anywhere }
+.fu-panel-head p { color:var(--fu-muted); font-size:12px; overflow-wrap:anywhere }
+.fu-meta { display:grid; grid-template-columns:72px minmax(0,1fr); gap:5px 8px; margin:12px 0 16px; padding:12px 0; border-block:1px solid var(--fu-rule); font-size:12px }
+.fu-meta dt { color:var(--fu-muted) }
+.fu-meta dd { margin:0; font-weight:550; overflow-wrap:anywhere }
+.fu-inspector h3 { font-size:12px; font-weight:640; margin-bottom:7px }
+.fu-entries { display:grid; gap:7px; max-height:420px; overflow:auto; margin:0; padding:0; list-style:none }
+.fu-entries li { min-width:0; padding:9px 10px; border:1px solid var(--fu-rule); border-radius:7px; background:white; font-size:12px; overflow-wrap:anywhere }
+.fu-entries p { color:var(--fu-muted); margin-top:3px; white-space:pre-wrap }
+.fu-target { margin-top:12px }
+.fu-review-hint { margin:9px 0 12px; font-size:12px; color:var(--fu-muted) }
+.fu-review-actions { display:flex; flex-wrap:wrap; gap:7px; margin-top:14px }
+@media(max-width:720px) {
+  .fu-layout { display:block; min-height:0 }
+  .fu-library { padding-bottom:16px }
+  .fu-inspector { border-left:0; border-top:1px solid var(--fu-rule) }
+  .fu-drop { min-height:73px }
+}
+@media(prefers-reduced-motion:no-preference) {
+  .fu-button,.fu-row,.fu-drop { transition:background-color .16s,border-color .16s }
+}

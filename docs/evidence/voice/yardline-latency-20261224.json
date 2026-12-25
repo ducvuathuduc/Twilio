@@ -1,0 +1,361 @@
+{
+  "scope": "Local generated English speech and text tests. No human listening score or PSTN measurement. One observation per variant per FAQ. Audio regenerated, same wording and caller voice. Clock starts at last detected speech and ends when the server queues first reply audio, excluding handset playback.",
+  "localFAQ": {
+    "before": [
+      [
+        "Cedar Spoke Bike Repair",
+        [
+          {
+            "endpointMs": 605,
+            "sttTailMs": 173,
+            "decisionMs": 1176,
+            "ttsFirstMs": 184,
+            "lastVoicedToEnqueueMs": 2138
+          }
+        ]
+      ],
+      [
+        "Juniper Landing Hotel",
+        [
+          {
+            "endpointMs": 600,
+            "sttTailMs": 177,
+            "decisionMs": 1487,
+            "ttsFirstMs": 159,
+            "lastVoicedToEnqueueMs": 2423
+          }
+        ]
+      ]
+    ],
+    "after": [
+      [
+        "Cedar Spoke Bike Repair",
+        [
+          {
+            "endpointMs": 597,
+            "sttTailMs": 178,
+            "decisionMs": 0,
+            "ttsFirstMs": 173,
+            "lastVoicedToEnqueueMs": 948
+          }
+        ]
+      ],
+      [
+        "Juniper Landing Hotel",
+        [
+          {
+            "endpointMs": 604,
+            "sttTailMs": 176,
+            "decisionMs": 1,
+            "ttsFirstMs": 176,
+            "lastVoicedToEnqueueMs": 958
+          }
+        ]
+      ]
+    ]
+  },
+  "directText": {
+    "scope": "Alternating model order on the same ten inputs. Median on the first six English direct requests, in milliseconds. The initial run predates the narrow unclassified-abstention fallback.",
+    "standardMedianMs": 2279.5,
+    "fastMedianMs": 1148.5,
+    "trial": [
+      {
+        "case": 1,
+        "fastDirect": false,
+        "status": 200,
+        "model": "gpt-6.3-astra",
+        "ms": 4107,
+        "expected": "West:12",
+        "result": "West:12"
+      },
+      {
+        "case": 1,
+        "fastDirect": true,
+        "status": 200,
+        "model": "gpt-5.4-mini-2026-03-17",
+        "ms": 2671,
+        "expected": "West:12",
+        "result": "clarify"
+      },
+      {
+        "case": 2,
+        "fastDirect": true,
+        "status": 200,
+        "model": "gpt-5.4-mini-2026-03-17",
+        "ms": 1038,
+        "expected": "East:13",
+        "result": "East:13"
+      },
+      {
+        "case": 2,
+        "fastDirect": false,
+        "status": 200,
+        "model": "gpt-6.3-astra",
+        "ms": 3432,
+        "expected": "East:13",
+        "result": "East:13"
+      },
+      {
+        "case": 3,
+        "fastDirect": false,
+        "status": 200,
+        "model": "gpt-6.3-astra",
+        "ms": 2287,
+        "expected": "West:14",
+        "result": "West:14"
+      },
+      {
+        "case": 3,
+        "fastDirect": true,
+        "status": 200,
+        "model": "gpt-5.4-mini-2026-03-17",
+        "ms": 1116,
+        "expected": "West:14",
+        "result": "West:14"
+      },
+      {
+        "case": 4,
+        "fastDirect": true,
+        "status": 200,
+        "model": "gpt-5.4-mini-2026-03-17",
+        "ms": 1563,
+        "expected": "East:12",
+        "result": "East:12"
+      },
+      {
+        "case": 4,
+        "fastDirect": false,
+        "status": 200,
+        "model": "gpt-6.3-astra",
+        "ms": 2102,
+        "expected": "East:12",
+        "result": "East:12"
+      },
+      {
+        "case": 5,
+        "fastDirect": false,
+        "status": 200,
+        "model": "gpt-6.3-astra",
+        "ms": 2272,
+        "expected": "West:13",
+        "result": "West:13"
+      },
+      {
+        "case": 5,
+        "fastDirect": true,
+        "status": 200,
+        "model": "gpt-5.4-mini-2026-03-17",
+        "ms": 1006,
+        "expected": "West:13",
+        "result": "West:13"
+      },
+      {
+        "case": 6,
+        "fastDirect": true,
+        "status": 200,
+        "model": "gpt-5.4-mini-2026-03-17",
+        "ms": 1181,
+        "expected": "East:14",
+        "result": "East:14"
+      },
+      {
+        "case": 6,
+        "fastDirect": false,
+        "status": 200,
+        "model": "gpt-6.3-astra",
+        "ms": 2195,
+        "expected": "East:14",
+        "result": "East:14"
+      },
+      {
+        "case": 7,
+        "fastDirect": false,
+        "status": 200,
+        "model": "gpt-6.3-astra",
+        "ms": 1890,
+        "expected": "East:13",
+        "result": "East:13"
+      },
+      {
+        "case": 7,
+        "fastDirect": true,
+        "status": 200,
+        "model": "gpt-6.3-astra",
+        "ms": 2082,
+        "expected": "East:13",
+        "result": "East:13"
+      },
+      {
+        "case": 8,
+        "fastDirect": true,
+        "status": 200,
+        "model": "gpt-6.3-astra",
+        "ms": 2072,
+        "expected": "East:13",
+        "result": "East:13"
+      },
+      {
+        "case": 8,
+        "fastDirect": false,
+        "status": 200,
+        "model": "gpt-6.3-astra",
+        "ms": 2028,
+        "expected": "East:13",
+        "result": "East:13"
+      },
+      {
+        "case": 9,
+        "fastDirect": false,
+        "status": null,
+        "model": null,
+        "ms": 0,
+        "expected": "clarify",
+        "result": "clarify"
+      },
+      {
+        "case": 9,
+        "fastDirect": true,
+        "status": null,
+        "model": null,
+        "ms": 0,
+        "expected": "clarify",
+        "result": "clarify"
+      },
+      {
+        "case": 10,
+        "fastDirect": true,
+        "status": null,
+        "model": null,
+        "ms": 0,
+        "expected": "clarify",
+        "result": "clarify"
+      },
+      {
+        "case": 10,
+        "fastDirect": false,
+        "status": null,
+        "model": null,
+        "ms": 0,
+        "expected": "clarify",
+        "result": "clarify"
+      }
+    ],
+    "retest": [
+      {
+        "case": "noon",
+        "fastDirect": false,
+        "expected": "West:12",
+        "observed": "West:12",
+        "wallMs": 2371,
+        "provider": [
+          {
+            "model": "gpt-6.3-astra",
+            "status": 200,
+            "type": "propose",
+            "ambiguity": false,
+            "reason": null
+          }
+        ]
+      },
+      {
+        "case": "noon",
+        "fastDirect": true,
+        "expected": "West:12",
+        "observed": "West:12",
+        "wallMs": 1310,
+        "provider": [
+          {
+            "model": "gpt-5.4-mini-2026-03-17",
+            "status": 200,
+            "type": "propose",
+            "ambiguity": false,
+            "reason": null
+          }
+        ]
+      },
+      {
+        "case": "repair",
+        "fastDirect": false,
+        "expected": "East:13",
+        "observed": "East:13",
+        "wallMs": 2338,
+        "provider": [
+          {
+            "model": "gpt-6.3-astra",
+            "status": 200,
+            "type": "propose",
+            "ambiguity": false,
+            "reason": null
+          }
+        ]
+      },
+      {
+        "case": "repair",
+        "fastDirect": true,
+        "expected": "East:13",
+        "observed": "East:13",
+        "wallMs": 2438,
+        "provider": [
+          {
+            "model": "gpt-6.3-astra",
+            "status": 200,
+            "type": "propose",
+            "ambiguity": false,
+            "reason": null
+          }
+        ]
+      }
+    ]
+  },
+  "welcome": {
+    "scope": "Local synthetic Savannah 8 kHz English greeting after keypad login. One synthesis per alternate phrase. The earlier short draft was superseded after listening.",
+    "originalSeconds": 10.72,
+    "selectedSeconds": 4,
+    "selected": "How can I help with your delivery? For keypad help, press pound.",
+    "earlierDraft": {
+      "model": "sonic-3.6-2026-08-27",
+      "voice": "Savannah",
+      "scope": "One Cartesia synthesis per variant of three synthetic messages. No PSTN. Both variants use the same fixed illustrative challenge, 8 kHz mu-law, 1x speed, a fresh connection and no saved audio.",
+      "pairs": [
+        {
+          "label": "post-authentication welcome",
+          "baseline": {
+            "audioMs": 10720,
+            "firstChunkMs": 779
+          },
+          "concise": {
+            "audioMs": 3760,
+            "firstChunkMs": 527
+          }
+        },
+        {
+          "label": "first proposal",
+          "concise": {
+            "audioMs": 7040,
+            "firstChunkMs": 630
+          },
+          "baseline": {
+            "audioMs": 7520,
+            "firstChunkMs": 638
+          }
+        },
+        {
+          "label": "corrected proposal",
+          "baseline": {
+            "audioMs": 9760,
+            "firstChunkMs": 617
+          },
+          "concise": {
+            "audioMs": 9680,
+            "firstChunkMs": 628
+          }
+        }
+      ],
+      "usage": {
+        "attempts": 6,
+        "reservedCredits": 545,
+        "creditLimit": 2500
+      }
+    }
+  }
+}

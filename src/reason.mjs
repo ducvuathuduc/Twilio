@@ -1,9 +1,11 @@
 import { additionalScope, route, routingWords } from './route.mjs'
 import { safeUtterance } from './intent.mjs'
+import { parseDirectRequest } from './direct-request.mjs'
 import { normalizeSemanticDecision, semanticInput, semanticInstructions, semanticSchema } from './semantics.mjs'
+import { directVoiceModel, voiceModel, voicePolicy } from './voice-policy.mjs'
 
 const format={type:'json_schema',name:'dispatch',strict:true,schema:semanticSchema}
-export const voiceModel='gpt-6.3-astra'
+export {voiceModel} from './voice-policy.mjs'
 const clarify={type:'clarify'}
 const controls=['cancel','escalate','noop','status']
 // These are rejection hints, not a guarantee of anonymization. Use sample input only.
@@ -109,7 +111,7 @@ function grounded(candidate, local, words) {
   return !/\d|\b(?:ba|bon|nam|sau|bay|tam|chin|muoi)\s+gio\b/.test(residue)
 }
 
-export async function reason(text,{apiKey,request=fetch,signal,active,locale='en-US',mark=()=>{}}={}) {
+export async function reason(text,{apiKey,request=fetch,signal,active,locale='en-US',mark=()=>{},fastDirect=false,directRequests=false}={}) {
   if (!safeUtterance(text) || signal?.aborted) return clarify
   const normalized=routingWords(text).replace(courtesy,' ').replace(/\bp\.?\s*m\.?/g,'pm')
   if (privateDetails.test(normalized)||spokenDigits.test(normalized)||/[\p{Cf}\p{Cc}]/u.test(text)) return clarify
@@ -122,30 +124,52 @@ export async function reason(text,{apiKey,request=fetch,signal,active,locale='en
   if (negative && !active && /\b(?:east|west)\b/.test(words.slice(negative.index))
     && !words.slice(0,negative.index).split(repairCue).slice(0,-1).some(clause=>route(clause,{locale}).type==='propose')) return clarify
   if (controls.includes(local.type)) return local
+  const outsideScope=exception.test(words) || approximate.test(words)
+    || uncertainOrWithdrawn.test(words) || (!repair && unexplainedTail(words))
+  if (directRequests===true && !outsideScope && local.type==='propose') {
+    const direct=parseDirectRequest(text,{active,locale})
+    if (direct && grounded(direct,local,words)) {
+      mark('direct_request')
+      return signal?.aborted ? clarify : {...direct,source:text}
+    }
+  }
   if (!apiKey) return clarify
+  const {model,effort}=voicePolicy({fastDirect,locale,active,local,words})
   const instructions=semanticInstructions({active,locale})
   const limit=AbortSignal.timeout(5500)
   const combined=signal?AbortSignal.any([limit,signal]):limit
   try {
-    mark('llm_request')
-    const response=await request('https://api.openai.com/v1/responses',{
-      method:'POST',redirect:'error',signal:combined,
-      headers:{authorization:'Bearer '+apiKey,'content-type':'application/json'},
-      body:JSON.stringify({model:voiceModel,reasoning:{effort:'low'},store:false,max_output_tokens:256,
-        instructions,input:semanticInput(text),text:{format}})
-    })
-    if (!response.ok) return clarify
-    const body=await response.json()
-    mark('llm_complete')
-    if (combined.aborted || body.status!=='completed') return clarify
-    const messages=body.output.filter(m=>m.type==='message')
-    const m=messages[0]
-    if (messages.length!==1 || m.role!=='assistant' || m.status!=='completed'
-      || m.content.length!==1 || m.content[0].type!=='output_text') return clarify
-    const payload=JSON.parse(m.content[0].text)
-    const candidate=normalizeSemanticDecision(payload)
-    const outsideScope=exception.test(words) || approximate.test(words)
-      || uncertainOrWithdrawn.test(words) || (!repair && unexplainedTail(words))
+    const invoke=async (model,effort)=>{
+      if(combined.aborted)return null
+      mark('llm_request')
+      const response=await request('https://api.openai.com/v1/responses',{
+        method:'POST',redirect:'error',signal:combined,
+        headers:{authorization:'Bearer '+apiKey,'content-type':'application/json'},
+        body:JSON.stringify({model,reasoning:{effort},store:false,max_output_tokens:256,
+          instructions,input:semanticInput(text),text:{format}})
+      })
+      if (!response.ok) return null
+      const body=await response.json()
+      mark('llm_complete')
+      if (combined.aborted || body.status!=='completed') return null
+      const messages=body.output.filter(m=>m.type==='message')
+      const m=messages[0]
+      if (messages.length!==1 || m.role!=='assistant' || m.status!=='completed'
+        || m.content.length!==1 || m.content[0].type!=='output_text') return null
+      const payload=JSON.parse(m.content[0].text)
+      return {body,payload,candidate:normalizeSemanticDecision(payload)}
+    }
+    let result=await invoke(model,effort)
+    // Retry only an unclassified abstention. Explicit ambiguity, missing
+    // context, and unsafe scope decisions remain authoritative.
+    const abstention=result?.candidate
+    if(model===directVoiceModel && abstention?.type==='clarify' &&
+      !abstention.ambiguity && !abstention.missing.length && abstention.reason===null &&
+      [null,'same_day'].includes(abstention.date) && [null,'single'].includes(abstention.scope)){
+      result=await invoke(voiceModel,'low')
+    }
+    if (!result || combined.aborted) return clarify
+    const {body,payload,candidate}=result
     if (candidate) {
       // Only a known local backchannel can cause Relay to replay a draft with fresh approval.
       if (candidate.type==='noop') return clarify

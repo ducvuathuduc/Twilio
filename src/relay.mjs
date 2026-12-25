@@ -1,10 +1,14 @@
+import {parseDirectRequest} from './direct-request.mjs'
+import {route} from './route.mjs'
 import { localized, packs, switchLocale, unsupportedLocale } from './locales.mjs'
 import { continueRequest } from './clarification.mjs'
+import { spokenReference } from './spoken-reference.mjs'
+import { DispatchSquad, scheduleSite } from './dispatch-squad.mjs'
 
 const hour = n => n < 12 ? n+' AM' : n === 12 ? 'noon' : (n-12)+' PM'
 export const normal = text => text.normalize('NFC').toLowerCase().replace(/[^\p{L}\p{N}]/gu,'')
 const clarify = 'Please say one order and time, like move East to one PM. Or say status.'
-export const greeting = 'PourShift, AI dispatch for sample orders. Enter your six digit demo PIN.'
+export const greeting = "Hi, I'm Yardline, your AI dispatcher. Enter your six-digit demo PIN to get started."
 
 function report({status,receipt:r},reference) {
   if (reference !== undefined && !r) return 'No verified receipt for that reference. Check with dispatch.'
@@ -12,7 +16,7 @@ function report({status,receipt:r},reference) {
     const start = reference !== undefined ? 'Receipt for reference ' + reference
       : status === 'verified' ? 'Latest receipt' : 'Verified'
     return start + '. ' + r.site + ' moved from ' + hour(r.old_hour) + ' to ' + hour(r.new_hour)
-      + '. Order version ' + r.version + '. Receipt ending ' + r.id.slice(-4).split('').join(' ') + '.'
+      + '. That’s version ' + r.version + '. Your receipt ends in ' + r.id.slice(-4).split('').join(' ') + '.'
   }
   return {
     empty:'There are no completed changes on this demo ledger.',
@@ -27,8 +31,18 @@ function report({status,receipt:r},reference) {
 // One instance per socket. Never carry authority across a new connection.
 export class Relay {
   get authenticated(){return this.#ready && !this.ended}
+  get agent(){return this.#squad.agent}
   get awaitingApproval(){return Boolean(this.#readback)}
   get awaitingReceipt(){return Boolean(this.#receipt)}
+  completeRequest(text) {
+    if(!this.authenticated || this.#lookupOnly || this.#question || this.#receipt ||
+       typeof text!=='string' || text.length>320 || this.#active && this.#clock()>=this.#active.until)return false
+    const context={active:this.#active,locale:this.locale}
+    const direct=parseDirectRequest(text,context)
+    if(!direct)return false
+    const parsed=route(text,context)
+    return parsed.type==='propose' && parsed.site===direct.site && parsed.hour===direct.hour
+  }
   get keypadActive(){return this.#lookup || this.#menu!==undefined}
   get pauseMs(){return this.#longPause ? 1500 : 600}
   get voiceSpeed(){return this.#slow ? 0.82 : 1}
@@ -42,6 +56,8 @@ export class Relay {
   #slow = false
   #supportsLongPause
   #lookupOnly
+  #phoneReadback
+  #conciseVoice
   #readback = ''
   #played = ''
   #receipt
@@ -54,20 +70,24 @@ export class Relay {
   #reconnectCode
   #reconnectFrame = ''
   #sequence=0
+  #squad
   #start=performance.now()
   locale='en-US'
 
-  constructor(engine,compiler,{trace=()=>{},observe=()=>{},locale='en-US',attempts={count:0},reconnectCode,supportsLongPause=true,lookupOnly=false,clock=()=>performance.now()}={}) {
+  constructor(engine,compiler,{trace=()=>{},observe=()=>{},locale='en-US',attempts={count:0},reconnectCode,supportsLongPause=true,lookupOnly=false,phoneReadback=false,clock=()=>performance.now(),scheduleLookup=true,conciseVoice=false}={}) {
     this.engine = engine
     this.compiler = compiler
     this.locale = locale
     this.#reconnectCode = reconnectCode
     this.#supportsLongPause = supportsLongPause
     this.#lookupOnly = lookupOnly
+    this.#phoneReadback = phoneReadback
+    this.#conciseVoice = conciseVoice === true
     this.#clock=clock
     this.#attempts=attempts
     this.observe=(type,data={})=>observe({type,locale:this.locale,...data})
     this.mark=name=>trace({name,turn:this.#sequence,ms:performance.now()-this.#start})
+    this.#squad=new DispatchSquad({ step:event=>this.#step(event), observe:this.observe, scheduleLookup })
   }
 
   #report(result,reference) {
@@ -103,10 +123,15 @@ export class Relay {
       this.#question=undefined
       this.#reset()
       this.#step({type:'disconnect'})
+      this.#squad.intake()
       this.observe('locked')
       return pack.reauthenticate
     }
-    if (result?.status==='recovery_required') return pack.recoveryRequired+' '+pack.reference+' '+result.revision+'.'
+    if (result?.status==='recovery_required') {
+      this.#squad.recovery()
+      if (this.locale === 'en-US') return 'Let’s check the unverified change first. Press star, enter reference ' + result.revision + ', then pound.'
+      return pack.recoveryRequired+' '+pack.reference+' '+result.revision+'.'
+    }
     if (result?.status==='recovery_missing') return pack.recoveryMissing
   }
 
@@ -175,7 +200,7 @@ export class Relay {
     const recovery=this.#recoveryResponse(this.engine.voiceRecovery())
     if (recovery) return recovery
     if (this.#lookupOnly) return packs[this.locale].lookupOnly
-    if (this.#active && performance.now()>=this.#active.until) this.#active=undefined
+    if (this.#active && this.#clock()>=this.#active.until) this.#active=undefined
     const nextLocale=switchLocale(event.voicePrompt)
     if(nextLocale) {
       this.locale=nextLocale
@@ -186,10 +211,27 @@ export class Relay {
       this.observe('handoff',{reason:'unsupported'})
       return packs[this.locale].unsupported
     }
+    const reference = spokenReference(event.voicePrompt, this.locale)
+    if (reference !== undefined) {
+      this.#active = undefined
+      if (reference === null) {
+        this.#squad.recovery()
+        return packs[this.locale].lookupOnly
+      }
+      const result = this.#squad.readReceipt(reference)
+      this.#observeResult(result, reference)
+      return this.#report(result, reference)
+    }
+    const site = scheduleSite(event.voicePrompt, this.locale)
+    if (site) {
+      this.#active = undefined
+      return this.#squad.readSchedule(site)
+    }
     const active=this.#active
     const {ask,complete,repeat}=continueRequest(event.voicePrompt,question,this.#clock(),active)
     if(ask){
       this.#question=ask
+      this.#squad.scheduling()
       return ask.site ? packs[this.locale].askTime(ask.site) : packs[this.locale].askSite
     }
     const turn = this.#turn = new AbortController()
@@ -200,24 +242,44 @@ export class Relay {
     if (complete && (proposal?.type!=='propose'||proposal.site!==complete.site||proposal.hour!==complete.hour))
       return this.#report({status:'clarify'})
     if (proposal?.type==='noop') {
-      if (!active || performance.now()>=active.until) return packs[this.locale].example
+      if (!active || this.#clock()>=active.until) return packs[this.locale].example
       proposal={type:'propose',site:active.site,hour:active.hour,source:active.source}
     }
-    const allowed = ['propose','status','cancel','clarify','escalate'].includes(proposal?.type)
-    const result = this.#step(allowed ? proposal : {type:'clarify'})
+    // Reconstruct the allowed event. The model never chooses a receipt
+    // reference, a fault switch, a keypad code or a transport privilege.
+    const result = proposal?.type === 'propose' ? this.#squad.propose(proposal)
+      : proposal?.type === 'status' ? this.#squad.readReceipt()
+        : this.#step({ type:['cancel','clarify','escalate'].includes(proposal?.type) ? proposal.type : 'clarify' })
     if (result.status==='proposed') {
-      this.#active={site:result.site,hour:result.hour,source:proposal.source,until:performance.now()+60000}
+      this.#active={site:result.site,hour:result.hour,source:proposal.source,until:this.#clock()+60000}
     }
-    return this.#proposalResponse(result)
+    return this.#proposalResponse(result, active?.site)
   }
 
-  #proposalResponse(result) {
+  #proposalResponse(result, previousSite) {
     if (result.status !== 'proposed') {
       this.#observeResult(result)
+      if (this.locale === 'en-US' && result.status === 'conflict' && result.alternatives?.length) {
+        this.#question = { site:result.site, until:this.#clock()+30000 }
+        return hour(result.hour) + ' is taken. For ' + result.site + ', how about ' + result.alternatives.map(hour).join(' or ') + '?'
+      }
       return this.#report(result)
     }
-    const message = this.locale!=='en-US' ? localized(this.locale,result) : 'Reference ' + result.revision + '. Move ' + result.site + ' from ' + hour(result.oldHour) + ' to ' + hour(result.hour)
-      + ' on the demo day. To approve, enter ' + result.code.split('').join(' ') + '.'
+    const kept = previousSite && previousSite === result.retained?.site
+      ? ' ' + previousSite + ' stays at ' + hour(result.retained.hour) + '.' : ''
+    const move = 'Move ' + result.site + ' from ' + hour(result.oldHour) + ' to ' + hour(result.hour) + ' today.'
+    const reference = 'Reference ' + result.revision + '.'
+    const code = result.code.split('').join(' ')
+    // Store exactly the same words that go to playback, including the site
+    // retained after a correction and the trailing approval challenge.
+    let message
+    if (this.locale !== 'en-US') message = localized(this.locale,result)
+    else if (this.#conciseVoice) {
+      message = result.site + ', from ' + hour(result.oldHour) + ' to ' + hour(result.hour) +
+        ' today.' + kept + ' ' + reference + ' To approve, press ' + code + '.'
+    } else if (this.#phoneReadback) {
+      message = (kept ? kept.trim() + ' ' : '') + move + ' ' + reference + ' To approve, key in ' + code + '.'
+    } else message = reference + ' ' + move + kept + ' To approve, enter ' + code + '.'
     this.#readback = normal(message)
     this.#reference=result.revision
     this.observe('awaiting_approval',{revision:result.revision,site:result.site,oldHour:result.oldHour,newHour:result.hour})
@@ -241,6 +303,13 @@ export class Relay {
       const recovery=this.#recoveryResponse(this.engine.voiceRecovery())
       if (recovery) return recovery
       if (this.#lookupOnly) return pack.lookupOnly
+      if (this.#conciseVoice && this.locale==='en-US') {
+        const opening = this.#squad.scheduleAvailable ? 'How can I help with your delivery?' : 'Which delivery would you like to move?'
+        return opening + ' For keypad help, press pound.'
+      }
+      if (this.locale==='en-US' && this.#squad.scheduleAvailable) {
+        return 'To check a delivery time, say East schedule or West schedule. ' + pack.welcome
+      }
       return pack.welcome
     }
     this.ended=++this.#attempts.count>=3
@@ -288,7 +357,7 @@ export class Relay {
     if (digit!=='1' && digit!=='2' && digit!=='3') return pack.keypadTime(site)
     this.#menu=undefined
     const hour=11+Number(digit)
-    return this.#proposalResponse(this.#step({type:'propose',site,hour,source:'keypad selection'}))
+    return this.#proposalResponse(this.#squad.propose({site,hour,source:'keypad selection'}))
   }
 
   #key(digit) {
@@ -304,7 +373,7 @@ export class Relay {
     if (this.#lookup && digit === '#') {
       const revision = Number(this.#digits)
       this.#reset()
-      const result=this.#step({type:'lookup',revision})
+      const result=this.#squad.readReceipt(revision)
       this.#observeResult(result,revision)
       return this.#report(result,revision)
     }
@@ -313,9 +382,11 @@ export class Relay {
       this.#reset()
       this.#step({type:'cancel'})
       if (digit==='*') {
+        this.#squad.recovery()
         this.#lookup=true
         return packs[this.locale].lookup
       }
+      this.#squad.scheduling()
       this.#menu='site'
       return packs[this.locale].keypadMenu(this.#supportsLongPause)
     }

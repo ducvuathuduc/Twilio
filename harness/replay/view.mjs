@@ -3,7 +3,7 @@ const data=JSON.parse(el('trace').textContent)
 const buttons=[...document.querySelectorAll('nav button')]
 const copy=[
   ['“Move West to noon.”','The caller is signed in. The agent reads the proposed time back. Both orders are still unchanged.','Awaiting approval'],
-  ['“Wait, leave West alone…”','The caller cuts in. PourShift cancels the first approval immediately, even while it is still interpreting the correction.','Approval revoked'],
+  ['“Wait, leave West alone…”','The caller cuts in. Yardline cancels the first approval immediately, even while it is still interpreting the correction.','Approval revoked'],
   ['“…and bump East to one this afternoon.”','A fresh readback covers East only. The earlier code can no longer authorize a change.','New proposal'],
   ['The call drops. Did it go through?','The caller approved East after the full readback. The order and receipt were saved together. The line dropped before the receipt played.','Receipt unheard'],
   ['East moved. West stayed put.','After signing in again, the caller checks the exact reference. The same receipt comes back, with no second write.','Receipt recovered']
@@ -14,7 +14,7 @@ function render(i){
   const state=data[i]
   const [quote,explain,status]=copy[i]
   el('progress').textContent='Step '+(i+1)+' of '+data.length
-  el('call').textContent=state.event==='recover'?'CALL 02   /   RECEIPT LOOKUP':'CALL 01   /   RESCHEDULE'
+  el('call').textContent=state.event==='recover'?'Call 2 · Receipt lookup':'Call 1 · Reschedule'
   el('quote').textContent=quote
   el('explain').textContent=explain
   el('status').textContent=status

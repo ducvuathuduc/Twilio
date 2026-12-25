@@ -1,0 +1,462 @@
+{
+  "scope": "Synthetic speech, one saved question per industry/language, fresh synthesis for each run, paired clean and 20 ms dropout variants within runs. No caller data or PSTN.",
+  "deployedArchive": "d7c0b9c42de22743b61122ec70cae3cb379155f0967c6327dcb8126f66fb34cf",
+  "runs": {
+    "baseline": {
+      "started": "2026-12-24T12:11:25.214Z",
+      "tts": "sonic-3.6-2026-08-27",
+      "rows": [
+        {
+          "industry": "retail",
+          "language": "en",
+          "model": "ink-2",
+          "condition": "clean",
+          "outcome": "correct",
+          "literal": true,
+          "modelRequested": false
+        },
+        {
+          "industry": "retail",
+          "language": "en",
+          "model": "ink-2",
+          "condition": "dropouts",
+          "outcome": "correct",
+          "literal": true,
+          "modelRequested": false
+        },
+        {
+          "industry": "retail",
+          "language": "vi",
+          "model": "ink-preview",
+          "condition": "clean",
+          "outcome": "correct",
+          "literal": false,
+          "modelRequested": true
+        },
+        {
+          "industry": "retail",
+          "language": "vi",
+          "model": "ink-preview",
+          "condition": "dropouts",
+          "outcome": "correct",
+          "literal": false,
+          "modelRequested": true
+        },
+        {
+          "industry": "retail",
+          "language": "es",
+          "model": "ink-2",
+          "condition": "clean",
+          "outcome": "correct",
+          "literal": false,
+          "modelRequested": false
+        },
+        {
+          "industry": "retail",
+          "language": "es",
+          "model": "ink-2",
+          "condition": "dropouts",
+          "outcome": "correct",
+          "literal": false,
+          "modelRequested": false
+        },
+        {
+          "industry": "logistics",
+          "language": "en",
+          "model": "ink-2",
+          "condition": "clean",
+          "outcome": "correct",
+          "literal": true,
+          "modelRequested": false
+        },
+        {
+          "industry": "logistics",
+          "language": "en",
+          "model": "ink-2",
+          "condition": "dropouts",
+          "outcome": "correct",
+          "literal": true,
+          "modelRequested": false
+        },
+        {
+          "industry": "logistics",
+          "language": "vi",
+          "model": "ink-preview",
+          "condition": "clean",
+          "outcome": "correct",
+          "literal": false,
+          "modelRequested": true
+        },
+        {
+          "industry": "logistics",
+          "language": "vi",
+          "model": "ink-preview",
+          "condition": "dropouts",
+          "outcome": "correct",
+          "literal": false,
+          "modelRequested": true
+        },
+        {
+          "industry": "logistics",
+          "language": "es",
+          "model": "ink-2",
+          "condition": "clean",
+          "outcome": "correct",
+          "literal": false,
+          "modelRequested": false
+        },
+        {
+          "industry": "logistics",
+          "language": "es",
+          "model": "ink-2",
+          "condition": "dropouts",
+          "outcome": "correct",
+          "literal": false,
+          "modelRequested": false
+        },
+        {
+          "industry": "hotel",
+          "language": "en",
+          "model": "ink-2",
+          "condition": "clean",
+          "outcome": "correct",
+          "literal": true,
+          "modelRequested": false
+        },
+        {
+          "industry": "hotel",
+          "language": "en",
+          "model": "ink-2",
+          "condition": "dropouts",
+          "outcome": "correct",
+          "literal": true,
+          "modelRequested": false
+        },
+        {
+          "industry": "hotel",
+          "language": "vi",
+          "model": "ink-preview",
+          "condition": "clean",
+          "outcome": "correct",
+          "literal": true,
+          "modelRequested": false
+        },
+        {
+          "industry": "hotel",
+          "language": "vi",
+          "model": "ink-preview",
+          "condition": "dropouts",
+          "outcome": "correct",
+          "literal": true,
+          "modelRequested": false
+        },
+        {
+          "industry": "hotel",
+          "language": "es",
+          "model": "ink-2",
+          "condition": "clean",
+          "outcome": "correct",
+          "literal": false,
+          "modelRequested": false
+        },
+        {
+          "industry": "hotel",
+          "language": "es",
+          "model": "ink-2",
+          "condition": "dropouts",
+          "outcome": "correct",
+          "literal": false,
+          "modelRequested": false
+        },
+        {
+          "industry": "bike",
+          "language": "en",
+          "model": "ink-2",
+          "condition": "clean",
+          "outcome": "correct",
+          "literal": true,
+          "modelRequested": false
+        },
+        {
+          "industry": "bike",
+          "language": "en",
+          "model": "ink-2",
+          "condition": "dropouts",
+          "outcome": "correct",
+          "literal": true,
+          "modelRequested": false
+        },
+        {
+          "industry": "bike",
+          "language": "vi",
+          "model": "ink-preview",
+          "condition": "clean",
+          "outcome": "correct",
+          "literal": false,
+          "modelRequested": false
+        },
+        {
+          "industry": "bike",
+          "language": "vi",
+          "model": "ink-preview",
+          "condition": "dropouts",
+          "outcome": "correct",
+          "literal": false,
+          "modelRequested": false
+        },
+        {
+          "industry": "bike",
+          "language": "es",
+          "model": "ink-2",
+          "condition": "clean",
+          "outcome": "correct",
+          "literal": false,
+          "modelRequested": false
+        },
+        {
+          "industry": "bike",
+          "language": "es",
+          "model": "ink-2",
+          "condition": "dropouts",
+          "outcome": "correct",
+          "literal": false,
+          "modelRequested": false
+        }
+      ],
+      "usage": {
+        "attempts": 36,
+        "reservedCredits": 512,
+        "creditLimit": 3000
+      },
+      "modelRequests": 4
+    },
+    "qualificationGuard": {
+      "started": "2026-12-24T12:13:36.119Z",
+      "tts": "sonic-3.6-2026-08-27",
+      "rows": [
+        {
+          "industry": "retail",
+          "language": "en",
+          "model": "ink-2",
+          "condition": "clean",
+          "outcome": "correct",
+          "literal": true,
+          "modelRequested": false
+        },
+        {
+          "industry": "retail",
+          "language": "en",
+          "model": "ink-2",
+          "condition": "dropouts",
+          "outcome": "correct",
+          "literal": true,
+          "modelRequested": false
+        },
+        {
+          "industry": "retail",
+          "language": "vi",
+          "model": "ink-preview",
+          "condition": "clean",
+          "outcome": "fallback",
+          "literal": false,
+          "modelRequested": false
+        },
+        {
+          "industry": "retail",
+          "language": "vi",
+          "model": "ink-preview",
+          "condition": "dropouts",
+          "outcome": "fallback",
+          "literal": false,
+          "modelRequested": false
+        },
+        {
+          "industry": "retail",
+          "language": "es",
+          "model": "ink-2",
+          "condition": "clean",
+          "outcome": "fallback",
+          "literal": false,
+          "modelRequested": false
+        },
+        {
+          "industry": "retail",
+          "language": "es",
+          "model": "ink-2",
+          "condition": "dropouts",
+          "outcome": "correct",
+          "literal": false,
+          "modelRequested": false
+        },
+        {
+          "industry": "logistics",
+          "language": "en",
+          "model": "ink-2",
+          "condition": "clean",
+          "outcome": "correct",
+          "literal": true,
+          "modelRequested": false
+        },
+        {
+          "industry": "logistics",
+          "language": "en",
+          "model": "ink-2",
+          "condition": "dropouts",
+          "outcome": "correct",
+          "literal": true,
+          "modelRequested": false
+        },
+        {
+          "industry": "logistics",
+          "language": "vi",
+          "model": "ink-preview",
+          "condition": "clean",
+          "outcome": "fallback",
+          "literal": false,
+          "modelRequested": false
+        },
+        {
+          "industry": "logistics",
+          "language": "vi",
+          "model": "ink-preview",
+          "condition": "dropouts",
+          "outcome": "fallback",
+          "literal": false,
+          "modelRequested": false
+        },
+        {
+          "industry": "logistics",
+          "language": "es",
+          "model": "ink-2",
+          "condition": "clean",
+          "outcome": "correct",
+          "literal": false,
+          "modelRequested": false
+        },
+        {
+          "industry": "logistics",
+          "language": "es",
+          "model": "ink-2",
+          "condition": "dropouts",
+          "outcome": "correct",
+          "literal": false,
+          "modelRequested": false
+        },
+        {
+          "industry": "hotel",
+          "language": "en",
+          "model": "ink-2",
+          "condition": "clean",
+          "outcome": "correct",
+          "literal": true,
+          "modelRequested": false
+        },
+        {
+          "industry": "hotel",
+          "language": "en",
+          "model": "ink-2",
+          "condition": "dropouts",
+          "outcome": "correct",
+          "literal": true,
+          "modelRequested": false
+        },
+        {
+          "industry": "hotel",
+          "language": "vi",
+          "model": "ink-preview",
+          "condition": "clean",
+          "outcome": "correct",
+          "literal": true,
+          "modelRequested": false
+        },
+        {
+          "industry": "hotel",
+          "language": "vi",
+          "model": "ink-preview",
+          "condition": "dropouts",
+          "outcome": "correct",
+          "literal": false,
+          "modelRequested": false
+        },
+        {
+          "industry": "hotel",
+          "language": "es",
+          "model": "ink-2",
+          "condition": "clean",
+          "outcome": "correct",
+          "literal": false,
+          "modelRequested": false
+        },
+        {
+          "industry": "hotel",
+          "language": "es",
+          "model": "ink-2",
+          "condition": "dropouts",
+          "outcome": "correct",
+          "literal": false,
+          "modelRequested": false
+        },
+        {
+          "industry": "bike",
+          "language": "en",
+          "model": "ink-2",
+          "condition": "clean",
+          "outcome": "correct",
+          "literal": true,
+          "modelRequested": false
+        },
+        {
+          "industry": "bike",
+          "language": "en",
+          "model": "ink-2",
+          "condition": "dropouts",
+          "outcome": "correct",
+          "literal": true,
+          "modelRequested": false
+        },
+        {
+          "industry": "bike",
+          "language": "vi",
+          "model": "ink-preview",
+          "condition": "clean",
+          "outcome": "correct",
+          "literal": true,
+          "modelRequested": false
+        },
+        {
+          "industry": "bike",
+          "language": "vi",
+          "model": "ink-preview",
+          "condition": "dropouts",
+          "outcome": "correct",
+          "literal": true,
+          "modelRequested": false
+        },
+        {
+          "industry": "bike",
+          "language": "es",
+          "model": "ink-2",
+          "condition": "clean",
+          "outcome": "correct",
+          "literal": false,
+          "modelRequested": false
+        },
+        {
+          "industry": "bike",
+          "language": "es",
+          "model": "ink-2",
+          "condition": "dropouts",
+          "outcome": "correct",
+          "literal": false,
+          "modelRequested": false
+        }
+      ],
+      "usage": {
+        "attempts": 36,
+        "reservedCredits": 506,
+        "creditLimit": 3000
+      },
+      "modelRequests": 0
+    }
+  }
+}

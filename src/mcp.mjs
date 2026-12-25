@@ -1,5 +1,5 @@
 import { resolve } from 'node:path'
-import { DatabaseSync } from 'node:sqlite'
+import { openReceiptReader } from './receipt-store.mjs'
 import { pathToFileURL } from 'node:url'
 
 const protocolVersion = '2025-11-25'
@@ -8,7 +8,7 @@ const maxRequests = 1024
 const isObject = value => value !== null && typeof value === 'object' && !Array.isArray(value)
 const tool = {
   name: 'get_receipt',
-  description: 'Read a committed PourShift receipt by exact revision within the operator-configured scope.',
+  description: 'Read a committed Yardline receipt by exact revision within the operator-configured scope.',
   inputSchema: {
     type: 'object', properties: { revision: { type: 'integer', minimum: 1 } },
     required: ['revision'], additionalProperties: false,
@@ -16,33 +16,7 @@ const tool = {
   annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
 }
 
-export function openReceiptReader({ path, tenant, principal, sites, audit = () => {} }) {
-  if (typeof path !== 'string' || !path || !/^[\w-]{1,64}$/.test(tenant ?? '')
-    || !/^[\w-]{1,64}$/.test(principal ?? '') || !Array.isArray(sites) || !sites.length
-    || sites.some(site => site !== 'West' && site !== 'East')) {
-    throw Error('The local ledger, tenant, principal and site allowlist must be configured by the operator')
-  }
-  const db = new DatabaseSync(path, { readOnly: true, timeout: 500 })
-  let select
-  try {
-    select = db.prepare(`SELECT id,site,old_hour AS oldHour,new_hour AS newHour,version,revision,
-      committed_at AS committedAt FROM receipts WHERE revision=?`)
-  } catch (error) {
-    db.close()
-    throw error
-  }
-  const allowed = new Set(sites)
-  return {
-    close: () => db.close(),
-    get(revision) {
-      if (!Number.isSafeInteger(revision) || revision <= 0) throw RangeError('Expected a positive revision')
-      const row = select.get(revision)
-      const result = row && allowed.has(row.site) ? { status: 'committed', ...row } : { status: 'unavailable' }
-      audit({ principal, tenant, operation: 'get_receipt', result: result.status })
-      return result
-    },
-  }
-}
+export { openReceiptReader }
 
 function runStdio() {
   const { stdin, stdout, stderr, env } = process
@@ -115,7 +89,7 @@ function runStdio() {
 
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
   try { runStdio() } catch {
-    process.stderr.write('PourShift MCP could not open the configured local read-only scope.\n')
+    process.stderr.write('Yardline MCP could not open the configured local read-only scope.\n')
     process.exitCode = 1
   }
 }

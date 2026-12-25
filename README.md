@@ -1,16 +1,45 @@
-# PourShift
+# Yardline
 
 [System map](ARCHITECTURE.md) · [Knowledge index](docs/index.md) · [Active work](docs/exec-plans/active/) · [Offline checks](harness/README.md)
 
-**A jobsite calls to move West to noon. Halfway through the readback, the caller changes their mind. “Keep West. Move East to one PM.”** PourShift cancels the first approval, reads back the replacement, and writes one change only after the caller keys in its current code. A caller who hangs up too soon can recover the exact receipt after signing in again.
+**A jobsite calls to move West to noon. Halfway through the readback, the caller changes their mind. “Keep West. Move East to one PM.”** Yardline cancels the first approval, reads back the replacement, and writes one change only after the caller keys in its current code. A caller who hangs up too soon can recover the exact receipt after signing in again.
 
-Track 1 candidate for the [Twilio Voice AI Hackathon](https://twilio.devpost.com/). The US test number routes to a restricted AWS Lightsail staging service. The [browser exercise](docs/evidence/voice/browser-real-02.json) used real Cartesia and OpenAI APIs with a synthetic voice and scripted keypad. An initial [Twilio Voice SDK call](docs/evidence/voice/rtc-trial-live.json) reached the signed gateway and authenticated, then stopped before the first change. A real PSTN transaction, independent judging rehearsal and public video remain unverified. No customer or plant system is connected.
+Track 1 candidate for the [Twilio Voice AI Hackathon](https://twilio.devpost.com/). The US inbound practice line is **+1 928 756 6296**. Each caller gets a fresh schedule and a practice code announced at the start. Stay on the same call to inspect a receipt. The [latest 47-second Voice SDK exercise](docs/evidence/voice/yardline-sdk-50.json) used a private TwiML app, synthetic speech and scripted keypad. It verified one corrected transaction on Lightsail. An incoming PSTN test, a judge rehearsal and public video remain open. No customer or plant system is connected.
 
 ## What Twilio does
 
-Twilio receives the call and signs the HTTP request. The gateway returns **Connect/Stream** on a unique WebSocket route. Bidirectional [Media Streams](https://www.twilio.com/docs/voice/media-streams/websocket-messages) carry inbound speech, keypad events, outbound speech, playback marks and clear commands. PourShift cancels the obsolete approval before waiting for a new interpretation. A late mark from the cleared audio cannot authorize a write. The private operator can independently verify both orders and the receipt. [Call design](docs/specs/voice-agent.md) · [25 failure scenarios](docs/specs/voice-exceptions.md)
+Twilio receives the call and signs the HTTP request. The gateway returns **Connect/Stream** on a unique WebSocket route. Bidirectional [Media Streams](https://www.twilio.com/docs/voice/media-streams/websocket-messages) carry inbound speech, keypad events, outbound speech, playback marks and clear commands. Yardline cancels the obsolete approval before waiting for a new interpretation. A late mark from the cleared audio cannot authorize a write. The private operator can independently verify both orders and the receipt. [Call design](docs/specs/voice-agent.md) · [25 failure scenarios](docs/specs/voice-exceptions.md)
 
 ## Try it locally
+
+Open the [Yardline demo](https://yardline-studio.vtech-studio-0628.chatgpt.site/) or run `npm.cmd run showcase` and open the printed loopback URL. Pass `-- 4180` for port 4180 or `-- --build-only` to generate files without starting the preview. The build creates an isolated sample, renders the five operator views, and matches the handset, replay and ledger to the same receipt. Use **Transactions** to look up reference 1 (superseded) and 2 (committed). The guided handset uses buttons and synthetic call events. It never requests a microphone, credentials or a phone call.
+
+For a private, live session, run `npm.cmd run studio` with the provider credentials described below. Enter a temporary PIN at the hidden prompt and open the second printed address. Go to **Platform > Voice library**, preview a stock voice, click **Use**, then **Talk to assistant**. The first printed address is the loopback handset. Microphone consent and the PIN are required before speech processing. Each launch starts a separate synthetic ledger. The private handset links exist only in the in-memory local preview. No public deployment can use this entry point.
+
+The [light workspace](https://yardline-studio.vtech-studio-0628.chatgpt.site/assistants) exposes eight English voices, a [workflow trace](https://yardline-studio.vtech-studio-0628.chatgpt.site/workflows), [call logs](https://yardline-studio.vtech-studio-0628.chatgpt.site/logs), [evaluations](https://yardline-studio.vtech-studio-0628.chatgpt.site/evaluations) and [paired latency measurements](https://yardline-studio.vtech-studio-0628.chatgpt.site/metrics). The public model and instruction fields are informational. The test runner verifies recorded states and never contacts a paid provider. Web typography is bundled with the [Inter](src/operator/inter-license.txt) and [Manrope](harness/showcase/manrope-license.txt) licenses.
+
+Yardline is the product name. The original PourShift package name, paths, infrastructure identifiers and historical evidence remain in place.
+
+Use **Create Assistant** to save a named voice preset in this tab. **Chat** walks through a sample scenario. Saving it stores only a scenario index. Clear both from **Privacy choices** in the home footer. **Boards**, **Issues** and **Session logs** show independent simulator runs. **Monitors** filters recorded speech timings. **Structured outputs** exports selected sample receipt fields.
+
+To reproduce the hosted sample format, use `npm.cmd run showcase -- --build-only --worker`. The separate output module serves 69 assets including 25 pages, with response headers and a closed route list. This command does not deploy anything. Never publish the checkout or the private handset server.
+
+### Private management
+
+Start with [business examples](https://yardline-studio.vtech-studio-0628.chatgpt.site/businesses). The gallery has six prerecorded Cartesia answers and two downloadable starter question sets. The real editor is served separately on localhost.
+
+Run `npm.cmd run manage` with local Cartesia and OpenAI credentials. Provide a practice PIN at the prompt. Open the management URL and select the local `.samples/management-token.txt` file. Each launch rotates this token. Keep the file private. The studio and handset are separate local listeners. Workspace lock clears the token from the page. Never serve the management folder or this listener to the internet.
+
+* **Organization and Members** create separate local workspaces, issue or revoke expiring roles and review access events. See [access boundaries](docs/operations/console.md#access-boundaries).
+* **Assistants** creates English-language business profiles with a voice, greeting, fallback and up to 60 question/answer pairs. Use only information suitable for public disclosure. Save to test the current revision. **Talk to assistant** issues a single-use launch and a temporary code. Open the handset within 90 seconds and enter that code.
+* **Files** imports UTF-8 JSON question/answer pairs or CSV with a `question,answer` header. Review before appending. Settings live in `.samples/assistants.sqlite`. Restore creates a new revision. Existing calls keep their starting configuration. The public phone number continues to run dispatch.
+* **Test Suites** compares saved answers across versions of one assistant without making calls or requesting inference. Filter changes, inspect expected and observed replies, and export JSON from the most recent 20 runs per assistant. Check paraphrases separately with the handset.
+* **Squads** persists a voice and lookup policy for the local handset. The optional fast English setting uses GPT-5.4 mini for locally recognized direct changes without a pending draft. Corrections stay on the standard model. A routing test uses an isolated relay with a fixture proposal.
+* **Phone Numbers** reads voice-capable numbers from the configured Twilio account. The optional `PUBLIC_ORIGIN` controls the signed callback destination. `YARDLINE_NUMBER_SID` restricts binding to one number. Confirm the SID to bind. No automated purchase or release.
+* **Phone routes** supports a dedicated assistant, a shared keypad menu, or dispatch. The live menu uses 1 for dispatch by default, 2 for bike repair and 3 for hotel information. Routing edits are staged until separately deployed. See [route operations](docs/operations/console.md) and [business sync](docs/operations/business-sync.md).
+* **Call Logs and Metrics** show the current local studio session only. The Integrations view reports server configuration and delivery attempts. The public practice line stages at most 50 approved test tasks per UTC day. Sending to HubSpot awaits a verified service credential. Employee dialing remains off.
+* **API Keys** uses the server's Twilio credentials. Copy a new secret once. Revocation requires the exact SID, a matching managed name and a local record of issuance. Only SID metadata persists. These controls do affect the connected account.
+* **Public demo** accepts `YARDLINE_PUBLIC_LINE` and `YARDLINE_PUBLIC_UNTIL` at build time for the dial guide. The public site is a separate read-only demonstration. No admin token or provider secret is included.
 
 Use Node 22.23.5 and `npm.cmd ci --ignore-scripts --no-audit --no-fund` on Windows. Use `npm` on Linux. Run `npm.cmd run verify` for the offline checks, then `npm.cmd run demo` and `npm.cmd run inspect` for a fresh synthetic ledger.
 
@@ -23,6 +52,14 @@ For an optional paid browser rehearsal, keep `OPENAI_API_KEY` and `CARTESIA_API_
 * Press pound for site and time selection. On the Media Streams and browser paths, `#3` toggles longer pauses and `#4` changes the speaking rate. Say “Please say that again” to request a new readback with a new code.
 
 [View the V2 ledger](docs/evidence/releases/sample-v2.html) · [Replay results](benchmarks/RESULTS.md) · [English demo package](docs/hackathon/submission.md) · [Phase II evidence](docs/evidence/benchmarks/overview.md) · [Release blockers](docs/evidence/releases/phase-ii-6.md)
+
+## Try a different call
+
+[Listen to the sample](https://yardline-studio.vtech-studio-0628.chatgpt.site/calls) and select a line to seek. The 37-second track is an edited illustration made with licensed Cartesia stock voices. The real phone flow reads a fresh code and checks the complete current playback before accepting keypad approval. No PIN or active approval code is published.
+
+In the [simulator](https://yardline-studio.vtech-studio-0628.chatgpt.site/studio), choose **West**, **2 PM** and **Another job takes the slot**. The other order moves to 2 PM before confirmation. West stays at 10 AM with no receipt for the refused request. Change the last option to **Lose the line after approval**. The fresh scenario records one receipt and rejects an incorrect reference before recovering the right one. Each of the 30 paths runs at build time using the production Relay, Engine and an isolated SQLite desk with simulated input. Download the state transitions for the path you chose.
+
+The [integration exercise](https://yardline-studio.vtech-studio-0628.chatgpt.site/integrations) projects a committed sample event onto an in-browser job board. Resend it, then test a newer version. The [local feed contract](docs/specs/integration-sdk.md) describes site permissions and cursor handling. No external plant is connected.
 
 ## Operator and voice paths
 

@@ -1,0 +1,109 @@
+<section class="hero">
+  <div class="speed" aria-hidden="true"></div>
+  <div class="hero-inner frame">
+    <h1>Voice agents<br>for your team</h1>
+    <p class="intro">A late parcel. A missed appointment. A home without internet. Give every caller a clear next step.</p>
+    <div class="actions">
+      <a class="button" href="/businesses">Explore assistants</a>
+      <a class="build-link" href="/developers"><span>Build with MCP</span><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 1v22M1 12h22M4 4l16 16M20 4 4 20M2 8l20 8M8 2l8 20M22 8 2 16M16 2 8 22"/></svg></i><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 2C3 2 9 12 2 12c7 0 1 10 7 10m6-20c6 0 0 10 7 10-7 0-1 10-7 10"/></svg></i><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m12 1 10 6v10l-10 6-10-6V7zm0 22V12L2 7m10 5 10-5"/></svg></i></a>
+    </div>
+    {{player}}
+    <button class="motion-control" aria-label="Pause background motion" title="Pause background motion"><span></span></button>
+  </div>
+</section>
+<section class="proof">
+  <div class="wrap-site">
+    <div>
+      <div class="stamp">Dispatch <span>Two delivery sites</span></div>
+      <blockquote>“Wait, wait. Sorry, I meant <b>East.</b> Can we do one this afternoon?”<br>“Oh, East. Yeah, one’s open. We’ll leave West at ten and <b>move East from eleven to one.</b> That’s reference two. Go ahead and confirm on your keypad.”</blockquote>
+      <a href="#walkthrough" class="byline"><img src="/jobsite.webp" width="34" height="34" alt=""><span>Follow the correction<br>Sample call · 00:06</span></a>
+    </div>
+    <div><p class="eyebrow">Inside the voice stack</p>
+      <div class="stack"><a href="/calls">Cartesia</a><a href="/assistants">OpenAI</a><a href="/handset">Twilio</a><a href="/developers">MCP</a></div>
+    </div>
+  </div>
+</section>
+<section class="platform wrap-site">
+  <div class="headline"><p class="eyebrow">Unified platform</p><h2>One workspace for every<br>kind of call.</h2>
+    <p>Give your assistant a voice and the answers your team uses every day.</p>
+  </div>
+  <div class="product-row">
+    <div class="blurb"><svg viewBox="0 0 32 32"><path d="M4 13v6M10 4v24M16 9v14M22 13v6M28 8v16"/></svg>
+      <h2>Hear how it works<br>in your business.</h2>
+      <p>A guest needs parking. A cyclist needs a repair. Hear the answers each team has ready for the next call.</p>
+      <a href="/businesses">Explore assistants ↗</a>
+    </div>
+    <a class="console-art" href="/metrics" aria-label="Inspect voice timing measurements">
+      <div><div class="art-heading">Voice performance <small>24 paired samples</small></div>
+      <div class="graph-set">{{charts}}</div>
+      <div class="art-heading">Assistants <small>English · US</small></div>
+      <div class="roster"><span>Savannah<small>Dispatch</small></span><span>Jameson<small>Guest services</small></span><span>Cathy<small>Customer care</small></span></div></div>
+    </a>
+  </div>
+  <div id="walkthrough" class="product-row">
+    <div class="blurb"><svg viewBox="0 0 32 32"><path d="M12 18V7a4 4 0 0 1 8 0v11a7 7 0 1 1-8 0M16 12v11"/></svg>
+      <h2>Change of plans?<br>Just say so.</h2><p>Follow the caller from West to East. Step through the interruption and see exactly when dispatch gets the new time.</p>
+      <div class="steps" role="group" aria-label="Walkthrough steps">
+      <button data-step="0" aria-pressed="true">Request</button>
+      <button data-step="1" aria-pressed="false">Interrupt</button>
+      <button data-step="2" aria-pressed="false">Correct</button>
+      <button data-step="3" aria-pressed="false">Approve</button>
+      <button data-step="4" aria-pressed="false">Recover</button>
+    </div>
+    </div>
+    <div class="scene" data-stage="request">
+    <article class="story">
+      <p class="eyebrow" id="reference">Reference #1</p>
+      <h3 id="story-title">A request for noon</h3>
+      <p id="story-detail">The crew asks for a later delivery. Both times stay put until someone approves.</p>
+      <dl class="schedule"><div><dt>West</dt><dd>10:00 AM</dd></div><div><dt>East</dt><dd id="east-time">11:00 AM</dd></div></dl>
+      <p id="call-status">Awaiting keypad approval</p>
+      <a href="/replay">View the full replay</a>
+    </article>
+    <div class="exchange">
+      <p id="call-detail">First call</p>
+      <p class="caller" id="caller">Can you push the West pour back to noon?</p>
+      <p class="agent" id="agent">West? Yeah, I’ve got you down for ten…</p>
+    </div>
+  </div>
+  <p class="sr-only" id="step-announcement" role="status"></p>
+
+  </div>
+</section>
+<a class="call-band" href="/calls"><span class="wrap-site">Hear for yourself <b><svg viewBox="0 0 24 24"><path d="M14 2q7 1 8 8m-8-4q3 .5 4 4M5 3h3l2 5-3 2q2 5 7 7l2-3 5 2v3q0 3-5 2Q3 17 3 6q0-3 2-3Z"/></svg> Play the call</b></span></a>
+<section class="connect"><div class="wrap-site">
+  <div><p class="eyebrow">Integrations</p><h2>Built for your<br>dispatch desk.</h2><a href="/integrations">Explore integrations →</a></div>
+  <div class="ports">
+    <a href="/assistants">OpenAI</a><a href="/voices">Cartesia</a><a href="/handset">Twilio</a><a href="/developers">MCP</a>
+    <a href="/developers">JSON</a><a href="/outputs">Events</a><a href="/workflows">Workflows</a><a href="/ledger">Receipts</a>
+  </div>
+</div></section>
+<section class="controls wrap-site">
+  <div><p class="eyebrow">Dispatch controls</p><h2>Every change needs<br>a clear yes.</h2><p>The caller has the final say. The desk keeps the record.</p></div>
+  <div class="capabilities">
+    <a href="/handset"><svg viewBox="0 0 24 24"><path d="M5 10h14v11H5zM8 10V6a4 4 0 018 0v4m-4 4v3"/></svg><b>Caller verification</b>A keypad check comes before any change.</a>
+    <a href="/workflows"><svg viewBox="0 0 24 24"><path d="M3 6v6h6m-6 0a9 9 0 119 9"/></svg><b>Interruptions</b>A correction cancels the earlier approval.</a>
+    <a href="/calls"><svg viewBox="0 0 24 24"><path d="M2 10v4m5-9v14m5-18v22m5-17v12m5-8v4"/></svg><b>Readback</b>Hear the site and both times before you approve.</a>
+    <a href="/studio"><svg viewBox="0 0 24 24"><path d="M3 5h18v16H3zm0 5h18M8 3v4m8-4v4m-8 8 3 3 5-5"/></svg><b>Capacity checks</b>The desk checks the slot again before moving the truck.</a>
+    <a href="/ledger"><svg viewBox="0 0 24 24"><path d="M5 3h14v18l-4-2-3 2-3-2-4 2zM9 7h6M9 12h5"/></svg><b>One receipt</b>The new time and its receipt are saved together.</a>
+    <a href="/replay"><svg viewBox="0 0 24 24"><path d="M19 19l-5-5m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg><b>Call recovery</b>Call back with the reference to find that exact change.</a>
+  </div>
+</section>
+<section class="case-study"><div class="wrap-site">
+  <div><div class="stamp">East <span>Ready-mix</span></div><p class="eyebrow">On the jobsite · Sample call</p>
+    <h2>“Hey, I lost you there. Are we good for one?”</h2>
+    <p>The line went dead right after approval. One call back, and the crew has the answer. East is on for one. West stays at ten.</p>
+    <a class="button soft" href="/replay">Replay the change →</a></div>
+  <a href="/calls" class="film"><img loading="lazy" src="/jobsite.webp" alt="Foreman on the phone"><span>Listen to the call <b>▶</b></span></a>
+</div></section>
+<section class="stories wrap-site" aria-label="Explore dispatch">
+  <a href="/desk"><h2>At the plant</h2><p>See both deliveries after the call.</p><span>Open the sample desk</span><small>Dispatch</small></a>
+  <a href="/ledger"><h2>On the record</h2><p>Find the receipt for the East pour.</p><span>View receipt</span><small>Recovery</small></a>
+</section>
+<section class="outcomes wrap-site">
+  <h2>Put Yardline to the test.</h2>
+  <div>
+    <a href="/voices"><b>8</b>English voices</a><a href="/evaluations"><b>30</b>test scenarios</a>
+    <a href="/metrics"><b>24</b>paired audio tests</a><a href="/logs"><b>2</b>sample calls</a><a href="/ledger"><b>1</b>confirmed change</a>
+  </div>
+</section>

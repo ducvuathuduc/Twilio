@@ -1,0 +1,596 @@
+{
+  "date": "2026-12-23",
+  "sample": "Synthetic English, locally signed loopback. Cartesia speech, route-based model fixture, simulated keypad and playback marks. No PSTN or human ratings.",
+  "voice": "Savannah",
+  "pair": {
+    "scope": "24 paired stock English syntheses, local request to first non-silence estimate, 8k mulaw, no PSTN or LLM. Paired by exact text. Order alternates within pairs.",
+    "model": "sonic-3.6-2026-08-27",
+    "rows": [
+      {
+        "id": 1,
+        "phrase": 0,
+        "cold": {
+          "ms": 562,
+          "reused": false,
+          "lengthMs": 5920
+        },
+        "reuse": {
+          "ms": 174,
+          "reused": true,
+          "lengthMs": 5840
+        }
+      },
+      {
+        "id": 2,
+        "phrase": 1,
+        "reuse": {
+          "ms": 200,
+          "reused": true,
+          "lengthMs": 6640
+        },
+        "cold": {
+          "ms": 541,
+          "reused": false,
+          "lengthMs": 6880
+        }
+      },
+      {
+        "id": 3,
+        "phrase": 2,
+        "cold": {
+          "ms": 531,
+          "reused": false,
+          "lengthMs": 3360
+        },
+        "reuse": {
+          "ms": 171,
+          "reused": true,
+          "lengthMs": 3280
+        }
+      },
+      {
+        "id": 4,
+        "phrase": 3,
+        "reuse": {
+          "ms": 191,
+          "reused": true,
+          "lengthMs": 4560
+        },
+        "cold": {
+          "ms": 585,
+          "reused": false,
+          "lengthMs": 4400
+        }
+      },
+      {
+        "id": 5,
+        "phrase": 4,
+        "cold": {
+          "ms": 557,
+          "reused": false,
+          "lengthMs": 4640
+        },
+        "reuse": {
+          "ms": 197,
+          "reused": true,
+          "lengthMs": 4800
+        }
+      },
+      {
+        "id": 6,
+        "phrase": 5,
+        "reuse": {
+          "ms": 187,
+          "reused": true,
+          "lengthMs": 4560
+        },
+        "cold": {
+          "ms": 536,
+          "reused": false,
+          "lengthMs": 4320
+        }
+      },
+      {
+        "id": 7,
+        "phrase": 0,
+        "reuse": {
+          "ms": 164,
+          "reused": true,
+          "lengthMs": 5600
+        },
+        "cold": {
+          "ms": 526,
+          "reused": false,
+          "lengthMs": 5440
+        }
+      },
+      {
+        "id": 8,
+        "phrase": 1,
+        "cold": {
+          "ms": 582,
+          "reused": false,
+          "lengthMs": 7040
+        },
+        "reuse": {
+          "ms": 186,
+          "reused": true,
+          "lengthMs": 6800
+        }
+      },
+      {
+        "id": 9,
+        "phrase": 2,
+        "reuse": {
+          "ms": 173,
+          "reused": true,
+          "lengthMs": 3360
+        },
+        "cold": {
+          "ms": 549,
+          "reused": false,
+          "lengthMs": 3440
+        }
+      },
+      {
+        "id": 10,
+        "phrase": 3,
+        "cold": {
+          "ms": 525,
+          "reused": false,
+          "lengthMs": 4320
+        },
+        "reuse": {
+          "ms": 188,
+          "reused": true,
+          "lengthMs": 4480
+        }
+      },
+      {
+        "id": 11,
+        "phrase": 4,
+        "reuse": {
+          "ms": 188,
+          "reused": true,
+          "lengthMs": 4480
+        },
+        "cold": {
+          "ms": 550,
+          "reused": false,
+          "lengthMs": 4720
+        }
+      },
+      {
+        "id": 12,
+        "phrase": 5,
+        "cold": {
+          "ms": 521,
+          "reused": false,
+          "lengthMs": 4480
+        },
+        "reuse": {
+          "ms": 169,
+          "reused": true,
+          "lengthMs": 4480
+        }
+      },
+      {
+        "id": 13,
+        "phrase": 0,
+        "cold": {
+          "ms": 531,
+          "reused": false,
+          "lengthMs": 5840
+        },
+        "reuse": {
+          "ms": 170,
+          "reused": true,
+          "lengthMs": 5760
+        }
+      },
+      {
+        "id": 14,
+        "phrase": 1,
+        "reuse": {
+          "ms": 187,
+          "reused": true,
+          "lengthMs": 7120
+        },
+        "cold": {
+          "ms": 551,
+          "reused": false,
+          "lengthMs": 6960
+        }
+      },
+      {
+        "id": 15,
+        "phrase": 2,
+        "cold": {
+          "ms": 514,
+          "reused": false,
+          "lengthMs": 3200
+        },
+        "reuse": {
+          "ms": 173,
+          "reused": true,
+          "lengthMs": 3360
+        }
+      },
+      {
+        "id": 16,
+        "phrase": 3,
+        "reuse": {
+          "ms": 186,
+          "reused": true,
+          "lengthMs": 4400
+        },
+        "cold": {
+          "ms": 537,
+          "reused": false,
+          "lengthMs": 4160
+        }
+      },
+      {
+        "id": 17,
+        "phrase": 4,
+        "cold": {
+          "ms": 536,
+          "reused": false,
+          "lengthMs": 4720
+        },
+        "reuse": {
+          "ms": 195,
+          "reused": true,
+          "lengthMs": 4720
+        }
+      },
+      {
+        "id": 18,
+        "phrase": 5,
+        "reuse": {
+          "ms": 169,
+          "reused": true,
+          "lengthMs": 4480
+        },
+        "cold": {
+          "ms": 532,
+          "reused": false,
+          "lengthMs": 4560
+        }
+      },
+      {
+        "id": 19,
+        "phrase": 0,
+        "reuse": {
+          "ms": 169,
+          "reused": true,
+          "lengthMs": 6080
+        },
+        "cold": {
+          "ms": 535,
+          "reused": false,
+          "lengthMs": 5680
+        }
+      },
+      {
+        "id": 20,
+        "phrase": 1,
+        "cold": {
+          "ms": 556,
+          "reused": false,
+          "lengthMs": 6720
+        },
+        "reuse": {
+          "ms": 197,
+          "reused": true,
+          "lengthMs": 6640
+        }
+      },
+      {
+        "id": 21,
+        "phrase": 2,
+        "reuse": {
+          "ms": 167,
+          "reused": true,
+          "lengthMs": 3520
+        },
+        "cold": {
+          "ms": 520,
+          "reused": false,
+          "lengthMs": 3360
+        }
+      },
+      {
+        "id": 22,
+        "phrase": 3,
+        "cold": {
+          "ms": 540,
+          "reused": false,
+          "lengthMs": 4160
+        },
+        "reuse": {
+          "ms": 176,
+          "reused": true,
+          "lengthMs": 4320
+        }
+      },
+      {
+        "id": 23,
+        "phrase": 4,
+        "reuse": {
+          "ms": 186,
+          "reused": true,
+          "lengthMs": 4640
+        },
+        "cold": {
+          "ms": 547,
+          "reused": false,
+          "lengthMs": 4560
+        }
+      },
+      {
+        "id": 24,
+        "phrase": 5,
+        "cold": {
+          "ms": 528,
+          "reused": false,
+          "lengthMs": 4400
+        },
+        "reuse": {
+          "ms": 183,
+          "reused": true,
+          "lengthMs": 4400
+        }
+      }
+    ],
+    "prime": {
+      "ms": 705,
+      "reused": false,
+      "lengthMs": 5760
+    },
+    "cold": {
+      "p50": 536,
+      "p95": 582,
+      "median": 536.5,
+      "reused": 0
+    },
+    "reuse": {
+      "p50": 183,
+      "p95": 197,
+      "median": 184.5,
+      "reused": 24
+    },
+    "usage": {
+      "attempts": 49,
+      "reservedCredits": 3090,
+      "creditLimit": 4100
+    }
+  },
+  "journeys": [
+    {
+      "scope": "Cartesia TTS + STT, locally signed Twilio-shaped traffic, synthetic speech, simulated keypad and marks, local model stub. No PSTN.",
+      "tts": "sonic-3.6-2026-08-27",
+      "stt": "ink-2",
+      "checked": true,
+      "orders": [
+        [
+          "East",
+          13,
+          2
+        ],
+        [
+          "West",
+          10,
+          1
+        ]
+      ],
+      "receipts": 1,
+      "redial": true,
+      "cleared": true,
+      "metrics": [
+        {
+          "firstAudioMs": 544,
+          "durationMs": 6640
+        },
+        {
+          "firstAudioMs": 526,
+          "durationMs": 7600
+        },
+        {
+          "firstAudioMs": 625,
+          "durationMs": 9200
+        },
+        {
+          "firstAudioMs": 618,
+          "durationMs": 11040
+        },
+        {
+          "firstAudioMs": 619,
+          "durationMs": 8480
+        },
+        {
+          "firstAudioMs": 529,
+          "durationMs": 6720
+        },
+        {
+          "firstAudioMs": 582,
+          "durationMs": 6080
+        },
+        {
+          "firstAudioMs": 612,
+          "durationMs": 8800
+        }
+      ],
+      "recognition": [
+        {
+          "flushMs": 171
+        },
+        {
+          "flushMs": 153
+        }
+      ],
+      "usage": {
+        "attempts": 12,
+        "reservedCredits": 919,
+        "creditLimit": 1500
+      }
+    },
+    {
+      "scope": "Cartesia TTS + STT, locally signed Twilio-shaped traffic, synthetic speech, simulated keypad and marks, local model stub. No PSTN.",
+      "tts": "sonic-3.6-2026-08-27",
+      "stt": "ink-2",
+      "checked": true,
+      "orders": [
+        [
+          "East",
+          13,
+          2
+        ],
+        [
+          "West",
+          10,
+          1
+        ]
+      ],
+      "receipts": 1,
+      "redial": true,
+      "cleared": true,
+      "metrics": [
+        {
+          "reused": false,
+          "firstAudioMs": 555,
+          "durationMs": 6720
+        },
+        {
+          "reused": true,
+          "firstAudioMs": 156,
+          "durationMs": 7680
+        },
+        {
+          "reused": true,
+          "firstAudioMs": 224,
+          "durationMs": 7680
+        },
+        {
+          "reused": true,
+          "firstAudioMs": 241,
+          "durationMs": 9760
+        },
+        {
+          "reused": true,
+          "firstAudioMs": 231,
+          "durationMs": 8400
+        },
+        {
+          "reused": false,
+          "firstAudioMs": 531,
+          "durationMs": 6800
+        },
+        {
+          "reused": true,
+          "firstAudioMs": 186,
+          "durationMs": 6240
+        },
+        {
+          "reused": true,
+          "firstAudioMs": 239,
+          "durationMs": 9120
+        }
+      ],
+      "recognition": [
+        {
+          "flushMs": 156
+        },
+        {
+          "flushMs": 170
+        }
+      ],
+      "usage": {
+        "attempts": 12,
+        "reservedCredits": 874,
+        "creditLimit": 1500
+      }
+    },
+    {
+      "scope": "Cartesia TTS + STT, locally signed Twilio-shaped traffic, synthetic speech, simulated keypad and marks, local model stub. No PSTN.",
+      "tts": "sonic-3.6-2026-08-27",
+      "stt": "ink-2",
+      "checked": true,
+      "orders": [
+        [
+          "East",
+          13,
+          2
+        ],
+        [
+          "West",
+          10,
+          1
+        ]
+      ],
+      "receipts": 1,
+      "redial": true,
+      "cleared": true,
+      "metrics": [
+        {
+          "reused": false,
+          "firstAudioMs": 1144,
+          "durationMs": 6480
+        },
+        {
+          "reused": true,
+          "firstAudioMs": 326,
+          "durationMs": 6080
+        },
+        {
+          "reused": true,
+          "firstAudioMs": 371,
+          "durationMs": 7840
+        },
+        {
+          "reused": true,
+          "firstAudioMs": 397,
+          "durationMs": 10160
+        },
+        {
+          "reused": true,
+          "firstAudioMs": 406,
+          "durationMs": 8640
+        },
+        {
+          "reused": false,
+          "firstAudioMs": 1166,
+          "durationMs": 6640
+        },
+        {
+          "reused": true,
+          "firstAudioMs": 346,
+          "durationMs": 6080
+        },
+        {
+          "reused": true,
+          "firstAudioMs": 398,
+          "durationMs": 9280
+        }
+      ],
+      "recognition": [
+        {
+          "flushMs": 348
+        },
+        {
+          "flushMs": 756
+        }
+      ],
+      "usage": {
+        "attempts": 12,
+        "reservedCredits": 856,
+        "creditLimit": 1500
+      }
+    }
+  ],
+  "estimatedCredits": {
+    "castingAndChecks": 6859,
+    "pairs": 3090,
+    "journeys": 2649
+  }
+}

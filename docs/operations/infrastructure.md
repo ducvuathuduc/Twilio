@@ -1,5 +1,25 @@
 # Hạ tầng, triển khai và khôi phục PourShift
 
+## 24/12/2026 ICT · Bản thử thoại và hàng đợi sau cuộc gọi
+
+Lightsail đã bật đồng bộ [HubSpot sau cuộc gọi](business-sync.md) sau khi kiểm tra đúng tài khoản và hàng đợi trống. Giới hạn 50 Task thử mỗi ngày UTC. Giữ nguyên menu và giới hạn thoại. Bản này dùng `YARDLINE_CONCISE_VOICE=1`, `YARDLINE_FAST_DIRECT=1`, `YARDLINE_DIRECT_REQUESTS=1` và `YARDLINE_RESPONSIVE_ENDPOINT=1`.
+
+[Cuộc SDK 45 giây](../evidence/voice/yardline-sdk-crm.json) xác nhận một biên nhận duy nhất. Sau khi ngắt kết nối, trình thử chuyển biên nhận từ phiên SDK cô lập sang hàng đợi staging và đối chiếu Task đã tạo qua API. SDK không trực tiếp nhận cấu hình CRM. Chưa thử từ điện thoại qua menu công khai. Khóa và app tạm đều trả 404 sau khi xóa, quyền SSH tạm đã gỡ.
+
+Đợt cập nhật tiếp theo giữ nguyên cấu hình và sổ tác vụ, bổ sung bảo vệ tên địa danh lặp và từ hạn định. [Kết quả thử đa ngành](../research/customer-service-benchmark.md) ghi rõ mã bản triển khai, các ca từ chối và giới hạn của phép thử. Khi xác minh lại, hàng đợi có một Task đã gửi và không có bản ghi chờ hoặc chưa rõ kết quả.
+
+### Bản trước khi bật gửi
+
+Cuộc gọi thực qua [Voice SDK 47 giây](../evidence/voice/yardline-sdk-50.json) chạy với ứng dụng TwiML tách riêng, cùng bản mã trên Lightsail. Không có cuộc gọi ra số thuê bao hoặc ghi HubSpot từ phép thử SDK. Sau thử nghiệm, đã xóa app và khóa tạm, đóng tuyến SDK, gỡ quyền SSH tạm và kiểm tra tường lửa trở lại trạng thái cũ.
+
+## 24/12/2026 ICT · Số thử công khai
+
+Đã triển khai [gateway](../../src/server.mjs) và [bộ giới hạn](../../src/public-admission.mjs) lên Lightsail. Số Twilio Full của dự án gửi POST có chữ ký tới `/voice`. Mỗi cuộc gọi dùng lịch mẫu trong bộ nhớ và mã thực hành riêng. Mã này chỉ giới hạn phiên thử. Không dùng mã đó để xác thực khách hàng. Không đọc sổ của doanh nghiệp.
+
+* Chỉ nhận cuộc gọi inbound tới đúng `PUBLIC_VOICE_DESTINATION` khi `PUBLIC_VOICE_SANDBOX=1`. Mỗi lượt chiếm một suất theo ngày UTC trong `PUBLIC_VOICE_ADMISSION_DB`. Bộ đếm không xóa khi khởi động lại. `PUBLIC_VOICE_DAILY_LIMIT=100`, `PUBLIC_VOICE_CONCURRENCY=4`. Tối đa 180 giây tính từ khi nhận yêu cầu, đóng trước nếu đến `PUBLIC_VOICE_UNTIL=2027-02-17T01:00:00.000Z`. Dùng `VOICE_TRANSPORT=cartesia`, `STOP_CALLS=0` và loại các cờ STAGING của chế độ thử cũ. Mỗi phiên có kết nối giọng và sổ riêng.
+* Dừng nhận cuộc gọi bằng `STOP_CALLS=1` và khởi động lại dịch vụ sau khi kiểm tra số phiên đang dùng. Hạn tự động chặn tiếp nhận không tự hủy số điện thoại hay máy ảo. Kiểm tra hóa đơn trong tài khoản nhà cung cấp. Không suy ra chi phí thực tế từ ước tính.
+* Đã kiểm tra readiness qua loopback, từ chối webhook không ký, đóng proxy SDK tạm và khôi phục tường lửa sau lần chạy. [Bằng chứng SDK](../evidence/voice/yardline-sdk-20261224.json) dùng WebRTC riêng, chưa phải một cuộc gọi vào từ điện thoại thông thường. Các ghi chú staging tháng 12 bên dưới mô tả cấu hình trước lần mở số này.
+
 17/12/2026 ICT · Staging riêng cho demo tổng hợp Track 1. Đã xác minh HTTPS/WSS và kiểm tra luồng SDK riêng. Chờ giao dịch PSTN, phục hồi cuộc gọi thật và đánh giá trước phát hành. [README](../../README.md) · [Chi phí](../product/economics.md) · [Kiểm tải](../evidence/performance/load.md) · [Duyệt bảo mật](../evidence/security/review.md)
 
 ## Quyết định triển khai

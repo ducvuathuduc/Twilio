@@ -1,5 +1,6 @@
 import { createHash, randomInt, randomUUID, timingSafeEqual } from 'node:crypto'
 import { SqliteAdapter } from './adapters/sqlite.mjs'
+import { matchesReceipt } from './adapters/contract.mjs'
 
 const hash = text => createHash('sha256').update(text).digest('hex')
 
@@ -59,12 +60,12 @@ export class Engine {
       return {status:this.#authorized ? 'ready' : 'denied'}
     }
     if (!this.#authorized) return {status:'denied'}
-    if (voice && ['propose','confirm','status','lookup'].includes(type)) {
+    if (voice && ['propose','confirm','status','lookup','schedule'].includes(type)) {
       const recovery=this.voiceRecovery()
       if (recovery) {
         if (recovery.status==='reauthenticate' || type!=='lookup' || event.revision!==this.#recoveryAtAuth) return recovery
         const receipt=this.#adapter.receipt(event.revision)
-        if (!receipt) return {status:'recovery_missing'}
+        if (!matchesReceipt(receipt, event.revision)) return {status:'recovery_missing'}
         this.#receiptInFlight=event.revision
         return {status:'verified',receipt,awaitPlayback:true}
       }
@@ -75,9 +76,17 @@ export class Engine {
       case 'escalate': return {status:'escalated'}
       case 'propose': return this.#propose(event)
       case 'confirm': return this.#confirm(pending,event)
+      case 'schedule': {
+        if (!['East','West'].includes(event.site)) return {status:'empty'}
+        const order = this.#adapter.read(event.site)
+        if (!order || order.site !== event.site || order.status !== 'pending' ||
+          !Number.isInteger(order.hour) || order.hour < 0 || order.hour > 23) return {status:'empty'}
+        return {status:'scheduled',site:order.site,hour:order.hour}
+      }
       case 'status': case 'lookup': {
+        if (type === 'lookup' && (!Number.isSafeInteger(event.revision) || event.revision < 1)) return {status:'empty'}
         const receipt = this.#adapter.receipt(event.revision)
-        return receipt ? {status:'verified',receipt} : {status:'empty'}
+        return matchesReceipt(receipt, event.revision) ? {status:'verified',receipt} : {status:'empty'}
       }
       default: return {status:'clarify'}
     }
@@ -89,7 +98,12 @@ export class Engine {
     const before = this.#adapter.read(site)
     if (before?.status !== 'pending' || before.hour === hour) return {status:'conflict'}
     if (![12,13,14].includes(hour)) return {status:'clarify'}
-    if (!this.#adapter.available(hour)) return {status:'conflict'}
+    if (!this.#adapter.available(hour)) {
+      if (!voice) return {status:'conflict'}
+      const alternatives = [12,13,14].filter(h => h !== hour && h !== before.hour && this.#adapter.available(h))
+      return {status:'conflict', site, hour, alternatives}
+    }
+    const other = voice && this.#adapter.read(site === 'East' ? 'West' : 'East')
     // Never reassign a stale code within this small demo, even after reconnect.
     for (let i=0; i<32; i++) {
       const code = String(randomInt(10000)).padStart(4,'0')
@@ -100,7 +114,9 @@ export class Engine {
         continue
       }
       this.#pending = {code,revision,before,hour,id:randomUUID(),sourceHash:hash(source),until:this.#now()+60000}
-      return {status:'proposed',code,revision,site,oldHour:before.hour,hour}
+      const draft = {status:'proposed',code,revision,site,oldHour:before.hour,hour}
+      if (other && Number.isInteger(other.hour)) draft.retained = {site:other.site, hour:other.hour}
+      return draft
     }
     return {status:'escalated'}
   }
@@ -117,7 +133,7 @@ export class Engine {
     try {
       const result=this.#adapter.execute(p,{now:this.#now,fault,disable:this.#disable})
       if (result.status==='committed') {
-        if(result.receipt?.revision!==p.revision)return {status:'unknown'}
+        if(!matchesReceipt(result.receipt,p.revision,p))return {status:'unknown'}
         this.#receiptInFlight=p.revision
         return {...result,awaitPlayback:true}
       }

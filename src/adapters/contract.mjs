@@ -29,3 +29,18 @@ export function makeReceipt(change, version, now) {
     committed_at: new Date(now()).toISOString(), source_hash: change.sourceHash,
   }
 }
+
+// Matching only the revision can turn a misrouted adapter response into a
+// false confirmation. History may describe an older version of the order.
+export function matchesReceipt(receipt, revision, change) {
+  if (!receipt || typeof receipt.id !== 'string' || !receipt.id ||
+      !['East', 'West'].includes(receipt.site) ||
+      !Number.isSafeInteger(receipt.revision) || receipt.revision <= 0 ||
+      (revision !== undefined && receipt.revision !== revision) ||
+      !Number.isInteger(receipt.old_hour) || receipt.old_hour < 0 || receipt.old_hour > 23 ||
+      ![12, 13, 14].includes(receipt.new_hour) || receipt.new_hour === receipt.old_hour ||
+      !Number.isSafeInteger(receipt.version) || receipt.version < 2) return false
+  return !change || (change.id === receipt.id && change.before.site === receipt.site &&
+    change.before.hour === receipt.old_hour && change.hour === receipt.new_hour &&
+    change.before.version + 1 === receipt.version && change.sourceHash === receipt.source_hash)
+}

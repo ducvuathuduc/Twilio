@@ -29,7 +29,7 @@ const escapes = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&
 const escape = input => String(value(input)).replace(/[&<>"']/g, character => escapes[character])
 
 function displayText({ orders, receipts, missing }) {
-  console.log(`PourShift dispatch ledger\n${scope}\n`)
+  console.log(`Yardline dispatch ledger\n${scope}\n`)
   if (missing) console.log('No ledger file found. Start the demo to create one.')
   console.log('Current orders · Demo local time')
   if (orders.length) console.table(orders.map(row => ({
@@ -62,47 +62,100 @@ function displayHtml({ orders, receipts, missing }) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
-<title>PourShift dispatch ledger</title>
+<title>Yardline dispatch ledger</title>
 <style>
-:root { color-scheme: light; --page:#f1eee6; --paper:#fffdf8; --ink:#1c2e29; --muted:#52615a; --line:#d7dcd1; --accent:#236049; }
-* { box-sizing:border-box; }
-body { margin:0; background:var(--page); color:var(--ink); font:16px/1.5 system-ui,sans-serif; }
-header { background:var(--ink); color:#fffdf8; border-top:6px solid #71b68d; }
-.wrap { width:min(1120px, calc(100% - 48px)); margin-inline:auto; }
-header .wrap { padding-block:34px 32px; }
-h1,h2,h3,p,dl { margin:0; }
-h1 { font-size:clamp(1.8rem,4vw,3rem); line-height:1.12; letter-spacing:-.035em; }
-header p { margin-top:8px; color:#d6e4d9; }
-main { padding-block:26px 34px; }
-section + section { margin-top:28px; }
-h2 { margin-bottom:10px; font-size:1.22rem; }
-.caption { color:var(--muted); font-size:.86rem; font-weight:500; margin-left:.55rem; }
-.orders { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr)); gap:14px; }
-.order,.table,.empty { background:var(--paper); border:1px solid var(--line); border-radius:12px; }
-.order { padding:18px 22px; }
-.order h3 { font-size:1rem; }
-.slot { color:var(--accent); font-size:clamp(2.2rem,6vw,3.75rem); font-weight:750; line-height:1.1; font-variant-numeric:tabular-nums; margin:6px 0 12px; }
-dl { display:flex; gap:26px; }
-dt { color:var(--muted); font-size:.82rem; }
-dd { margin:0; font-weight:650; }
-.table { overflow:auto; }
-table { border-collapse:collapse; width:100%; text-align:left; font-variant-numeric:tabular-nums; }
-th,td { padding:12px 14px; white-space:nowrap; }
-thead th { background:#e7eee5; font-size:.84rem; }
-tbody tr + tr { border-top:1px solid var(--line); }
-time,code { font-size:.82rem; }
-.empty { padding:18px 22px; color:var(--muted); }
-footer { margin-top:24px; padding-left:12px; border-left:3px solid var(--accent); color:var(--muted); }
+:root {
+  color-scheme: light;
+  font: 14px/1.5 "Segoe UI", system-ui, sans-serif;
+  color: #191919;
+  background: #fff;
+  --surface: #fafafa;
+  --muted: #595959;
+  --line: #e6e6e6;
+  --green: #014e22;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body, h1, h2, h3, p, dl { margin: 0; }
+.wrap { width: min(1024px, calc(100% - 64px)); margin-inline: auto; }
+.topbar { border-bottom: 1px solid var(--line); }
+.topbar .wrap { min-height: 48px; display: flex; align-items: center; gap: 16px; }
+.brand { color: var(--green); font-family: Georgia, serif; font-weight: 600; text-transform: uppercase; display: inline-flex; align-items: center; gap: 7px; font-size: 18px; letter-spacing: -.65px; }
+.mark { width: 21px; height: 21px; fill: currentColor; }
+.head-label { border-left: 1px solid var(--line); padding-left: 16px; }
+.head-label, .scope, .intro p, .caption, dt, .empty, footer { color: var(--muted); }
+.scope { margin-left: auto; font-size: 12px; }
+main { padding-block: clamp(30px, 6vh, 58px) 30px; }
+.intro { margin-bottom: 26px; }
+h1 { font-size: 28px; letter-spacing: -.9px; line-height: 1.2; }
+.intro p { margin-top: 7px; }
+section + section { margin-top: 24px; }
+.section-title {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin-bottom: 10px;
+}
+h2 { font-size: 17px; letter-spacing: -.27px; }
+.caption, dt, .empty { font-size: 13px; }
+.orders { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 14px; }
+.order, .table, .empty { border: 1px solid var(--line); border-radius: 16px; }
+.order { padding: 15px 18px; background: var(--surface); }
+.order h3 { font-size: 15px; line-height: 1.25; }
+.slot {
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -.5px;
+  font-variant-numeric: tabular-nums;
+  margin: 8px 0 13px;
+}
+dl { display: flex; flex-wrap: wrap; padding-top: 10px; border-top: 1px solid var(--line); gap: 8px 24px; }
+dd { margin: 2px 0 0; font-weight: 600; }
+.table { overflow: auto; }
+.table:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+table { border-collapse: collapse; width: 100%; text-align: left; font-variant-numeric: tabular-nums; }
+th, td { padding: 10px 14px; white-space: nowrap; }
+thead th { background: var(--surface); color: var(--muted); font-size: 12px; }
+tbody tr { border-top: 1px solid var(--line); }
+time, code { font-size: 12px; }
+code { padding: 4px 6px; color: var(--green); background: #ecf7f2; border-radius: 6px; }
+.empty { padding: 16px 18px; background: var(--surface); }
+footer { margin-top: 17px; font-size: 12px; }
+@media (max-width: 700px) {
+  .wrap { width: calc(100% - 32px); }
+  table, tbody, tr { display: block; }
+  thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+  tbody tr { padding: 9px 14px; }
+  tbody th, td {
+    display: grid; grid-template-columns: 35% minmax(0,1fr); align-items: baseline; gap: 4px;
+    padding: 5px 0; white-space: normal; overflow-wrap: anywhere; text-align: right;
+  }
+  tbody :is(th,td)::before { color: var(--muted); font-size: 12px; text-align: left; font-weight: 400; }
+  tbody th::before { content: "Site"; }
+  td:nth-child(2)::before { content: "Before"; }
+  td:nth-child(3)::before { content: "After"; }
+  td:nth-child(4)::before { content: "Version"; }
+  td:nth-child(5)::before { content: "Revision"; }
+  td:nth-child(6)::before { content: "Committed (UTC)"; }
+  td:nth-child(7)::before { content: "Receipt ID"; }
+}
+@media (max-width: 400px) {
+  .topbar .wrap { gap: 9px; }
+  .head-label { padding-left: 9px; font-size: 12px; }
+}
 </style>
 </head>
 <body>
-<header><div class="wrap"><h1>PourShift dispatch ledger</h1><p>${scope}</p></div></header>
+<header class="topbar"><div class="wrap"><b class="brand"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 3h5l6 9 6-9h5l-8.7 13v5H9.7v-5zM9.5 2.5h5V5L12 8.75 9.5 5z"/></svg>Yardline</b><span class="head-label">Dispatch ledger</span><span class="scope">Read only</span></div></header>
 <main class="wrap">
-  <section aria-labelledby="orders"><h2 id="orders">Current orders <span class="caption">Demo local time</span></h2>
+  <div class="intro"><h1>Dispatch ledger</h1><p>${scope}</p></div>
+  <section aria-labelledby="orders"><div class="section-title"><h2 id="orders">Current orders</h2><span class="caption">Plant local time</span></div>
     ${cards ? `<div class="orders">${cards}</div>` : `<p class="empty">${missing ? 'No ledger file found. Start the demo to create one.' : 'No orders recorded.'}</p>`}
   </section>
-  <section aria-labelledby="receipts"><h2 id="receipts">Receipt history <span class="caption">Latest first</span></h2>
-    ${rows ? `<div class="table"><table><thead><tr><th scope="col">Site</th><th scope="col">Before</th><th scope="col">After</th><th scope="col">Version</th><th scope="col">Revision</th><th scope="col">Committed (UTC)</th><th scope="col">Receipt ID</th></tr></thead><tbody>${rows}</tbody></table></div>` : '<p class="empty">No committed receipts.</p>'}
+  <section aria-labelledby="receipts"><div class="section-title"><h2 id="receipts">Receipt history</h2><span class="caption">Latest first</span></div>
+    ${rows ? `<div class="table" role="region" aria-label="Committed receipts" tabindex="0"><table><thead><tr><th scope="col">Site</th><th scope="col">Before</th><th scope="col">After</th><th scope="col">Version</th><th scope="col">Revision</th><th scope="col">Committed (UTC)</th><th scope="col">Receipt ID</th></tr></thead><tbody>${rows}</tbody></table></div>` : '<p class="empty">No committed receipts.</p>'}
   </section>
   <footer>${verification}</footer>
 </main>

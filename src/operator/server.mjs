@@ -7,12 +7,15 @@ const loopback = '127.0.0.1'
 const assetFiles = {
   '/': ['index.html', 'text/html'],
   '/app.mjs': ['app.mjs', 'text/javascript'],
+  '/desk.mjs': ['desk.mjs', 'text/javascript'],
+  '/inter.woff2': ['inter.woff2', 'font/woff2'],
+  '/inter-license.txt': ['inter-license.txt', 'text/plain'],
   '/styles.css': ['styles.css', 'text/css']
 }
 const siteNames = ['West', 'East']
 const locales = ['en-US', 'es-US', 'vi-VN']
 const eventTypes = new Set([
-  'connected', 'reconnected', 'authenticated', 'locked', 'disconnected', 'ended', 'turn',
+  'connected', 'reconnected', 'authenticated', 'locked', 'disconnected', 'ended', 'turn', 'agent_routed',
   'awaiting_approval', 'invalidated', 'approved', 'pending', 'committed', 'verified',
   'voice_turn', 'clear_sent', 'mark_sent', 'playback_ack', 'receipt_playback_ack',
   'stream_started', 'stream_stopped', 'stream_error',
@@ -45,7 +48,7 @@ function intakeSummary(intake) {
   try {
     const {state,remaining,until,transport}=intake()
     if(!intakeStates.has(state)||!transports.has(transport))return null
-    if(remaining!==undefined && (!Number.isInteger(remaining)||remaining<0||remaining>6))return null
+    if(remaining!==undefined && (!Number.isInteger(remaining)||remaining<0||remaining>100))return null
     if(until!==undefined && new Date(until).toISOString()!==until)return null
     return {state,remaining,until,transport}
   }catch{return null}
@@ -64,12 +67,14 @@ function sanitize(input) {
 
   // Local observation time is authoritative for expiry and cannot contain caller-supplied text.
   const { type, callId, transport, locale, reason, site, revision, oldHour, newHour } = input
+  if (type === 'agent_routed' && !['intake','scheduler','lookup','recovery'].includes(input.agent)) return null
+  const role = type === 'agent_routed' ? {agent:input.agent} : {}
   let timing
   if(type==='voice_turn'){
     if(!timingFields.every(name=>Number.isInteger(input[name]) && input[name]>=0 && input[name]<=240000))return null
     timing=Object.fromEntries(timingFields.map(name=>[name,input[name]]))
   }
-  return { type, callId, transport, locale, reason, site, revision, oldHour, newHour, timing, timestamp: new Date().toISOString() }
+  return { type, callId, transport, locale, reason, site, revision, oldHour, newHour, timing, ...role, timestamp: new Date().toISOString() }
 }
 
 function readLedger(path, ref) {
@@ -130,7 +135,7 @@ function accessLimit(limit) {
   }
 }
 
-export function createOperator({ path, token, log = () => {}, intake }) {
+export function createOperator({ path, token, log = () => {}, intake, delivery }) {
   if (typeof path !== 'string' || !path || path === ':memory:') throw Error('Operator requires a ledger file')
   if (typeof token !== 'string' || !/^[A-Za-z0-9._~-]{32,128}$/.test(token)) throw Error('Invalid operator token')
   const authHash = sha('Bearer ' + token)
@@ -185,7 +190,7 @@ export function createOperator({ path, token, log = () => {}, intake }) {
     if (!timingSafeEqual(authHash, sha(req.headers.authorization ?? ''))) {
       endpoint = 'unauthenticated'
       if (limited(failedAuth())) return
-      res.setHeader('WWW-Authenticate', 'Bearer realm="PourShift operator"')
+      res.setHeader('WWW-Authenticate', 'Bearer realm="Yardline operator"')
       return fail(401, 'unauthorized')
     }
     if (limited(authenticated())) return
@@ -195,7 +200,22 @@ export function createOperator({ path, token, log = () => {}, intake }) {
     }
     if (!url?.startsWith('/') || /[?#%]/.test(url) || Number(req.headers['content-length'] ?? 0) !== 0 ||
       req.headers['transfer-encoding']) return fail(400, 'invalid_request')
-
+    if (url==='/api/delivery' && delivery) {
+      endpoint='delivery'
+      try {
+        const {deliveryErrors,queue}=delivery()
+        const count=value=>Number.isSafeInteger(value)&&value>=0
+        if (!count(deliveryErrors)) throw Error('Invalid counter')
+        if(!queue)return json(200,{configured:false,deliveryErrors})
+        const states={}
+        for(const name of ['pending','sending','sent','uncertain']){
+          if(!count(queue.states[name]))throw Error('Invalid counter')
+          states[name]=queue.states[name]
+        }
+        if(queue.queueOnly===true)return json(200,{configured:false,queueOnly:true,deliveryErrors,states,dailyLimit:queue.dailyLimit})
+        return json(200,{configured:true,deliveryErrors,states})
+      } catch {return fail(503,'delivery_unavailable')}
+    }
     const route = /^(\/health|\/ready|\/api\/(overview|orders|transactions|receipts|calls|audit))(?:\/([^/]+))?$/.exec(url)
     if (!route) return fail(404, 'not_found')
     const [, base, resource, id] = route
@@ -234,7 +254,7 @@ export function createOperator({ path, token, log = () => {}, intake }) {
     const attention=new Set(rows.filter(row=>row.site && attentionStates.has(row.status)).map(row=>row.site))
     if(ledger.recovery?.site)attention.add(ledger.recovery.site)
     return json(200, { overview: {
-      intake:intakeSummary(intake),recovery:ledger.recovery,
+      orders, intake:intakeSummary(intake),recovery:ledger.recovery,
       service: 'ready', activeCalls: [...sessions.values()].filter(call =>
         call.active && Date.parse(call.timestamp) + activeWindow >= Date.now()).length,
       ordersRequiringAttention: attention.size,
@@ -257,6 +277,7 @@ export function createOperator({ path, token, log = () => {}, intake }) {
     const callback=type.startsWith('stream_')
     const session = sessions.get(callId) ?? { callId, status: callback?'observed':'connected', active: !callback, escalated: false }
     sessions.delete(callId)
+    if (event.agent) session.agent = event.agent
     session.timestamp = timestamp
     session.transport = event.transport ?? session.transport
     session.locale = locale ?? session.locale

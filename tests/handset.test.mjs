@@ -6,6 +6,7 @@ import {WebSocket} from 'ws'
 import {DatabaseSync} from 'node:sqlite'
 import {createHandset} from '../harness/handset/server.mjs'
 import {encode,decode} from '../harness/handset/codec.mjs'
+import {englishVoices} from '../src/voice-catalog.mjs'
 
 test('G.711 voice codec preserves sign, level and digital silence',()=>{
   assert.equal(encode(0),255)
@@ -20,9 +21,9 @@ async function fixture(t) {
   const path='file:'+randomUUID()+'?mode=memory&cache=shared'
   const reader=new DatabaseSync(path,{readOnly:false})
   const pin=String(randomInt(100000,1000000))
-  const speech=[],commands=['Move West to noon','Keep West. Move East to one PM']
+  const speech=[],voices=[],commands=['Move West to noon','Keep West. Move East to one PM']
   const server=createHandset({pin,path,lab:{
-    async synthesize({text,onChunk}){speech.push(text);onChunk(Buffer.alloc(160,0x80))},
+    async synthesize({text,voice,onChunk}){voices.push(voice);speech.push(text);onChunk(Buffer.alloc(160,0x80))},
     async transcribeStream({frames}){
       let n=0
       for await(const frame of frames)n+=frame.length
@@ -41,8 +42,8 @@ async function fixture(t) {
     await once(server,'close')
     reader.close()
   })
-  async function connect(){
-    const ws=new WebSocket(url,{origin})
+  async function connect(suffix=''){
+    const ws=new WebSocket(url+suffix,{origin})
     const frames=on(ws,'message',{signal:AbortSignal.timeout(4000)})
     await once(ws,'open')
     const until=async type=>{
@@ -61,8 +62,25 @@ async function fixture(t) {
     const end=async()=>{const done=once(ws,'close');ws.close();await done}
     return {ws,until,send,keys,talk,played,end}
   }
-  return {reader,pin,connect,origin,url,speech,server}
+  return {reader,pin,connect,origin,url,speech,server,voices}
 }
+
+test('only approved voice choices reach synthesis and the choice expires with its call',async t=>{
+  const {origin,url,connect,voices,pin}=await fixture(t)
+  for (const suffix of ['?voice=not-approved','?voice=Jo&voice=Jameson','?voice=Jo&language=vi']) {
+    const ws=new WebSocket(url+suffix,{origin})
+    assert.match((await once(ws,'error'))[0].message,/403/)
+  }
+  for (const [suffix,voice] of [['?voice=Jameson','Jameson'],['?voice=Jo','Jo'],['','Savannah']]) {
+    const session=await connect(suffix)
+    const before=voices.length
+    session.keys(pin)
+    await session.until('mark')
+    assert.equal(voices.length,before+1)
+    assert.equal(voices.at(-1),englishVoices[voice])
+    await session.end()
+  }
+})
 
 test('loopback rehearsal blocks cross-origin upgrades, concurrent calls and provider spend before PIN',async t=>{
   const {url,origin,connect,speech}=await fixture(t)

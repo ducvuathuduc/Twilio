@@ -1,0 +1,92 @@
+.staff-workspace header {
+  padding: 18px 24px;
+  border-bottom: 1px solid var(--line);
+}
+
+.staff-workspace h1 {
+  margin: 0;
+  font-size: 19px;
+  letter-spacing: -.4px;
+}
+
+.staff-panel {
+  margin: 28px auto;
+  width: min(560px, calc(100% - 32px));
+  padding: clamp(20px, 5vw, 32px);
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.staff-panel h2 {
+  margin: 10px 0 6px;
+  font-size: 18px;
+  letter-spacing: -.25px;
+}
+
+.staff-panel p {
+  margin: 0;
+  color: #526269;
+  max-width: 46ch;
+}
+
+.staff-indicator {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #829097;
+}
+
+.staff-workspace[data-state=ready] .staff-indicator,
+.staff-workspace[data-state=ended] .staff-indicator,
+.staff-workspace[data-state=missed] .staff-indicator,
+.staff-workspace[data-state=active] .staff-indicator {
+  background: #078f7e;
+}
+
+.staff-workspace[data-state=ringing] .staff-indicator {
+  background: #078f7e;
+  box-shadow: 0 0 0 5px #e5f6f1;
+}
+
+.staff-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 24px;
+}
+
+.staff-actions button {
+  padding: 8px 14px;
+  min-height: 42px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.staff-actions button:hover,
+.staff-actions button[aria-pressed=true] {
+  background: var(--soft);
+}
+
+.staff-actions :is([data-action=online], [data-action=answer]) {
+  color: #fff;
+  background: var(--green);
+  border-color: var(--green);
+}
+
+.staff-actions :is([data-action=online], [data-action=answer]):hover {
+  background: #065c52;
+}
+
+.staff-actions [data-action=hangup] {
+  color: #a53830;
+}
+
+.staff-actions button:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+}

@@ -1,0 +1,217 @@
+{
+  "date": "2026-12-23",
+  "scope": "Three synthetic English browser exercises with actual providers. First two used the default Savannah voice. Third exercised Jameson using per-call connections. No live phone or listening study.",
+  "runs": [
+    {
+      "scope": "Synthetic Web Audio source, real browser playback events and providers. Simulated keypad from trusted readback text. No handset sound rating or PSTN.",
+      "model": "gpt-6.3-astra",
+      "tts": "sonic-3.6-2026-08-27",
+      "stt": "ink-2",
+      "caller": "78ab82d5-25be-4f7d-82b3-7ad64e5b85b2",
+      "stage": "redial",
+      "status": "VERIFIED",
+      "limit": 1050,
+      "requests": 2,
+      "inputTokens": 782,
+      "outputTokens": 92,
+      "decisions": [
+        {
+          "type": "propose",
+          "site": "West",
+          "hour": 12,
+          "ms": 3545,
+          "parsed": "propose",
+          "retain": false,
+          "west": true,
+          "east": false
+        },
+        {
+          "type": "propose",
+          "site": "East",
+          "hour": 13,
+          "ms": 3071,
+          "parsed": "propose",
+          "retain": true,
+          "west": true,
+          "east": true
+        }
+      ],
+      "turns": [
+        {
+          "seconds": 2.5,
+          "fromFinalizeMs": 549
+        },
+        {
+          "seconds": 4.24,
+          "fromFinalizeMs": 354
+        }
+      ],
+      "modelTypes": [
+        "propose",
+        "propose"
+      ],
+      "recovered": true,
+      "playbackClearedRecovery": true,
+      "orders": [
+        [
+          "East",
+          13,
+          2
+        ],
+        [
+          "West",
+          10,
+          1
+        ]
+      ],
+      "receipts": 1,
+      "browserErrors": 0,
+      "usage": {
+        "attempts": 11,
+        "reservedCredits": 651,
+        "creditLimit": 10000
+      }
+    },
+    {
+      "scope": "Synthetic Web Audio source, real browser playback events and providers. Simulated keypad from trusted readback text. No handset sound rating or PSTN.",
+      "model": "gpt-6.3-astra",
+      "tts": "sonic-3.6-2026-08-27",
+      "stt": "ink-2",
+      "caller": "78ab82d5-25be-4f7d-82b3-7ad64e5b85b2",
+      "stage": "redial",
+      "status": "VERIFIED",
+      "limit": 1050,
+      "requests": 2,
+      "inputTokens": 782,
+      "outputTokens": 92,
+      "decisions": [
+        {
+          "type": "propose",
+          "site": "West",
+          "hour": 12,
+          "ms": 3270,
+          "parsed": "propose",
+          "retain": false,
+          "west": true,
+          "east": false
+        },
+        {
+          "type": "propose",
+          "site": "East",
+          "hour": 13,
+          "ms": 3150,
+          "parsed": "propose",
+          "retain": true,
+          "west": true,
+          "east": true
+        }
+      ],
+      "turns": [
+        {
+          "seconds": 2.2,
+          "fromFinalizeMs": 297
+        },
+        {
+          "seconds": 4.02,
+          "fromFinalizeMs": 318
+        }
+      ],
+      "modelTypes": [
+        "propose",
+        "propose"
+      ],
+      "recovered": true,
+      "playbackClearedRecovery": true,
+      "orders": [
+        [
+          "East",
+          13,
+          2
+        ],
+        [
+          "West",
+          10,
+          1
+        ]
+      ],
+      "receipts": 1,
+      "browserErrors": 0,
+      "usage": {
+        "attempts": 11,
+        "reservedCredits": 650,
+        "creditLimit": 10000
+      }
+    },
+    {
+      "scope": "Synthetic Web Audio source, real browser playback events and providers. Simulated keypad from trusted readback text. No handset sound rating or PSTN.",
+      "model": "gpt-6.3-astra",
+      "tts": "sonic-3.6-2026-08-27",
+      "stt": "ink-2",
+      "caller": "78ab82d5-25be-4f7d-82b3-7ad64e5b85b2",
+      "voice": "Jameson",
+      "stage": "redial",
+      "status": "VERIFIED",
+      "limit": 1050,
+      "requests": 2,
+      "inputTokens": 782,
+      "outputTokens": 92,
+      "decisions": [
+        {
+          "type": "propose",
+          "site": "West",
+          "hour": 12,
+          "ms": 4386,
+          "parsed": "propose",
+          "retain": false,
+          "west": true,
+          "east": false
+        },
+        {
+          "type": "propose",
+          "site": "East",
+          "hour": 13,
+          "ms": 2505,
+          "parsed": "propose",
+          "retain": true,
+          "west": true,
+          "east": true
+        }
+      ],
+      "turns": [
+        {
+          "seconds": 2.32,
+          "fromFinalizeMs": 156
+        },
+        {
+          "seconds": 4.2,
+          "fromFinalizeMs": 157
+        }
+      ],
+      "modelTypes": [
+        "propose",
+        "propose"
+      ],
+      "recovered": true,
+      "playbackClearedRecovery": true,
+      "orders": [
+        [
+          "East",
+          13,
+          2
+        ],
+        [
+          "West",
+          10,
+          1
+        ]
+      ],
+      "receipts": 1,
+      "browserErrors": 0,
+      "usage": {
+        "attempts": 11,
+        "reservedCredits": 650,
+        "creditLimit": 10000
+      }
+    }
+  ]
+}

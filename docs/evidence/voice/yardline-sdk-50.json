@@ -1,0 +1,193 @@
+{
+  "scope": "One authorized real Twilio Voice SDK call into an isolated Lightsail TwiML application. Synthesized caller and scripted keypad. No PSTN destination, CRM write or recording. Public ingress uses a separate menu and separate practice sessions.",
+  "release": "267f9e75aa8b7f1c52a3567c3ede86c290737873afa748e35d36e117e7c06ba1",
+  "manifest": "a2b5d37aed8bc6e6dfdc32a473eddfee32203928ff7a549b105e478b5daad16f",
+  "startedAt": "2026-12-24T07:41:34.393Z",
+  "completedAt": "2026-12-24T07:42:37.937Z",
+  "status": "VERIFIED",
+  "sdk": "2.19.2",
+  "provider": {
+    "status": "completed",
+    "durationSeconds": 47,
+    "price": null,
+    "currency": "USD",
+    "voiceSDK": true,
+    "phoneDestination": false
+  },
+  "steps": [
+    "private service",
+    "external signed endpoint",
+    "browser support",
+    "application and key",
+    "one WebRTC connection",
+    "DTMF authentication",
+    "first spoken turn",
+    "interrupt and correct by voice",
+    "approve current revision"
+  ],
+  "returnedAudioAfterClipMs": [
+    3049,
+    3363
+  ],
+  "overlapTailMs": 646,
+  "events": [
+    {
+      "stage": "stream_started"
+    },
+    {
+      "stage": "playback_ack"
+    },
+    {
+      "stage": "authenticated"
+    },
+    {
+      "stage": "playback_ack"
+    },
+    {
+      "stage": "agent_routed",
+      "agent": "scheduler"
+    },
+    {
+      "stage": "awaiting_approval",
+      "site": "West",
+      "revision": 1,
+      "oldHour": 10,
+      "newHour": 12
+    },
+    {
+      "stage": "voice_turn",
+      "endpointMs": 601,
+      "sttTailMs": 136,
+      "decisionMs": 1730,
+      "ttsFirstMs": 176,
+      "lastVoicedToEnqueueMs": 2643
+    },
+    {
+      "stage": "invalidated",
+      "revision": 1
+    },
+    {
+      "stage": "clear_sent"
+    },
+    {
+      "stage": "awaiting_approval",
+      "site": "East",
+      "revision": 2,
+      "oldHour": 11,
+      "newHour": 13
+    },
+    {
+      "stage": "voice_turn",
+      "endpointMs": 600,
+      "sttTailMs": 101,
+      "decisionMs": 2026,
+      "ttsFirstMs": 195,
+      "lastVoicedToEnqueueMs": 2922
+    },
+    {
+      "stage": "playback_ack"
+    },
+    {
+      "stage": "committed",
+      "site": "East",
+      "revision": 2,
+      "oldHour": 11,
+      "newHour": 13
+    },
+    {
+      "stage": "playback_ack"
+    },
+    {
+      "stage": "receipt_playback_ack",
+      "revision": 2
+    },
+    {
+      "stage": "stream_stopped"
+    },
+    {
+      "stage": "ended"
+    }
+  ],
+  "ledger": {
+    "orderColumns": [
+      "site",
+      "hour",
+      "version"
+    ],
+    "orders": [
+      [
+        "East",
+        13,
+        2
+      ],
+      [
+        "West",
+        10,
+        1
+      ]
+    ],
+    "receiptColumns": [
+      "site",
+      "previous",
+      "current",
+      "version",
+      "revision"
+    ],
+    "receipts": [
+      [
+        "East",
+        11,
+        13,
+        2,
+        2
+      ]
+    ],
+    "pending": 0
+  },
+  "usage": {
+    "model": {
+      "apiCalls": 2,
+      "input": 782,
+      "output": 98
+    },
+    "speechEstimate": {
+      "attempts": 7,
+      "reservedCredits": 423,
+      "creditLimit": 4000
+    }
+  },
+  "deployment": {
+    "privateReady": 200,
+    "webhookMatches": true,
+    "configuredLimits": {
+      "dailyLimitUtc": 100,
+      "concurrentLimit": 4,
+      "cutoff": "2027-02-17T01:00:00.000Z",
+      "admissionsToday": 0,
+      "leaseCount": 0,
+      "isolatedAdmissionLedger": true
+    },
+    "atDeployment": {
+      "configured": false,
+      "queueOnly": true,
+      "deliveryErrors": 0,
+      "states": {
+        "pending": 0,
+        "sending": 0,
+        "sent": 0,
+        "uncertain": 0
+      },
+      "dailyLimit": 50
+    }
+  },
+  "cleanup": {
+    "key": true,
+    "app": true,
+    "removedTemporarySSHRule": true,
+    "verifiedOriginalFirewall": true,
+    "oldSdkEndpoint": 404,
+    "publicHealth": 200,
+    "unsignedVoice": 403,
+    "publicDeliveryEndpoint": 404
+  }
+}

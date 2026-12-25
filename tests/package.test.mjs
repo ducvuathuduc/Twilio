@@ -16,6 +16,8 @@ test('Lightsail bundle is runtime-only and cannot overwrite an earlier build', t
     assert.ok(!execFileSync('tar',['-xOzf',file,entry]).includes(13), 'Carriage return in '+entry)
   }
   for(const path of ['src/server.mjs','src/operator/index.html','package-lock.json','package.json','docs/operations/aws/Caddyfile','docs/operations/aws/install.sh'])assert.ok(paths.includes(path),path)
-  assert.ok(paths.every(p=>/^(?:src\/[a-z0-9/-]+\.(mjs|css|html)|package(-lock)?\.json|LICENSE|docs\/operations\/aws\/(install\.sh|Caddyfile|pourshift\.service))$/.test(p)), 'unexpected payload')
+  const fontAssets = ['src/operator/inter.woff2','src/operator/inter-license.txt']
+  for (const path of fontAssets) assert.ok(paths.includes(path))
+  assert.ok(paths.every(p=>fontAssets.includes(p) || /^(?:src\/[a-z0-9/-]+\.(mjs|css|html)|package(-lock)?\.json|LICENSE|docs\/operations\/aws\/(install\.sh|Caddyfile|pourshift\.service))$/.test(p)), 'unexpected payload')
   assert.throws(pack)
 })

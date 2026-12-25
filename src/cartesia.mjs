@@ -1,16 +1,20 @@
+import {approvedTerms} from './recognition-vocabulary.mjs'
 import { randomUUID } from 'node:crypto'
 import { performance } from 'node:perf_hooks'
 import WebSocket from 'ws'
+import { englishVoices } from './voice-catalog.mjs'
 
 export const CARTESIA_VERSION = '2026-08-14'
 export const SONIC_MODEL = 'sonic-3.6-2026-08-27'
 export const INK_MODELS = Object.freeze({ stable: 'ink-2', preview: 'ink-preview', older: 'ink-whisper-2025-06-04' })
 export const STOCK_VOICES = Object.freeze({
   quickstart: 'f786b574-daa5-4673-aa0c-cbe3e8534c02',
-  skylar: 'db6b0ed5-d5d3-463d-ae85-518a07d3c2b4'
+  skylar: 'db6b0ed5-d5d3-463d-ae85-518a07d3c2b4',
+  keith: '9fa83ce3-c3a8-4523-accc-173904582ced',
+  savannah: englishVoices.Savannah
 })
 export const localizedVoices = Object.freeze({
-  en: STOCK_VOICES.skylar,
+  en: STOCK_VOICES.savannah,
   es: '3597a26f-80ef-4bd5-8101-9699bc764917',
   vi: '311de63c-7fb4-4a21-b920-a006550b3c98'
 })
@@ -31,18 +35,70 @@ function providerFailure(status) {
   return new Error('Cartesia provider error' + (Number.isInteger(status) ? ' (' + status + ')' : ''))
 }
 
-function connect(url, apiKey, signal, start, receive, cancel) {
+function openSocket(url, apiKey) {
+  const socket = new WebSocket(url, {
+    headers: { 'X-API-Key': apiKey },
+    handshakeTimeout: 5000,
+    maxPayload: 512 * 1024,
+    perMessageDeflate: false
+  })
+  socket.on('error', ignoreRetiredSocketError)
+  return socket
+}
+
+function retire(socket) {
+  if (socket?.readyState === WebSocket.OPEN) socket.close()
+  else if (socket?.readyState === WebSocket.CONNECTING) socket.terminate()
+}
+
+// A call can hold one idle Sonic socket. Canceling or failing a request
+// retires its wire. Preconnecting a replacement sends no text or context.
+class VoiceConnection {
+  #socket
+  #timer
+  #closed = false
+  #cancel
+  get closed() { return this.#closed }
+  preconnect(createSocket) {
+    if (this.#closed || this.#cancel || this.#socket?.readyState < WebSocket.CLOSING) return false
+    this.done(createSocket())
+    return true
+  }
+  take(cancel) {
+    this.#cancel = cancel
+    clearTimeout(this.#timer)
+    const socket = this.#socket
+    this.#socket = undefined
+    if (socket && socket.readyState < WebSocket.CLOSING) return socket
+  }
+  done(socket) {
+    this.#cancel = undefined
+    if (!socket) return
+    if (this.#closed) return retire(socket)
+    clearTimeout(this.#timer)
+    this.#socket = socket
+    this.#timer = setTimeout(() => {
+      this.#socket = undefined
+      retire(socket)
+    }, 20000).unref()
+  }
+  release() {
+    this.#closed = true
+    clearTimeout(this.#timer)
+    this.#cancel?.()
+    retire(this.#socket)
+    this.#socket = undefined
+  }
+}
+
+function connect(url, apiKey, signal, start, receive, cancel, connection) {
   if (signal?.aborted) return Promise.reject(new Error('Cartesia operation canceled'))
   return new Promise((resolve, reject) => {
-    const socket = new WebSocket(url, {
-      headers: { 'X-API-Key': apiKey },
-      handshakeTimeout: 5000,
-      maxPayload: 512 * 1024,
-      perMessageDeflate: false
-    })
+    const socket = connection?.take(onAbort) ?? openSocket(url, apiKey)
+    const reused = socket.readyState === WebSocket.OPEN
     let settled = false
     const begin = performance.now()
-    const timing = {}
+    const timing = { reused }
     const stamp = name => { timing[name] ??= performance.now() - begin }
     const timer = setTimeout(() => finish(new Error('Cartesia operation timed out'), null, true), 35000)
     function finish(error, result, cancelContext = false) {
@@ -50,12 +106,19 @@ function connect(url, apiKey, signal, start, receive, cancel) {
       settled = true
       clearTimeout(timer)
       signal?.removeEventListener('abort', onAbort)
+      socket.off('message', onMessage)
+      socket.off('open', onOpen)
+      socket.off('close', onClose)
+      socket.off('error', onError)
+      socket.off('unexpected-response', onRefused)
+      const keep = !error && connection && socket.readyState === WebSocket.OPEN
+      connection?.done(keep ? socket : undefined)
       if (socket.readyState === WebSocket.OPEN) {
         if (cancelContext && cancel) {
           socket.send(JSON.stringify(cancel))
           stamp('cancelQueuedMs')
         }
-        socket.close()
+        if (!keep) socket.close()
       }
       else if (socket.readyState === WebSocket.CONNECTING) socket.terminate()
       const elapsed = { ...timing, completeMs: performance.now() - begin }
@@ -68,18 +131,17 @@ function connect(url, apiKey, signal, start, receive, cancel) {
       error.code = 'CARTESIA_CANCELED'
       finish(error, null, true)
     }
-    signal?.addEventListener('abort', onAbort, { once: true })
-    socket.on('unexpected-response', (_, response) => {
+    function onRefused(_, response) {
       response.resume()
       finish(providerFailure(response.statusCode))
-    })
-    socket.on('error', () => finish(new Error('Cartesia WebSocket failed')))
-    socket.on('close', () => finish(new Error('Cartesia WebSocket closed before completion')))
-    socket.on('open', () => {
+    }
+    function onError() { finish(new Error('Cartesia WebSocket failed')) }
+    function onClose() { finish(new Error('Cartesia WebSocket closed before completion')) }
+    function onOpen() {
       stamp('connectedMs')
-      start(socket, stamp, () => settled).catch(error => finish(error))
-    })
-    socket.on('message', (raw, binary) => {
+      start(socket, stamp, () => settled, finish).catch(error => finish(error))
+    }
+    function onMessage(raw, binary) {
       if (settled) return
       try {
         if (binary) throw new Error('Cartesia returned an invalid event')
@@ -88,9 +150,18 @@ function connect(url, apiKey, signal, start, receive, cancel) {
         if (!event || typeof event.type !== 'string') throw new Error('Cartesia returned an invalid event')
         receive(event, stamp, finish)
       } catch (error) { finish(error) }
-    })
+    }
+    signal?.addEventListener('abort', onAbort, { once: true })
+    socket.on('unexpected-response', onRefused)
+    socket.on('error', onError)
+    socket.on('close', onClose)
+    socket.on('message', onMessage)
+    if (reused) onOpen()
+    else socket.once('open', onOpen)
   })
 }
+
+function ignoreRetiredSocketError() {}
 
 function audioChunk(data) {
   if (typeof data !== 'string' || !/^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$/.test(data)) {
@@ -110,6 +181,11 @@ export function createCartesiaLab({ apiKey, ttsUrl, sttUrl, creditLimit=LAB_LIMI
   let busy = false
   let reservedCredits = 0
   let attempts = 0
+  function voiceEndpoint() {
+    const url = endpoint('/tts/websocket', ttsUrl)
+    url.searchParams.set('cartesia_version', CARTESIA_VERSION)
+    return url
+  }
 
   async function reserve(credits, run) {
     if (busy) throw new Error('Cartesia lab permits a single active request')
@@ -120,14 +196,15 @@ export function createCartesiaLab({ apiKey, ttsUrl, sttUrl, creditLimit=LAB_LIMI
     try { return await run() } finally { busy = false }
   }
 
-  async function synthesize({ text, language = 'en', voice = STOCK_VOICES.quickstart, speed = 1, signal, onChunk } = {}) {
+  async function speak({ text, language = 'en', voice = STOCK_VOICES.quickstart, speed = 1, signal, onChunk } = {}, connection) {
+    if (connection?.closed) throw Error('Voice session closed')
     if (typeof text !== 'string' || !text.trim()) throw new Error('TTS text is required')
     if (speed!==1 && speed!==0.82) throw new Error('Unsupported voice speed')
     if (!labLanguages.has(language)) throw new Error('Unsupported lab language')
-    if (!Object.values(STOCK_VOICES).includes(voice) && localizedVoices[language]!==voice) throw new Error('Lab voice is not an approved stock fixture')
+    if (!Object.values(STOCK_VOICES).includes(voice) && localizedVoices[language]!==voice &&
+        !(language==='en' && Object.values(englishVoices).includes(voice))) throw new Error('Lab voice is not an approved stock fixture')
     const context_id = randomUUID()
-    const url = endpoint('/tts/websocket', ttsUrl)
-    url.searchParams.set('cartesia_version', CARTESIA_VERSION)
+    const url = voiceEndpoint()
     let bytes = 0
     const chunks = []
     return reserve([...text].length, () => connect(url, apiKey, signal, async (socket, stamp) => {
@@ -161,10 +238,19 @@ export function createCartesiaLab({ apiKey, ttsUrl, sttUrl, creditLimit=LAB_LIMI
         if (!bytes) throw new Error('Cartesia TTS returned no audio')
         finish(null, { audio: Buffer.concat(chunks, bytes), chunks: chunks.length, audioSeconds: bytes / LAB_LIMITS.sampleRate })
       }
-    }, { context_id, cancel: true }))
+    }, { context_id, cancel: true }, connection))
   }
 
-  async function recognize({ audio, frames, model = INK_MODELS.stable, language = 'en', signal }) {
+  function openVoice() {
+    const connection = new VoiceConnection()
+    return {
+      synthesize:options => speak(options,connection),
+      preconnect:() => connection.preconnect(() => openSocket(voiceEndpoint(),apiKey)),
+      release:() => connection.release()
+    }
+  }
+
+  async function recognize({ audio, frames, model = INK_MODELS.stable, language = 'en', signal, onTranscript, terms, checkpoint }) {
     if (!frames && (!Buffer.isBuffer(audio) || !audio.length || audio.length > audioLimit)) {
       throw new Error('STT requires between one raw μ-law byte and 30 seconds of audio')
     }
@@ -177,15 +263,16 @@ export function createCartesiaLab({ apiKey, ttsUrl, sttUrl, creditLimit=LAB_LIMI
     if (model === INK_MODELS.older) params.language = language
     if (model === INK_MODELS.preview) params.language_hint = language
     for (const [key, value] of Object.entries(params)) url.searchParams.set(key, value)
-    if (frames && model !== INK_MODELS.older) {
-      for (const term of ['East','West']) url.searchParams.append('keyterm',term)
+    if(terms!==undefined && !approvedTerms(terms,language))throw Error('Unapproved recognition vocabulary')
+    if (model !== INK_MODELS.older) {
+      for (const term of terms??(frames?['East','West']:[])) url.searchParams.append('keyterm',term)
     }
     let audioSeconds = frames ? 0 : audio.length / LAB_LIMITS.sampleRate
     const rate = model === INK_MODELS.older ? 1 : 3
     const segments = []
     let size = 0
-    let finalized = false
-    return reserve(Math.ceil(audioSeconds * rate), () => connect(url, apiKey, signal, async (socket, stamp, ended) => {
+    let finalized = false, checkpointBytes=0, checkpointPending=false
+    return reserve(Math.ceil(audioSeconds * rate), () => connect(url, apiKey, signal, async (socket, stamp, ended, finish) => {
       stamp('requestMs')
       if (frames) {
         let bytes=0
@@ -201,6 +288,20 @@ export function createCartesiaLab({ apiKey, ttsUrl, sttUrl, creditLimit=LAB_LIMI
           audioSeconds=bytes / LAB_LIMITS.sampleRate
           if (socket.bufferedAmount + data.length > 32000) throw new Error('Cartesia STT backpressure limit reached')
           socket.send(data)
+          if (!checkpointBytes && checkpoint?.afterBytes===bytes) {
+            checkpointBytes=bytes
+            checkpointPending=true
+            socket.send('finalize')
+          }
+        }
+        if (checkpointBytes && bytes===checkpointBytes && !ended()) {
+          finalized=true
+          stamp('finalizeSentMs')
+          if(!checkpointPending){
+            stamp('flushMs')
+            finish(null,{text:segments.join(' '),audioSeconds})
+          }
+          return
         }
         if (!bytes) throw new Error('Empty audio stream')
       } else {
@@ -219,12 +320,25 @@ export function createCartesiaLab({ apiKey, ttsUrl, sttUrl, creditLimit=LAB_LIMI
     }, (event, stamp, finish) => {
       if (event.type === 'error') throw providerFailure(event.status_code)
       if (event.type === 'transcript' && typeof event.text === 'string') {
-        stamp(event.is_final === true ? 'firstFinalMs' : 'firstPartialMs')
-        if (event.is_final === true && event.text.trim()) {
+        const final=event.is_final===true
+        const text=event.text.trim()
+        stamp(final ? 'firstFinalMs' : 'firstPartialMs')
+        if (final && text) {
           size += event.text.length
           if (size > 10000) throw new Error('Cartesia transcript limit reached')
-          segments.push(event.text.trim())
+          segments.push(text)
         }
+        if (onTranscript && !finalized) {
+          const combined=size+segments.length+(final?0:text.length)<=320
+            ? (final?segments:[...segments,text]).join(' ').trim()
+            : ''
+          onTranscript({text:combined,final})
+        }
+      }
+      if(event.type==='flush_done' && checkpointPending){
+        checkpointPending=false
+        if(!finalized)checkpoint.onFlushed(segments.join(' '))
+        if(Math.round(audioSeconds*LAB_LIMITS.sampleRate)!==checkpointBytes)return
       }
       if (event.type === 'flush_done' && finalized) {
         stamp('flushMs')
@@ -233,12 +347,13 @@ export function createCartesiaLab({ apiKey, ttsUrl, sttUrl, creditLimit=LAB_LIMI
     }))
   }
 
-  function transcribe({audio,model,language,signal}={}) {
-    return recognize({audio,model,language,signal})
+  function transcribe({audio,model,language,signal,terms}={}) {
+    return recognize({audio,model,language,signal,terms})
   }
-  async function transcribeStream({frames,model,language,signal}) {
-    try { return await recognize({frames,model,language,signal}) }
+  async function transcribeStream({frames,model,language,signal,onTranscript,terms,checkpoint}) {
+    try { return await recognize({frames,model,language,signal,onTranscript,terms,checkpoint}) }
     finally { frames.destroy() }
   }
-  return { synthesize, transcribe, transcribeStream, usage: () => ({ attempts, reservedCredits, creditLimit }) }
+  return { synthesize:options => speak(options), openVoice, transcribe, transcribeStream,
+    usage: () => ({ attempts, reservedCredits, creditLimit }) }
 }

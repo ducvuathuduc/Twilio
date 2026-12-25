@@ -10,15 +10,17 @@ import {createDeskSpeech} from '../../src/speech.mjs'
 import {reason,voiceModel} from '../../src/reason.mjs'
 import {route} from '../../src/route.mjs'
 import {normalizeSemanticDecision} from '../../src/semantics.mjs'
+import {englishVoices} from '../../src/voice-catalog.mjs'
 
-export async function browserJourney({chromium,env,live=false,preview}){
+export async function browserJourney({chromium,env,live=false,preview,voice='Savannah'}){
   if(!live || !env?.CARTESIA_API_KEY || !env?.OPENAI_API_KEY)throw Error('Explicit live authorization and keys required')
+  if (!Object.hasOwn(englishVoices,voice)) throw Error('Unknown voice')
   const speech=createDeskSpeech({CARTESIA_API_KEY:env.CARTESIA_API_KEY})
   const path='file:'+randomUUID()+'?mode=memory&cache=shared'
   const reader=new DatabaseSync(path)
   const pin=String(randomInt(100000,1000000))
   const report={scope:'Synthetic Web Audio source, real browser playback events and providers. Simulated keypad from trusted readback text. No handset sound rating or PSTN.',
-    model:voiceModel,tts:SONIC_MODEL,stt:INK_MODELS.stable,caller:localizedVoices.en,stage:'setup',status:'STOPPED',
+    model:voiceModel,tts:SONIC_MODEL,stt:INK_MODELS.stable,caller:localizedVoices.en,voice,stage:'setup',status:'STOPPED',
     limit:1050,requests:0,inputTokens:0,outputTokens:0,decisions:[],turns:[],modelTypes:[]}
   let server,browser,approval,receiptId
   const budget=amount=>{if(speech.usage().reservedCredits+amount>report.limit)throw Error('budget')}
@@ -27,10 +29,18 @@ export async function browserJourney({chromium,env,live=false,preview}){
     return speech.synthesize(options)
   }
   const lab={
-    async synthesize(options){
-      const match=options.text.match(/^Reference (\d+)\. Move East from 11 AM to 1 PM.* (\d \d \d \d)\.$/)
-      if(match && Number(match[1])===2)approval=match[2].replaceAll(' ','')
-      return synthesize(options)
+    openVoice(){
+      const line=speech.openVoice()
+      return {
+        release:()=>line.release(),
+        async synthesize(options){
+          if (options.voice!==englishVoices[voice]) throw Error('Voice selection mismatch')
+          const match=options.text.match(/^West stays at 10 AM\. Move East from 11 AM to 1 PM today\. Reference (\d+)\. To approve, key in (\d \d \d \d)\.$/)
+          if(match && Number(match[1])===2)approval=match[2].replaceAll(' ','')
+          budget([...options.text].length)
+          return line.synthesize(options)
+        }
+      }
     },
     async transcribeStream(options){
       budget(36)
@@ -87,7 +97,8 @@ export async function browserJourney({chromium,env,live=false,preview}){
         return destination.stream
       }
     })
-    await page.goto('http://127.0.0.1:'+server.address().port)
+    await page.goto('http://127.0.0.1:'+server.address().port+'/#voice='+voice)
+    if(await page.locator('#voice-choice').inputValue()!==voice)throw Error('Voice not selected')
     await page.check('#consent')
     const waitTitle=title=>page.waitForFunction(s=>document.querySelector('#call-title').textContent===s,title,{timeout:18000})
     const press=async sequence=>{for(const key of sequence)await page.locator('[data-digit="'+key+'"]').click()}

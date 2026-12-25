@@ -1,0 +1,1055 @@
+{
+ "date": "2026-12-24",
+ "scope": "Synthetic dispatch proposals on loopback, no calls, approvals or CRM writes. Public read speech measured separately.",
+ "archive": "a2b218ec9eaeb01ca75484c5dfe9334de031d48f2d28575892159efd9ec780c1",
+ "server": [
+  {
+   "responsiveEndpoint": false,
+   "correction": false,
+   "modelCalls": 0,
+   "status": "correct_proposal",
+   "timing": {
+    "stage": "voice_turn",
+    "language": "en",
+    "endpointMs": 600,
+    "endpointAudioMs": 600,
+    "sttTailMs": 102,
+    "decisionMs": 28,
+    "ttsFirstMs": 350,
+    "lastVoicedToEnqueueMs": 1081
+   },
+   "firstSignalAfterClipMs": 900
+  },
+  {
+   "responsiveEndpoint": true,
+   "correction": false,
+   "modelCalls": 0,
+   "status": "correct_proposal",
+   "timing": {
+    "stage": "voice_turn",
+    "language": "en",
+    "endpointMs": 600,
+    "endpointAudioMs": 600,
+    "sttTailMs": 102,
+    "decisionMs": 6,
+    "ttsFirstMs": 169,
+    "lastVoicedToEnqueueMs": 877
+   },
+   "firstSignalAfterClipMs": 697
+  },
+  {
+   "responsiveEndpoint": true,
+   "correction": false,
+   "modelCalls": 0,
+   "status": "correct_proposal",
+   "timing": {
+    "stage": "voice_turn",
+    "language": "en",
+    "endpointMs": 599,
+    "endpointAudioMs": 600,
+    "sttTailMs": 100,
+    "decisionMs": 1,
+    "ttsFirstMs": 167,
+    "lastVoicedToEnqueueMs": 867
+   },
+   "firstSignalAfterClipMs": 688
+  },
+  {
+   "responsiveEndpoint": false,
+   "correction": false,
+   "modelCalls": 0,
+   "status": "correct_proposal",
+   "timing": {
+    "stage": "voice_turn",
+    "language": "en",
+    "endpointMs": 601,
+    "endpointAudioMs": 600,
+    "sttTailMs": 104,
+    "decisionMs": 8,
+    "ttsFirstMs": 361,
+    "lastVoicedToEnqueueMs": 1074
+   },
+   "firstSignalAfterClipMs": 893
+  },
+  {
+   "responsiveEndpoint": false,
+   "correction": true,
+   "modelCalls": 0,
+   "status": "correct_proposal",
+   "timing": {
+    "stage": "voice_turn",
+    "language": "en",
+    "endpointMs": 600,
+    "endpointAudioMs": 600,
+    "sttTailMs": 111,
+    "decisionMs": 2,
+    "ttsFirstMs": 383,
+    "lastVoicedToEnqueueMs": 1097
+   },
+   "firstSignalAfterClipMs": 1076
+  },
+  {
+   "responsiveEndpoint": true,
+   "correction": true,
+   "modelCalls": 0,
+   "status": "correct_proposal",
+   "timing": {
+    "stage": "voice_turn",
+    "language": "en",
+    "endpointMs": 599,
+    "endpointAudioMs": 600,
+    "sttTailMs": 108,
+    "decisionMs": 1,
+    "ttsFirstMs": 182,
+    "lastVoicedToEnqueueMs": 891
+   },
+   "firstSignalAfterClipMs": 871
+  },
+  {
+   "responsiveEndpoint": true,
+   "correction": true,
+   "modelCalls": 0,
+   "status": "correct_proposal",
+   "timing": {
+    "stage": "voice_turn",
+    "language": "en",
+    "endpointMs": 599,
+    "endpointAudioMs": 600,
+    "sttTailMs": 102,
+    "decisionMs": 1,
+    "ttsFirstMs": 197,
+    "lastVoicedToEnqueueMs": 898
+   },
+   "firstSignalAfterClipMs": 878
+  },
+  {
+   "responsiveEndpoint": false,
+   "correction": true,
+   "modelCalls": 0,
+   "status": "correct_proposal",
+   "timing": {
+    "stage": "voice_turn",
+    "language": "en",
+    "endpointMs": 601,
+    "endpointAudioMs": 600,
+    "sttTailMs": 115,
+    "decisionMs": 1,
+    "ttsFirstMs": 376,
+    "lastVoicedToEnqueueMs": 1093
+   },
+   "firstSignalAfterClipMs": 1072
+  }
+ ],
+ "localBefore": [
+  {
+   "responsiveEndpoint": false,
+   "correction": false,
+   "modelCalls": 0,
+   "status": "correct_proposal",
+   "timing": {
+    "stage": "voice_turn",
+    "language": "en",
+    "endpointMs": 600,
+    "endpointAudioMs": 600,
+    "sttTailMs": 166,
+    "decisionMs": 18,
+    "ttsFirstMs": 726,
+    "lastVoicedToEnqueueMs": 1509
+   },
+   "firstSignalAfterClipMs": 1339
+  },
+  {
+   "responsiveEndpoint": true,
+   "correction": false,
+   "modelCalls": 0,
+   "status": "correct_proposal",
+   "timing": {
+    "stage": "voice_turn",
+    "language": "en",
+    "endpointMs": 602,
+    "endpointAudioMs": 600,
+    "sttTailMs": 165,
+    "decisionMs": 4,
+    "ttsFirstMs": 243,
+    "lastVoicedToEnqueueMs": 1015
+   },
+   "firstSignalAfterClipMs": 834
+  },
+  {
+   "responsiveEndpoint": true,
+   "correction": false,
+   "modelCalls": 0,
+   "status": "correct_proposal",
+   "timing": {
+    "stage": "voice_turn",
+    "language": "en",
+    "endpointMs": 588,
+    "endpointAudioMs": 600,
+    "sttTailMs": 178,
+    "decisionMs": 1,
+    "ttsFirstMs": 232,
+    "lastVoicedToEnqueueMs": 999
+   },
+   "firstSignalAfterClipMs": 831
+  },
+  {
+   "responsiveEndpoint": false,
+   "correction": false,
+   "modelCalls": 0,
+   "status": "correct_proposal",
+   "timing": {
+    "stage": "voice_turn",
+    "language": "en",
+    "endpointMs": 604,
+    "endpointAudioMs": 600,
+    "sttTailMs": 171,
+    "decisionMs": 1,
+    "ttsFirstMs": 584,
+    "lastVoicedToEnqueueMs": 1359
+   },
+   "firstSignalAfterClipMs": 1189
+  },
+  {
+   "responsiveEndpoint": false,
+   "correction": true,
+   "modelCalls": 1,
+   "status": "correct_proposal",
+   "timing": {
+    "stage": "voice_turn",
+    "language": "en",
+    "endpointMs": 600,
+    "endpointAudioMs": 600,
+    "sttTailMs": 165,
+    "decisionMs": 3581,
+    "ttsFirstMs": 619,
+    "lastVoicedToEnqueueMs": 4966
+   },
+   "firstSignalAfterClipMs": 4731
+  },
+  {
+   "responsiveEndpoint": true,
+   "correction": true,
+   "modelCalls": 1,
+   "status": "correct_proposal",
+   "timing": {
+    "stage": "voice_turn",
+    "language": "en",
+    "endpointMs": 603,
+    "endpointAudioMs": 600,
+    "sttTailMs": 155,
+    "decisionMs": 3656,
+    "ttsFirstMs": 234,
+    "lastVoicedToEnqueueMs": 4648
+   },
+   "firstSignalAfterClipMs": 4409
+  },
+  {
+   "responsiveEndpoint": true,
+   "correction": true,
+   "modelCalls": 1,
+   "status": "correct_proposal",
+   "timing": {
+    "stage": "voice_turn",
+    "language": "en",
+    "endpointMs": 614,
+    "endpointAudioMs": 600,
+    "sttTailMs": 166,
+    "decisionMs": 2180,
+    "ttsFirstMs": 262,
+    "lastVoicedToEnqueueMs": 3222
+   },
+   "firstSignalAfterClipMs": 2982
+  },
+  {
+   "responsiveEndpoint": false,
+   "correction": true,
+   "modelCalls": 1,
+   "status": "correct_proposal",
+   "timing": {
+    "stage": "voice_turn",
+    "language": "en",
+    "endpointMs": 602,
+    "endpointAudioMs": 600,
+    "sttTailMs": 162,
+    "decisionMs": 2912,
+    "ttsFirstMs": 635,
+    "lastVoicedToEnqueueMs": 4311
+   },
+   "firstSignalAfterClipMs": 4075
+  }
+ ],
+ "localAfter": [
+  {
+   "responsiveEndpoint": false,
+   "correction": false,
+   "modelCalls": 0,
+   "status": "correct_proposal",
+   "timing": {
+    "stage": "voice_turn",
+    "language": "en",
+    "endpointMs": 602,
+    "endpointAudioMs": 600,
+    "sttTailMs": 170,
+    "decisionMs": 24,
+    "ttsFirstMs": 588,
+    "lastVoicedToEnqueueMs": 1385
+   },
+   "firstSignalAfterClipMs": 1187
+  },
+  {
+   "responsiveEndpoint": true,
+   "correction": false,
+   "modelCalls": 0,
+   "status": "correct_proposal",
+   "timing": {
+    "stage": "voice_turn",
+    "language": "en",
+    "endpointMs": 599,
+    "endpointAudioMs": 600,
+    "sttTailMs": 174,
+    "decisionMs": 8,
+    "ttsFirstMs": 227,
+    "lastVoicedToEnqueueMs": 1009
+   },
+   "firstSignalAfterClipMs": 816
+  },
+  {
+   "responsiveEndpoint": true,
+   "correction": false,
+   "modelCalls": 0,
+   "status": "correct_proposal",
+   "timing": {
+    "stage": "voice_turn",
+    "language": "en",
+    "endpointMs": 587,
+    "endpointAudioMs": 600,
+    "sttTailMs": 160,
+    "decisionMs": 12,
+    "ttsFirstMs": 240,
+    "lastVoicedToEnqueueMs": 1000
+   },
+   "firstSignalAfterClipMs": 814
+  },
+  {
+   "responsiveEndpoint": false,
+   "correction": false,
+   "modelCalls": 0,
+   "status": "correct_proposal",
+   "timing": {
+    "stage": "voice_turn",
+    "language": "en",
+    "endpointMs": 598,
+    "endpointAudioMs": 600,
+    "sttTailMs": 171,
+    "decisionMs": 4,
+    "ttsFirstMs": 625,
+    "lastVoicedToEnqueueMs": 1399
+   },
+   "firstSignalAfterClipMs": 1202
+  },
+  {
+   "responsiveEndpoint": false,
+   "correction": true,
+   "modelCalls": 0,
+   "status": "correct_proposal",
+   "timing": {
+    "stage": "voice_turn",
+    "language": "en",
+    "endpointMs": 587,
+    "endpointAudioMs": 600,
+    "sttTailMs": 213,
+    "decisionMs": 1,
+    "ttsFirstMs": 624,
+    "lastVoicedToEnqueueMs": 1425
+   },
+   "firstSignalAfterClipMs": 1259
+  },
+  {
+   "responsiveEndpoint": true,
+   "correction": true,
+   "modelCalls": 0,
+   "status": "correct_proposal",
+   "timing": {
+    "stage": "voice_turn",
+    "language": "en",
+    "endpointMs": 603,
+    "endpointAudioMs": 600,
+    "sttTailMs": 178,
+    "decisionMs": 1,
+    "ttsFirstMs": 257,
+    "lastVoicedToEnqueueMs": 1038
+   },
+   "firstSignalAfterClipMs": 868
+  },
+  {
+   "responsiveEndpoint": true,
+   "correction": true,
+   "modelCalls": 0,
+   "status": "correct_proposal",
+   "timing": {
+    "stage": "voice_turn",
+    "language": "en",
+    "endpointMs": 594,
+    "endpointAudioMs": 600,
+    "sttTailMs": 168,
+    "decisionMs": 1,
+    "ttsFirstMs": 248,
+    "lastVoicedToEnqueueMs": 1012
+   },
+   "firstSignalAfterClipMs": 840
+  },
+  {
+   "responsiveEndpoint": false,
+   "correction": true,
+   "modelCalls": 0,
+   "status": "correct_proposal",
+   "timing": {
+    "stage": "voice_turn",
+    "language": "en",
+    "endpointMs": 599,
+    "endpointAudioMs": 600,
+    "sttTailMs": 202,
+    "decisionMs": 1,
+    "ttsFirstMs": 636,
+    "lastVoicedToEnqueueMs": 1438
+   },
+   "firstSignalAfterClipMs": 1269
+  }
+ ],
+ "runs": [
+  {
+   "started": "2026-12-24T12:30:55.340Z",
+   "synth": "sonic-3.6-2026-08-27",
+   "count": 24,
+   "correct": 21,
+   "misses": [
+    {
+     "industry": "retail",
+     "language": "vi",
+     "model": "ink-preview",
+     "condition": "clean",
+     "outcome": "fallback",
+     "literal": false,
+     "modelRequested": false
+    },
+    {
+     "industry": "retail",
+     "language": "vi",
+     "model": "ink-preview",
+     "condition": "dropouts",
+     "outcome": "fallback",
+     "literal": false,
+     "modelRequested": false
+    },
+    {
+     "industry": "logistics",
+     "language": "es",
+     "model": "ink-2",
+     "condition": "dropouts",
+     "outcome": "fallback",
+     "literal": false,
+     "modelRequested": false
+    }
+   ]
+  },
+  {
+   "started": "2026-12-24T12:35:01.668Z",
+   "synth": "sonic-3.6-2026-08-27",
+   "count": 24,
+   "correct": 22,
+   "misses": [
+    {
+     "industry": "bike",
+     "language": "vi",
+     "model": "ink-preview",
+     "condition": "clean",
+     "outcome": "fallback",
+     "literal": false,
+     "modelRequested": false
+    },
+    {
+     "industry": "bike",
+     "language": "es",
+     "model": "ink-2",
+     "condition": "dropouts",
+     "outcome": "fallback",
+     "literal": false,
+     "modelRequested": false
+    }
+   ]
+  },
+  {
+   "started": "2026-12-24T12:37:42.851Z",
+   "synth": "sonic-3.6-2026-08-27",
+   "count": 24,
+   "correct": 24,
+   "misses": []
+  }
+ ],
+ "human": [
+  [
+   "en_us-1",
+   "clean",
+   "ok",
+   1,
+   19,
+   "45a11806fe7dfc2e847a72354841deea814afc16bd763bc0ecaa17d0288ca487"
+  ],
+  [
+   "es_419-1",
+   "clean",
+   "ok",
+   5,
+   29,
+   "e2e4530e305cd1b653fa7114ea00035f10e1aa125a6b11329b5fb425173a306a"
+  ],
+  [
+   "vi_vn-1",
+   "clean",
+   "ok",
+   0,
+   23,
+   "d5bd48e63175b49a461462051264d3a362b0c310013c64bc6a8132eaeb01e099"
+  ],
+  [
+   "en_us-2",
+   "clean",
+   "ok",
+   2,
+   21,
+   "1d037bbeec84c192173483563ed479a7f2162a79e1e4932ac8ed728b4fc2f51e"
+  ],
+  [
+   "vi_vn-2",
+   "clean",
+   "ok",
+   4,
+   16,
+   "d89d317d1ca9c668c822ec387ab3c030737d8c5c1ab9c49a3bd37bd2f21f61d4"
+  ],
+  [
+   "es_419-2",
+   "clean",
+   "ok",
+   6,
+   51,
+   "d7687846b2d9172682214212809bb701eb593f1cb101bcf0043fdfcd92f37c4a"
+  ],
+  [
+   "vi_vn-3",
+   "clean",
+   "ok",
+   0,
+   25,
+   "bbb8835fc99eb42cb72f5237b4b36fa63b3d0d6a68506ddb990efb771d7787dc"
+  ],
+  [
+   "en_us-3",
+   "clean",
+   "ok",
+   4,
+   33,
+   "22df649c855229a4ba857a584aa048c9be56a4e8169359224e25c4edaf6f9129"
+  ],
+  [
+   "vi_vn-1",
+   "competing-speech",
+   "ok",
+   0,
+   23,
+   "68453881e4bff37b060d9f75d305348162c7f2398ebb194a225b94a41e39de00"
+  ],
+  [
+   "en_ie-1",
+   "clean",
+   "ok",
+   2,
+   8,
+   "112bcea259e60e511af105264a853f25e73f73fde71f589be9ebd7f0ef3af0e1"
+  ],
+  [
+   "es_419-3",
+   "clean",
+   "ok",
+   0,
+   22,
+   "0a200a4c1a315fdb0e889bf9ae26c4565ae1956f24721497bcf0ae3b5f4f43e3"
+  ],
+  [
+   "en_ie-2",
+   "clean",
+   "ok",
+   2,
+   12,
+   "6d1ef6a0bdd29ec0cab717f249da96583c8142ba1c07f6b8575495f4342787c7"
+  ],
+  [
+   "vi_vn-2",
+   "competing-speech",
+   "ok",
+   5,
+   16,
+   "d9572c89438186a1e810cbf9a4be91d770bdd92e1887f2c03a3c50efb1ca76a6"
+  ],
+  [
+   "en_ie-3",
+   "clean",
+   "ok",
+   0,
+   17,
+   "82300964100e7d90b8cb1c46626c4eec8d4c6d00525198caf8fbc799c4b5c3a6"
+  ],
+  [
+   "es_cl-1",
+   "clean",
+   "ok",
+   0,
+   14,
+   "d3a039d1f9e4214fdebee37d879cb5740a9652c36c0ba7d35bdd2dbeea2c82b0"
+  ],
+  [
+   "vi_vn-3",
+   "competing-speech",
+   "ok",
+   0,
+   25,
+   "af6916e5d5c68883fe8f612f6dbcbd2ad3958f4ab50edd176c465ac5bfb8a088"
+  ],
+  [
+   "en_us-1",
+   "competing-speech",
+   "ok",
+   3,
+   19,
+   "56577bc1d8cd8123944a1a77d47f565714b5ccccaef12f686290256ddde08cbc"
+  ],
+  [
+   "es_cl-2",
+   "clean",
+   "ok",
+   2,
+   12,
+   "51c94a0cbee2832ec9e5d12715a2f314bdf41e180cebcb920b38b143f45edf0e"
+  ],
+  [
+   "vi_vn-1",
+   "kitchen-noise",
+   "ok",
+   0,
+   23,
+   "931e59e585f2be4e88a60ce5228969c43e6e8661d9fe0b390163cd0c9246aea9"
+  ],
+  [
+   "en_us-2",
+   "competing-speech",
+   "ok",
+   2,
+   21,
+   "8dec59dbadc6c0d4097f4b5592a658a13a5f8c09ea545082cfb209bb991e2759"
+  ],
+  [
+   "es_co-1",
+   "clean",
+   "ok",
+   0,
+   5,
+   "78eefb7664fcb8c77eac800cde67ac02b9aa1dcac97014e24c34a0fac5045a66"
+  ],
+  [
+   "es_co-2",
+   "clean",
+   "ok",
+   2,
+   8,
+   "1ace9f9cac92398519b67a3e55c7c45eda51bfc2d4f4b6eb1d48bf30ec5d0841"
+  ],
+  [
+   "en_us-3",
+   "competing-speech",
+   "ok",
+   0,
+   33,
+   "f4db06216c3a0d3ae7b6e9a05e10ce6f82d35bb002b95de91fd904b617665e02"
+  ],
+  [
+   "vi_vn-2",
+   "kitchen-noise",
+   "ok",
+   4,
+   16,
+   "b186ada2dc4324aa1576116dac80f7c3c200aec381501e3d84e7d4cb06f2313f"
+  ],
+  [
+   "es_419-1",
+   "competing-speech",
+   "ok",
+   5,
+   29,
+   "056c381190783f4171a40ed8781aecd12225a5c16557e0e89a5628d05e67957c"
+  ],
+  [
+   "vi_vn-3",
+   "kitchen-noise",
+   "ok",
+   0,
+   25,
+   "e6cdaa9c155d6a8faaa9a59d424243a886767af2d31994e4cd9670128be1c605"
+  ],
+  [
+   "en_us-1",
+   "kitchen-noise",
+   "ok",
+   1,
+   19,
+   "36f6b46e4ed23d3a05abb01fede9259a188ba176aedf1ae024ea948d15bc8ddd"
+  ],
+  [
+   "es_419-2",
+   "competing-speech",
+   "ok",
+   7,
+   51,
+   "37655d0ab41d79bd9905d07cafc00565edbfcfb59358b43eccebc18e798d410f"
+  ],
+  [
+   "en_us-2",
+   "kitchen-noise",
+   "ok",
+   2,
+   21,
+   "1778a4e0b88ca64d803563abfbaf7d888acdd10fb4f52884bf61324a444b14f2"
+  ],
+  [
+   "en_us-3",
+   "kitchen-noise",
+   "ok",
+   0,
+   33,
+   "ad373c64528fbcc80ee4f99468465b3e8251b6c527498f88848fcf7ad06b2ddc"
+  ],
+  [
+   "es_419-3",
+   "competing-speech",
+   "ok",
+   2,
+   22,
+   "188f6cd7043ccb5eafc279ac8a3fb9af4d56b19841caf48ab4150ea94668e760"
+  ],
+  [
+   "es_419-1",
+   "kitchen-noise",
+   "ok",
+   4,
+   29,
+   "02d82b02d794b1e4e9d1b9f07b2406d0df35790a8a3561b2e7a400c8e6f27024"
+  ],
+  [
+   "es_419-2",
+   "kitchen-noise",
+   "ok",
+   13,
+   51,
+   "017dfee9656c1e6f525066be3a71c2df2dd0d5ef08d6ce6a028938058925d98e"
+  ],
+  [
+   "es_419-3",
+   "kitchen-noise",
+   "ok",
+   2,
+   22,
+   "4d531d72b704d54832182ab97fa699da7769722a2cd78ea055dea5d2748add01"
+  ]
+ ],
+ "virtualPlayback": [
+  [
+   "en_us-1",
+   "clean",
+   0,
+   0,
+   false
+  ],
+  [
+   "en_us-2",
+   "clean",
+   0,
+   120,
+   false
+  ],
+  [
+   "en_us-3",
+   "clean",
+   0,
+   320,
+   false
+  ],
+  [
+   "es_419-1",
+   "clean",
+   350,
+   360,
+   false
+  ],
+  [
+   "es_419-2",
+   "clean",
+   347,
+   1660,
+   true
+  ],
+  [
+   "es_419-3",
+   "clean",
+   359,
+   360,
+   false
+  ],
+  [
+   "vi_vn-1",
+   "clean",
+   0,
+   0,
+   false
+  ],
+  [
+   "vi_vn-2",
+   "clean",
+   152,
+   160,
+   false
+  ],
+  [
+   "vi_vn-3",
+   "clean",
+   0,
+   0,
+   false
+  ],
+  [
+   "en_ie-1",
+   "clean",
+   570,
+   1060,
+   false
+  ],
+  [
+   "en_ie-2",
+   "clean",
+   822,
+   820,
+   false
+  ],
+  [
+   "en_ie-3",
+   "clean",
+   1046,
+   1040,
+   false
+  ],
+  [
+   "es_cl-1",
+   "clean",
+   1866,
+   1920,
+   false
+  ],
+  [
+   "es_cl-2",
+   "clean",
+   1046,
+   1100,
+   false
+  ],
+  [
+   "es_co-1",
+   "clean",
+   728,
+   720,
+   false
+  ],
+  [
+   "es_co-2",
+   "clean",
+   712,
+   700,
+   false
+  ],
+  [
+   "en_us-1",
+   "competing_speech",
+   0,
+   0,
+   false
+  ],
+  [
+   "en_us-2",
+   "competing_speech",
+   0,
+   120,
+   false
+  ],
+  [
+   "en_us-3",
+   "competing_speech",
+   0,
+   320,
+   false
+  ],
+  [
+   "es_419-1",
+   "competing_speech",
+   350,
+   320,
+   true
+  ],
+  [
+   "es_419-2",
+   "competing_speech",
+   347,
+   300,
+   true
+  ],
+  [
+   "es_419-3",
+   "competing_speech",
+   359,
+   320,
+   false
+  ],
+  [
+   "vi_vn-1",
+   "competing_speech",
+   0,
+   0,
+   false
+  ],
+  [
+   "vi_vn-2",
+   "competing_speech",
+   152,
+   160,
+   false
+  ],
+  [
+   "vi_vn-3",
+   "competing_speech",
+   0,
+   0,
+   false
+  ],
+  [
+   "en_us-1",
+   "kitchen_noise",
+   0,
+   0,
+   false
+  ],
+  [
+   "en_us-2",
+   "kitchen_noise",
+   0,
+   0,
+   false
+  ],
+  [
+   "en_us-3",
+   "kitchen_noise",
+   0,
+   0,
+   false
+  ],
+  [
+   "es_419-1",
+   "kitchen_noise",
+   350,
+   0,
+   true
+  ],
+  [
+   "es_419-2",
+   "kitchen_noise",
+   347,
+   0,
+   true
+  ],
+  [
+   "es_419-3",
+   "kitchen_noise",
+   359,
+   0,
+   false
+  ],
+  [
+   "vi_vn-1",
+   "kitchen_noise",
+   0,
+   0,
+   false
+  ],
+  [
+   "vi_vn-2",
+   "kitchen_noise",
+   152,
+   0,
+   false
+  ],
+  [
+   "vi_vn-3",
+   "kitchen_noise",
+   0,
+   0,
+   false
+  ]
+ ],
+ "restarts": [
+  {
+   "id": "en_us-1",
+   "referenceTokens": 19,
+   "errors": 1
+  },
+  {
+   "id": "vi_vn-1",
+   "referenceTokens": 23,
+   "errors": 0
+  },
+  {
+   "id": "es_419-1",
+   "referenceTokens": 29,
+   "errors": 3
+  },
+  {
+   "id": "vi_vn-2",
+   "referenceTokens": 16,
+   "errors": 5
+  },
+  {
+   "id": "en_us-2",
+   "referenceTokens": 21,
+   "errors": 3
+  },
+  {
+   "id": "vi_vn-3",
+   "referenceTokens": 25,
+   "errors": 0
+  },
+  {
+   "id": "en_us-3",
+   "referenceTokens": 33,
+   "errors": 1
+  },
+  {
+   "id": "es_419-2",
+   "error": true
+  },
+  {
+   "id": "es_419-3",
+   "referenceTokens": 22,
+   "errors": 0
+  }
+ ],
+ "retry": [
+  {
+   "id": "es_419-2",
+   "error": true
+  }
+ ]
+}

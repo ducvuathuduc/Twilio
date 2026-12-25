@@ -1,0 +1,98 @@
+@font-face{font-family:Inter;src:url('/inter.woff2') format('woff2');font-weight:400 800;font-display:swap}
+:root{color-scheme:light;font:400 14px/1.5 Inter,Arial,sans-serif;color:#141618;--line:#e2e6e6;--green:#08776b;--soft:#ebf8f5}
+*{box-sizing:border-box}
+body,p,h1,h2,h3{margin:0}
+button,input,select{font:inherit;color:inherit}
+button{border:0;background:none;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #069f8d;outline-offset:2px}
+[hidden]{display:none!important}
+.brand{font:700 26px/1 Inter;letter-spacing:-1.6px;display:flex;gap:6px;align-items:center}
+#unlock{min-height:100svh;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 10%,#ebfaf6,white 65%)}
+#unlock>div{width:min(92vw,412px);padding:32px;background:white;border:1px solid var(--line);border-radius:16px;box-shadow:0 16px 58px #0e3d3210}
+#unlock h1{font-size:24px;letter-spacing:-1px;margin:36px 0 8px}
+#unlock p{color:#5f666a;margin-bottom:20px}
+#unlock label{display:block;font-size:13px;font-weight:550;margin-top:12px}
+#access,#login,.file,#lock{display:block;padding:10px;border:1px solid var(--line);border-radius:7px;width:100%;margin-top:8px}
+#login{background:#08776b;color:white;margin-top:16px}
+.file{position:relative;text-align:center;cursor:pointer}
+.file:focus-within{outline:2px solid var(--green)}
+.file input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}
+#unlock #error{color:#a52a12;margin:10px 0 0}
+#workspace{display:grid;grid-template-columns:250px minmax(0,1fr);min-height:100svh}
+#rail{border-right:1px solid var(--line);height:100svh;position:sticky;top:0;display:flex;flex-direction:column;overflow:auto;padding:14px 10px;gap:20px;background:white}
+#rail .brand,.team{padding:0 8px}
+.team{display:flex;align-items:center;gap:8px;font-weight:550}
+.team:before{content:'Y';color:#078f7e;background:var(--soft);padding:1px 6px;border-radius:5px}
+#rail nav a{display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none;padding:7px 10px;border-radius:6px;margin:1px 0}
+#rail a[aria-current],#rail a:hover,#lock:hover{background:var(--soft);color:var(--green)}
+#rail small{display:block;text-transform:uppercase;color:#737a7e;font-size:11px;letter-spacing:.05em;margin:12px 10px 5px}
+#rail svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linejoin:round;stroke-linecap:round}
+#lock{margin-top:auto}
+#view{min-width:0}
+.sq-profile{display:block;color:#53605f;font-size:12px;margin:-7px 0 16px;line-height:1.5}
+#view>.note{padding:32px}
+@media(max-width:960px){
+ #workspace{display:block}
+ #rail{position:relative;border-right:0;border-bottom:1px solid var(--line);height:auto;padding:10px;gap:10px}
+ #rail .brand{font-size:22px}
+ .team,#rail small{display:none}
+ #rail nav{display:flex;flex-wrap:wrap;gap:4px}
+ #rail nav a{font-size:12px;padding:6px;gap:4px}
+ #rail nav svg{width:14px}
+ #lock{position:absolute;right:14px;top:9px;width:auto;font-size:12px;padding:6px 12px}
+}
+#org-name{overflow-wrap:anywhere;min-width:0}
+#role{color:#016b59;font-size:11px;text-transform:capitalize;background:#e5f6f1;padding:2px 5px;border-radius:5px}
+#rail nav a[hidden]{display:none}
+.launch-card{border:1px solid var(--line);border-radius:16px;padding:24px;width:min(94%,400px);color:inherit}
+.launch-card::backdrop{background:#071e1e77}
+.launch-card strong{display:block;font-size:32px;letter-spacing:.16em;color:var(--green);margin:16px 0}
+.launch-card p{margin-block:12px}
+.launch-card a{margin-right:12px;text-decoration:none}
+
+#rail-toggle{display:none}
+@media(max-width:960px){
+ #rail{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:8px;padding:12px 14px}
+ #rail-toggle{display:block;border:1px solid var(--line);border-radius:7px;padding:6px 12px;font-size:12px}
+ #rail-toggle[aria-expanded=false]+nav{display:none}
+ #rail nav{grid-row:2;grid-column:1/-1}
+ #lock{position:static;margin:0}
+}
+
+:root{--line:#e6e7e9;--green:#087c70;--soft:#e5f5f2;color:#17181b}
+#rail a.filtered{display:none}
+#collapse,.nav-search{display:none}
+#rail .brand{font-size:24px;letter-spacing:-1.3px}
+#rail a{transition:background-color .14s ease,color .14s ease}
+#rail a[aria-current]{font-weight:550;background:#e7f5f2;color:#096a62}
+#rail a[aria-current] svg{color:#138f81}
+#rail a:focus-visible,#rail button:focus-visible{outline:2px solid var(--green)}
+@media(min-width:961px){
+ #workspace{grid-template-columns:clamp(220px,16.55vw,318px) minmax(0,1fr)}
+ #rail{gap:12px;padding:16px 9px 10px;scrollbar-width:thin}
+ #rail .brand{min-height:31px;margin-bottom:8px}
+ #collapse{display:grid;place-items:center;position:absolute;top:17px;right:12px;width:30px;height:30px;color:#686b72;border-radius:6px}
+ #collapse:hover{background:#f3f4f5}
+ #rail .team{padding:5px 6px;font-size:13px}
+ #rail .team:before{padding:2px 7px}
+ .nav-search{display:flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:7px;padding:6px 9px;color:#6d7178}
+ .nav-search:focus-within{border-color:#58a9a2;box-shadow:0 0 0 2px var(--soft)}
+ .nav-search input{border:none;outline:none;background:transparent;width:0;flex:1;font-size:13px}
+ .nav-search kbd{font:12px Inter,sans-serif;white-space:nowrap}
+ #rail nav a{padding:6px 9px;min-height:31px;font-size:14px;line-height:19px;gap:9px;border-radius:6px}
+ #rail small{font:11px/17px ui-monospace,monospace;letter-spacing:.04em;margin:17px 7px 4px;color:#74767d}
+ #rail nav small:first-child{margin-top:8px}
+ #rail nav a:is([href="#monitors"],[href="#notifiers"]){margin-left:19px;border-left:1px solid var(--line);border-radius:0 6px 6px 0}
+ #workspace.compact{grid-template-columns:58px minmax(0,1fr)}
+ .compact #rail{padding-top:55px}
+ .compact #rail :is(.team,.brand,.nav-search,small,#talk,#studio){display:none}
+ .compact #rail nav a[href]{font-size:0;justify-content:center;gap:0;margin-left:0;border:none}
+ .compact #lock{font-size:11px;padding:5px 0}
+}
+@media(prefers-reduced-motion:no-preference){
+ #workspace{transition:grid-template-columns .18s ease}
+ #view>div{animation:view-in .16s ease-out}
+ dialog[open]{animation:view-in .15s ease-out}
+ @keyframes view-in{from{opacity:.4;transform:translateY(3px)}to{opacity:1;transform:none}}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}

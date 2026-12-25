@@ -14,6 +14,7 @@ function include(dir) {
   for(const entry of readdirSync(join(root,dir),{withFileTypes:true})){
     const path=dir+'/'+entry.name
     if(entry.isDirectory() && ['src/operator','src/adapters'].includes(path))include(path)
+    else if(entry.isFile() && ['src/operator/inter.woff2','src/operator/inter-license.txt'].includes(path))files.push(path)
     else if(entry.isFile() && /^[a-z0-9-]+\.(?:mjs|html|css)$/.test(entry.name))files.push(path)
     else throw Error('Unexpected runtime entry. Review src before packaging.')
   }

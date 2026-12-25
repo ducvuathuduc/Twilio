@@ -4,57 +4,60 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-SCRIPT_HASH'; base-uri 'none'; form-action 'none'">
-  <title>PourShift · Dispatch replay</title>
+  <title>Yardline · Dispatch replay</title>
   <style>REVIEW_CSS</style>
 </head>
 <body>
-<header><div class="wrap"><b class="brand"><i>///</i> PourShift</b><span class="head-label">DISPATCH REPLAY</span><span class="scope">Offline · Synthetic orders</span></div></header>
+<header class="topbar">
+  <div class="wrap">
+    <b class="brand"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 3h5l6 9 6-9h5l-8.7 13v5H9.7v-5zM9.5 2.5h5V5L12 8.75 9.5 5z"/></svg>Yardline</b>
+    <span class="head-label">Dispatch replay</span>
+    <span class="scope">Offline rehearsal</span>
+  </div>
+</header>
 <main class="wrap">
   <div class="intro">
-    <div><div class="kicker">READY-MIX CONCRETE &nbsp; / &nbsp; ONE SERVICE DAY</div>
-      <h1>Which delivery moved?</h1>
+    <div>
+      <h1>From call to receipt</h1>
+      <p>Follow one change to a ready-mix delivery, from the first request to receipt recovery.</p>
     </div>
-    <div class="trace-label">Local SQLite trace<br><strong id="progress"></strong></div>
+    <p class="trace-label" id="progress"></p>
   </div>
-  <div class="panels">
-    <section class="call" aria-label="Call history">
-      <div class="call-meta"><span id="call"></span><i class="signal" aria-hidden="true">▂▄▆█</i></div>
-      <div aria-live="polite">
+  <nav aria-label="Offline replay steps">
+    <button type="button" data-index="0">Request</button>
+    <button type="button" data-index="1">Interrupt</button>
+    <button type="button" data-index="2">Correct</button>
+    <button type="button" data-index="3">Approve</button>
+    <button type="button" data-index="4">Recover</button>
+  </nav>
+  <div class="panels" aria-live="polite">
+    <section class="call panel" aria-label="Call history">
+      <div class="call-visual">
+        <p id="call"></p>
+        <div class="wave" aria-hidden="true">
+          <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+          <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        </div>
+      </div>
+      <div class="call-copy">
         <h2 id="quote"></h2>
         <p id="explain"></p>
+        <div class="stamp"><span id="ref"></span><strong id="status"></strong></div>
       </div>
-      <div class="stamp"><span id="ref"></span><strong id="status"></strong></div>
     </section>
-    <section class="board" aria-labelledby="desk">
+    <section class="board panel" aria-labelledby="desk">
       <div class="board-title"><h2 id="desk">Dispatch board</h2><span>Plant local time</span></div>
       <article id="west">
-        <svg viewBox="0 0 70 41" aria-hidden="true"><use href="#truck"/></svg>
         <div><h3>West</h3><span class="ver"></span></div><b class="time"></b>
       </article>
       <article id="east">
-        <svg viewBox="0 0 70 41" aria-hidden="true"><use href="#truck"/></svg>
         <div><h3>East</h3><span class="ver"></span></div><b class="time"></b>
       </article>
       <div id="receipt"><strong id="count"></strong><span id="detail"></span></div>
     </section>
   </div>
-  <nav aria-label="Offline replay steps">
-    <button data-index="0"><small>01</small> Request</button>
-    <button data-index="1"><small>02</small> Interrupt</button>
-    <button data-index="2"><small>03</small> Correct</button>
-    <button data-index="3"><small>04</small> Approve</button>
-    <button data-index="4"><small>05</small> Recover</button>
-  </nav>
-  <footer><span>Model, call and keypad simulated. Each step reads the actual sample ledger.</span><span>← &nbsp; → &nbsp; Change step</span></footer>
+  <footer><span>Simulated call, model and keypad. The schedule and receipt come from the sample SQLite ledger.</span><span class="keyboard-hint"><kbd>←</kbd> <kbd>→</kbd> Change step</span></footer>
 </main>
-<svg class="icons" aria-hidden="true"><symbol id="truck" viewBox="0 0 70 41">
-  <g fill="none" stroke="currentColor" stroke-width="2.35" stroke-linejoin="round" stroke-linecap="round">
-    <path d="M3 10h5l4 14m-2 5h56v-9l-8-11H46v20M52 10v10h13M4 7h9l-3 5M7 29v4h59v-4M37 23l4 5"/>
-    <path d="M12 8l11-5 15 4 5 13-9 6-17-6Z" fill="#efb37b"/>
-    <path d="M25 5l-6 15M34 7l-6 16"/>
-    <g fill="white"><circle cx="17" cy="33" r="5.3"/><circle cx="31" cy="33" r="5.3"/><circle cx="56" cy="33" r="5.3"/></g>
-  </g>
-</symbol></svg>
 <script type="application/json" id="trace">TRACE_DATA</script>
 <script>REVIEW_SCRIPT</script>
 </body></html>
