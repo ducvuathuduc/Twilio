@@ -1,3 +1,5 @@
+import {configuration as validateProfile} from './assistant-profile.mjs'
+import {isKnowledgeLocale} from './knowledge-session.mjs'
 import { createServer } from 'node:http'
 import { randomBytes, randomInt } from 'node:crypto'
 import { parse } from 'node:querystring'
@@ -61,7 +63,7 @@ function compileSandbox(text, signal, context, apiKey, request, fastDirect, dire
   }})
 }
 
-export function createGateway(env,request=fetch,record=()=>{},speech,postCall) {
+export function createGateway(env,request=fetch,record=()=>{},speech,postCall,sdkPractice) {
   const fastDirect=env.YARDLINE_FAST_DIRECT==='1'
   const directRequests=env.YARDLINE_DIRECT_REQUESTS==='1'
   const responsiveEndpoint=env.YARDLINE_RESPONSIVE_ENDPOINT==='1'
@@ -86,6 +88,11 @@ export function createGateway(env,request=fetch,record=()=>{},speech,postCall) {
   }
   const sandbox=publicAdmission(env,path)
   if (postCall && (!sandbox || !mediaEnabled || clientIdentity)) throw Error('Unexpected post-call configuration')
+  // SDK practice selects a trusted, fixed read-only profile at construction.
+  // No HTTP or media field may switch it or grant write access.
+  if(sdkPractice!==undefined && (!clientIdentity||sandbox||!isKnowledgeLocale(sdkPractice?.locale)))
+    throw Error('Invalid SDK rehearsal')
+  const practice=sdkPractice && {assistant:validateProfile(sdkPractice.assistant),locale:sdkPractice.locale}
   const phoneRoutes=loadPhoneRoutes(env)
   if (phoneRoutes.size && (!sandbox || !mediaEnabled)) throw Error('Phone routing requires public Media Streams')
   const transferDestination=env.PUBLIC_VOICE_TRANSFER_TO
@@ -262,6 +269,7 @@ export function createGateway(env,request=fetch,record=()=>{},speech,postCall) {
         call = {route:prefix+'/relay/'+randomBytes(20).toString('hex'),sid,id:randomBytes(12).toString('hex'),
           tries:0,turns:0,keys:0,attempts:{count:0},locale:'en-US',lookupOnly:admission?.lookupOnly??false,lease,
           destination:sandbox ? form.To : undefined,profile}
+        if(practice)Object.assign(call,practice)
         if (profile?.mode==='assistant') call.assistant=profile.targets[0].assistant
         if (profile?.mode==='menu') call.menu={nonce:randomBytes(16).toString('hex'),retried:false}
         calls.set(sid,call)
@@ -337,7 +345,7 @@ export function createGateway(env,request=fetch,record=()=>{},speech,postCall) {
       const sessionPath=sandbox ? ':memory:' : path
       const provider=mediaEnabled ? (env.VI_STT==='deepgram' ? 'Cartesia and Deepgram' : 'Cartesia') : 'Twilio'
       const hello=sandbox ? (call.profile ? localizedRoutingGreeting(sessionPin,provider,!call.assistant,call.locale) :
-        sandboxGreeting(sessionPin,provider)) : greeting
+        sandboxGreeting(sessionPin,provider)) : practice ? ({'vi-VN':'Đây là trợ lý AI thử nghiệm. Vui lòng nhập mã thử nghiệm sáu chữ số.', 'es-US':'Asistente de prueba. Marca tu código de seis dígitos.', 'en-US':'AI test assistant. Enter your six digit demo PIN.'})[practice.locale] : greeting
       const compile=sandbox ? (text,signal,context)=>compileSandbox(text,signal,context,apiKey,request,fastDirect,directRequests)
         : (text,signal,context)=>reason(text,{...context,apiKey,signal,request,fastDirect,directRequests})
       let session

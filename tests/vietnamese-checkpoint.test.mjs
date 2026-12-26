@@ -86,3 +86,43 @@ test('only bounded feedback and complaint phrases allow early handling',async()=
   assert.equal(session.isSafeCheckpointQuestion('Tôi muốn gửi khiếu nại về số dư tài khoản của tôi'),false)
   session.close()
 })
+
+test('one fresh Vietnamese checkpoint can recover after a short mid-sentence pause',async t=>{
+  const answer='Tiệm mở cửa lúc chín giờ.'
+  const session=new KnowledgeSession({pin:'123456',locale:'vi-VN',lookup:createLookup(),
+    assistant:{greeting:'Xin chào.',fallback:'Xin nói lại.',entries:[{question:approved,answer}]}})
+  for(const digit of '123456')await session.receive({type:'dtmf',digit})
+  let checkpoint
+  const spoken=[]
+  const timing=[]
+  const media=new MediaCall('stream',session,{
+    async transcribeStream(options){
+      checkpoint=options.checkpoint
+      for await(const _frame of options.frames){ /* Simulate consumption. */ }
+      return {text:approved}
+    },
+    async synthesize({text,onChunk}){spoken.push(text);onChunk(speak)}
+  },()=>{},event=>{if(event.stage==='voice_turn')timing.push(event)},undefined,{
+    responsiveEndpoint:true,quickCommands:true
+  })
+  t.after(()=>media.close())
+  async function feed(audio,count){
+    for(let i=0;i<count;i++)await media.receive({streamSid:'stream',event:'media',
+      media:{track:'inbound',payload:audio.toString('base64')}})
+  }
+  await feed(speak,40)
+  await feed(silence,7)
+  const first=checkpoint.afterBytes
+  checkpoint.onFlushed('Tiệm mở cửa',first)
+  await feed(speak,24)
+  await feed(silence,6)
+  const second=checkpoint.afterBytes
+  assert.ok(second>first)
+  checkpoint.onFlushed(approved,first)
+  await feed(silence,7)
+  assert.deepEqual(spoken,[])
+  checkpoint.onFlushed(approved,second)
+  await feed(silence,1)
+  assert.deepEqual(spoken,[answer])
+  assert.equal(timing[0].endpointAudioMs,280)
+})

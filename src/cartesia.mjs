@@ -281,18 +281,22 @@ export function createCartesiaLab({ apiKey, ttsUrl, sttUrl, creditLimit=LAB_LIMI
           if (!Buffer.isBuffer(data) || !data.length || bytes + data.length > audioLimit) {
             throw new Error('STT requires raw μ-law frames up to 30 seconds')
           }
+          const before=bytes
           bytes+=data.length
           const delta=Math.ceil(bytes * rate / LAB_LIMITS.sampleRate)-Math.ceil(audioSeconds * rate)
           if (reservedCredits + delta > creditLimit) throw new Error('Cartesia lab credit budget exhausted')
           reservedCredits+=delta
           audioSeconds=bytes / LAB_LIMITS.sampleRate
           if (socket.bufferedAmount + data.length > 32000) throw new Error('Cartesia STT backpressure limit reached')
-          socket.send(data)
-          if (!checkpointBytes && checkpoint?.afterBytes===bytes) {
-            checkpointBytes=bytes
+          const boundary=checkpoint?.afterBytes
+          if (!checkpointPending && boundary>before && boundary<=bytes && boundary>checkpointBytes) {
+            // The stream iterator may combine multiple queued frames.
+            socket.send(data.subarray(0,boundary-before))
+            checkpointBytes=boundary
             checkpointPending=true
             socket.send('finalize')
-          }
+            if(boundary<bytes)socket.send(data.subarray(boundary-before))
+          }else socket.send(data)
         }
         if (checkpointBytes && bytes===checkpointBytes && !ended()) {
           finalized=true
@@ -337,7 +341,7 @@ export function createCartesiaLab({ apiKey, ttsUrl, sttUrl, creditLimit=LAB_LIMI
       }
       if(event.type==='flush_done' && checkpointPending){
         checkpointPending=false
-        if(!finalized)checkpoint.onFlushed(segments.join(' '))
+        if(!finalized)checkpoint.onFlushed(segments.join(' '),checkpointBytes)
         if(Math.round(audioSeconds*LAB_LIMITS.sampleRate)!==checkpointBytes)return
       }
       if (event.type === 'flush_done' && finalized) {

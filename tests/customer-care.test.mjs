@@ -24,6 +24,16 @@ const questions = [
 
 const ask = voicePrompt => ({ type: 'prompt', last: true, voicePrompt })
 
+test('staff assistance accepts detached punctuation and polite Vietnamese endings', () => {
+  for (const channel of ['browser', 'phone']) {
+    for (const request of ['cho mình gặp nhân viên nhé .', 'cho mình gặp nhân viên á', 'cho mình gặp nhân viên nha.']) {
+      assert.equal(customerCareGuidance(request, 'vi-VN', channel)?.intent, 'human')
+    }
+    assert.equal(customerCareGuidance('Cho mình gặp nhân viên nhé . Nhưng chỉ khi có lịch.', 'vi-VN', channel), null)
+    assert.equal(customerCareGuidance('Đừng cho mình gặp nhân viên nhé .', 'vi-VN', channel), null)
+  }
+})
+
 async function enter(session, digits) {
   let answer
   for (const digit of digits) answer = await session.receive({type:'dtmf', digit})

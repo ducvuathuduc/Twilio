@@ -225,7 +225,10 @@ export class MediaCall {
         if(this.#responsiveEndpoint && (dispatchCheckpoint || faqCheckpoint) && !this.relay.awaitingReceipt &&
            this.relay.pauseMs===normalPauseMs){
           live.languageAtStart=locale
-          live.checkpoint={onFlushed:text=>{
+          live.allowRetry=faqCheckpoint
+          live.checkpoint={onFlushed:(text,offset)=>{
+            if(offset!==undefined && offset!==live.checkpoint.afterBytes)return
+            live.flushAcknowledged=true
             if(this.#live===live && !turn.signal.aborted && live.holding)
               live.complete=faqCheckpoint ? this.relay.isSafeCheckpointQuestion(text) : this.relay.completeRequest(text)
           }}
@@ -240,7 +243,7 @@ export class MediaCall {
             if(typeof text!=='string' || !text || text.length>320)return
             if(faq){
               // An earlier flush cannot establish that resumed speech is complete.
-              if(live.checkpoint?.afterBytes && !live.holding)return
+              if(live.checkpoint?.afterBytes)return
               endpoint.complete=final===true && this.relay.isExactQuestion(text)
               return
             }
@@ -282,6 +285,7 @@ export class MediaCall {
         if(current.holding){
           current.holding=false
           current.complete=false
+          if(voiced)current.resumedAt=this.#bytes
           audio=Buffer.concat([...current.trailing,audio])
           current.trailing=[]
         }
@@ -292,9 +296,13 @@ export class MediaCall {
         // Require sustained input and a clean tail. An early STT flush
         // cannot by itself end a turn or create a proposal.
         const quick=this.#quickCommands && this.#bytes-this.#quiet>=700*samplesPerMs
-        if(current.checkpoint && !current.checkpoint.afterBytes && !current.hesitated &&
+        const retry=current.allowRetry && !current.retried && current.flushAcknowledged &&
+          current.resumedAt!==undefined && this.#bytes-this.#quiet-current.resumedAt>=400*samplesPerMs
+        if(current.checkpoint && (!current.checkpoint.afterBytes || retry) && !current.hesitated &&
            this.#bytes-this.#quiet>=400*samplesPerMs && this.#quiet+audio.length>=(quick?120:240)*samplesPerMs &&
            current.cleanBytes>=(quick?40:160)*samplesPerMs){
+          if(retry)current.retried=true
+          current.flushAcknowledged=false
           current.confirmedPause=quick?260:360
           current.holding=true
           current.trailing=[]

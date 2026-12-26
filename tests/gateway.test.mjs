@@ -252,3 +252,11 @@ test('signed voice entry, idempotent webhook and upgrade, re-auth after reconnec
   server.stopCalls()
   assert.equal((await post(headers)).status,503)
 })
+
+test('read-only SDK practice requires signed SDK mode, an approved locale and safe assistant configuration',()=>{
+  const assistant={voice:'Savannah',name:'Service',greeting:'Hello',fallback:'Try again',entries:[{question:'Hours?',answer:'Nine.'}]}
+  const env={...config,VOICE_TRANSPORT:'cartesia',VOICE_CLIENT_IDENTITY:'local_test_12345'}
+  assert.throws(()=>createGateway(config,fetch,()=>{},{},undefined,{assistant,locale:'vi-VN'}),/Invalid SDK/)
+  assert.throws(()=>createGateway(env,fetch,()=>{},{},undefined,{assistant,locale:'unknown'}),/Invalid SDK/)
+  assert.throws(()=>createGateway(env,fetch,()=>{},{},undefined,{assistant:{...assistant,voice:'unknown'},locale:'vi-VN'}),/invalid_configuration/)
+})

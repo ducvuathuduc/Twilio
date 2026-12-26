@@ -16,6 +16,8 @@ import { numberRoutes } from './number-routes.mjs'
 const local = '127.0.0.1'
 const read = file => readFileSync(new URL(file,import.meta.url))
 const assets = {
+  '/quality-ui.mjs':['quality-ui.mjs','text/javascript'],
+  '/quality.css':['quality.css','text/css'],
   '/workflows-ui.mjs':['workflows-ui.mjs','text/javascript'],
   '/workflows.css':['workflows.css','text/css'],
   '/insights-ui.mjs':['insights-ui.mjs','text/javascript'],

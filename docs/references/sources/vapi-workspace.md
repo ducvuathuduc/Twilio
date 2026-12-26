@@ -75,3 +75,7 @@ New private views include [Composer](https://mobbin.com/screens/263ee526-4e19-47
 ## Workflows · 26 December
 
 The [Vapi Workflows web reference](https://mobbin.com/screens/f7a20299-95b1-49c0-936c-12d4584c107e) informed a monochrome routing preview. The private Studio now has 25 navigable views. Workflows uses the saved assistant and an authenticated local Composer request. It displays approved FAQ, service guidance or fallback. It cannot publish arbitrary executable steps. No iOS reference was verified.
+
+## Quality Analytics and Vietnamese voice QA
+
+Quality Analytics combines the current workspace's recent browser calls, offline evaluations and service case summaries. Filters change the sampled population. A passed fixture is independent of a completed service action. The page follows the [Vapi Metrics](https://mobbin.com/screens/fbd362c9-f7fe-46a4-a8cf-bc676e25ffdc) and [Call Logs](https://mobbin.com/screens/fe07a1db-3fb1-45ed-ba5e-54aecdc9aed7) web references, adapted to Yardline's light mint controls. Desktop and mobile navigation were checked on 26 routes.

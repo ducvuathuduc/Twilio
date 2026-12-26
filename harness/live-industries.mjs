@@ -11,6 +11,10 @@ import {catalog} from './manage/catalog.mjs'
 
 const cases=[
   ['retail','faq'],
+  ['logistics','faq'],
+  ['bike','faq'],
+  ['automotive','faq'],
+  ['education','faq'],
   ['telecom','complaint','Tôi muốn gửi khiếu nại về dịch vụ.'],
   ['hotel','feedback','Mình có góp ý về dịch vụ.'],
   ['home-services','human','Cho mình gặp nhân viên nhé.']

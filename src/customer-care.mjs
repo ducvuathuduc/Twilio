@@ -15,7 +15,7 @@ const serviceRequests = new Map([
     clarify: /^(?:that one|the other one|please (?:do|change|fix) it|do the same for that one)$/u
   }],
   ['vi-VN', {
-    human: /^(?:(?:cho|giúp) (?:tôi|mình|em) |(?:tôi|mình|em) muốn )?(?:gặp|nói chuyện với|chuyển (?:máy|cuộc gọi) (?:cho|sang)) (?:một )?(?:nhân viên|người thật|quản lý|tổng đài viên)(?: với| ạ| nhé| được không)?$/u,
+    human: /^(?:(?:cho|giúp) (?:tôi|mình|em) |(?:tôi|mình|em) muốn )?(?:gặp|nói chuyện với|chuyển (?:máy|cuộc gọi) (?:cho|sang)) (?:một )?(?:nhân viên|người thật|quản lý|tổng đài viên)(?: với| ạ| nhé| nha| á| được không)?$/u,
     complaint: /(?:muốn|cần|xin|gửi|nộp|ghi nhận|có) (?:một )?(?:khiếu nại|đơn khiếu nại|phản ánh)(?:$| )/u,
     feedback: /(?:muốn|xin|có|gửi|để lại) (?:một )?(?:góp ý|lời góp ý|ý kiến góp ý)(?:$| )/u,
     clarify: /^(?:(?:cái|đơn|lịch) (?:đó|kia|còn lại)|(?:đổi|sửa|làm) (?:cái|đơn|lịch) (?:đó|kia|còn lại)(?: giúp (?:tôi|em|mình))?)$/u
@@ -64,7 +64,8 @@ export function customerCareGuidance(input, locale, channel) {
   if (!allowedLocales.has(locale) || !['browser', 'phone'].includes(channel) ||
       typeof input !== 'string' || !input.trim() || input.length > 320) return null
 
-  const utterance = input.normalize('NFC').toLowerCase().trim().replace(/^[¿¡]+|[.!?,]+$/gu, '')
+  const utterance = input.normalize('NFC').toLowerCase().trim()
+    .replace(/^[¿¡]+|[.!?,]+$/gu, '').trim()
   const copy = guidance.get(locale)
   if (sensitiveValues.test(utterance) || [...accountDetails.values()].some(pattern => pattern.test(utterance))) {
     return { intent: 'private-account', reason: 'other', text: copy.privateAccount }

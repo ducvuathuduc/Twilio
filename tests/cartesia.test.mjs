@@ -223,3 +223,37 @@ test('public vocabulary is bounded, ignores unknown text and never leaks custom 
   await lab.transcribe({audio,language:'vi',model:'ink-preview',terms})
   assert.equal(lab.usage().attempts,1)
 })
+
+test('streaming STT returns distinct acknowledged byte offsets for two checkpoints', {timeout:3000}, async t=>{
+  const frames=new PassThrough()
+  const first=Promise.withResolvers()
+  const second=Promise.withResolvers()
+  const boundaries=[]
+  const lab=await fixture(t,socket=>{
+    let bytes=0
+    socket.on('message',(message,binary)=>{
+      if(binary){
+        bytes+=message.length
+        return
+      }
+      assert.equal(message.toString(),'finalize')
+      boundaries.push(bytes)
+      socket.send(JSON.stringify({type:'transcript',is_final:true,
+        text:boundaries.length===1?'Cho mình':'gặp nhân viên nhé.'}))
+      socket.send(JSON.stringify({type:'flush_done'}))
+    })
+  })
+  const checkpoint={
+    afterBytes:160,
+    onFlushed(text,bytes){(bytes===160?first:second).resolve({text,bytes})}
+  }
+  const result=lab.transcribeStream({frames,model:'ink-preview',language:'vi',checkpoint})
+  frames.write(Buffer.alloc(320))
+  assert.deepEqual(await first.promise,{text:'Cho mình',bytes:160})
+  checkpoint.afterBytes=640
+  frames.write(Buffer.alloc(320))
+  assert.deepEqual(await second.promise,{text:'Cho mình gặp nhân viên nhé.',bytes:640})
+  frames.end()
+  assert.deepEqual(boundaries,[160,640])
+  assert.equal((await result).text,'Cho mình gặp nhân viên nhé.')
+})

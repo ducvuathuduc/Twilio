@@ -1,5 +1,6 @@
 // Only registered views may load a module. The URL never supplies an import path.
 const views=new Map([
+  ['#analytics',['quality-ui','quality','mountQuality']],
   ['#workflows',['workflows-ui','workflows','mountWorkflows']],
   ['#voices',['voice-library','voice-library','mountVoiceLibrary']],
   ['#evals',['evals-ui','evals','mountEvals']],
