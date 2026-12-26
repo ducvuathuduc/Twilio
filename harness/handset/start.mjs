@@ -1,3 +1,4 @@
+import {withPreparedVoice} from './prepared-voice.mjs'
 import {randomUUID,randomBytes} from 'node:crypto'
 import {mkdirSync,writeFileSync,readFileSync} from 'node:fs'
 import {resolve} from 'node:path'
@@ -27,8 +28,8 @@ async function choosePin(){
 const pin=await choosePin()
 if(!/^\d{6}$/.test(pin))throw Error('Six digits required.')
 mkdirSync('.samples',{recursive:true})
-const lab=createDeskSpeech({CARTESIA_API_KEY:env.CARTESIA_API_KEY,DEEPGRAM_API:env.DEEPGRAM_API,
-  VI_STT:env.VI_STT||(env.DEEPGRAM_API?'deepgram':'cartesia')})
+const lab=withPreparedVoice(createDeskSpeech({CARTESIA_API_KEY:env.CARTESIA_API_KEY,DEEPGRAM_API:env.DEEPGRAM_API,
+  VI_STT:env.VI_STT||(env.DEEPGRAM_API?'deepgram':'cartesia')}))
 const managed = process.argv.includes('--manage')
 const activity=managed ? createActivity(env,Date.now,resolve('.samples','monitors.json')) : undefined
 const assistants = managed ? createAssistantStore(resolve('.samples','assistants.sqlite')) : undefined

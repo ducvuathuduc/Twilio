@@ -12,19 +12,6 @@ import { examples } from '../manage/examples.mjs'
 const load = path => readFileSync(new URL(path, import.meta.url), 'utf8')
 const operator = '../../src/operator/'
 
-// The public demo reuses styles from the live handset and operator. Neutralize
-// their hex color declarations at build time so they can keep their own themes.
-function monochrome(css) {
-  return css.replace(/([{;]\s*[\w-]+:\s*)([^{};]+)/g, (_, property, value) =>
-    property + value.replace(/#([\da-f]{8}|[\da-f]{6}|[\da-f]{4}|[\da-f]{3})(?![\w-])/gi, (_, hex) => {
-      const channels = hex.length < 5 ? [...hex].map(value => value.repeat(2)).join('') : hex
-      const [red, green, blue] = [0, 2, 4].map(offset => parseInt(channels.slice(offset, offset + 2), 16))
-      const lightness = Math.round(.2126 * red + .7152 * green + .0722 * blue)
-      const neutral = lightness.toString(16).padStart(2, '0')
-      return '#' + neutral.repeat(3) + channels.slice(6)
-    }))
-}
-
 function sampleDesk(snapshot) {
   const json = JSON.stringify(snapshot).replaceAll('<', '\\u003c')
   return load(operator + 'index.html')
@@ -42,7 +29,6 @@ function report(html, action, href) {
     .replace('Yardline</b>', 'Yardline</a>')
     .replace(/<span class="scope">[^<]+<\/span>/, '<a class="scope" href="' + href + '">' + action + ' ↗</a>')
     .replace('</style>', '.brand, .scope {text-decoration:none;color:var(--green)} .topbar a:hover {text-decoration:underline} @media(max-width:390px){.head-label{display:none}}\n</style>')
-    .replace(/<style>([\s\S]*?)<\/style>/g, (_, css) => '<style>' + monochrome(css) + '</style>')
 }
 
 // Nothing in the workspace is served or published implicitly. Only these in-memory assets leave the build.
@@ -68,7 +54,7 @@ export async function buildShowcase({publicLine}={}) {
     'inter.woff2': readFileSync(new URL(operator + 'inter.woff2', import.meta.url)),
     'inter-license.txt': load(operator + 'inter-license.txt'),
     'manrope-license.txt': load('manrope-license.txt'),
-    'squads.css':monochrome(load('squads.css')),
+    'squads.css':load('squads.css'),
     'squads.mjs':load('squads.mjs'),
     'businesses.mjs':load('businesses.mjs'),
     ...Object.fromEntries(examples.flatMap((a,i)=>a.entries.map((_,n)=>{
@@ -96,11 +82,11 @@ export async function buildShowcase({publicLine}={}) {
     'landing.mjs': load('landing.mjs'),
     'dispatch.webp': readFileSync(new URL('dispatch.webp', import.meta.url)),
     'desk.html': sampleDesk(snapshot),
-    'styles.css': monochrome(load(operator + 'styles.css')),
+    'styles.css': load(operator + 'styles.css'),
     'desk.mjs': load(operator + 'desk.mjs'),
     'snapshot.mjs': load('snapshot.mjs').replace(operator + 'desk.mjs', './desk.mjs'),
     'handset.html': handsetPage(frames),
-    'handset.css': monochrome(load('../handset/styles.css')),
+    'handset.css': load('../handset/styles.css'),
     'tour.mjs': load('tour.mjs'),
     'replay.html': report(replay, 'View ledger', '/ledger'),
     'ledger.html': report(ledger, 'Sample desk', '/desk')

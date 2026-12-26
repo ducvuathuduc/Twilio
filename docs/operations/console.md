@@ -94,3 +94,7 @@ When enabled, the workspace worker checks the account, submits tasks and reads t
 ### Incoming staff calls
 
 Staff phone requires a server-side TWILIO_ACCOUNT_SID, YARDLINE_STAFF_API_KEY_SID, YARDLINE_STAFF_API_KEY_SECRET and YARDLINE_STAFF_CLIENT_ROUTES mapping each workspace to its own approved Client identity. The public gateway must pin this same identity via PUBLIC_VOICE_TRANSFER_CLIENTS and PUBLIC_VOICE_TRANSFER_ROUTES for the inbound number and assistant version. A phone route must also enable transfer. A loop back to an inbound number is rejected. Keep the browser online, wait for the caller to confirm, and answer on Staff phone. Use separate test and production credentials.
+
+## Prepared Vietnamese speech
+
+The private handset can reuse fixed stock audio for 29 public Vietnamese sample answers and generic guidance. The opt-in command node --env-file=.env.local harness/prepare-vi.mjs --live makes paid Cartesia requests and requires prior authorization. Audio stays in the ignored .samples/prepared-vi directory. The name binds the model, voice, speed and full text. Unknown text, other voices, slower speech and missing files use normal synthesis. No transcripts, customer-specific data, approval challenges or live account details are eligible. Restart the local handset with VI_STT=cartesia for the streaming path. The optional Deepgram path buffers an entire turn and uses different timing.

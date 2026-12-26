@@ -1,9 +1,9 @@
 .activity {
   min-width: 0;
   min-height: 100svh;
-  color: #111111;
-  --activity-muted: #333333;
-  --activity-wash: #ffffff;
+  color: #152422;
+  --activity-muted: #596c67;
+  --activity-wash: #f7faf9;
 }
 
 .activity-header,
@@ -132,8 +132,8 @@
   max-width: 100%;
   border-radius: 5px;
   padding: 3px 7px;
-  background: #f5f5f5;
-  color: #333333;
+  background: #edf1f1;
+  color: #3b5350;
   font-size: 11px;
   font-weight: 620;
   line-height: 1.4;
@@ -141,23 +141,23 @@
 }
 
 .activity-chip:is([data-outcome="sent"], [data-outcome="delivered"], [data-outcome="completed"]) {
-  background: #f5f5f5;
-  color: #333333;
+  background: #e4f6ed;
+  color: #076750;
 }
 
 .activity-chip:is([data-outcome="failed"], [data-outcome="rejected"]) {
-  background: #f5f5f5;
-  color: #111111;
+  background: #ffede8;
+  color: #942f21;
 }
 
 .activity-chip:is([data-outcome="uncertain"], [data-outcome="busy"], [data-outcome="abandoned"], [data-outcome="blocked"]) {
-  background: #f5f5f5;
-  color: #333333;
+  background: #fff2db;
+  color: #83521d;
 }
 
 .activity-chip:is([data-outcome="active"], [data-outcome="transferred"]) {
-  background: #f5f5f5;
-  color: #333333;
+  background: #eaf2fb;
+  color: #245b85;
 }
 
 .activity-inspector,
@@ -287,10 +287,10 @@
 .timing-strip{padding:15px 0}
 .timing-strip svg{height:8px;width:100%;display:block;border-radius:5px}
 .timing-strip rect{fill:var(--dot)}
-.timing-strip rect:nth-child(1),.timing-values>div:nth-child(1){--dot:#565656}
-.timing-strip rect:nth-child(2),.timing-values>div:nth-child(2){--dot:#565656}
-.timing-strip rect:nth-child(3),.timing-values>div:nth-child(3){--dot:#565656}
-.timing-strip rect:nth-child(4),.timing-values>div:nth-child(4){--dot:#333333}
+.timing-strip rect:nth-child(1),.timing-values>div:nth-child(1){--dot:#16a881}
+.timing-strip rect:nth-child(2),.timing-values>div:nth-child(2){--dot:#ed8b41}
+.timing-strip rect:nth-child(3),.timing-values>div:nth-child(3){--dot:#518fe7}
+.timing-strip rect:nth-child(4),.timing-values>div:nth-child(4){--dot:#9950d8}
 .timing-note{margin:12px 0}
 .timing-list summary{cursor:pointer;font-size:13px;font-weight:550}
 .timing-list details{border-top:1px solid var(--line);padding:10px 0;margin-top:8px}

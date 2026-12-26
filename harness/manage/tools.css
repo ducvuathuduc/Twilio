@@ -1,10 +1,10 @@
 .action-tools {
-  --action-ink: #111111;
-  --action-muted: #333333;
-  --action-line: #e0e0e0;
+  --action-ink: #142b28;
+  --action-muted: #506762;
+  --action-line: #dce9e5;
   --action-surface: #fff;
   min-height: 100svh;
-  background: #ffffff;
+  background: #f5faf8;
   color: var(--action-ink);
 }
 
@@ -121,7 +121,7 @@
 
 .action-row[aria-pressed="true"],
 .action-row:hover {
-  background: #f5f5f5;
+  background: #e8f6f1;
 }
 
 .action-state,
@@ -131,8 +131,8 @@
   max-width: 100%;
   border-radius: 999px;
   padding: 3px 8px;
-  color: #333333;
-  background: #f5f5f5;
+  color: #605440;
+  background: #f4eee2;
   font-size: 11px;
 }
 
@@ -142,8 +142,8 @@
 
 .action-state.is-enabled,
 .action-tag {
-  color: #333333;
-  background: #f5f5f5;
+  color: #126050;
+  background: #e8f5ef;
 }
 
 .action-inspect {
@@ -172,7 +172,7 @@
 
 .action-detail .action-panel {
   margin-top: 14px;
-  background: #ffffff;
+  background: #f8fbfa;
 }
 
 .action-panel h3 {
@@ -196,19 +196,19 @@
 .action-industries li {
   padding: 3px 8px;
   border-radius: 5px;
-  background: #f5f5f5;
+  background: #eef6f3;
   font-size: 12px;
 }
 
 .action-destination {
   display: inline-block;
   margin-top: 14px;
-  color: #333333;
+  color: #126050;
   text-decoration: none;
 }
 
 .action-destination:hover {
-  background: #f5f5f5;
+  background: #eef6f3;
 }
 
 .action-status {
@@ -235,14 +235,14 @@
   }
 }
 
-.action-tools{background:#fff;--action-ink:#111111;--action-line:#e0e0e0;--action-muted:#333333}
+.action-tools{background:#fff;--action-ink:#18191b;--action-line:#e5e6e9;--action-muted:#666970}
 .action-row{align-items:center;justify-content:flex-start;transition:background .14s ease}
-.action-row .action-state{margin-left:auto;overflow:hidden;width:8px;height:8px;padding:0;font-size:0;background:#e0e0e0}
-.action-row .is-enabled{background:#565656}
-.tool-glyph{display:grid;place-items:center;flex:none;background:#333333;color:white;width:24px;height:24px;border-radius:6px}
-[data-id=hubspot] .tool-glyph{background:#565656}
-[data-id=transfer] .tool-glyph{background:#565656}
-[data-id=refund] .tool-glyph{background:#565656}
+.action-row .action-state{margin-left:auto;overflow:hidden;width:8px;height:8px;padding:0;font-size:0;background:#c6c8cd}
+.action-row .is-enabled{background:#0aa692}
+.tool-glyph{display:grid;place-items:center;flex:none;background:#3c6ee5;color:white;width:24px;height:24px;border-radius:6px}
+[data-id=hubspot] .tool-glyph{background:#e96735}
+[data-id=transfer] .tool-glyph{background:#14ad6a}
+[data-id=refund] .tool-glyph{background:#a76b09}
 .action-panel,.action-detail{border-radius:8px}
 .action-detail-header h2{font-weight:600;letter-spacing:-.03em}
 .action-group h2{font:11px/17px ui-monospace,monospace;text-transform:uppercase;letter-spacing:.04em}

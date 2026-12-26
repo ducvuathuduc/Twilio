@@ -1,3 +1,4 @@
+import {withPreparedVoice} from './handset/prepared-voice.mjs'
 // Paced Cartesia STT/TTS through a private MediaCall, with synthetic callers.
 import {randomInt} from 'node:crypto'
 import {writeFileSync} from 'node:fs'
@@ -33,7 +34,8 @@ async function probe(lab,profile,clip,expected,optimized){
       return reply
     }
   })
-  const call=new MediaCall(streamSid,session,lab,frame=>{
+  const prepared=optimized&&process.argv.includes('--prepared')
+  const call=new MediaCall(streamSid,session,prepared?withPreparedVoice(lab):lab,frame=>{
     if(frame.event==='media')bytes+=Buffer.byteLength(frame.media.payload,'base64')
     if(frame.event==='mark')mark=frame.mark
   },event=>{
@@ -52,7 +54,7 @@ async function probe(lab,profile,clip,expected,optimized){
       await wait(bytes/8)
       await call.receive({event:'mark',streamSid,mark})
     }
-    return {industry:profile.industry,expected,intent,optimized,
+    return {industry:profile.industry,expected,intent,optimized,prepared,
       correct:Boolean(mark&&intent===expected),timing:timing??null,
       replyMs:bytes/8,elapsedMs:Math.round(performance.now()-start)}
   }finally{call.close()}

@@ -23,8 +23,8 @@
 .composer-intro button{margin:4px;font-size:13px;border-radius:20px;text-align:left}
 .composer form{border-top:1px solid #eee;text-align:center;padding:20px}
 .composer form div{display:flex;margin:auto;max-width:780px;gap:10px}
-.composer form input{flex:1;background:#f5f5f5;border-radius:30px;padding:14px 20px}
-.composer form button,.outputs button[type=submit],.outputs>header button{background:#111;color:#fff}
+.composer form input{flex:1;background:#f4f9f8;border-radius:30px;padding:14px 20px}
+.composer form button,.outputs button[type=submit],.outputs>header button{background:#075d52;color:#fff}
 .composer form button{border-radius:50%;width:48px;font-size:21px}
 .composer small{display:block;color:#666;margin-top:9px}
 .record-content{padding:24px}
@@ -50,3 +50,5 @@
  .record-list .record-heading{display:none}
  .outputs .fields{columns:1}
 }
+
+.composer-intro span,.composer form button,.outputs button[type=submit],.outputs>header button{background:#08786a;color:white}.threads button[aria-pressed=true],.customer{background:#e6f6f2;color:#0b5248}.insight input{accent-color:#08786a}

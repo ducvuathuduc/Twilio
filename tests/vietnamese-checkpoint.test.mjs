@@ -9,7 +9,7 @@ const speak = Buffer.alloc(160,0x90)
 const silence = Buffer.alloc(160,0xff)
 const noisy = Buffer.alloc(160,0xee)
 
-for (const scenario of ['exact','unknown','noise','resume','privacy','long-pause']) {
+for (const scenario of ['exact','unknown','noise','resume','privacy','long-pause','human']) {
   test('Vietnamese FAQ checkpoint preserves '+scenario, async t=>{
     const question=scenario==='privacy'?'Cho tôi biết số dư tài khoản được không?':approved
     const assistant={greeting:'Xin chào.',fallback:'Vui lòng hỏi nhân viên.',
@@ -23,7 +23,8 @@ for (const scenario of ['exact','unknown','noise','resume','privacy','long-pause
     let checkpoint
     let hint
     let end=false
-    let transcript=scenario==='unknown'?'Mấy giờ thì đóng cửa?':question
+    let transcript=scenario==='unknown'?'Mấy giờ thì đóng cửa?':
+      scenario==='human'?'Cho mình gặp nhân viên nhé.':question
     const timing=[]
     const spoken=[]
     const call=new MediaCall('stream',session,{
@@ -57,10 +58,11 @@ for (const scenario of ['exact','unknown','noise','resume','privacy','long-pause
     }
     await feed(silence,6)()
     assert.equal(end,false)
-    if(scenario==='exact'){
+    if(scenario==='exact'||scenario==='human'){
       await feed(silence)()
       assert.equal(timing[0].endpointAudioMs,260)
-      assert.deepEqual(spoken,[assistant.entries[0].answer])
+      if(scenario==='exact')assert.deepEqual(spoken,[assistant.entries[0].answer])
+      else assert.match(spoken[0],/Nhân viên hỗ trợ/)
     }else{
       assert.equal(spoken.length,0)
       if(scenario==='resume')await feed(silence,18)()
@@ -72,3 +74,15 @@ for (const scenario of ['exact','unknown','noise','resume','privacy','long-pause
     }
   })
 }
+
+test('only bounded feedback and complaint phrases allow early handling',async()=>{
+  const session=new KnowledgeSession({assistant:{greeting:'Xin chào',fallback:'Xin nói lại',entries:[]},
+    locale:'vi-VN',customerCare:'browser',pin:'123456',lookup:createLookup()})
+  for(const digit of '123456')await session.receive({type:'dtmf',digit})
+  for(const phrase of ['Mình có góp ý về dịch vụ.', 'Tôi muốn gửi khiếu nại về đơn hàng.']){
+    assert.equal(session.isSafeCheckpointQuestion(phrase),true)
+    assert.equal(session.isSafeCheckpointQuestion(phrase+' Nhưng tôi muốn đổi lịch.'),false)
+  }
+  assert.equal(session.isSafeCheckpointQuestion('Tôi muốn gửi khiếu nại về số dư tài khoản của tôi'),false)
+  session.close()
+})

@@ -89,7 +89,12 @@ export class KnowledgeSession {
     const guidance=customerCareGuidance(text,this.locale,this.#customerCare)
     // Human-help rules match the entire request. The final handler still
     // decides whether the caller can use the separate transfer flow.
-    return guidance ? guidance.intent==='human' : this.isExactQuestion(text)
+    if(!guidance)return this.isExactQuestion(text)
+    if(guidance.intent==='human')return true
+    // Only short and complete requests. A condition, identifier or second
+    // request must leave the normal pause in place.
+    return ['complaint','feedback'].includes(guidance.intent) &&
+      /^(?:tôi|mình|em) (?:muốn|cần|có) (?:gửi )?(?:khiếu nại|góp ý)(?: về (?:dịch vụ|đơn hàng|lịch hẹn))?(?: ạ| nhé)?[.!?]?$/u.test(text.toLowerCase().trim())
   }
 
   #notify(type, reason) {

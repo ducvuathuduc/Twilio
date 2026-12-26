@@ -26,7 +26,7 @@
 
 .staff-panel p {
   margin: 0;
-  color: #333333;
+  color: #526269;
   max-width: 46ch;
 }
 
@@ -34,19 +34,19 @@
   width: 12px;
   height: 12px;
   border-radius: 50%;
-  background: #565656;
+  background: #829097;
 }
 
 .staff-workspace[data-state=ready] .staff-indicator,
 .staff-workspace[data-state=ended] .staff-indicator,
 .staff-workspace[data-state=missed] .staff-indicator,
 .staff-workspace[data-state=active] .staff-indicator {
-  background: #565656;
+  background: #078f7e;
 }
 
 .staff-workspace[data-state=ringing] .staff-indicator {
-  background: #565656;
-  box-shadow: 0 0 0 5px #f5f5f5;
+  background: #078f7e;
+  box-shadow: 0 0 0 5px #e5f6f1;
 }
 
 .staff-actions {
@@ -79,11 +79,11 @@
 }
 
 .staff-actions :is([data-action=online], [data-action=answer]):hover {
-  background: #111111;
+  background: #065c52;
 }
 
 .staff-actions [data-action=hangup] {
-  color: #333333;
+  color: #a53830;
 }
 
 .staff-actions button:focus-visible {

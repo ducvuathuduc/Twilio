@@ -156,3 +156,11 @@ Reviewed and measured [Studio navigation and delivery](../../../references/sourc
 ## 26 December · Multilingual customer service
 
 Reviewed [Studio references](../../../references/sources/vapi-workspace.md) and [duration evidence](../../../research/customer-service-benchmark.md). Local checks passed 404 application and 10 harness tests. Exercised 24 private routes at 390 and 1512 px and 26 public routes at 390 and 1440 px. The daily offline task now includes the duration suite. Next owners are voice QA for the gap to 500 ms and operations for publishing once the owner connection is available. The new local version has not been deployed.
+
+## 26 December · Green theme and measured Vietnamese calls
+
+Restored the green motion hero and light mint controls while retaining 25 private screens, the case queue and service paths. The editable public project yardline-voice-studio now serves v2. The separate care-demo project could not be edited. Lightsail confirmed gateway readiness, signed callback destination and original quotas. Temporary SSH access was removed.
+
+The extended Vietnamese test uses four synthetic caller clips per run. Each pair uses identical audio with a baseline and an optimized run. Pre-rendering 29 fixed approved phrases is an optional separate preparation cost. No caller input or approval codes are cached. The prepared private handset and isolated staging benchmark use this option. The public phone gateway does not load private rehearsal cache files.
+
+Local prepared results were 482/805/457/539 ms with all four answers correct. An earlier 80 ms recognition flush experiment gave one incorrect route and was reverted to 120 ms. Lightsail baseline → optimized enqueue results were retail 1270 → 382 ms, telecom 1057 → 723 ms, hotel 1135 → 421 ms and home services 1102 → 720 ms. The last optimized response fell back on a staff request, failing the benchmark. Only two of four achieved correct responses below 500 ms. Provider loopback excludes the telephone network. Raw observations are preserved under artifacts/yardline-staging/latency-mint26.json. Next owner should investigate the missed human-assistance request with matched audio before tuning timing further.

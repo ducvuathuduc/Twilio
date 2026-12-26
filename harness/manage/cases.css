@@ -1,11 +1,11 @@
-.care{font-size:13px;--muted:#565656}
+.care{font-size:13px;--muted:#637174}
 .care header,.care-controls,.care footer{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .care header{border-bottom:1px solid var(--line);padding:18px 24px}
 .care h1{font-size:19px;letter-spacing:-.5px;margin-right:auto}
-.care button,.care input,.care select{border:1px solid #e0e0e0;border-radius:7px;background:white;padding:8px 12px;transition:border-color .15s,background .15s}
-.care button:hover,.care button[aria-pressed=true]{border-color:#565656;background:#ffffff}
+.care button,.care input,.care select{border:1px solid #d9e1e0;border-radius:7px;background:white;padding:8px 12px;transition:border-color .15s,background .15s}
+.care button:hover,.care button[aria-pressed=true]{border-color:#139786;background:#f2fcfa}
 .care .action{background:var(--green);color:white;border-color:var(--green)}
-.care .action:hover{background:#111111}
+.care .action:hover{background:#065c52}
 .care button:disabled{opacity:.55;cursor:default}
 .care[aria-busy=true] button{pointer-events:none;opacity:.6}
 .care-counts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:24px}
@@ -16,17 +16,17 @@
 .care-controls input{flex:1;min-width:130px}
 .care article{display:grid;grid-template-columns:1fr 1.5fr 1fr 90px;gap:16px;align-items:center;border-top:1px solid var(--line);padding:18px 0;overflow-wrap:anywhere}
 .care small{display:block;margin-top:5px;font-size:12px}
-.care b{background:#f5f5f5;border-radius:6px;font-size:12px;font-weight:550;padding:3px 8px}
-.care b.open{color:#333333;background:#f5f5f5}
+.care b{background:#edf1f4;border-radius:6px;font-size:12px;font-weight:550;padding:3px 8px}
+.care b.open{color:#94560d;background:#fff3de}
 .care b.resolved{background:var(--soft);color:var(--green)}
 .care-empty{text-align:center;padding:12vh 16px}
 .care h2{font-size:17px;margin-bottom:6px}
 .care dialog{width:min(94vw,450px);border:1px solid var(--line);padding:24px;border-radius:15px;color:inherit}
-.care dialog::backdrop{background:#11111155}
+.care dialog::backdrop{background:#12232655}
 .care label{display:block;margin:15px 0;font-weight:550}
 .care label select{display:block;width:100%;margin-top:5px;font-weight:400}
 .care footer{justify-content:flex-end;margin-top:20px}
-.care [role=alert]{color:#111111}
+.care [role=alert]{color:#953315}
 @media(max-width:760px){.care header{padding:14px}.care-counts,.care-controls,.care-items,.care [role=status]{margin:14px}.care-counts{gap:6px}.care-counts button{padding:10px}.care article{grid-template-columns:1fr 1fr;gap:10px}.care-controls input{flex-basis:100%}.care-controls select{max-width:52%}.care h1{font-size:17px}}
 .care .case-actions,.service-detail .operations{display:grid;gap:10px}
 .care .service-detail{width:min(94vw,520px);overflow-wrap:anywhere}
@@ -34,6 +34,6 @@
 .service-detail form,.service-detail details{border:1px solid var(--line);border-radius:10px;padding:12px}
 .service-detail summary{cursor:pointer;color:var(--green);font-weight:600}
 .service-detail input:not([type=checkbox]){display:block;width:100%;margin-top:6px;min-width:0}
-.care .service-detail [role=status]{margin:12px 0;color:#333333}
+.care .service-detail [role=status]{margin:12px 0;color:#884409}
 .service-detail[aria-busy=true] button{pointer-events:none;opacity:.55}
 .service-detail h3{margin-top:12px;font-size:15px}
