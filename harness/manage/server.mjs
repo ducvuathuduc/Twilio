@@ -1,3 +1,6 @@
+import {customerCareGuidance} from '../../src/customer-care.mjs'
+import {englishVoices} from '../../src/voice-catalog.mjs'
+import {createLookup} from '../../src/knowledge.mjs'
 import {gzipSync} from 'node:zlib'
 import {createStaffTokenIssuer} from './staff-token.mjs'
 import {serviceCommands} from './service-commands.mjs'
@@ -13,6 +16,18 @@ import { numberRoutes } from './number-routes.mjs'
 const local = '127.0.0.1'
 const read = file => readFileSync(new URL(file,import.meta.url))
 const assets = {
+  '/workflows-ui.mjs':['workflows-ui.mjs','text/javascript'],
+  '/workflows.css':['workflows.css','text/css'],
+  '/insights-ui.mjs':['insights-ui.mjs','text/javascript'],
+  '/insights.css':['insights.css','text/css'],
+  '/voice-library.mjs':['voice-library.mjs','text/javascript'],
+  '/voice-library.css':['voice-library.css','text/css'],
+  '/evals-ui.mjs':['evals-ui.mjs','text/javascript'],
+  '/evals.css':['evals.css','text/css'],
+  ...Object.fromEntries(Object.keys(englishVoices).map(name=>{
+    const path='/voice-'+name.toLowerCase()+'.m4a'
+    return [path,['../showcase'+path,'audio/mp4']]
+  })),
   '/twilio-voice.min.js':['../../node_modules/@twilio/voice-sdk/dist/twilio.min.js','text/javascript'],
   '/staff-ui.mjs':['staff-ui.mjs','text/javascript'],
   '/staff.css':['staff.css','text/css'],
@@ -110,7 +125,26 @@ export function createManagement({token,provider,squad,handsetPort,studioPort,ke
     },
   }
   const staffToken=createStaffTokenIssuer(staffEnv)
+  const localAnswer=createLookup({fastPhrasing:true})
   const commands = {
+    'GET /evals':['read',actor=>spaces.evaluations(actor).list()],
+    'POST /evals':['edit',(actor,input)=>Object.keys(input).length?null:spaces.evaluations(actor).run()],
+    'GET /chats':['read',actor=>({items:spaces.get(actor).chats??[]})],
+    'POST /compose':['edit',async(actor,{id,question})=>{
+      const workspace=spaces.get(actor)
+      const profile=workspace.assistants.get(id)
+      if(!profile||typeof question!=='string'||!question.trim()||question.length>320)return null
+      const locale=workspace.assistants.list().settings?.[id]?.locale??'en-US'
+      const guidance=customerCareGuidance(question,locale,'phone')
+      const result=guidance && (guidance.intent==='private-account'||!profile.entries.some(e=>e.question===question))
+        ? {matched:false,question:null,answer:guidance.text,intent:guidance.intent}
+        : await localAnswer(profile,question)
+      if(!access.can(actor,'edit'))return null
+      const rows=workspace.chats??=[]
+      rows.unshift({assistant:profile.name,revision:profile.revision,matched:result.matched,guided:Boolean(result.intent),at:new Date().toISOString()})
+      if(rows.length>100)rows.pop()
+      return result
+    }],
     'POST /staff/token':['manage',(actor,body)=>Object.keys(body).length?null:staffToken(actor)],
     'GET /session':['read',actor=>({
       ...actor,staffReady:staffToken.available(actor),handset:access.can(actor,'edit')?portLink(handsetPort):null,

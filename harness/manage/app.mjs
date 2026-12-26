@@ -1,5 +1,12 @@
 // Only registered views may load a module. The URL never supplies an import path.
 const views=new Map([
+  ['#workflows',['workflows-ui','workflows','mountWorkflows']],
+  ['#voices',['voice-library','voice-library','mountVoiceLibrary']],
+  ['#evals',['evals-ui','evals','mountEvals']],
+  ['#composer',['insights-ui','insights','mountComposer']],
+  ['#sessions',['insights-ui','insights','mountRecords']],
+  ['#chats',['insights-ui','insights','mountRecords']],
+  ['#outputs',['insights-ui','insights','mountOutputs']],
   ['#assistants',['assistants-ui','assistants','mountAssistants']],
   ['#tools',['tools-ui','tools','mountTools']],
   ['#files',['files','files','mountFiles']],
@@ -121,7 +128,7 @@ async function login(value) {
     for(const link of document.querySelectorAll('#rail a[href^="#"]')){
       link.hidden=(!root && ['#numbers','#keys','#integrations'].includes(link.hash))
         ||(!['admin','owner'].includes(session.role) && ['#members','#staff'].includes(link.hash))
-        ||(session.role==='viewer' && link.hash==='#suites')
+        ||(session.role==='viewer' && ['#suites','#composer'].includes(link.hash))
     }
     for (const [id,url] of [['talk',root&&session.handset],['studio',root&&session.studio]]) {
       get(id).hidden=!url

@@ -149,7 +149,7 @@ test('grants reject replay, supersession and expiry, without a bearer token in t
 })
 
 test('a private launch pins locale through the voice grant, recognition, saved replies and localized failure',async t=>{
-  const {editor,socket,transcripts,recognition,speech}=await fixture(t)
+  const {owner,editor,socket,transcripts,recognition,speech}=await fixture(t)
   for (const [locale,greeting,fallback,recognitionError] of [
     ['en-US','Welcome to the sample hotel.','Please ask at the front desk.',/Speech recognition is unavailable/],
     ['vi-VN','Chào bạn đến với khách sạn mẫu.','Vui lòng hỏi quầy lễ tân.',/nhận dạng giọng nói đang gián đoạn.*gọi lại/iu],
@@ -203,11 +203,23 @@ test('a private launch pins locale through the voice grant, recognition, saved r
     ws.send(JSON.stringify({event:'select-topic',index:session.examples.indexOf(entries[0].question)}))
     assert.equal((await until('answer')).answer,entries[0].answer)
     await read(entries[0].answer,voice)
+    const requestHelp={
+      'en-US':'I want to give feedback',
+      'vi-VN':'Mình muốn góp ý',
+      'es-US':'Quiero dejar comentarios'
+    }
+    talk(requestHelp[locale])
+    const hint=await until('service-guidance')
+    assert.equal(hint.suggestedReason,'feedback')
+    assert.ok(!JSON.stringify(hint).includes(requestHelp[locale]))
+    const playback=await until('mark')
+    ws.send(JSON.stringify({event:'mark',mark:playback.mark}))
+    assert.equal((await owner('/cases')).items.length,0)
     talk(undefined)
     await until('keypad')
     await until('mark')
     assert.match(speech.at(-1).text,recognitionError)
-    assert.deepEqual(recognition.slice(recognizedBefore),[language,language,language])
+    assert.deepEqual(recognition.slice(recognizedBefore),[language,language,language,language])
     const closed=once(ws,'close')
     ws.close()
     await closed
@@ -412,4 +424,25 @@ test('all service sectors support local bookings, reschedule and pending refund 
     assert.equal(reviews.length,8)
     assert.equal(orders.list().refunds.length,8)
   }finally{cases.close();orders.close()}
+})
+
+test('Composer returns approved help and stores no caller content across workspaces',async t=>{
+  const {root,owner,editor,viewer}=await fixture(t)
+  const {id:foreign,history,...draft}=(await root('/assistants')).items[0]
+  const {selected:id}=await owner('/assistants',{...draft,revision:0,settings:{locale:'vi-VN',industry:'hotel'}})
+  const question='Kiểm tra số dư tài khoản của tôi'
+  await viewer('/compose',{id,question},403)
+  await root('/compose',{id,question},409)
+  await editor('/compose',{id:foreign,question},409)
+  const guidance=await editor('/compose',{id,question})
+  assert.equal(guidance.intent,'private-account')
+  assert.match(guidance.answer,/bảo mật/)
+  const answer=await editor('/compose',{id,question:draft.entries[0].question})
+  assert.equal(answer.answer,draft.entries[0].answer)
+  const {items}=await viewer('/chats')
+  assert.equal(items.length,2)
+  assert.equal(items[1].guided,true)
+  assert.ok(!JSON.stringify(items).includes(question))
+  assert.deepEqual((await root('/chats')).items,[])
+  assert.equal((await viewer('/cases')).items.length,0)
 })

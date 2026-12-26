@@ -92,7 +92,7 @@ function attach(ws,{path,pin,lab,interpret,squad,assistant,lookup,activity,local
   }
   const desk=()=>send({event:'desk',orders:engine.db.prepare(
     'SELECT site,hour,status,version FROM orders ORDER BY site DESC').all()})
-  function observe({type,reason,revision,site,oldHour,newHour,agent}){
+  function observe({type,reason,revision,site,oldHour,newHour,agent,intent}){
     summary?.record({type,reason})
     if(assistant && type==='authenticated')return send({event:'assistant',name:assistant.name,
       revision:assistant.revision,locale:relay.locale,voice:relay.locale==='en-US'?assistant.voice:undefined,
@@ -103,6 +103,8 @@ function attach(ws,{path,pin,lab,interpret,squad,assistant,lookup,activity,local
     if(type==='locked')return send({event:'locked'})
     if(type==='rejected' && reason==='unauthorized')return send({event:'retry'})
     if(!relay.authenticated)return
+    if(assistant && type==='service_guidance')return send({event:'service-guidance',suggestedReason:intent==='feedback'?'feedback':intent==='human'?'staff-support':reason==='complaint'?'complaint':'other',
+      intent:['complaint','feedback','human','private-account','clarify'].includes(intent)?intent:'clarify'})
     if(type==='turn')return send({event:reason==='final'?'thinking':'listening'})
     if(type==='awaiting_approval')return send({event:'proposal',revision,site,oldHour,newHour})
     if(type==='committed'||type==='verified'){
@@ -114,7 +116,7 @@ function attach(ws,{path,pin,lab,interpret,squad,assistant,lookup,activity,local
     if(['rejected','invalidated','unknown','failed','conflict'].includes(type))send({event:type,revision})
   }
   const relay=assistant
-    ? new KnowledgeSession({assistant,pin,attempts,locale,observe,lookup:async(profile,text,signal)=>{
+    ? new KnowledgeSession({assistant,pin,attempts,locale,observe,customerCare:requestService?'browser':'phone',lookup:async(profile,text,signal)=>{
         if(!authorized())return
         const result=await lookup(profile,text,signal)
         if(!authorized())return

@@ -23,6 +23,15 @@ function validId(value) {
   return typeof value === 'string' && uuid.test(value)
 }
 
+function savedConfiguration(raw) {
+  try {
+    return configuration(JSON.parse(raw))
+  } catch (error) {
+    if (error instanceof SyntaxError || error?.code === 'invalid_configuration') return null
+    throw error
+  }
+}
+
 export function createAssistantStore(path,{seed=true}={}) {
   if (typeof path !== 'string' || !path) throw failure('invalid_configuration')
   let database
@@ -93,7 +102,8 @@ export function createAssistantStore(path,{seed=true}={}) {
     (SELECT run FROM assistant_runs WHERE profile=? ORDER BY run DESC LIMIT 20)`)
 
   function unpack(row) {
-    const config = JSON.parse(row.configuration)
+    const config = savedConfiguration(row.configuration)
+    if (!config) return null
     return { id: row.id, ...config, revision: row.revision, history: revisionList.all(row.id).map(item => item.revision) }
   }
 
@@ -101,13 +111,16 @@ export function createAssistantStore(path,{seed=true}={}) {
   const storeSettings=database.prepare('INSERT INTO assistant_launch VALUES(?,?,?,?)')
 
   function snapshot() {
-    const items = latest.all().map(unpack).sort((a, b) => a.name.localeCompare(b.name) || a.id.localeCompare(b.id))
+    const profiles = latest.all()
+    const items = profiles.map(unpack).filter(Boolean)
+      .sort((a, b) => a.name.localeCompare(b.name) || a.id.localeCompare(b.id))
+    const unavailable = profiles.length - items.length
     const settings={}
     for(const item of items){
       const prefs=readSettings.get(item.id,item.revision)
       if(prefs)settings[item.id]={...prefs}
     }
-    return {voices:voices.slice(),items,...(Object.keys(settings).length?{settings}:{})}
+    return {voices:voices.slice(),items,...(Object.keys(settings).length?{settings}:{}),...(unavailable?{unavailable}:{})}
   }
 
   function current(id, revision) {
@@ -128,7 +141,8 @@ export function createAssistantStore(path,{seed=true}={}) {
     version(id,revision) {
       if (!validId(id) || !Number.isSafeInteger(revision) || revision<1) return null
       const row = historic.get(id,revision)
-      return row ? {id,revision,...JSON.parse(row.configuration)} : null
+      const config = row && savedConfiguration(row.configuration)
+      return config ? {id,revision,...config} : null
     },
     latestRuns(id) {
       if (!validId(id) || !one.get(id)) throw failure('assistant_not_found')
@@ -178,6 +192,7 @@ export function createAssistantStore(path,{seed=true}={}) {
         current(input.id, input.revision)
         const source = historic.get(input.id, input.target)
         if (!source) throw failure('revision_not_found')
+        if (!savedConfiguration(source.configuration)) throw failure('invalid_configuration')
         return append(input.id,input.revision+1,source.configuration,readSettings.get(input.id,input.target))
       })
     },

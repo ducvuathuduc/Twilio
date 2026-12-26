@@ -410,9 +410,14 @@ export function createGateway(env,request=fetch,record=()=>{},speech,postCall) {
                   }
                   observe(call,event)
               }
+              const staffPrompt=locale=>{
+                if(!call.staff || !transfer.canOffer({destination:call.staff.destination,client:call.staff.client,
+                  callerId:call.destination,deadline:call.lease.deadline,locale}))return
+                return transferPrompts(locale).intro
+              }
               session=call.assistant
                 ? new KnowledgeSession({assistant:call.assistant,pin:sessionPin,lookup:knowledgeLookup,attempts:call.attempts,
-                  locale:call.locale,observe:observeSession})
+                  locale:call.locale,observe:observeSession,customerCare:'phone',staffPrompt})
                 : new Relay(new Engine({path:sessionPath,pin:sessionPin}),compile,
                   {scheduleLookup,conciseVoice,lookupOnly:call.lookupOnly,phoneReadback:true,locale:call.locale,observe:observeSession})
               authenticationDeadline=setTimeout(()=>ws.terminate(),30000)

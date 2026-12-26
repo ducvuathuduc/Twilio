@@ -152,3 +152,7 @@ Published the eight-industry homepage on the original Yardline Studio site. Edge
 ## 25 December · Main integration
 
 Reviewed and measured [Studio navigation and delivery](../../../references/sources/vapi-workspace.md). The integration owner checked all 18 private navigation routes at 390 and 1512 pixels. Booking and review flows passed at 390 and 1440 pixels. Offline verification passed 371 application tests plus 10 harness tests. The release gate still requires independent evidence, including PSTN and security review. Publishing the source to main is separate from a production deployment.
+
+## 26 December · Multilingual customer service
+
+Reviewed [Studio references](../../../references/sources/vapi-workspace.md) and [duration evidence](../../../research/customer-service-benchmark.md). Local checks passed 404 application and 10 harness tests. Exercised 24 private routes at 390 and 1512 px and 26 public routes at 390 and 1440 px. The daily offline task now includes the duration suite. Next owners are voice QA for the gap to 500 ms and operations for publishing once the owner connection is available. The new local version has not been deployed.

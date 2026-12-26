@@ -142,6 +142,12 @@ export async function mountAssistants(root, api, session) {
       </section>
     </div>`
 
+  if(state.unavailable){
+    const notice=document.createElement('p')
+    notice.className='as-hint'
+    notice.textContent=state.unavailable+' profiles hidden pending configuration review.'
+    root.querySelector('.as-list').append(notice)
+  }
   const find = (key) => root.querySelector('[data-as="' + key + '"]')
   const sections=root.querySelectorAll('[data-section]')
   for(const tab of sections){

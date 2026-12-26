@@ -6,7 +6,7 @@ export const caseIndustries = Object.freeze([
 ])
 export const caseKinds = Object.freeze(['callback', 'service'])
 export const caseReasons = Object.freeze([
-  'appointment', 'order-status', 'billing', 'technical-support', 'returns', 'complaint', 'other'
+  'appointment', 'order-status', 'billing', 'technical-support', 'returns', 'complaint', 'feedback', 'staff-support', 'other'
 ])
 export const caseStatuses = Object.freeze(['open', 'claimed', 'resolved'])
 

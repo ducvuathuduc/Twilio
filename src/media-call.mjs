@@ -11,6 +11,8 @@ const samplesPerMs=8
 const normalPauseMs=600
 const responsivePauseMs=400
 const hesitationMs=200
+const defaultTurnLimit=16
+const maximumTurnLimit=64
 const shorterTurn={
   en:'I missed part of that. Could you try a shorter question?',
   vi:'Mình chưa nghe trọn câu. Bạn hỏi lại ngắn hơn một chút nhé?',
@@ -37,7 +39,11 @@ export class MediaCall {
   #englishVoice
   #responsiveEndpoint
   #quickCommands
-  constructor(streamSid,relay,lab,send,metrics=()=>{},englishVoice=localizedVoices.en,{responsiveEndpoint=false,quickCommands=false}={}) {
+  #turnLimit
+  constructor(streamSid,relay,lab,send,metrics=()=>{},englishVoice=localizedVoices.en,{
+    responsiveEndpoint=false,quickCommands=false,turnLimit=defaultTurnLimit
+  }={}) {
+    if(!Number.isSafeInteger(turnLimit)||turnLimit<1||turnLimit>maximumTurnLimit)throw Error('Invalid turn limit')
     this.streamSid=streamSid
     this.relay=relay
     this.lab=lab
@@ -45,6 +51,7 @@ export class MediaCall {
     this.#englishVoice=englishVoice
     this.#responsiveEndpoint=responsiveEndpoint===true
     this.#quickCommands=quickCommands===true
+    this.#turnLimit=turnLimit
     this.measure=data=>{try{metrics(data)}catch{/* Measurement cannot authorize a change. */}}
     this.player=new Playback(streamSid,send,name=>this.measure({stage:name,at:Math.round(performance.now())}))
   }
@@ -190,7 +197,7 @@ export class MediaCall {
       this.#lastText=''
       audio=Buffer.concat([this.#lead,audio])
       this.#lead=Buffer.alloc(0)
-      if(++this.#turns>16)throw Error('Turn limit')
+      if(++this.#turns>this.#turnLimit)throw Error('Turn limit')
       // Start a replacement handshake during recognition if barge-in retired
       // the previous TTS socket. Existing warm sockets need no extra connection.
       if(this.#responsiveEndpoint){
@@ -211,12 +218,16 @@ export class MediaCall {
         live.endpoint=endpoint
         // A checkpoint obtains final STT evidence without closing the turn.
         // Only a complete, independently parsed request can shorten the pause.
-        if(this.#responsiveEndpoint && (dispatch || (this.#quickCommands && this.relay.engine && locale==='vi-VN')) && !this.relay.awaitingReceipt &&
-           this.relay.pauseMs===normalPauseMs && typeof this.relay.completeRequest==='function'){
+        const dispatchCheckpoint=(dispatch || (this.#quickCommands && this.relay.engine && locale==='vi-VN')) &&
+          typeof this.relay.completeRequest==='function'
+        const faqCheckpoint=faq && locale==='vi-VN' && this.#quickCommands && !protectedPlayback &&
+          typeof this.relay.isSafeCheckpointQuestion==='function'
+        if(this.#responsiveEndpoint && (dispatchCheckpoint || faqCheckpoint) && !this.relay.awaitingReceipt &&
+           this.relay.pauseMs===normalPauseMs){
           live.languageAtStart=locale
           live.checkpoint={onFlushed:text=>{
             if(this.#live===live && !turn.signal.aborted && live.holding)
-              live.complete=this.relay.completeRequest(text)
+              live.complete=faqCheckpoint ? this.relay.isSafeCheckpointQuestion(text) : this.relay.completeRequest(text)
           }}
         }
         // Give a just-aborted generation the chance to release its provider slot.
@@ -228,6 +239,8 @@ export class MediaCall {
             endpoint.complete=false
             if(typeof text!=='string' || !text || text.length>320)return
             if(faq){
+              // An earlier flush cannot establish that resumed speech is complete.
+              if(live.checkpoint?.afterBytes && !live.holding)return
               endpoint.complete=final===true && this.relay.isExactQuestion(text)
               return
             }

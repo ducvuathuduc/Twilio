@@ -38,8 +38,8 @@ function page(route,title,body,script) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#014e22">
-<meta name="description" content="Hear voice assistants for hospitality, service and dispatch. Try a ready-mix delivery change by phone.">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="Hear customer service voice agents for eight industries. Explore sample calls, approved answers and service workflows.">
 <title>Yardline · ${title}</title>
 <link rel="preload" href="/manrope.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/landing.css">

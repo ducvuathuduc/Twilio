@@ -222,6 +222,16 @@ function receive(session, raw) {
         updateControls()
       }
       if (business) {
+        const copy={
+          'vi-VN':['Bạn cần nhân viên hỗ trợ?','Gửi yêu cầu','Chọn đúng nội dung trước khi gửi. Không nhập thông tin riêng tư.','Lịch hẹn','Tình trạng đơn','Hóa đơn','Hỗ trợ kỹ thuật','Trả hàng','Khiếu nại','Góp ý','Gặp nhân viên','Khác'],
+          'es-US':['¿Necesitas ayuda?','Enviar solicitud','Revisa el motivo antes de enviar. No compartas datos privados.','Cita','Estado del pedido','Facturación','Soporte técnico','Devolución','Queja','Comentarios','Hablar con el equipo','Otro']
+        }[data.locale]
+        if(copy){
+          elements['case-form'].querySelector('label').textContent=copy[0]
+          elements['case-send'].textContent=copy[1]
+          session.review=elements['case-message'].textContent=copy[2]
+          Array.from(elements['case-reason'].options).forEach((option,index)=>option.textContent=copy[index+3])
+        }
         document.querySelector('.intro h1').textContent=data.name
         const languageLabel = { 'vi-VN':'Tiếng Việt', 'es-US':'Español' }[data.locale]
         document.querySelector('.intro p').textContent=(data.voice ?? languageLabel)+' · Version '+data.revision
@@ -259,6 +269,13 @@ function receive(session, raw) {
   }
 
   switch (data.event) {
+    case 'service-guidance':
+      if(business&&!elements['case-reason'].disabled){
+        if(!session.manualCategory)elements['case-reason'].value=data.suggestedReason
+        elements['case-message'].textContent=session.review??'Review the request type and choose Open service case to send it.'
+        change('idle','Team support','No case has been submitted. Keep account details private.')
+      }
+      break
     case 'topic-busy':
       change('idle','Please wait','Select a question once the current reply has finished.')
       break
@@ -276,7 +293,7 @@ function receive(session, raw) {
         session.turnState='ready'
         if(!session.manualCategory && !data.matched && data.suggestedReason && !elements['case-reason'].disabled){
           elements['case-reason'].value=data.suggestedReason
-          elements['case-message'].textContent='Check the category before you open a case. No request has been sent.'
+          elements['case-message'].textContent=session.review??'Check the category before you open a case. No request has been sent.'
         }
         change('idle',data.matched ? data.question : 'No matching answer',data.answer)
       }

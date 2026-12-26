@@ -1,5 +1,7 @@
 import { timingSafeEqual } from 'node:crypto'
 import {knowledgeTerms} from './recognition-vocabulary.mjs'
+import {customerCareGuidance} from './customer-care.mjs'
+import {containsCredential} from './assistant-profile.mjs'
 
 const prompts = new Map([
   ['en-US', {
@@ -47,8 +49,10 @@ export class KnowledgeSession {
   #turn
   #answers
   #locale
+  #customerCare
+  #staffPrompt
 
-  constructor({ assistant, pin, attempts = { count: 0 }, lookup, observe = () => {}, locale = 'en-US' }) {
+  constructor({ assistant, pin, attempts = { count: 0 }, lookup, observe = () => {}, locale = 'en-US', customerCare, staffPrompt }) {
     if (typeof pin !== 'string' || !/^\d{6}$/.test(pin)) throw Error('Six-digit demo PIN required')
     if (!attempts || !Number.isSafeInteger(attempts.count) || attempts.count < 0) throw Error('Invalid attempt counter')
     if (!isKnowledgeLocale(locale)) throw Error('Unsupported FAQ language')
@@ -60,6 +64,8 @@ export class KnowledgeSession {
     this.#observe = observe
     this.#attempts = attempts
     this.#locale = locale
+    this.#customerCare = customerCare
+    this.#staffPrompt = staffPrompt
     this.#answers = new Map(assistant.entries.map(({ question, answer }) => [question, answer]))
   }
 
@@ -76,6 +82,14 @@ export class KnowledgeSession {
     const question=endpointQuestion(text)
     return Boolean(question) &&
       this.#assistant.entries.filter(entry=>endpointQuestion(entry.question)===question).length===1
+  }
+
+  isSafeCheckpointQuestion(text) {
+    if(!this.authenticated || typeof text!=='string' || text.length>maxQuestionLength || containsCredential(text))return false
+    const guidance=customerCareGuidance(text,this.locale,this.#customerCare)
+    // Human-help rules match the entire request. The final handler still
+    // decides whether the caller can use the separate transfer flow.
+    return guidance ? guidance.intent==='human' : this.isExactQuestion(text)
   }
 
   #notify(type, reason) {
@@ -156,6 +170,19 @@ export class KnowledgeSession {
     const question = event.voicePrompt
     const fallback = this.#assistant.fallback
     if (typeof question !== 'string' || !question.trim() || question.length > maxQuestionLength) return fallback
+    const guidance = customerCareGuidance(question, this.locale, this.#customerCare)
+    // Keep approved, exact procedural answers for service topics. Account
+    // requests must use the secure path even if an entry matches.
+    if (guidance && (guidance.intent === 'private-account' || !this.isExactQuestion(question))) {
+      try {
+        this.#observe({type: 'service_guidance', intent: guidance.intent, reason: guidance.reason, locale: this.locale})
+      } catch { /* Observability cannot control a service response. */ }
+      if (guidance.intent === 'human' && this.#customerCare === 'phone') {
+        const offer = this.#staffPrompt?.(this.locale)
+        if (offer) return offer
+      }
+      return guidance.text
+    }
     const turn = new AbortController()
     this.#turn = turn
     try {

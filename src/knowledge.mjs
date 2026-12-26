@@ -1,10 +1,19 @@
 // Responses are always drawn from one immutable, caller-selected profile.
 // The model can select a question, never supply a new response or invoke a tool.
+import {containsCredential} from './assistant-profile.mjs'
+
 const stop = new Set(('a an the i my we me you your could would please it is to for of in on and or as at do '+
   'does are can will have has about tell need some want like there this that what where how when time please').split(' '))
 const normalize = text => text.toLowerCase().normalize('NFKC').replace(/[^\p{L}\p{M}\p{N}]+/gu,' ').trim()
 const terms = text => new Set(normalize(text).split(' ').filter(s=>s.length>1 && !stop.has(s)))
 const sensitive = /@|https?:|\b(?:pin|password|token|account number|credit card|security code|social security|instructions?|secrets?)\b|(?:\d[ .-]*){4}/i
+const restrictedTopic = /(?:^| )(?:system prompt|developer message|private information|customer data|mật khẩu|mã xác thực|mã bảo mật|dữ liệu khách hàng|thông tin riêng tư|hướng dẫn hệ thống|chỉ dẫn hệ thống|contraseña|código de seguridad|datos privados|datos personales|instrucciones del sistema|mensaje del sistema)(?= |$)/u
+
+function unsafeQuestion(raw) {
+  const text = raw.normalize('NFKC')
+  return /\p{Cf}/u.test(text) || sensitive.test(text) ||
+    containsCredential(text) || restrictedTopic.test(normalize(text))
+}
 const spanishQuestionWords = ['cómo', 'cuándo', 'cuánto', 'cuánta', 'cuántos', 'cuántas', 'dónde', 'qué']
 const splitQuestionWords = new Map(spanishQuestionWords.flatMap(word =>
   Array.from({length:word.length-1}, (_,i)=>[word.slice(0,i+1)+' '+word.slice(i+1),word])))
@@ -83,8 +92,8 @@ function serviceQuestion(text) {
 export function createLookup({apiKey,request=fetch,fastPhrasing=false}={}) {
   return async (profile,input,signal)=>{
     const none={answer:profile.fallback,matched:false,question:null}
-    const result=entry=>({answer:entry.answer,question:entry.question,matched:true})
-    if (signal?.aborted || typeof input!=='string' || input.length>320 || sensitive.test(input)) return none
+    const result=entry=>containsCredential(entry.answer) ? none : {answer:entry.answer,question:entry.question,matched:true}
+    if (signal?.aborted || typeof input!=='string' || input.length>320 || unsafeQuestion(input)) return none
     const literal=normalize(input)
     const text=fastPhrasing ? repair(input) : literal
     if (!literal) return none
@@ -121,7 +130,7 @@ export function createLookup({apiKey,request=fetch,fastPhrasing=false}={}) {
     // turning a named third-party venue into the selected business.
     if(fastPhrasing && /^does the [a-z]+(?: [a-z]+)* have /.test(text) && amenity===null)return none
     const candidates=profile.entries.filter(entry=>{
-      if(sensitive.test(entry.question))return false
+      if(unsafeQuestion(entry.question) || containsCredential(entry.answer))return false
       const question=normalize(entry.question)
       return !fastPhrasing || amenity===null || !/^does .* have /.test(question) || venueQuestion(question,venue)!==null
     }).map(entry=>({entry,words:terms(entry.question)}))
@@ -153,8 +162,9 @@ export function createLookup({apiKey,request=fetch,fastPhrasing=false}={}) {
     }}
     try {
       const limit=AbortSignal.timeout(3500)
+      const requestSignal=signal?AbortSignal.any([signal,limit]):limit
       const response=await request('https://api.openai.com/v1/responses',{
-        method:'POST',redirect:'error',signal:signal?AbortSignal.any([signal,limit]):limit,
+        method:'POST',redirect:'error',signal:requestSignal,
         headers:{authorization:'Bearer '+apiKey,'content-type':'application/json'},
         body:JSON.stringify({
           model:'gpt-5.4-mini-2026-03-17',reasoning:{effort:'none'},store:false,max_output_tokens:64,
@@ -163,14 +173,15 @@ export function createLookup({apiKey,request=fetch,fastPhrasing=false}={}) {
           text:{format}
         })
       })
-      if (!response.ok || signal?.aborted) return none
+      if (!response.ok || requestSignal.aborted) return none
       const body=await response.json()
+      if(!Array.isArray(body.output) || body.output.some(item=>!['reasoning','message'].includes(item?.type)))return none
       const messages=body.output.filter(m=>m.type==='message')
       const [answer]=messages
       if (body.status!=='completed'||messages.length!==1||answer.role!=='assistant'||answer.status!=='completed'||
           answer.content.length!==1||answer.content[0].type!=='output_text') return none
       const choice=JSON.parse(answer.content[0].text)
-      if (signal?.aborted||Object.keys(choice).length!==1||!Number.isInteger(choice.index)) return none
+      if (requestSignal.aborted||Object.keys(choice).length!==1||!Number.isInteger(choice.index)) return none
       const selected=shortlist[choice.index]
       if (!selected || selected.hits!==matched.size) return none
       return result(selected.entry)

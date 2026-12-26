@@ -1,3 +1,4 @@
+import {createEvals} from './evals.mjs'
 import {createServiceOrderStore} from './service-orders.mjs'
 import {createCaseSync} from './case-sync.mjs'
 import {createCaseStore,caseIndustries} from './cases.mjs'
@@ -28,6 +29,15 @@ export function createWorkspaces({access,directory,primary,clock=Date.now,connec
       })
     }
     return workspaces.get(id)
+  }
+  function evaluations(actor){
+    const scope=get(actor)
+    if(!scope.evals){
+      const folder=actor.organizationId==='default'?directory:join(directory,actor.organizationId)
+      if(folder)mkdirSync(folder,{recursive:true,mode:0o700})
+      scope.evals=createEvals(folder?join(folder,'evaluations.sqlite'):':memory:')
+    }
+    return scope.evals
   }
   function service(actor) {
     const scope=get(actor)
@@ -97,7 +107,8 @@ export function createWorkspaces({access,directory,primary,clock=Date.now,connec
       service.sync.close()
       service.orders.close()
     }
+    for(const scope of workspaces.values())scope.evals?.close()
     workspaces.clear()
   }
-  return {get,cases,service,launch,redeem,close}
+  return {get,evaluations,cases,service,launch,redeem,close}
 }

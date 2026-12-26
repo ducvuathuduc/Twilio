@@ -6,7 +6,7 @@ const topics = [
   ['billing', /\b(?:invoice|payment|charge|billing|bill|factura|cobro|pago)\b|hóa đơn|thanh toán|tiền cước/u],
   ['technical-support', /\b(?:offline|outage|internet|broadband|wifi|technical support|avería|soporte técnico)\b|mất mạng|rớt mạng|mạng nhà|kỹ thuật|sự cố/u],
   ['returns', /\b(?:return|refund|devolver|devolución|reembolso)\b|trả hàng|hoàn tiền|đổi hàng/u],
-  ['complaint', /\b(?:complaint|queja|reclamo)\b|khiếu nại|phản ánh/u]
+  ['complaint', /\b(?:complaint|complain|queja|reclamo|reclamación)\b|khiếu nại|phản ánh/u]
 ]
 
 export function suggestReason(text) {
