@@ -16,7 +16,7 @@ const serviceRequests = new Map([
   }],
   ['vi-VN', {
     human: /^(?:(?:cho|giúp) (?:tôi|mình|em) |(?:tôi|mình|em) muốn )?(?:gặp|nói chuyện với|chuyển (?:máy|cuộc gọi) (?:cho|sang)) (?:một )?(?:nhân viên|người thật|quản lý|tổng đài viên)(?: với| ạ| nhé| nha| á| được không)?$/u,
-    complaint: /(?:muốn|cần|xin|gửi|nộp|ghi nhận|có) (?:một )?(?:khiếu nại|đơn khiếu nại|phản ánh)(?:$| )/u,
+    complaint: /^(?:(?:a lô|alo|ờ|ừm)(?: *[,.])? )?(?:(?:tôi|mình|em|tui) )?(?:(?:muốn|cần|xin) )?(?:gửi|nộp|ghi nhận|có|muốn|cần|xin) (?:một )?(?:khiếu nại|đơn khiếu nại|phản ánh)(?:$|[ ,.!?])/u,
     feedback: /(?:muốn|xin|có|gửi|để lại) (?:một )?(?:góp ý|lời góp ý|ý kiến góp ý)(?:$| )/u,
     clarify: /^(?:(?:cái|đơn|lịch) (?:đó|kia|còn lại)|(?:đổi|sửa|làm) (?:cái|đơn|lịch) (?:đó|kia|còn lại)(?: giúp (?:tôi|em|mình))?)$/u
   }],
@@ -59,20 +59,29 @@ const guidance = new Map([
 ])
 
 const sensitiveValues = /(?:\b(?:\d[ -]?){6,}\b|[\w.+-]+@[\w.-]+\.[a-z]{2,}|(?:my|mi|của tôi là) (?:password|contraseña|mật khẩu|pin|otp)\s*[:=])/iu
+const conditionalComplaintVi = /(?:^|[ ,])(?:nếu|trừ khi|chỉ khi|thì sao)(?:$|[ ,.!?])/u
+
+export function normalizeCareSpeech(input) {
+  return input.normalize('NFC').toLowerCase().trim().replace(/^[¿¡]+|[.!?,]+$/gu, '').trim()
+    // Ink Preview can split one accented syllable in the complaint phrase.
+    // Repair only the observed split before validation of the full request.
+    .replace(/(?<!\p{L})khi +ếu(?= +nại(?:$|[ ,.!?]))/gu, 'khiếu')
+}
 
 export function customerCareGuidance(input, locale, channel) {
   if (!allowedLocales.has(locale) || !['browser', 'phone'].includes(channel) ||
       typeof input !== 'string' || !input.trim() || input.length > 320) return null
 
-  const utterance = input.normalize('NFC').toLowerCase().trim()
-    .replace(/^[¿¡]+|[.!?,]+$/gu, '').trim()
+  const utterance = normalizeCareSpeech(input)
   const copy = guidance.get(locale)
   if (sensitiveValues.test(utterance) || [...accountDetails.values()].some(pattern => pattern.test(utterance))) {
     return { intent: 'private-account', reason: 'other', text: copy.privateAccount }
   }
 
   const requests = serviceRequests.get(locale)
-  const intents = ['human', 'complaint', 'feedback'].filter(intent => requests[intent].test(utterance))
+  const intents = ['human', 'complaint', 'feedback'].filter(intent =>
+    requests[intent].test(utterance) &&
+    !(locale === 'vi-VN' && intent === 'complaint' && conditionalComplaintVi.test(utterance)))
   if (intents.length > 1 || requests.clarify.test(utterance)) {
     return { intent: 'clarify', reason: 'other', text: copy.clarify }
   }

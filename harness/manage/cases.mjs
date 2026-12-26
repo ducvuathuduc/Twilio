@@ -2,7 +2,8 @@ import { randomUUID } from 'node:crypto'
 import { DatabaseSync } from 'node:sqlite'
 
 export const caseIndustries = Object.freeze([
-  'retail', 'logistics', 'hotel', 'bike', 'automotive', 'telecom', 'education', 'home-services', 'general'
+  'retail', 'logistics', 'hotel', 'bike', 'automotive', 'telecom', 'education', 'home-services',
+  'restaurant', 'electronics-repair', 'hvac', 'general'
 ])
 export const caseKinds = Object.freeze(['callback', 'service'])
 export const caseReasons = Object.freeze([

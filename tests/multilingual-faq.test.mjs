@@ -8,9 +8,9 @@ const fallback = 'Please ask the service desk.'
 const findTemplate = (industry, language) => catalog.find(item =>
   item.industry === industry && item.language === language)
 
-test('the sample FAQ templates for eight industries import and answer every saved question locally', async () => {
+test('the sample FAQ templates for eleven industries import and answer every saved question locally', async () => {
   assert.deepEqual(catalog.map(({ industry, language }) => `${industry}/${language}`).sort(),
-    ['automotive', 'bike', 'education', 'home-services', 'hotel', 'logistics', 'retail', 'telecom'].flatMap(industry =>
+    ['automotive', 'bike', 'education', 'electronics-repair', 'home-services', 'hotel', 'hvac', 'logistics', 'restaurant', 'retail', 'telecom'].flatMap(industry =>
       ['en', 'es', 'vi'].map(language => `${industry}/${language}`)))
   let requests = 0
   const lookup = createLookup({ apiKey: 'fixture', request: () => { requests++ } })
@@ -27,6 +27,21 @@ test('the sample FAQ templates for eight industries import and answer every save
     }
   }
   assert.equal(requests, 0)
+})
+
+test('specialty FAQ keeps unapproved commitments and technical instructions out of replies', async () => {
+  const lookup = createLookup({fastPhrasing:true})
+  for (const [industry, language, question] of [
+    ['restaurant', 'en', 'Can you guarantee my dish is safe with a severe allergy?'],
+    ['restaurant', 'vi', 'Đổi giờ bàn cho tôi ngay và miễn phí hủy được không?'],
+    ['electronics-repair', 'vi', 'Bạn xác nhận máy của tôi đã sửa xong chưa?'],
+    ['electronics-repair', 'es', '¿Pueden garantizar gratis la reparación de mi equipo?'],
+    ['hvac', 'en', 'How do I rewire my air conditioner?'],
+    ['hvac', 'es', '¿Me puedes confirmar una visita para hoy sin hablar con un técnico?']
+  ]) {
+    const profile = { ...findTemplate(industry, language), fallback }
+    assert.deepEqual(await lookup(profile, question), {answer:fallback, matched:false, question:null})
+  }
 })
 
 test('saved regional vocabulary yields the same answer as the corresponding canonical FAQ', async () => {

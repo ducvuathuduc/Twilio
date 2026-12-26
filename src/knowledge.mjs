@@ -39,10 +39,23 @@ function repair(input) {
     .replace(/^đối lịch (?=.+ bằng cách nào[?!]?$)/u,'đổi lịch ')
   return normalize(phrase)
     .replace(/^(?:(?:uh+|um+|ờ|ừ|ừm|eh+|este) )+/u,'')
-    .replace(/^(do you|can you|could you|what time|tôi có|cho tôi|cho em|a qué|puedo saber)(?: \1){1,2} /u,'$1 ')
+    .replace(/^(do you|can you|can i|could i|could you|what time|tôi có|cho tôi|cho em|a qué|puedo saber)(?: \1){1,2} /u,'$1 ')
     .replace(/^(do|does|can|could|what|when|where|tôi|cho|bên|qué|cómo)(?: \1)+ /u,'$1 ')
     .replace(/ (lúc|qué|cuándo|the|you)(?: \1)+(?= )/gu,' $1')
     .trim()
+}
+
+// A conversational variant may only select an exact, approved local question.
+// Strip isolated filled pauses and keep every word that can qualify the request.
+function englishDisfluency(input) {
+  const text=input.toLowerCase().normalize('NFKC')
+    .replace(/\s+,/gu,',')
+    .replace(/^\s*(?:(?:uhm+|um+|uh+)(?:,\s*|\s+))+/u,'')
+  if(!/^(?:do|does|can|could|would|will|did|what|when|where|how|is|are)\s/u.test(text))return null
+  return text
+    .replace(/,\s*(?:uhm+|um+|uh+)\s*,/gu,' ')
+    .replace(/^((?:do|can|could|would|will|did)\s+)(?:y['’] ?all|ya)(?=[,\s])/u,'$1you')
+    .replace(/\s{2,}/gu,' ')
 }
 
 // Compare the whole wording. Never remove times, names, conditions or negatives.
@@ -114,6 +127,15 @@ export function createLookup({apiKey,request=fetch,fastPhrasing=false}={}) {
       const repaired=profile.entries.filter(e=>normalize(e.question)===text)
       if(repaired.length===1)return result(repaired[0])
       if(repaired.length)return none
+    }
+    if (fastPhrasing) {
+      const spokenVariant=englishDisfluency(input)
+      const alternative=spokenVariant && repair(spokenVariant)
+      if(alternative && alternative!==text){
+        const approved=profile.entries.filter(entry=>normalize(entry.question)===alternative)
+        if(approved.length===1)return result(approved[0])
+        if(approved.length)return none
+      }
     }
     if(!apiKey)return none
     // Do this before vocabulary projection can erase a qualifier. Vietnamese

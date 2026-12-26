@@ -126,3 +126,42 @@ test('one fresh Vietnamese checkpoint can recover after a short mid-sentence pau
   assert.deepEqual(spoken,[answer])
   assert.equal(timing[0].endpointAudioMs,280)
 })
+
+for(const locale of ['en-US','vi-VN']){
+  test(locale+' overlaps provider flush with confirmed quiet',async t=>{
+    const exact=locale==='vi-VN'?approved:'How long do I have to return an item?'
+    const answer='Approved answer'
+    const session=new KnowledgeSession({assistant:{greeting:'Hello',fallback:'Try again',
+      entries:[{question:exact,answer}]},pin:'123456',locale,lookup:createLookup()})
+    for(const digit of '123456')await session.receive({type:'dtmf',digit})
+    let checkpoint,observe,offset,quietMs=0
+    const metrics=[],replies=[]
+    const media=new MediaCall('stream',session,{
+      async transcribeStream(options){
+        checkpoint=options.checkpoint
+        observe=options.onTranscript
+        for await(const _frame of options.frames){ /* Consume the fixture. */ }
+        return {text:exact}
+      },
+      async synthesize({text,onChunk}){replies.push(text);onChunk(speak)}
+    },()=>{},event=>{if(event.stage==='voice_turn')metrics.push(event)},undefined,{
+      responsiveEndpoint:true,quickCommands:true
+    })
+    t.after(()=>media.close())
+    const feed=audio=>media.receive({streamSid:'stream',event:'media',
+      media:{track:'inbound',payload:audio.toString('base64')}})
+    for(let i=0;i<40;i++)await feed(speak)
+    await feed(silence)
+    quietMs=20
+    observe({text:exact,final:true})
+    for(;quietMs<260;){
+      await feed(silence)
+      quietMs+=20
+      if(!offset&&checkpoint.afterBytes){offset=checkpoint.afterBytes;assert.equal(quietMs,60)}
+      if(quietMs===240)checkpoint.onFlushed(exact,offset)
+      if(quietMs<260)assert.deepEqual(replies,[])
+    }
+    assert.deepEqual(replies,[answer])
+    assert.equal(metrics[0].endpointAudioMs,260)
+  })
+}

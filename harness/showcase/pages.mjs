@@ -18,7 +18,10 @@ const industryNames = {
   automotive: 'Automotive service',
   telecom: 'Telecom',
   education: 'Education',
-  'home-services': 'Home services'
+  'home-services': 'Home services',
+  restaurant: 'Restaurants',
+  'electronics-repair': 'Electronics repair',
+  hvac: 'Heating &amp; cooling'
 }
 const languageNames = { en:'English', vi:'Tiếng Việt', es:'Español' }
 const wordmark = '<a class="brand" href="/" aria-label="Yardline home"><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M1 3h5l6 9 6-9h5l-8.7 13v5H9.7v-5zM9.5 2.5h5V5L12 8.75 9.5 5z"/></svg>yardline</a>'
@@ -39,7 +42,7 @@ function page(route,title,body,script) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#ffffff">
-<meta name="description" content="Hear customer service voice agents for eight industries. Explore sample calls, approved answers and service workflows.">
+<meta name="description" content="Hear customer service voice agents for eleven industries. Explore sample calls, approved answers and service workflows.">
 <title>Yardline · ${title}</title>
 <link rel="preload" href="/manrope.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/landing.css">

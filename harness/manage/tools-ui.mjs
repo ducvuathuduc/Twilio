@@ -7,6 +7,9 @@ const industryNames = {
   telecom: 'Telecom',
   education: 'Education',
   'home-services': 'Home services',
+  restaurant: 'Restaurants',
+  'electronics-repair': 'Electronics repair',
+  hvac: 'Heating & cooling',
   general: 'General support'
 }
 const destinations = {

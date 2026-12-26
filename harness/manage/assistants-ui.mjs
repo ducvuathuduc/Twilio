@@ -25,7 +25,10 @@ const industries = {
   automotive: 'Automotive',
   telecom: 'Telecommunications',
   education: 'Education',
-  'home-services': 'Home services'
+  'home-services': 'Home services',
+  restaurant: 'Restaurants',
+  'electronics-repair': 'Electronics repair',
+  hvac: 'Heating & cooling'
 }
 const languages = {
   en: {

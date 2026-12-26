@@ -1,6 +1,6 @@
 import { timingSafeEqual } from 'node:crypto'
 import {knowledgeTerms} from './recognition-vocabulary.mjs'
-import {customerCareGuidance} from './customer-care.mjs'
+import {customerCareGuidance,normalizeCareSpeech} from './customer-care.mjs'
 import {containsCredential} from './assistant-profile.mjs'
 
 const prompts = new Map([
@@ -94,7 +94,7 @@ export class KnowledgeSession {
     // Only short and complete requests. A condition, identifier or second
     // request must leave the normal pause in place.
     return ['complaint','feedback'].includes(guidance.intent) &&
-      /^(?:tôi|mình|em) (?:muốn|cần|có) (?:gửi )?(?:khiếu nại|góp ý)(?: về (?:dịch vụ|đơn hàng|lịch hẹn))?(?: ạ| nhé)?[.!?]?$/u.test(text.toLowerCase().trim())
+      /^(?:tôi|mình|em) (?:muốn|cần|có) (?:gửi )?(?:khiếu nại|góp ý)(?: về (?:dịch vụ|đơn hàng|lịch hẹn))?(?: ạ| nhé)?[.!?]?$/u.test(normalizeCareSpeech(text))
   }
 
   #notify(type, reason) {

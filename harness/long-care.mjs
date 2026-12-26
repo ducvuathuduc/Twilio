@@ -11,6 +11,8 @@ const frameMs = 20
 const frameBytes = 160
 const silence = Buffer.alloc(frameBytes, 0xff).toString('base64')
 const locales = {en: 'en-US', vi: 'vi-VN', es: 'es-US'}
+// Pin the original corpus so timing and outcomes remain comparable across runs.
+const replayIndustries = ['retail', 'logistics', 'hotel', 'bike', 'automotive', 'telecom', 'education', 'home-services']
 const specialRequests = {
   en: {
     complaint: 'I want to file a complaint about how this was handled.',
@@ -198,10 +200,12 @@ export async function replayCare(template, audio, durationMinutes = 0, {turnLimi
 }
 
 export async function runLongCare(speechFor = recordedSpeech) {
-  const industryAudio = new Map([...new Set(catalog.map(template => template.industry))]
+  const industryAudio = new Map(replayIndustries
     .map(industry => [industry, speechFor(industry)]))
   const short = []
-  for (const template of catalog) short.push(await replayCare(template, industryAudio.get(template.industry)))
+  for (const template of catalog) {
+    if (industryAudio.has(template.industry)) short.push(await replayCare(template, industryAudio.get(template.industry)))
+  }
   const long = []
   for (const [industry, language] of [['telecom', 'en'], ['retail', 'vi'], ['home-services', 'es']]) {
     const template = catalog.find(entry => entry.industry === industry && entry.language === language)

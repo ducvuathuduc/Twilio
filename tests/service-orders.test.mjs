@@ -65,7 +65,7 @@ test('each industry supports durable rescheduling with a scoped, current readbac
     try {assert.deepEqual(reopened.approve(confirm),result)}
     finally {reopened.close()}
   }
-  assert.equal(reader.prepare("SELECT count(*) AS n FROM service_audit WHERE event='rescheduled'").get().n,8)
+  assert.equal(reader.prepare("SELECT count(*) AS n FROM service_audit WHERE event='rescheduled'").get().n,11)
   assert.equal(store.list().refunds.length,0)
 })
 

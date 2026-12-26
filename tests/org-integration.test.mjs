@@ -322,13 +322,14 @@ test('assistant requests require an authenticated, scoped grant and deduplicate 
   assert.deepEqual((await root('/cases')).items,[])
 })
 
-test('all 24 service templates can hand a caller request to an isolated staff queue',async t=>{
+test('all 33 service templates can hand a caller request to an isolated staff queue',async t=>{
   const reasons={
     retail:'returns',logistics:'order-status',hotel:'appointment',bike:'technical-support',
-    automotive:'appointment',telecom:'technical-support',education:'billing','home-services':'appointment'
+    automotive:'appointment',telecom:'technical-support',education:'billing','home-services':'appointment',
+    restaurant:'appointment','electronics-repair':'order-status',hvac:'appointment'
   }
   const locales={en:'en-US',vi:'vi-VN',es:'es-US'}
-  assert.equal(catalog.length,24)
+  assert.equal(catalog.length,33)
   for(const [industry,templates] of Object.entries(Object.groupBy(catalog,item=>item.industry))){
     await t.test(industry,async t=>{
       const {root,owner,editor,socket}=await fixture(t)
@@ -393,7 +394,7 @@ test('service operations require ownership, approval, tenant scope and a current
   assert.equal((await root('/service')).orders.length,0)
   assert.equal((await viewer('/service')).proposals[0].readbackId,undefined)
   await viewer('/service/approve',{...read,approved:true},403)
-  assert.equal((await owner('/capabilities')).industries.length,8)
+  assert.equal((await owner('/capabilities')).industries.length,11)
 })
 
 test('all service sectors support local bookings, reschedule and pending refund records without provider payouts',async()=>{
@@ -421,8 +422,8 @@ test('all service sectors support local bookings, reschedule and pending refund 
         if(receipt.refund)assert.equal(receipt.refund.status,'pending')
       }
     }
-    assert.equal(reviews.length,8)
-    assert.equal(orders.list().refunds.length,8)
+    assert.equal(reviews.length,11)
+    assert.equal(orders.list().refunds.length,11)
   }finally{cases.close();orders.close()}
 })
 

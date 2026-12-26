@@ -29,7 +29,7 @@ const pin=await choosePin()
 if(!/^\d{6}$/.test(pin))throw Error('Six digits required.')
 mkdirSync('.samples',{recursive:true})
 const lab=withPreparedVoice(createDeskSpeech({CARTESIA_API_KEY:env.CARTESIA_API_KEY,DEEPGRAM_API:env.DEEPGRAM_API,
-  VI_STT:env.VI_STT||(env.DEEPGRAM_API?'deepgram':'cartesia')}))
+  SPEECH_DENOISE:env.SPEECH_DENOISE,VI_STT:env.VI_STT||(env.DEEPGRAM_API?'deepgram':'cartesia')}))
 const managed = process.argv.includes('--manage')
 const activity=managed ? createActivity(env,Date.now,resolve('.samples','monitors.json')) : undefined
 const assistants = managed ? createAssistantStore(resolve('.samples','assistants.sqlite')) : undefined
@@ -70,7 +70,7 @@ server.listen(Number(env.YARDLINE_HANDSET_PORT || 0),'127.0.0.1',()=>{
     }
     management=createManagement({token,provider,connectors,staffEnv:env,squad,assistants,lookup,activity,handsetPort:server.address().port,studioPort,
       accessPath:resolve('.samples','access.sqlite'),workspaceDirectory:resolve('.samples','workspaces'),
-      routing:{file:resolve('.samples','phone-routes.json'),scope:env.YARDLINE_NUMBER_SID,employee:env.PUBLIC_VOICE_TRANSFER_TO},
+      routing:{file:resolve('.samples','phone-routes.json'),scope:env.YARDLINE_NUMBER_SID,employee:env.PUBLIC_VOICE_TRANSFER_TO,clientRoutes:env.YARDLINE_STAFF_CLIENT_ROUTES},
       keyRegistry:resolve('.samples','local-key-sids.json')})
     management.listen(Number(env.YARDLINE_MANAGE_PORT || 4181),()=>{
       writeFileSync(resolve('.samples','management-token.txt'),token,{mode:0o600})

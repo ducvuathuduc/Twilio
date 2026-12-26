@@ -138,3 +138,16 @@ Use the final timeline to confirm elapsed time, public visibility and accurate c
 - [ ] Verify the public commit, detected license, working telephone access, video URL and release evidence. Check links as a signed-out viewer. The public menu should only require the ephemeral spoken challenge. Never include operator credentials.
 - [ ] Verify source ownership and granted permissions for included media and assets. Confirm the English submission package has the text description, testing instructions and public video.
 - [ ] Confirm the submitted release, store its commit and artifact identifiers, and keep the published test route available through the end of judging.
+
+## English listening and staff handoff · 26 December
+
+Lead with English because the [official language requirement](https://twilio.devpost.com/rules) covers the submission and all translations. The [published panel](https://twilio.devpost.com/#judges) lists names and roles. Do not infer native language or nationality from a name. Keep Vietnamese and Spanish as additional demonstrations.
+
+### Test the customer journey
+
+1. Open the business library and try an English sample. Choose the private Studio only for an authorized operator rehearsal. Do not publish a management token.
+2. For an English caller on the project line, choose option 2 for bike repair or 3 for a hotel. Enter the practice code as instructed. Ask “Um, do y’all fix flat tires?” or “What time is breakfast served?” Ask again with an extra condition. Check whether the agent asks for help rather than promising something outside the policy.
+3. For a staffed rehearsal, an authorized operator opens Staff phone and selects Go online. After the caller hears the voice prompt in full, press zero, listen to the transfer option, then press one to confirm. Press two instead to stay with the assistant. No outbound subscriber number is configured. Do not promise that an employee is available outside an arranged session.
+4. Record successful task completion, rejected actions, latency to the first useful reply and interruptions separately. Use synthetic details only. For the video, show a caller and the independent result early, followed by a changed input.
+
+The 12-second Twilio SDK transfer trial used an isolated signed TwiML application and a second browser that accepted automatically. The receiver detected caller audio. This verifies the Client bridge under test conditions, not a PSTN call, a human conversation, or the production menu end to end.

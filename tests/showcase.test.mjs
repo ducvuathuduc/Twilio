@@ -19,7 +19,7 @@ test('public Yardline build has only sample pages and assets, with no private cl
     'voices.mjs','voices.html','assistants.html','observe.mjs','logs.html','workflows.html',
     'businesses.html','businesses.mjs','example-0-0.m4a','example-0-1.m4a','example-0-2.m4a',
     'docs.html','docs-ui.mjs','docs.css',
-    ...['retail','logistics','hotel','bike','automotive','telecom','education','home-services'].flatMap(industry =>
+    ...['retail','logistics','hotel','bike','automotive','telecom','education','home-services','restaurant','electronics-repair','hvac'].flatMap(industry =>
       ['en','vi','es'].map(language => 'yardline-'+industry+'-'+language+'.json')),
     ...catalog.filter(t=>t.language==='en').map(t=>'care-'+t.industry+'.m4a'),
     'example-1-0.m4a','example-1-1.m4a','example-1-2.m4a',
@@ -30,7 +30,7 @@ test('public Yardline build has only sample pages and assets, with no private cl
   assert.match(home,/href="\/docs"/)
   assert.match(files['docs.html'],/id="docs-search"/)
   assert.match(files['docs.html'],/YARDLINE_POST_CALL_FILE/)
-  assert.equal(catalog.length,24)
+  assert.equal(catalog.length,33)
   for(const {industry} of catalog.filter(item=>item.language==='en')){
     assert.ok(home.includes('value="'+industry+'"'))
     assert.ok(files['businesses.html'].includes('id="sample-'+industry+'"'))

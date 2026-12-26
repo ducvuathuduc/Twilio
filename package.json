@@ -27,6 +27,7 @@
     "start": "node src/server.mjs"
   },
   "dependencies": {
+    "@sapphi-red/speex-preprocess-wasm": "0.4.0",
     "@twilio/voice-sdk": "2.19.2",
     "twilio": "6.4.0",
     "ws": "8.23.2"

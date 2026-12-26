@@ -168,3 +168,7 @@ Local prepared results were 482/805/457/539 ms with all four answers correct. An
 ## 26 December · Home services and eight-sector latency
 
 [Evidence](../../../evidence/voice/yardline-care-8-vi.json) includes one signed 38-second Twilio WebRTC session with a synthetic Vietnamese caller, three verified responses and no operational writes. Temporary key and application removed, SDK paths closed and SSH state restored. The separate eight-sector staging runner deliberately failed on a telecom fallback. Five of eight optimized replies met the combined correctness and latency goal. The human-help request produced guidance only. Remaining work is an independent PSTN source and further testing of recognition drift, including telecom. Quality Analytics is available in private Studio. The focused and full suites passed with 421 application and 10 harness tests.
+
+## 26 December · Real-time support review
+
+Implemented English speech repairs, bounded Vietnamese FAQ checkpoints and the telecom correction. Service templates now cover 11 sectors. See the [matched speech evidence](../../../research/customer-service-benchmark.md) and [browser handoff](../../../operations/infrastructure.md). The SDK trial passed in 12 seconds using automatic answer and an authenticated browser. The separate public gateway validated the signed route, staff Client configuration and previous limits. No external phone subscriber was called. Voice QA owns human/PSTN testing and a larger set of fresh phrases. Speex stays opt-in because it increased recognition errors.

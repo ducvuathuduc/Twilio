@@ -11,6 +11,8 @@ const samplesPerMs=8
 const normalPauseMs=600
 const responsivePauseMs=400
 const hesitationMs=200
+const confirmedQuestionPauseMs=260
+const recognizedQuestionFlushMs=60
 const defaultTurnLimit=16
 const maximumTurnLimit=64
 const shorterTurn={
@@ -220,12 +222,12 @@ export class MediaCall {
         // Only a complete, independently parsed request can shorten the pause.
         const dispatchCheckpoint=(dispatch || (this.#quickCommands && this.relay.engine && locale==='vi-VN')) &&
           typeof this.relay.completeRequest==='function'
-        const faqCheckpoint=faq && locale==='vi-VN' && this.#quickCommands && !protectedPlayback &&
+        const faqCheckpoint=faq && ['en-US','vi-VN'].includes(locale) && this.#quickCommands && !protectedPlayback &&
           typeof this.relay.isSafeCheckpointQuestion==='function'
         if(this.#responsiveEndpoint && (dispatchCheckpoint || faqCheckpoint) && !this.relay.awaitingReceipt &&
            this.relay.pauseMs===normalPauseMs){
           live.languageAtStart=locale
-          live.allowRetry=faqCheckpoint
+          live.allowRetry=faqCheckpoint && locale==='vi-VN'
           live.checkpoint={onFlushed:(text,offset)=>{
             if(offset!==undefined && offset!==live.checkpoint.afterBytes)return
             live.flushAcknowledged=true
@@ -244,7 +246,12 @@ export class MediaCall {
             if(faq){
               // An earlier flush cannot establish that resumed speech is complete.
               if(live.checkpoint?.afterBytes)return
-              endpoint.complete=final===true && this.relay.isExactQuestion(text)
+              if(faqCheckpoint){
+                live.recognizedQuestion=final===true && this.relay.isSafeCheckpointQuestion(text)
+                endpoint.complete=live.recognizedQuestion
+              }else{
+                endpoint.complete=final===true && this.relay.isExactQuestion(text)
+              }
               return
             }
             const words=routingWords(text).replace(/\bp\.?\s*m\.?/g,'pm').replace(/\b([12]):00(?= ?pm)/g,'$1')
@@ -282,6 +289,7 @@ export class MediaCall {
       const clean=!voiced && audio.every(value=>(value&127)>=0x70)
       if(voiced && this.#quiet>=hesitationMs*samplesPerMs)current.hesitated=true
       if(!clean){
+        if(voiced)current.recognizedQuestion=false
         if(current.holding){
           current.holding=false
           current.complete=false
@@ -298,12 +306,15 @@ export class MediaCall {
         const quick=this.#quickCommands && this.#bytes-this.#quiet>=700*samplesPerMs
         const retry=current.allowRetry && !current.retried && current.flushAcknowledged &&
           current.resumedAt!==undefined && this.#bytes-this.#quiet-current.resumedAt>=400*samplesPerMs
+        // A complete provider-final question can request a flush sooner.
+        // Separate confirmation and quiet gates still determine reply timing.
+        const flushMs=quick?(current.recognizedQuestion?recognizedQuestionFlushMs:120):240
         if(current.checkpoint && (!current.checkpoint.afterBytes || retry) && !current.hesitated &&
-           this.#bytes-this.#quiet>=400*samplesPerMs && this.#quiet+audio.length>=(quick?120:240)*samplesPerMs &&
+           this.#bytes-this.#quiet>=400*samplesPerMs && this.#quiet+audio.length>=flushMs*samplesPerMs &&
            current.cleanBytes>=(quick?40:160)*samplesPerMs){
           if(retry)current.retried=true
           current.flushAcknowledged=false
-          current.confirmedPause=quick?260:360
+          current.confirmedPause=quick?confirmedQuestionPauseMs:360
           current.holding=true
           current.trailing=[]
           current.checkpoint.afterBytes=this.#bytes+audio.length

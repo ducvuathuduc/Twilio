@@ -1,0 +1,485 @@
+{
+  "scope": "December 26. Paced synthetic Vietnamese Cartesia loopback on staging with pre-rendered stock answers in optimized runs. No PSTN latency. One pair per sector, fresh synthesis between releases.",
+  "archive": "c040e6988d8a31393dec1c83851e85acfb0aa7cfde9227476cd5657dcb746aa0",
+  "manifest": "c7f64215c025466c021b41f138820d3da5351a01321965c723d73f88be970be1",
+  "rows": [
+    {
+      "industry": "retail",
+      "expected": "faq",
+      "intent": "faq",
+      "optimized": false,
+      "prepared": false,
+      "correct": true,
+      "timing": {
+        "stage": "voice_turn",
+        "language": "vi",
+        "endpointMs": 600,
+        "endpointAudioMs": 600,
+        "sttTailMs": 183,
+        "decisionMs": 13,
+        "ttsFirstMs": 336,
+        "lastVoicedToEnqueueMs": 1131
+      },
+      "replyMs": 5600,
+      "elapsedMs": 8637
+    },
+    {
+      "industry": "retail",
+      "expected": "faq",
+      "intent": "faq",
+      "optimized": true,
+      "prepared": true,
+      "correct": true,
+      "timing": {
+        "stage": "voice_turn",
+        "language": "vi",
+        "endpointMs": 400,
+        "endpointAudioMs": 400,
+        "sttTailMs": 1,
+        "decisionMs": 2,
+        "ttsFirstMs": 0,
+        "lastVoicedToEnqueueMs": 403
+      },
+      "replyMs": 5600,
+      "elapsedMs": 7525
+    },
+    {
+      "industry": "logistics",
+      "expected": "faq",
+      "intent": "faq",
+      "optimized": true,
+      "prepared": true,
+      "correct": true,
+      "timing": {
+        "stage": "voice_turn",
+        "language": "vi",
+        "endpointMs": 321,
+        "endpointAudioMs": 320,
+        "sttTailMs": 0,
+        "decisionMs": 0,
+        "ttsFirstMs": 0,
+        "lastVoicedToEnqueueMs": 321
+      },
+      "replyMs": 5120,
+      "elapsedMs": 7865
+    },
+    {
+      "industry": "logistics",
+      "expected": "faq",
+      "intent": "faq",
+      "optimized": false,
+      "prepared": false,
+      "correct": true,
+      "timing": {
+        "stage": "voice_turn",
+        "language": "vi",
+        "endpointMs": 600,
+        "endpointAudioMs": 600,
+        "sttTailMs": 180,
+        "decisionMs": 0,
+        "ttsFirstMs": 325,
+        "lastVoicedToEnqueueMs": 1106
+      },
+      "replyMs": 4880,
+      "elapsedMs": 8753
+    },
+    {
+      "industry": "bike",
+      "expected": "faq",
+      "intent": "faq",
+      "optimized": false,
+      "prepared": false,
+      "correct": true,
+      "timing": {
+        "stage": "voice_turn",
+        "language": "vi",
+        "endpointMs": 602,
+        "endpointAudioMs": 600,
+        "sttTailMs": 219,
+        "decisionMs": 0,
+        "ttsFirstMs": 320,
+        "lastVoicedToEnqueueMs": 1141
+      },
+      "replyMs": 4720,
+      "elapsedMs": 7464
+    },
+    {
+      "industry": "bike",
+      "expected": "faq",
+      "intent": "faq",
+      "optimized": true,
+      "prepared": true,
+      "correct": true,
+      "timing": {
+        "stage": "voice_turn",
+        "language": "vi",
+        "endpointMs": 401,
+        "endpointAudioMs": 400,
+        "sttTailMs": 0,
+        "decisionMs": 0,
+        "ttsFirstMs": 0,
+        "lastVoicedToEnqueueMs": 401
+      },
+      "replyMs": 4960,
+      "elapsedMs": 6602
+    },
+    {
+      "industry": "automotive",
+      "expected": "faq",
+      "intent": "faq",
+      "optimized": true,
+      "prepared": true,
+      "correct": true,
+      "timing": {
+        "stage": "voice_turn",
+        "language": "vi",
+        "endpointMs": 402,
+        "endpointAudioMs": 400,
+        "sttTailMs": 0,
+        "decisionMs": 0,
+        "ttsFirstMs": 0,
+        "lastVoicedToEnqueueMs": 402
+      },
+      "replyMs": 7840,
+      "elapsedMs": 9963
+    },
+    {
+      "industry": "automotive",
+      "expected": "faq",
+      "intent": "faq",
+      "optimized": false,
+      "prepared": false,
+      "correct": true,
+      "timing": {
+        "stage": "voice_turn",
+        "language": "vi",
+        "endpointMs": 599,
+        "endpointAudioMs": 600,
+        "sttTailMs": 170,
+        "decisionMs": 0,
+        "ttsFirstMs": 330,
+        "lastVoicedToEnqueueMs": 1100
+      },
+      "replyMs": 7760,
+      "elapsedMs": 11119
+    },
+    {
+      "industry": "education",
+      "expected": "faq",
+      "intent": "faq",
+      "optimized": false,
+      "prepared": false,
+      "correct": true,
+      "timing": {
+        "stage": "voice_turn",
+        "language": "vi",
+        "endpointMs": 600,
+        "endpointAudioMs": 600,
+        "sttTailMs": 188,
+        "decisionMs": 0,
+        "ttsFirstMs": 317,
+        "lastVoicedToEnqueueMs": 1106
+      },
+      "replyMs": 7920,
+      "elapsedMs": 11375
+    },
+    {
+      "industry": "education",
+      "expected": "faq",
+      "intent": "faq",
+      "optimized": true,
+      "prepared": true,
+      "correct": true,
+      "timing": {
+        "stage": "voice_turn",
+        "language": "vi",
+        "endpointMs": 481,
+        "endpointAudioMs": 480,
+        "sttTailMs": 0,
+        "decisionMs": 0,
+        "ttsFirstMs": 0,
+        "lastVoicedToEnqueueMs": 481
+      },
+      "replyMs": 7840,
+      "elapsedMs": 10126
+    },
+    {
+      "industry": "telecom",
+      "expected": "complaint",
+      "intent": "complaint",
+      "optimized": true,
+      "prepared": true,
+      "correct": true,
+      "timing": {
+        "stage": "voice_turn",
+        "language": "vi",
+        "endpointMs": 362,
+        "endpointAudioMs": 360,
+        "sttTailMs": 0,
+        "decisionMs": 0,
+        "ttsFirstMs": 0,
+        "lastVoicedToEnqueueMs": 362
+      },
+      "replyMs": 6560,
+      "elapsedMs": 8826
+    },
+    {
+      "industry": "telecom",
+      "expected": "complaint",
+      "intent": "complaint",
+      "optimized": false,
+      "prepared": false,
+      "correct": true,
+      "timing": {
+        "stage": "voice_turn",
+        "language": "vi",
+        "endpointMs": 597,
+        "endpointAudioMs": 600,
+        "sttTailMs": 170,
+        "decisionMs": 1,
+        "ttsFirstMs": 311,
+        "lastVoicedToEnqueueMs": 1080
+      },
+      "replyMs": 6240,
+      "elapsedMs": 9679
+    },
+    {
+      "industry": "hotel",
+      "expected": "feedback",
+      "intent": "feedback",
+      "optimized": false,
+      "prepared": false,
+      "correct": true,
+      "timing": {
+        "stage": "voice_turn",
+        "language": "vi",
+        "endpointMs": 601,
+        "endpointAudioMs": 600,
+        "sttTailMs": 199,
+        "decisionMs": 0,
+        "ttsFirstMs": 330,
+        "lastVoicedToEnqueueMs": 1130
+      },
+      "replyMs": 5760,
+      "elapsedMs": 8830
+    },
+    {
+      "industry": "hotel",
+      "expected": "feedback",
+      "intent": "feedback",
+      "optimized": true,
+      "prepared": true,
+      "correct": true,
+      "timing": {
+        "stage": "voice_turn",
+        "language": "vi",
+        "endpointMs": 360,
+        "endpointAudioMs": 360,
+        "sttTailMs": 0,
+        "decisionMs": 0,
+        "ttsFirstMs": 0,
+        "lastVoicedToEnqueueMs": 360
+      },
+      "replyMs": 6160,
+      "elapsedMs": 8043
+    },
+    {
+      "industry": "home-services",
+      "expected": "human",
+      "intent": "human",
+      "optimized": true,
+      "prepared": true,
+      "correct": true,
+      "timing": {
+        "stage": "voice_turn",
+        "language": "vi",
+        "endpointMs": 361,
+        "endpointAudioMs": 360,
+        "sttTailMs": 0,
+        "decisionMs": 0,
+        "ttsFirstMs": 0,
+        "lastVoicedToEnqueueMs": 361
+      },
+      "replyMs": 6880,
+      "elapsedMs": 8665
+    },
+    {
+      "industry": "home-services",
+      "expected": "human",
+      "intent": "human",
+      "optimized": false,
+      "prepared": false,
+      "correct": true,
+      "timing": {
+        "stage": "voice_turn",
+        "language": "vi",
+        "endpointMs": 600,
+        "endpointAudioMs": 600,
+        "sttTailMs": 169,
+        "decisionMs": 0,
+        "ttsFirstMs": 314,
+        "lastVoicedToEnqueueMs": 1083
+      },
+      "replyMs": 6640,
+      "elapsedMs": 9620
+    }
+  ],
+  "transfer": {
+    "test": "Twilio two-browser Client test using a signed isolated application, automated keypad and automatic browser answer; detected audio in receiving browser.",
+    "status": "VERIFIED",
+    "durationSeconds": 12,
+    "staffAnswered": true,
+    "staffSignal": 9,
+    "cleanup": {
+      "key": true,
+      "app": true
+    },
+    "phoneDestination": false
+  },
+  "english": [
+    {
+      "id": "en_us-1",
+      "condition": "clean",
+      "sha256": "45a11806fe7dfc2e847a72354841deea814afc16bd763bc0ecaa17d0288ca487",
+      "filtered": false,
+      "referenceTokens": 19,
+      "errors": 1
+    },
+    {
+      "id": "en_us-1",
+      "condition": "clean",
+      "sha256": "45a11806fe7dfc2e847a72354841deea814afc16bd763bc0ecaa17d0288ca487",
+      "filtered": true,
+      "referenceTokens": 19,
+      "errors": 1
+    },
+    {
+      "id": "en_us-2",
+      "condition": "clean",
+      "sha256": "1d037bbeec84c192173483563ed479a7f2162a79e1e4932ac8ed728b4fc2f51e",
+      "filtered": false,
+      "referenceTokens": 21,
+      "errors": 2
+    },
+    {
+      "id": "en_us-2",
+      "condition": "clean",
+      "sha256": "1d037bbeec84c192173483563ed479a7f2162a79e1e4932ac8ed728b4fc2f51e",
+      "filtered": true,
+      "referenceTokens": 21,
+      "errors": 2
+    },
+    {
+      "id": "en_us-3",
+      "condition": "clean",
+      "sha256": "22df649c855229a4ba857a584aa048c9be56a4e8169359224e25c4edaf6f9129",
+      "filtered": false,
+      "referenceTokens": 33,
+      "errors": 1
+    },
+    {
+      "id": "en_us-3",
+      "condition": "clean",
+      "sha256": "22df649c855229a4ba857a584aa048c9be56a4e8169359224e25c4edaf6f9129",
+      "filtered": true,
+      "referenceTokens": 33,
+      "errors": 3
+    },
+    {
+      "id": "en_us-1",
+      "condition": "competing-speech",
+      "sha256": "56577bc1d8cd8123944a1a77d47f565714b5ccccaef12f686290256ddde08cbc",
+      "filtered": false,
+      "referenceTokens": 19,
+      "errors": 1
+    },
+    {
+      "id": "en_us-1",
+      "condition": "competing-speech",
+      "sha256": "56577bc1d8cd8123944a1a77d47f565714b5ccccaef12f686290256ddde08cbc",
+      "filtered": true,
+      "referenceTokens": 19,
+      "errors": 7
+    },
+    {
+      "id": "en_us-2",
+      "condition": "competing-speech",
+      "sha256": "8dec59dbadc6c0d4097f4b5592a658a13a5f8c09ea545082cfb209bb991e2759",
+      "filtered": true,
+      "referenceTokens": 21,
+      "errors": 2
+    },
+    {
+      "id": "en_us-2",
+      "condition": "competing-speech",
+      "sha256": "8dec59dbadc6c0d4097f4b5592a658a13a5f8c09ea545082cfb209bb991e2759",
+      "filtered": false,
+      "referenceTokens": 21,
+      "errors": 2
+    },
+    {
+      "id": "en_us-3",
+      "condition": "competing-speech",
+      "sha256": "f4db06216c3a0d3ae7b6e9a05e10ce6f82d35bb002b95de91fd904b617665e02",
+      "filtered": true,
+      "referenceTokens": 33,
+      "errors": 4
+    },
+    {
+      "id": "en_us-3",
+      "condition": "competing-speech",
+      "sha256": "f4db06216c3a0d3ae7b6e9a05e10ce6f82d35bb002b95de91fd904b617665e02",
+      "filtered": false,
+      "referenceTokens": 33,
+      "errors": 2
+    },
+    {
+      "id": "en_us-1",
+      "condition": "kitchen-noise",
+      "sha256": "36f6b46e4ed23d3a05abb01fede9259a188ba176aedf1ae024ea948d15bc8ddd",
+      "filtered": true,
+      "referenceTokens": 19,
+      "errors": 1
+    },
+    {
+      "id": "en_us-1",
+      "condition": "kitchen-noise",
+      "sha256": "36f6b46e4ed23d3a05abb01fede9259a188ba176aedf1ae024ea948d15bc8ddd",
+      "filtered": false,
+      "referenceTokens": 19,
+      "errors": 1
+    },
+    {
+      "id": "en_us-2",
+      "condition": "kitchen-noise",
+      "sha256": "1778a4e0b88ca64d803563abfbaf7d888acdd10fb4f52884bf61324a444b14f2",
+      "filtered": false,
+      "referenceTokens": 21,
+      "errors": 2
+    },
+    {
+      "id": "en_us-2",
+      "condition": "kitchen-noise",
+      "sha256": "1778a4e0b88ca64d803563abfbaf7d888acdd10fb4f52884bf61324a444b14f2",
+      "filtered": true,
+      "referenceTokens": 21,
+      "errors": 2
+    },
+    {
+      "id": "en_us-3",
+      "condition": "kitchen-noise",
+      "sha256": "ad373c64528fbcc80ee4f99468465b3e8251b6c527498f88848fcf7ad06b2ddc",
+      "filtered": false,
+      "referenceTokens": 33,
+      "errors": 0
+    },
+    {
+      "id": "en_us-3",
+      "condition": "kitchen-noise",
+      "sha256": "ad373c64528fbcc80ee4f99468465b3e8251b6c527498f88848fcf7ad06b2ddc",
+      "filtered": true,
+      "referenceTokens": 33,
+      "errors": 4
+    }
+  ]
+}

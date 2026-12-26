@@ -1,13 +1,17 @@
 import {createCartesiaLab} from './cartesia.mjs'
 import {addAbortSignal} from 'node:stream'
+import {withNoiseSuppression} from './noise-suppression.mjs'
 
 // Fixed per-locale routing. Never retry a turn with another recognizer.
 // The VI probe used prerecorded Nova-3, so it buffers one bounded turn in memory.
 // English and Spanish continue sending 8 kHz frames as speech arrives.
 export function createDeskSpeech(env,request=fetch) {
   const ink=createCartesiaLab({apiKey:env.CARTESIA_API_KEY})
+  const denoise=env.SPEECH_DENOISE||'off'
+  if(!['off','speex'].includes(denoise))throw Error('Invalid speech denoiser')
+  const configure=speech=>denoise==='speex'?withNoiseSuppression(speech):speech
   const vi=env.VI_STT||'cartesia'
-  if(vi==='cartesia')return ink
+  if(vi==='cartesia')return configure(ink)
   if(vi!=='deepgram' || !env.DEEPGRAM_API || /[\r\n]/.test(env.DEEPGRAM_API))throw Error('Invalid VI speech provider')
   const key=env.DEEPGRAM_API
   let viRequests=0,viSeconds=0
@@ -44,5 +48,5 @@ export function createDeskSpeech(env,request=fetch) {
       }catch{throw Error('Vietnamese recognition unavailable')}
     }finally{frames.destroy()}
   }
-  return {...ink,transcribeStream,usage:()=>({...ink.usage(),viRequests,viSeconds})}
+  return configure({...ink,transcribeStream,usage:()=>({...ink.usage(),viRequests,viSeconds})})
 }

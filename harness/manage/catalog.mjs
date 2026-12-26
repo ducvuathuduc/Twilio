@@ -125,5 +125,50 @@ export const catalog = [
     ['Con esta empresa de ejemplo, usa el enlace de la confirmación para elegir otra franja de visita. Revisa que te llegue la confirmación con el horario nuevo.', '¿Cómo cambio la visita del técnico?', '¿Puedo reprogramar la reparación en casa?'],
     ['Con esta empresa de ejemplo, consulta la franja de llegada en la confirmación de la cita. Recibirás un aviso cuando el técnico esté en camino.', '¿A qué hora llega el técnico?', '¿Me avisan cuando venga el técnico?'],
     ['Con esta empresa de ejemplo, usa el formulario de presupuesto. El equipo revisará los detalles antes de confirmar si se puede agendar la visita.', '¿Cómo solicito un presupuesto de reparación?']
+  ]),
+  template('restaurant', 'en', [
+    ['For this sample restaurant, open the confirmation to request a different reservation time. If the option is unavailable, contact the restaurant. Wait for the new confirmation before changing your plans.', 'How do I change my table reservation?', 'Can I move my dinner reservation?'],
+    ['For this sample restaurant, contact the team before your visit to confirm accessibility or seating needs.', 'How do I request accessible seating?'],
+    ['For this sample restaurant, contact staff before ordering about an allergy. Ask them to confirm ingredients and whether they can accommodate your needs.', 'How do I ask about food allergies?']
+  ]),
+  template('restaurant', 'vi', [
+    ['Ở nhà hàng mẫu này, bạn mở tin xác nhận đặt bàn để yêu cầu đổi giờ. Nếu không thấy mục đổi giờ, hãy liên hệ nhà hàng và chờ xác nhận mới trước khi thay đổi kế hoạch.', 'Tôi đổi giờ đặt bàn thế nào?', 'Dời giờ đặt bàn ăn tối được không?'],
+    ['Ở nhà hàng mẫu này, bạn liên hệ nhân viên trước khi đến để xác nhận nhu cầu về lối đi hoặc chỗ ngồi.', 'Tôi yêu cầu chỗ ngồi dễ tiếp cận thế nào?'],
+    ['Ở nhà hàng mẫu này, bạn báo dị ứng với nhân viên trước khi gọi món. Hãy hỏi rõ thành phần và xem nhà hàng có thể đáp ứng nhu cầu của bạn không.', 'Tôi muốn hỏi về dị ứng thực phẩm thì làm sao?']
+  ]),
+  template('restaurant', 'es', [
+    ['En este restaurante de ejemplo, abre la confirmación para solicitar otra hora. Si no aparece la opción, contacta con el restaurante. Espera la nueva confirmación antes de cambiar tus planes.', '¿Cómo cambio la hora de mi reserva?', '¿Puedo mover mi reserva para la cena?'],
+    ['En este restaurante de ejemplo, contacta con el equipo antes de la visita para confirmar tus necesidades de acceso o de asiento.', '¿Cómo solicito una mesa accesible?'],
+    ['En este restaurante de ejemplo, habla con el personal antes de pedir si tienes una alergia. Pídele que confirme los ingredientes y si puede atender tus necesidades.', '¿Cómo pregunto por alergias alimentarias?']
+  ]),
+  template('electronics-repair', 'en', [
+    ['For this sample repair shop, check the repair status in your secure customer portal. Bring the pickup confirmation when the shop says your device is ready.', 'How do I track my device repair?', 'Where can I check my repair status?'],
+    ['For this sample repair shop, back up your data if you can and check the service confirmation for what to bring. Keep your login details private.', 'How do I prepare a device for service?'],
+    ['For this sample repair shop, the service desk checks warranty coverage after reviewing the device and purchase details.', 'How can I check the repair warranty?']
+  ]),
+  template('electronics-repair', 'vi', [
+    ['Ở cửa hàng sửa chữa mẫu này, bạn xem tiến độ trong cổng khách hàng bảo mật. Khi nhận được thông báo máy đã sẵn sàng, bạn mang xác nhận đến lấy máy.', 'Tôi xem tiến độ sửa thiết bị ở đâu?', 'Làm sao biết máy sửa xong chưa?'],
+    ['Ở cửa hàng sửa chữa mẫu này, bạn sao lưu dữ liệu nếu có thể và xem phiếu xác nhận để biết cần mang gì. Hãy giữ kín thông tin đăng nhập.', 'Tôi cần chuẩn bị gì trước khi mang thiết bị đi sửa?'],
+    ['Ở cửa hàng sửa chữa mẫu này, nhân viên kiểm tra điều kiện bảo hành sau khi xem thiết bị và thông tin mua hàng.', 'Tôi kiểm tra bảo hành sửa chữa bằng cách nào?']
+  ]),
+  template('electronics-repair', 'es', [
+    ['En este taller de ejemplo, consulta el estado en el portal seguro de clientes. Lleva la confirmación de recogida cuando el taller te avise de que el equipo está listo.', '¿Cómo consulto el estado de mi reparación?', '¿Dónde veo si mi equipo está listo?'],
+    ['En este taller de ejemplo, haz una copia de seguridad si puedes y revisa la confirmación del servicio para saber qué llevar. Mantén privados tus datos de acceso.', '¿Cómo preparo mi equipo para el servicio?'],
+    ['En este taller de ejemplo, el personal revisa la cobertura de garantía después de verificar el equipo y los datos de compra.', '¿Cómo puedo consultar la garantía de la reparación?']
+  ]),
+  template('hvac', 'en', [
+    ['For this sample heating and cooling service, use the appointment form to request a qualified technician. Describe the system and the symptoms so the team can review the visit.', 'How do I request an air conditioning service visit?', 'Can I book an AC technician?'],
+    ['For this sample heating and cooling service, ask the technician for an estimate after inspection. Review what it covers before approving any repair.', 'How do I get a heating repair estimate?'],
+    ['For this sample heating and cooling service, open your appointment confirmation to find your visit window. Contact the team if the time no longer works.', 'Where can I find the HVAC technician arrival window?']
+  ]),
+  template('hvac', 'vi', [
+    ['Với dịch vụ điện lạnh mẫu này, bạn gửi biểu mẫu hẹn để yêu cầu kỹ thuật viên có chuyên môn. Hãy ghi loại thiết bị và dấu hiệu gặp phải để nhân viên xem xét lịch hẹn.', 'Tôi hẹn kỹ thuật viên kiểm tra máy lạnh thế nào?', 'Tôi đặt thợ điều hòa bằng cách nào?'],
+    ['Với dịch vụ điện lạnh mẫu này, bạn hỏi báo giá sau khi kỹ thuật viên kiểm tra thiết bị. Hãy xem rõ các hạng mục trước khi duyệt sửa.', 'Tôi xin báo giá sửa hệ thống sưởi thế nào?'],
+    ['Với dịch vụ điện lạnh mẫu này, bạn mở tin xác nhận để xem khung giờ kỹ thuật viên đến. Hãy liên hệ nhân viên nếu giờ hẹn không còn phù hợp.', 'Tôi xem khung giờ thợ điện lạnh đến ở đâu?']
+  ]),
+  template('hvac', 'es', [
+    ['En este servicio de climatización de ejemplo, usa el formulario de citas para solicitar un técnico cualificado. Describe el equipo y los síntomas para que el equipo de atención revise la visita.', '¿Cómo solicito una visita para revisar el aire acondicionado?', '¿Dónde pido cita con un técnico de climatización?'],
+    ['En este servicio de climatización de ejemplo, solicita un presupuesto tras la inspección. Revisa qué cubre antes de aprobar la reparación.', '¿Cómo solicito un presupuesto para reparar la calefacción?'],
+    ['En este servicio de climatización de ejemplo, consulta la franja de llegada en la confirmación de la visita. Contacta con el equipo si el horario ya no te sirve.', '¿Dónde consulto la franja de llegada del técnico de climatización?']
   ])
 ]

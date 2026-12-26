@@ -34,6 +34,30 @@ test('staff assistance accepts detached punctuation and polite Vietnamese ending
   }
 })
 
+test('Vietnamese complaint routing repairs the captured Ink split and respects the caller’s request', () => {
+  for (const channel of ['browser', 'phone']) {
+    for (const request of [
+      'tôi muốn gửi khi ếu nại về dịch vụ.',
+      'Alo , tôi muốn gửi khiếu nại về dịch vụ.',
+      'mình muốn gửi một khiếu nại về dịch vụ mạng.',
+      'Tui muốn phản ánh về mạng chập chờn.'
+    ]) {
+      assert.equal(customerCareGuidance(request, 'vi-VN', channel)?.intent, 'complaint', request)
+    }
+    for (const request of [
+      'tôi không muốn khi ếu nại về dịch vụ.',
+      'Tôi chưa muốn gửi khiếu nại về dịch vụ.',
+      'Tôi muốn biết cách gửi khiếu nại về dịch vụ.',
+      'Nếu tôi muốn gửi khiếu nại thì sao?',
+      'Tôi muốn gửi khiếu nại nếu mạng vẫn chậm.',
+      'Tôi muốn gửi khiếu nại thì sao?',
+      'Họ muốn gửi khiếu nại.'
+    ]) {
+      assert.equal(customerCareGuidance(request, 'vi-VN', channel), null, request)
+    }
+  }
+})
+
 async function enter(session, digits) {
   let answer
   for (const digit of digits) answer = await session.receive({type:'dtmf', digit})

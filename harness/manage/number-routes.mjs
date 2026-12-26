@@ -14,8 +14,10 @@ function replace(path,value) {
 }
 const digest=value=>createHash('sha256').update(JSON.stringify(value)).digest('hex')
 
-export function numberRoutes({provider,assistants,file,scope,employee}) {
-  const employeeConfigured=typeof employee==='string' && /^\+[1-9]\d{7,14}$/.test(employee)
+export function numberRoutes({provider,assistants,file,scope,employee,clientRoutes}) {
+  let clientReady=false
+  try{clientReady=/^[a-zA-Z0-9_]{1,64}$/.test(JSON.parse(clientRoutes).default??'')}catch{}
+  const employeeConfigured=clientReady || typeof employee==='string' && /^\+[1-9]\d{7,14}$/.test(employee)
   const state=()=>read(file,{revision:0,items:[]})
   function compile(data) {
     return {revision:data.revision,routes:data.items.map(({number,mode,transfer,targets})=>
