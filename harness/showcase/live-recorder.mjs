@@ -85,7 +85,7 @@ export function createRecognizer(){
             last=this.count
             if(hot>=0.085)this.heard=true
           }
-          if(this.heard && this.count-last>6000)void this.stop()
+          if(this.heard && this.count-last>4400)void this.stop()
           else if(!this.heard && this.count>8000){
             this.bytes.copyWithin(0,this.count-2400,this.count)
             this.count=2400

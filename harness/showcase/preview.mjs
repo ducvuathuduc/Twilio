@@ -50,7 +50,7 @@ if (!process.argv.includes('--build-only')) {
   const handler = buildHandler(assetRoutes(files),headers,false)
   const speech=liveSpeech ? (await import('../../src/web-speech.mjs')).createWebSpeech({
     path:'.samples/local-speech.sqlite',origin:'http://127.0.0.1:'+Number(process.argv[2]),
-    apiKey:process.env.CARTESIA_API_KEY,until:Date.now()+3600000
+    apiKey:process.env.CARTESIA_API_KEY,openAIKey:process.env.OPENAI_API_KEY,until:Date.now()+3600000
   }):null
   const server = createServer(async (req, res) => {
     if(speech && req.url==='/speech-turn')return speech.handle(req,res)

@@ -192,3 +192,7 @@ Integrated Vietnamese into the homepage player, Voice Library, Assistants and th
 ## Web microphone on the existing Yardline site
 
 The opt-in live build adds a three-minute Vietnamese conversation to the homepage and Assistants. The gateway admits same-origin audio only with a dedicated switch and persistent usage limits. Public Twilio callbacks remain signed. After the first proxy header check detected a blocked microphone, the prior site was restored. A second deployment applied distinct microphone policies to the two calling pages and verified the original SSH firewall state. See the [Vietnamese readiness review](../../../operations/vi-readiness.md) for separate speech, typed and device evidence. Next owner is voice QA for physical mobile microphones, regional speakers and end-of-speech latency.
+
+## Vietnamese dialogue on AWS
+
+Added OpenAI Responses for scoped, filtered question history and Cartesia synthesis of new replies. Verified microphone input from synthetic browser audio and a typed follow-up on the deployed homepage. Both returned playable generated audio. All 489 application tests and 10 harness checks passed. Restored the initial SSH firewall state. The [measurement notes](../../../operations/vi-readiness.md) describe missing Central Vietnamese samples and latency above target. Voice QA owns the remaining end-of-speech measurement.

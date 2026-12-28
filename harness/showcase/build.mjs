@@ -108,6 +108,7 @@ export async function buildShowcase({publicLine,liveSpeech=false}={}) {
       const name='reply-'+id+'.m4a'
       files[name]=readFileSync(new URL(name,import.meta.url))
     }
+    headers['Content-Security-Policy']=headers['Content-Security-Policy'].replace("media-src 'self'","media-src 'self' blob:")
     files['live.mjs']=load('live.mjs')
     files['live.css']=load('live.css')
     files['live-recorder.mjs']=load('live-recorder.mjs')

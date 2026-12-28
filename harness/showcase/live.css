@@ -15,7 +15,9 @@
 }
 .live-launch:hover { background:#226c59 }
 .live-launch[hidden],.live-dialog [hidden] { display:none }
-.live-launch-hero { margin-top:16px }
+.hero .live-launch-hero { margin-top:16px; background:#fff; color:#07291f; border:0; min-height:42px; padding:0 18px; border-radius:12px }
+.hero .live-launch-hero:hover {background:#d7f7ee}
+.hero .live-launch-dot{background:#098467}
 .live-launch-dot {
   background:#76e5c0;
   border-radius:50%;

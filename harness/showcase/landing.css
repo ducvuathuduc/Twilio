@@ -415,3 +415,5 @@ select { display:block; width:100%; border:1px solid #abb9af; padding:12px; bord
   .service-path-grid article{padding:18px}
   .service-path-grid article+article{border-inline-start:0;border-block-start:1px solid var(--line)}
 }
+
+.hero .actions{flex-wrap:wrap}

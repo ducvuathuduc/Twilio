@@ -43,10 +43,12 @@ function mountLive() {
   const audio = find('audio')
   industry.replaceChildren(...industries.map(item=>new Option(item.name,item.industry)))
   find('.live-notice').textContent = CartesiaRecognition
-    ? 'Cartesia nhận âm thanh khi bật mic. Chỉ sử dụng thông tin mẫu.'
-    : 'Trình duyệt có thể gửi âm thanh đến dịch vụ nhận dạng của hãng. Chỉ sử dụng thông tin mẫu.'
+    ? 'Cartesia nhận giọng nói. OpenAI xử lý từ khóa để trả lời. Chỉ sử dụng thông tin mẫu.'
+    : 'Trình duyệt có thể gửi âm thanh đến dịch vụ nhận dạng của hãng. OpenAI xử lý từ khóa. Chỉ sử dụng thông tin mẫu.'
 
   let recognition, sessionTimer, responseTimer, opener
+  let pending,clipURL
+  const history=[]
   let conversation = 0
   let listening = false
   let speaking = false
@@ -90,6 +92,10 @@ function mountLive() {
     if (dialog.open) window.speechSynthesis?.cancel()
   }
   function clearTurn() {
+    pending?.abort()
+    pending=null
+    if(clipURL)URL.revokeObjectURL(clipURL)
+    clipURL=null
     conversation++
     haltListening()
     haltReply()
@@ -147,9 +153,28 @@ function mountLive() {
     const ticket = conversation
     input.value = ''
     message('user',text)
-    showState('thinking','Đang tìm câu trả lời…')
+    showState('thinking','Đang nghe và xử lý…')
+
     try {
-      const reply = await answerFor(industry.value,text)
+      const fallback=answerFor(industry.value,text)
+      let reply=fallback
+      if(!['/reply-private.m4a','/reply-staff.m4a'].includes(fallback.clip)){
+        pending=new AbortController()
+        try{
+          const response=await fetch('/speech-turn',{method:'POST',credentials:'omit',redirect:'error',
+            headers:{'Content-Type':'application/json'},body:JSON.stringify({text,industry:industry.value,history}),
+            signal:AbortSignal.any([pending.signal,AbortSignal.timeout(10500)])})
+          if(response.ok){
+            const generated=await response.json()
+            if(!current(ticket))return
+            if(generated.audio)clipURL=waveURL(generated.audio)
+            reply={text:generated.text,clip:clipURL}
+          }
+        }catch{/* A dropped connection still has local service guidance. */}
+        if(!current(ticket))return
+        history.push(text)
+        if(history.length>3)history.shift()
+      }
       if (!current(ticket)) return
       message('assistant',reply.text)
       say(ticket,reply)
@@ -226,7 +251,7 @@ function mountLive() {
     industry.disabled = false
     opener = button
     for(const media of document.querySelectorAll('audio,video'))media.pause()
-    log.replaceChildren()
+    history.length=0; log.replaceChildren()
     refreshExample()
     idle(Recognition ? undefined : 'Trình duyệt chưa hỗ trợ nhận diện giọng nói. Hãy nhập câu hỏi.')
     dialog.showModal()
@@ -247,13 +272,13 @@ function mountLive() {
     clearTimeout(sessionTimer)
     clearTurn()
     window.speechSynthesis?.cancel()
-    log.replaceChildren()
+    history.length=0; log.replaceChildren()
     opener?.focus()
   })
   industry.onchange = ()=>{
     clearTurn()
     microphoneEnabled = false
-    log.replaceChildren()
+    history.length=0; log.replaceChildren()
     refreshExample()
     idle()
   }
@@ -278,3 +303,23 @@ function mountLive() {
 }
 
 mountLive()
+
+// Decode the gateway's G.711 audio without storing the call or exposing a provider key.
+function waveURL(base64){
+  const samples=atob(base64)
+  const buffer=new ArrayBuffer(44+samples.length*2)
+  const view=new DataView(buffer)
+  const tag=(offset,text)=>[...text].forEach((c,i)=>view.setUint8(offset+i,c.charCodeAt(0)))
+  tag(0,'RIFF')
+  tag(8,'WAVEfmt ')
+  tag(36,'data')
+  for(const [i,value] of [[4,buffer.byteLength-8],[16,16],[24,8000],[28,16000],[40,buffer.byteLength-44]])
+    view.setUint32(i,value,true)
+  for(const [i,value] of [[20,1],[22,1],[32,2],[34,16]])view.setUint16(i,value,true)
+  for(let i=0;i<samples.length;i++){
+    const u=255-samples.charCodeAt(i)
+    const magnitude=(((u&15)*8+132)<<((u>>4)&7))-132
+    view.setInt16(44+i*2,(u&128)?-magnitude:magnitude,true)
+  }
+  return URL.createObjectURL(new Blob([buffer],{type:'audio/wav'}))
+}

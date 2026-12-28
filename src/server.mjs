@@ -187,7 +187,7 @@ export function createGateway(env,request=fetch,record=()=>{},speech,postCall,sd
   }
 
   const webSpeech=sandbox && mediaEnabled && env.YARDLINE_WEB_SPEECH==='1'
-    ? createWebSpeech({origin,path:path+'.web-speech',until:Date.parse(env.PUBLIC_VOICE_UNTIL),apiKey:env.CARTESIA_API_KEY})
+    ? createWebSpeech({origin,openAIKey:apiKey,path:path+'.web-speech',until:Date.parse(env.PUBLIC_VOICE_UNTIL),apiKey:env.CARTESIA_API_KEY})
     : null
   const server = createServer(async (req,res) => {
     if (req.url === '/health' && req.method === 'GET') return res.end('ok')
