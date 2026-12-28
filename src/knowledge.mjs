@@ -1,6 +1,7 @@
 // Responses are always drawn from one immutable, caller-selected profile.
 // The model can select a question, never supply a new response or invoke a tool.
 import {containsCredential} from './assistant-profile.mjs'
+import {vietnameseFaqWording} from './vietnamese-phrasing.mjs'
 
 const stop = new Set(('a an the i my we me you your could would please it is to for of in on and or as at do '+
   'does are can will have has about tell need some want like there this that what where how when time please').split(' '))
@@ -135,6 +136,11 @@ export function createLookup({apiKey,request=fetch,fastPhrasing=false}={}) {
       if(repaired.length)return none
     }
     if (fastPhrasing) {
+      const regional=vietnameseFaqWording(text)
+      if(regional!==text && regional){
+        const approved=profile.entries.filter(entry=>vietnameseFaqWording(normalize(entry.question))===regional)
+        if(approved.length)return approved.every(entry=>entry.answer===approved[0].answer) ? result(approved[0]) : none
+      }
       const spokenVariant=englishDisfluency(input)
       const alternative=spokenVariant && repair(spokenVariant)
       if(alternative && alternative!==text){

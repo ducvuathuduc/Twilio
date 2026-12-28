@@ -1,19 +1,19 @@
 import { englishVoices } from '../../src/voice-catalog.mjs'
 import { voiceModel } from '../../src/reason.mjs'
 
-const names = Object.keys(englishVoices)
+const names = [...Object.keys(englishVoices),'vi']
 export function voiceSamples() {
   return names.map(name=>'voice-'+name.toLowerCase()+'.m4a')
 }
 
 export function library() {
   return `<section class="section-title"><h1>Voice Library</h1>
-    <p>Compare the same correction in eight American English voices.</p></section>
+    <p>Listen to a voice, then select Use to try it in Assistants.</p></section>
     <div class="voice-tools"><input id="filter-voices" type="search" placeholder="Search voices" aria-label="Search voices">
       <span>Cartesia · Sonic 3.6</span></div>
-    <div class="voices">${names.map(name=>`<article data-name="${name}">
+    <div class="voices">${names.map(name=>`<article data-name="${name==='vi'?'Tiếng Việt Vietnamese vi-VN':name}">
       <button class="sample" data-voice="${name}" aria-label="Play ${name}"><span class="disc" aria-hidden="true">▶</span>
-      <span><strong>${name}</strong><small>English · US</small></span></button>
+      <span><strong>${name==='vi'?'Tiếng Việt':name}</strong><small>${name==='vi'?'Vietnamese · VN':'English · US'}</small></span></button>
       <a href="/assistants#voice=${name}" aria-label="Use ${name}">Use</a>
     </article>`).join('')}</div>
     <p class="no-voice" hidden>No voices match that search.</p><p class="voice-note" role="status"></p>`
@@ -29,7 +29,13 @@ const tabs = [
   ['Compliance','M12 2l9 4v6q0 6-9 10-9-4-9-10V6z'],
   ['Advanced','M3 5h18M3 12h18M3 19h18M8 2v6m8 1v6m-6 1v6']
 ]
-export function assistant() {
+export function assistant(profiles=[],industries={}) {
+  const questions=profiles.map(({industry,entries})=>{
+    const answers=[...new Set(entries.map(e=>e.answer))]
+    return {name:industries[industry],entries:entries.map(({question,answer})=>({
+      question,answer,clip:'/vi-'+industry+'-'+answers.indexOf(answer)+'.m4a'
+    }))}
+  })
   return `<div class="builder">
     <aside class="assistant-list"><h1>Assistants <a href="/docs">Docs ↗</a></h1>
       <div class="create-row"><button id="new-assistant">Create Assistant ＋</button><a href="/voices">Voices</a></div>
@@ -68,11 +74,18 @@ Move one pending delivery on the same service day. Ask for the missing site or t
 Cancel the previous approval. Read back the change and wait for keypad confirmation.</textarea></label>
         </div></section>
         <section data-pane="1" hidden><h3>Voice</h3><div>
-          <label>English voice<select id="voice-select">${names.map(name=>'<option>'+name+'</option>').join('')}</select></label>
+          <label>Voice<select id="voice-select">${names.map(name=>name==='vi'?'<option value="vi">Tiếng Việt</option>':'<option>'+name+'</option>').join('')}</select></label>
           <button id="preview-voice" class="sample" data-voice="Savannah"><span class="disc">▶</span> Play voice sample</button>
+          <div id="vi-test" hidden>
+            <label>Industry<select id="vi-industry"></select></label>
+            <label>Caller question<select id="vi-question" lang="vi"></select></label>
+            <button id="vi-play" type="button">Play response</button>
+            <p id="vi-reply" lang="vi" aria-live="polite"></p>
+            <script id="vi-catalog" type="application/json">${JSON.stringify(questions).replaceAll('<','\\u003c')}</script>
+          </div>
           <a href="/voices">Compare voices</a><p class="voice-note" role="status"></p>
         </div></section>
-        <section data-pane="2" hidden><h3>Transcriber</h3><div><p>Cartesia Ink 2 processes English speech at 8 kHz. New speech interrupts playback and revokes pending approval.</p><a href="/calls">Hear the example</a></div></section>
+        <section data-pane="2" hidden><h3>Transcriber</h3><div><p>Cartesia Ink 2 handles English calls. Vietnamese assistants use Ink Preview for speech recognition. New speech interrupts playback and revokes pending approval.</p><a href="/calls">Hear the example</a></div></section>
         <section data-pane="3" hidden><h3>Tools</h3><div><p>Read an exact receipt with MCP or pass a committed event to a job board.</p><a href="/integrations">Test duplicate delivery</a></div></section>
         <section data-pane="4" hidden><h3>Analysis</h3><div><p>Compare first audio times across 24 matched speech samples.</p><a href="/metrics">Open metrics</a></div></section>
         <section data-pane="5" hidden><h3>Monitors</h3><div><p>Choose a time limit for first audio and inspect each sample that exceeded it.</p><a href="/monitors">Set a threshold</a></div></section>

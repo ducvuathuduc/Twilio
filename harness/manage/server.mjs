@@ -1,3 +1,4 @@
+import {randomBytes} from 'node:crypto'
 import {customerCareGuidance} from '../../src/customer-care.mjs'
 import {englishVoices} from '../../src/voice-catalog.mjs'
 import {createLookup} from '../../src/knowledge.mjs'
@@ -28,6 +29,7 @@ const assets = {
   '/workflows.css':['workflows.css','text/css'],
   '/insights-ui.mjs':['insights-ui.mjs','text/javascript'],
   '/insights.css':['insights.css','text/css'],
+  '/voice-vi.m4a':['voice-vi.m4a','audio/mp4'],
   '/voice-library.mjs':['voice-library.mjs','text/javascript'],
   '/voice-library.css':['voice-library.css','text/css'],
   '/evals-ui.mjs':['evals-ui.mjs','text/javascript'],
@@ -49,6 +51,7 @@ const assets = {
   '/catalog.mjs':['catalog.mjs','text/javascript'],
   '/':['index.html','text/html'],
   '/app.mjs':['app.mjs','text/javascript'],
+  '/studio-language.mjs':['studio-language.mjs','text/javascript'],
   '/assistants-ui.mjs':['assistants-ui.mjs','text/javascript'],
   '/assistants.css':['assistants.css','text/css'],
   '/files.mjs':['files.mjs','text/javascript'],
@@ -108,7 +111,15 @@ export function createManagement({token,provider,squad,handsetPort,studioPort,ke
   }
   const files=new Map()
   const portLink = port => Number.isInteger(port) && port>1023 && port<=65535 ? 'http://127.0.0.1:'+port+'/' : null
+  let launchCode, launchUntil=0
+  const browserSessions=new Map()
   const ownerCommands = {
+    'POST /local-launch':body=>{
+      if(Object.keys(body).length)return null
+      launchCode=randomBytes(32).toString('base64url')
+      launchUntil=Date.now()+30000
+      return {code:launchCode}
+    },
     'GET /numbers':()=>provider.listNumbers(),
     'POST /reconcile':body=>activity.reconcile(body),
     'GET /routes':()=>router.snapshot(),
@@ -234,8 +245,24 @@ export function createManagement({token,provider,squad,handsetPort,studioPort,ke
       if(gzip)res.setHeader('Content-Encoding','gzip')
       return res.writeHead(200,{'Content-Type':type,'Content-Length':body.length}).end(body)
     }
+    const credential=/^Bearer ([a-zA-Z0-9_-]+)$/.exec(req.headers.authorization??'')?.[1]
+    for(const [key,until] of browserSessions)if(until<=Date.now())browserSessions.delete(key)
+    if(post && req.url==='/local-session'){
+      if(!credential || credential!==launchCode || Date.now()>=launchUntil)return fail(401,'unauthorized')
+      launchCode=undefined
+      const key=randomBytes(32).toString('base64url')
+      if(browserSessions.size>=8)browserSessions.delete(browserSessions.keys().next().value)
+      browserSessions.set(key,Date.now()+15*60*1000)
+      return send(200,{key})
+    }
+    const launched=browserSessions.has(credential)
+    if(launched && post && req.url==='/local-lock'){
+      browserSessions.delete(credential)
+      return send(200,{locked:true})
+    }
+    if(launched && req.url==='/local-launch')return fail(403,'forbidden')
     let actor
-    try { actor=access.authenticate(/^Bearer ([a-zA-Z0-9_-]+)$/.exec(req.headers.authorization??'')?.[1]) }
+    try { actor=access.authenticate(launched?token:credential) }
     catch {return fail(503,'access_unavailable')}
     if (!actor) {
       return failed() ? fail(401,'unauthorized') : fail(429,'rate_limited')

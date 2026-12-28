@@ -65,9 +65,14 @@ export async function buildShowcase({publicLine}={}) {
     'workspace-ui.mjs': load('workspace-ui.mjs'),
     'inspect.mjs':load('inspect.mjs'),
     'voices.mjs':load('voices.mjs'),
+    ...Object.fromEntries(catalog.filter(c=>c.language==='vi').flatMap(({industry,entries})=>
+      [...new Set(entries.map(e=>e.answer))].map((_,i)=>{
+        const name='vi-'+industry+'-'+i+'.m4a'
+        return [name,readFileSync(new URL(name,import.meta.url))]
+      }))),
     'observe.mjs':load('observe.mjs'),
     'checks.mjs':load('checks.mjs'),
-    ...Object.fromEntries(voiceSamples().map(name=>[name,readFileSync(new URL(name,import.meta.url))])),
+    ...Object.fromEntries(voiceSamples().map(name=>[name,readFileSync(new URL(name==='voice-vi.m4a'?'../manage/voice-vi.m4a':name,import.meta.url))])),
     'workspace.css': load('workspace.css'),
     'studio.mjs': load('studio.mjs'),
     'integrations.mjs': load('integrations.mjs').replace('../../src/dispatch-events.mjs','./dispatch-events.mjs'),

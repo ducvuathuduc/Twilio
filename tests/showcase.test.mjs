@@ -22,9 +22,10 @@ test('public Yardline build has only sample pages and assets, with no private cl
     ...['retail','logistics','hotel','bike','automotive','telecom','education','home-services','restaurant','electronics-repair','hvac'].flatMap(industry =>
       ['en','vi','es'].map(language => 'yardline-'+industry+'-'+language+'.json')),
     ...catalog.filter(t=>t.language==='en').map(t=>'care-'+t.industry+'.m4a'),
+    ...catalog.filter(t=>t.language==='vi').flatMap(t=>[0,1,2].map(i=>'vi-'+t.industry+'-'+i+'.m4a')),
     'example-1-0.m4a','example-1-1.m4a','example-1-2.m4a',
     'metrics.html','evaluations.html','checks.mjs','squads.html','squads.css','squads.mjs','issues.html','boards.html','sessions.html','chat-logs.html','outputs.html','monitors.html','chat.html','inspect.mjs',
-    ...['savannah','jameson','cathy','jo','dorothy','henry','kira','jordan'].map(name=>'voice-'+name+'.m4a')
+    ...['savannah','jameson','cathy','jo','dorothy','henry','kira','jordan','vi'].map(name=>'voice-'+name+'.m4a')
   ].sort())
   const home = files['index.html']
   assert.match(home,/href="\/docs"/)

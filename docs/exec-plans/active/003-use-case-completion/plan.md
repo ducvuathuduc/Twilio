@@ -184,3 +184,7 @@ Verified 28 routes at desktop and mobile widths, including Privacy saves, servic
 ## 29 December · Follow-up and timing
 
 Replayed all 37 prior misses with synthesized speech. Fifteen first replies were correct and 22 required a second turn. See the [field protocol](../../../research/customer-service-benchmark.md) for full-run failures. Fixed split punctuation and a split HVAC term. Protected incomplete clauses and verified short exact FAQs with delayed and revised checkpoints. The 5-run browser fixture median moved from 380 to 280 ms with mocked providers. Call Review passed desktop and mobile interaction checks. Deployment owner needs an active AWS CLI session. PSTN timing still needs a consenting external caller and a caller-side measurement.
+
+## 29 December · Voice language in the existing product
+
+Integrated Vietnamese into the homepage player, Voice Library, Assistants and the private voice launch. Removed the standalone Vietnamese route. The public build uses sample audio only. All 150 files matched the Lightsail responses byte for byte. Edge opened 26 public routes at 390 and 1512 px. Studio navigation covered 28 views. The full offline run passed 484 application and 10 harness tests. The [readiness review](../../../operations/vi-readiness.md) records remaining work for speech QA and operations. Next checks are human speech from Central Vietnam, actual handset latency, independent release review and verified recovery on a separate host.

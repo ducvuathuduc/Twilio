@@ -1,4 +1,6 @@
 // Recognize service requests locally. These outcomes are guidance, with no write authority.
+import { vietnameseHumanRequest } from './vietnamese-phrasing.mjs'
+
 const allowedLocales = new Set(['en-US', 'vi-VN', 'es-US'])
 
 const accountDetails = new Map([
@@ -15,7 +17,6 @@ const serviceRequests = new Map([
     clarify: /^(?:that one|the other one|please (?:do|change|fix) it|do the same for that one)$/u
   }],
   ['vi-VN', {
-    human: /^(?:(?:cho|giúp) (?:tôi|mình|em) |(?:tôi|mình|em) muốn )?(?:gặp|nói chuyện với|chuyển (?:máy|cuộc gọi) (?:cho|sang)) (?:một )?(?:nhân viên|người thật|quản lý|tổng đài viên)(?: với| ạ| nhé| nha| á| được không)?$/u,
     complaint: /^(?:(?:a lô|alo|ờ|ừm)(?: *[,.])? )?(?:(?:tôi|mình|em|tui) )?(?:(?:muốn|cần|xin) )?(?:gửi|nộp|ghi nhận|có|muốn|cần|xin) (?:một )?(?:khiếu nại|đơn khiếu nại|phản ánh)(?:$|[ ,.!?])/u,
     feedback: /(?:muốn|xin|có|gửi|để lại) (?:một )?(?:góp ý|lời góp ý|ý kiến góp ý)(?:$| )/u,
     clarify: /^(?:(?:cái|đơn|lịch) (?:đó|kia|còn lại)|(?:đổi|sửa|làm) (?:cái|đơn|lịch) (?:đó|kia|còn lại)(?: giúp (?:tôi|em|mình))?)$/u
@@ -81,7 +82,9 @@ export function customerCareGuidance(input, locale, channel) {
 
   const requests = serviceRequests.get(locale)
   const intents = ['human', 'complaint', 'feedback'].filter(intent =>
-    requests[intent].test(utterance) &&
+    (locale === 'vi-VN' && intent === 'human'
+      ? vietnameseHumanRequest(utterance)
+      : requests[intent].test(utterance)) &&
     !(locale === 'vi-VN' && intent === 'complaint' && conditionalComplaintVi.test(utterance)))
   if (intents.length > 1 || requests.clarify.test(utterance)) {
     return { intent: 'clarify', reason: 'other', text: copy.clarify }

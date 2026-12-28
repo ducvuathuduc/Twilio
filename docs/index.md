@@ -1,6 +1,6 @@
 # PourShift · Điều hướng kỹ thuật
 
-**Phase II.6** · [Kế hoạch 003](exec-plans/active/003-use-case-completion/plan.md) · [Console điều phối](operations/console.md) · [So sánh model thật](evidence/language/models.md) · [Thử Cartesia](evidence/voice/cartesia.md) · [Cổng phát hành hiện tại](evidence/releases/phase-ii-6.md).
+**Phase II.6** · [Kế hoạch 003](exec-plans/active/003-use-case-completion/plan.md) · [Kiểm tra phát hành bản tiếng Việt](operations/vi-readiness.md) · [Console điều phối](operations/console.md) · [So sánh model thật](evidence/language/models.md) · [Thử Cartesia](evidence/voice/cartesia.md) · [Cổng phát hành hiện tại](evidence/releases/phase-ii-6.md).
 
 **Track 1** · [25 nhóm ngoại lệ](specs/voice-exceptions.md) · [Nghiên cứu và giới hạn so sánh](references/voice-robustness.md).
 

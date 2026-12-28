@@ -385,7 +385,7 @@ select { display:block; width:100%; border:1px solid #abb9af; padding:12px; bord
 @media(max-width:380px){.frame{width:calc(100% - 24px)}.hero-inner{padding-inline:6px}.steps button{padding-inline:4px}}
 @media(prefers-reduced-motion:no-preference){
   @keyframes rush{from{transform:translate3d(-8%,-4%,0) scale(1.08)}to{transform:translate3d(8%,4%,0) scale(1.15)}}
-  @keyframes fade{from{opacity:.12;transform:translateY(18px)}to{opacity:1;transform:none}}
+  @keyframes fade{from{opacity:.85;transform:translateY(6px)}to{opacity:1;transform:none}}
   @keyframes pop{from{opacity:.15;transform:scale(.97) translateY(-6px)}}
   .speed{animation:rush 6s ease-in-out infinite alternate}
   .speed::after{animation:rush 3.8s ease-in-out infinite alternate-reverse}

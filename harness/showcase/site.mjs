@@ -86,20 +86,21 @@ function listen(audio) {
   }
   const chapter = document.getElementById('chapter')
   if (chapter) chapter.onchange = () => {
+    const vietnamese=chapter.value==='vi'
     const dispatch=Number.isFinite(Number(chapter.value))
-    const wave=JSON.parse(document.getElementById('call-waves').textContent)[dispatch?'dispatch':chapter.value]
+    const wave=JSON.parse(document.getElementById('call-waves').textContent)[vietnamese?'vi':dispatch?'dispatch':chapter.value]
     bars.forEach((bar,i)=>{
       bar.setAttribute('height',wave[i])
       bar.setAttribute('y',18-wave[i]/2)
     })
-    const path=dispatch?'/dispatch.m4a':'/care-'+chapter.value+'.m4a'
+    const path=vietnamese?'/voice-vi.m4a':dispatch?'/dispatch.m4a':'/care-'+chapter.value+'.m4a'
     if(audio.getAttribute('src')!==path){
       audio.pause()
       audio.src=path
     }
     const transcript=audio.parentElement.querySelector('.transcript-link')
-    transcript.href=dispatch?'/calls':'/businesses#sample-'+chapter.value
-    transcript.textContent=dispatch?'Simulated call · 37 seconds':'Simulated call · Read transcript'
+    transcript.href=vietnamese?'/assistants#voice=vi':dispatch?'/calls':'/businesses#sample-'+chapter.value
+    transcript.textContent=vietnamese?'Tiếng Việt · Use this voice':dispatch?'Simulated call · 37 seconds':'Simulated call · Read transcript'
     audio.currentTime=dispatch?Number(chapter.value):0
     update()
     start()

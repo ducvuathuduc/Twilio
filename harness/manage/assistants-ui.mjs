@@ -1,4 +1,90 @@
 import { catalog } from './catalog.mjs'
+import { studioTranslator } from './studio-language.mjs'
+
+const assistantVi = Object.freeze({
+  "Assistants": "Trợ lý",
+  "Create Assistant": "Tạo trợ lý",
+  "Choose assistant": "Chọn trợ lý",
+  "Search assistants": "Tìm trợ lý",
+  "Search by name": "Tìm theo tên",
+  "Assistant editor": "Chỉnh sửa trợ lý",
+  "Talk to assistant": "Gọi trợ lý",
+  "Save assistant": "Lưu trợ lý",
+  "Assistant sections": "Cấu hình trợ lý",
+  "General": "Chung",
+  "Voice": "Giọng nói",
+  "Knowledge": "Tri thức",
+  "Test": "Thử nghiệm",
+  "History": "Lịch sử",
+  "Compliance": "Tuân thủ",
+  "Call settings": "Cấu hình cuộc gọi",
+  "Assistant name": "Tên trợ lý",
+  "Greeting": "Lời chào",
+  "Fallback reply": "Câu trả lời dự phòng",
+  "Service case industry": "Ngành dịch vụ",
+  "Used to categorize any requests saved during this private call.": "Dùng để phân loại yêu cầu được lưu trong cuộc gọi nội bộ.",
+  "Configure the voice and language for the private handset.": "Chọn ngôn ngữ và giọng nói cho cuộc gọi nội bộ.",
+
+
+  "English": "Tiếng Anh",
+  "Choose the language used by the saved greeting and replies.": "Chọn cùng ngôn ngữ với lời chào và câu trả lời đã lưu.",
+  "Use public business information or sample data.": "Dùng thông tin công khai của doanh nghiệp hoặc dữ liệu mẫu.",
+  "Import JSON": "Nhập JSON",
+  "Add question": "Thêm câu hỏi",
+  "Test a saved assistant": "Thử trợ lý đã lưu",
+  "Question": "Câu hỏi",
+  "Answer": "Câu trả lời",
+  "What are your opening hours?": "Cửa hàng mở cửa lúc mấy giờ?",
+  "Ask": "Hỏi",
+  "Version history": "Lịch sử phiên bản",
+  "Restore version": "Khôi phục phiên bản",
+  "Restore": "Khôi phục",
+  "Previous versions appear after a saved change.": "Phiên bản cũ sẽ xuất hiện khi anh lưu thay đổi.",
+  "Start a private call": "Bắt đầu cuộc gọi nội bộ",
+  "Enter this code on the handset. This link works once and expires in 90 seconds.": "Nhập mã này trên điện thoại. Liên kết chỉ dùng được một lần và hết hạn sau 90 giây.",
+  "Open handset ↗": "Mở điện thoại thử ↗",
+  "Close": "Đóng",
+  "New assistant": "Trợ lý mới",
+  "Choose a starting point. Review the sample policies before saving.": "Chọn cách bắt đầu. Hãy kiểm tra chính sách mẫu trước khi lưu.",
+  "Industry": "Ngành",
+  "Language": "Ngôn ngữ",
+  "Start blank": "Tạo từ đầu",
+  "Use template": "Dùng mẫu",
+  "Could not prepare a call. Reload the saved assistant.": "Không chuẩn bị được cuộc gọi. Hãy tải lại trợ lý đã lưu.",
+  "No assistants found.": "Không tìm thấy trợ lý.",
+  "Create an assistant to add business knowledge.": "Tạo trợ lý để thêm thông tin doanh nghiệp.",
+  "Remove question ": "Xóa câu hỏi ",
+  "Version ": "Phiên bản ",
+  " · Unsaved changes": " · Chưa lưu thay đổi",
+  "Draft": "Bản nháp",
+  " · Read only": " · Chỉ xem",
+  "No saved assistants": "Chưa có trợ lý đã lưu",
+  "Restoring…": "Đang khôi phục…",
+  "Saving…": "Đang lưu…",
+  "This assistant changed since you opened it. Reopen the view, then apply your changes to the latest version.": "Trợ lý đã thay đổi từ lúc mở. Hãy tải lại rồi cập nhật phiên bản mới nhất.",
+  "Could not save this version. Check the fields and try again.": "Không lưu được phiên bản này. Hãy kiểm tra biểu mẫu rồi thử lại.",
+  "No template available for this language.": "Chưa có mẫu cho ngôn ngữ này.",
+  "Unsaved draft resumed.": "Đã mở lại bản nháp chưa lưu.",
+  "An assistant can have up to 60 questions. Remove some before importing.": "Một trợ lý hỗ trợ tối đa 60 câu hỏi. Xóa bớt trước khi nhập tệp.",
+  "Import a JSON array of question and answer pairs. Questions can have up to 160 characters and answers up to 350.": "Hãy nhập mảng JSON chứa các cặp câu hỏi và câu trả lời. Câu hỏi có tối đa 160 ký tự và câu trả lời có tối đa 350 ký tự.",
+  "Assistant saved.": "Đã lưu trợ lý.",
+  "Version restored and saved.": "Đã khôi phục và lưu phiên bản.",
+  "Enter a question.": "Hãy nhập câu hỏi.",
+  "Checking saved knowledge…": "Đang tìm trong thông tin đã lưu…",
+  "Matched question: ": "Câu hỏi khớp: ",
+  "Could not test this assistant. Try again.": "Không thử được trợ lý. Hãy thử lại.",
+  "Retail": "Bán lẻ",
+  "Logistics": "Vận chuyển",
+  "Hospitality": "Khách sạn",
+  "Bicycle repair": "Sửa xe đạp",
+  "Automotive": "Ô tô",
+  "Telecommunications": "Viễn thông",
+  "Education": "Giáo dục",
+  "Home services": "Dịch vụ tại nhà",
+  "Restaurants": "Nhà hàng",
+  "Electronics repair": "Sửa thiết bị điện tử",
+  "Heating & cooling": "Điện lạnh"
+})
 
 const labels = {name: 'Assistant name', greeting: 'Greeting', fallback: 'Fallback reply'}
 const limits = {name: 60, greeting: 240, fallback: 240, question: 160, answer: 350, count: 60}
@@ -62,6 +148,7 @@ function importEntries(text) {
 }
 
 export async function mountAssistants(root, api, session) {
+  const t = studioTranslator(session.locale, assistantVi)
   let state = await api('/assistants')
   const readOnly=session.role==='viewer'
   let current
@@ -72,80 +159,81 @@ export async function mountAssistants(root, api, session) {
   root.classList.add('as-ui')
   root.innerHTML = `
     <div class="as-layout">
-      <aside class="as-list" aria-label="Assistants">
-        <div class="as-list-head"><h1>Assistants</h1>${button('create', 'Create Assistant ' + icon('add'), 'as-button as-primary')}</div>
-        <button type="button" class="as-picker-toggle" aria-expanded="false" aria-controls="as-picker">Choose assistant</button>
+      <aside class="as-list" aria-label="${t("Assistants")}">
+        <div class="as-list-head"><h1>${t("Assistants")}</h1>${button('create', t('Create Assistant') + ' ' + icon('add'), 'as-button as-primary')}</div>
+        <button type="button" class="as-picker-toggle" aria-expanded="false" aria-controls="as-picker">${t("Choose assistant")}</button>
         <div id="as-picker" class="as-picker">
-        <label class="as-search"><span>Search assistants</span><input type="search" data-as="search" placeholder="Search by name"></label>
+        <label class="as-search"><span>${t("Search assistants")}</span><input type="search" data-as="search" placeholder="${t("Search by name")}"></label>
         <div class="as-items" data-as="items"></div>
         <p class="as-empty" data-as="empty"></p>
         </div>
       </aside>
-      <section class="as-editor" aria-label="Assistant editor">
+      <section class="as-editor" aria-label="${t("Assistant editor")}">
         <header class="as-editor-head">
           <div class="as-avatar">${icon('assistant')}</div>
           <div><h2 data-as="name-display"></h2><p data-as="revision"></p></div>
           <div class="as-editor-actions">
-            <button type="button" data-as="call" class="as-button" hidden>${icon('call')} Talk to assistant</button>
-            ${button('save', 'Save assistant', 'as-button as-primary')}
+            <button type="button" data-as="call" class="as-button" hidden>${icon('call')} ${t("Talk to assistant")}</button>
+            ${button('save', t("Save assistant"), 'as-button as-primary')}
           </div>
         </header>
-        <nav class="as-sections" aria-label="Assistant sections">
-          <button data-section="name" aria-current="true">${icon('assistant')} General</button>
-          <button data-section="voice">${icon('voice')} Voice</button>
-          <button data-section="entries">${icon('knowledge')} Knowledge</button>
-          <button data-section="ask-question">${icon('message')} Test</button>
-          <button data-section="history-controls">${icon('restore')} History</button>
-          <a class="as-compliance" href="#privacy" hidden>${icon('knowledge')} Compliance</a>
+        <nav class="as-sections" aria-label="${t("Assistant sections")}">
+          <button data-section="name" aria-current="true">${icon('assistant')} ${t("General")}</button>
+          <button data-section="voice">${icon('voice')} ${t("Voice")}</button>
+          <button data-section="entries">${icon('knowledge')} ${t("Knowledge")}</button>
+          <button data-section="ask-question">${icon('message')} ${t("Test")}</button>
+          <button data-section="history-controls">${icon('restore')} ${t("History")}</button>
+          <a class="as-compliance" href="#privacy" hidden>${icon('knowledge')} ${t("Compliance")}</a>
         </nav>
         <div class="as-main">
           <section class="as-panel">
-            <div class="as-panel-head"><h3>Call settings</h3></div>
+            <div class="as-panel-head"><h3>${t("Call settings")}</h3></div>
             <div class="as-panel-body as-fields">
-              <label>${labels.name}<input data-as="name" maxlength="${limits.name}" required autocomplete="off"></label>
-              <label>Service case industry<select data-as="call-industry"></select>
-                <small>Used to categorize any requests saved during this private call.</small></label>
-              <label class="as-wide">${labels.greeting}<textarea data-as="greeting" maxlength="${limits.greeting}" rows="2" required></textarea></label>
-              <label class="as-wide">${labels.fallback}<textarea data-as="fallback" maxlength="${limits.fallback}" rows="2" required></textarea></label>
+              <label>${t(labels.name)}<input data-as="name" maxlength="${limits.name}" required autocomplete="off"></label>
+              <label>${t("Service case industry")}<select data-as="call-industry"></select>
+                <small>${t("Used to categorize any requests saved during this private call.")}</small></label>
+              <label class="as-wide">${t(labels.greeting)}<textarea data-as="greeting" maxlength="${limits.greeting}" rows="2" required></textarea></label>
+              <label class="as-wide">${t(labels.fallback)}<textarea data-as="fallback" maxlength="${limits.fallback}" rows="2" required></textarea></label>
             </div>
           </section>
           <section class="as-panel">
-            <div class="as-panel-head"><div><h3>${icon('voice')} Voice</h3><p>Configure the voice and language for the private handset.</p></div></div>
+            <div class="as-panel-head"><div><h3>${icon('voice')} ${t("Voice")}</h3><p>${t("Configure the voice and language for the private handset.")}</p></div></div>
             <div class="as-panel-body as-fields">
-              <label>English voice<select data-as="voice"></select></label>
-              <label>Private call language<select data-as="call-language">
-                <option value="en-US">English</option>
+              <label>${t("Voice")}<select data-as="voice"></select></label>
+              <audio controls hidden preload="none" aria-label="Tiếng Việt" data-as="vi-preview" src="/voice-vi.m4a"></audio>
+              <label>${t("Language")}<select data-as="call-language">
+                <option value="en-US">${t("English")}</option>
                 <option value="vi-VN">Tiếng Việt</option>
                 <option value="es-US">Español</option>
-              </select><small>Choose the language used by the saved greeting and replies.</small></label>
+              </select><small>${t("Choose the language used by the saved greeting and replies.")}</small></label>
             </div>
           </section>
           <section class="as-panel">
             <div class="as-panel-head as-knowledge-head">
-              <div><h3>${icon('knowledge')} Knowledge</h3><p>Use public business information or sample data.</p></div>
-              ${button('import', icon('upload') + ' Import JSON')}
+              <div><h3>${icon('knowledge')} ${t("Knowledge")}</h3><p>${t("Use public business information or sample data.")}</p></div>
+              ${button('import', icon('upload') + ' ' + t('Import JSON'))}
               <input data-as="file" type="file" accept="application/json,.json" hidden>
             </div>
             <div class="as-panel-body">
               <div data-as="entries" class="as-entries"></div>
-              <div class="as-entry-actions">${button('add-entry', icon('add') + ' Add question')}<small data-as="count"></small></div>
+              <div class="as-entry-actions">${button('add-entry', icon('add') + ' ' + t('Add question'))}<small data-as="count"></small></div>
             </div>
           </section>
           <div class="as-secondary">
             <section class="as-panel">
-              <div class="as-panel-head"><h3>${icon('message')} Test a saved assistant</h3></div>
+              <div class="as-panel-head"><h3>${icon('message')} ${t("Test a saved assistant")}</h3></div>
               <div class="as-panel-body">
-                <label>Question<input data-as="ask-question" maxlength="${limits.question}" autocomplete="off" placeholder="What are your opening hours?"></label>
-                ${button('ask', 'Ask')}
+                <label>${t("Question")}<input data-as="ask-question" maxlength="${limits.question}" autocomplete="off" placeholder="${t("What are your opening hours?")}"></label>
+                ${button('ask', t("Ask"))}
                 <div class="as-answer" data-as="answer" role="status" hidden></div>
               </div>
             </section>
             <section class="as-panel">
-              <div class="as-panel-head"><h3>Version history</h3></div>
+              <div class="as-panel-head"><h3>${t("Version history")}</h3></div>
               <div class="as-panel-body" data-as="history-controls">
-                <label>Restore version<select data-as="history"></select></label>
-                ${button('restore', 'Restore')}
-                <p data-as="history-empty" class="as-hint">Previous versions appear after a saved change.</p>
+                <label>${t("Restore version")}<select data-as="history"></select></label>
+                ${button('restore', t("Restore"))}
+                <p data-as="history-empty" class="as-hint">${t("Previous versions appear after a saved change.")}</p>
               </div>
             </section>
           </div>
@@ -183,21 +271,21 @@ export async function mountAssistants(root, api, session) {
   }
   const dialog=document.createElement('dialog')
   dialog.className='launch-card'
-  dialog.innerHTML='<h2>Start a private call</h2><p>Enter this code on the handset. This link works once and expires in 90 seconds.</p><strong></strong><a class="as-button as-primary" target="_blank" rel="noopener">Open handset ↗</a><button type="button">Close</button>'
+  dialog.innerHTML=`<h2>${t("Start a private call")}</h2><p>${t("Enter this code on the handset. This link works once and expires in 90 seconds.")}</p><strong></strong><a class="as-button as-primary" target="_blank" rel="noopener">${t("Open handset ↗")}</a><button type="button">${t("Close")}</button>`
   root.append(dialog)
   const templateDialog = document.createElement('dialog')
   templateDialog.className = 'as-template-dialog'
   templateDialog.setAttribute('aria-labelledby', 'as-template-title')
   templateDialog.innerHTML = `
-    <header><h2 id="as-template-title">New assistant</h2>
-      <button type="button" class="as-button" data-as="cancel-template" aria-label="Close">${icon('close')}</button></header>
-    <p>Choose a starting point. Review the sample policies before saving.</p>
+    <header><h2 id="as-template-title">${t("New assistant")}</h2>
+      <button type="button" class="as-button" data-as="cancel-template" aria-label="${t("Close")}">${icon('close')}</button></header>
+    <p>${t("Choose a starting point. Review the sample policies before saving.")}</p>
     <div class="as-template-fields">
-      <label>Industry<select data-as="template-industry" autofocus></select></label>
-      <label>Language<select data-as="template-language"></select></label>
+      <label>${t("Industry")}<select data-as="template-industry" autofocus></select></label>
+      <label>${t("Language")}<select data-as="template-language"></select></label>
     </div>
     <p data-as="template-info" class="as-hint" role="status"></p>
-    <footer>${button('blank', 'Start blank')}${button('use-template', 'Use template', 'as-button as-primary')}</footer>`
+    <footer>${button('blank', t("Start blank"))}${button('use-template', t("Use template"), 'as-button as-primary')}</footer>`
   root.append(templateDialog)
   let expires
   const clearGrant=()=>{
@@ -222,7 +310,7 @@ export async function mountAssistants(root, api, session) {
       dialog.querySelector('strong').textContent=launch.challenge
       expires=setTimeout(()=>dialog.close(),Math.max(0,Date.parse(launch.expiresAt)-Date.now()))
       dialog.showModal()
-    } catch {if(!disposed)status('Could not prepare a call. Reload the saved assistant.',true)}
+    } catch {if(!disposed)status(t("Could not prepare a call. Reload the saved assistant."),true)}
     finally {if(!disposed)update()}
   }
   const status = (message, error = false) => {
@@ -268,7 +356,7 @@ export async function mountAssistants(root, api, session) {
       row.disabled = busy
       row.innerHTML = '<span class="as-item-icon">' + icon('assistant') + '</span><span><strong></strong><small></small></span>' + icon('chevron')
       row.querySelector('strong').textContent = item.name
-      row.querySelector('small').textContent = item.voice + ' · v' + item.revision
+      row.querySelector('small').textContent = ({'vi-VN':'Tiếng Việt','es-US':'Español'}[callSettings.get(item.id)?.locale]??item.voice) + ' · v' + item.revision
       row.onclick = () => {
         choose(item.id)
         if(matchMedia('(max-width:710px)').matches){
@@ -281,7 +369,7 @@ export async function mountAssistants(root, api, session) {
       return row
     }))
     find('empty').hidden = items.length > 0
-    find('empty').textContent = search ? 'No assistants found.' : 'Create an assistant to add business knowledge.'
+    find('empty').textContent = search ? t("No assistants found.") : t("Create an assistant to add business knowledge.")
   }
 
   function renderEntries() {
@@ -289,9 +377,9 @@ export async function mountAssistants(root, api, session) {
     list.replaceChildren(...current.entries.map((entry, index) => {
       const row = document.createElement('section')
       row.className = 'as-entry'
-      row.innerHTML = `<div class="as-entry-head"><h4>Question ${index + 1}</h4>${button('remove', icon('close'), 'as-button as-remove')}</div>
-        <label>Question<input maxlength="${limits.question}" autocomplete="off" required></label>
-        <label>Answer<textarea maxlength="${limits.answer}" rows="2" required></textarea></label>`
+      row.innerHTML = `<div class="as-entry-head"><h4>${t('Question')} ${index + 1}</h4>${button('remove', icon('close'), 'as-button as-remove')}</div>
+        <label>${t("Question")}<input maxlength="${limits.question}" autocomplete="off" required></label>
+        <label>${t("Answer")}<textarea maxlength="${limits.answer}" rows="2" required></textarea></label>`
       const question = row.querySelector('input')
       const answer = row.querySelector('textarea')
       question.value = entry.question
@@ -299,7 +387,7 @@ export async function mountAssistants(root, api, session) {
       question.oninput = () => { entry.question = question.value; update() }
       answer.oninput = () => { entry.answer = answer.value; update() }
       const remove = row.querySelector('button')
-      remove.setAttribute('aria-label', 'Remove question ' + (index + 1))
+      remove.setAttribute('aria-label', t("Remove question ") + (index + 1))
       remove.onclick = () => {
         current.entries.splice(index, 1)
         renderEntries()
@@ -315,13 +403,18 @@ export async function mountAssistants(root, api, session) {
   function update() {
     const saved = selectedItem()
     const dirty = changed()
+    root.dataset.unsaved = String(Boolean(saved ? dirty : isEditedDraft(current)))
     const canTest = Boolean(saved)
-    find('name-display').textContent = current.name.trim() || 'New assistant'
-    picker.textContent = current.name.trim() || 'Choose assistant'
-    find('revision').textContent = saved ? 'Version ' + saved.revision + (dirty ? ' · Unsaved changes' : '') : 'Draft'
+    find('name-display').textContent = current.name.trim() || t("New assistant")
+    picker.textContent = current.name.trim() || t("Choose assistant")
+    find('revision').textContent = saved ? t("Version ") + saved.revision + (dirty ? t(" · Unsaved changes") : '') : t("Draft")
     find('save').disabled = busy || !dirty
     for (const field of ['name', 'voice', 'call-language', 'call-industry', 'greeting', 'fallback', 'import', 'create']) find(field).disabled = busy
     for (const field of ['call-language', 'call-industry']) find(field).closest('label').hidden = !session?.handset || readOnly
+    const lang=find('call-language').value
+    find('voice').closest('label').hidden=lang!=='en-US'
+    find('vi-preview').hidden=lang!=='vi-VN'
+    if(lang!=='vi-VN')find('vi-preview').pause()
     find('add-entry').disabled = busy || current.entries.length >= limits.count
     for (const control of find('entries').querySelectorAll('input, textarea, button')) {
       control.disabled = busy || (control.tagName === 'BUTTON' && current.entries.length === 1)
@@ -336,7 +429,7 @@ export async function mountAssistants(root, api, session) {
       for(const key of ['create','import','save','add-entry'])find(key).hidden=true
       root.querySelector('.as-secondary').hidden=true
       for(const el of root.querySelectorAll('.as-main input,.as-main textarea,.as-main select,.as-main button')) el.disabled=true
-      find('revision').textContent=saved?'Version '+saved.revision+' · Read only':'No saved assistants'
+      find('revision').textContent=saved?t("Version ")+saved.revision+t(" · Read only"):t("No saved assistants")
       if(!saved) root.querySelector('.as-main').hidden=true
     }
   }
@@ -352,7 +445,7 @@ export async function mountAssistants(root, api, session) {
     find('ask-question').value = ''
     setAnswer(false)
     const history = saved?.history.filter((revision) => revision !== saved.revision).toSorted((a, b) => b - a) ?? []
-    find('history').replaceChildren(...history.map((revision) => new Option('Version ' + revision, String(revision))))
+    find('history').replaceChildren(...history.map((revision) => new Option(t("Version ") + revision, String(revision))))
     find('history-empty').hidden = history.length > 0
     status('')
     renderList()
@@ -375,7 +468,7 @@ export async function mountAssistants(root, api, session) {
     busy = true
     update()
     renderList()
-    status(path === '/restore' ? 'Restoring…' : 'Saving…')
+    status(path === '/restore' ? t("Restoring…") : t("Saving…"))
     try {
       if(path==='/assistants' && callSettings.has(key(current.id)))body.settings=callSettings.get(key(current.id))
       const next = await api(path, body)
@@ -397,8 +490,8 @@ export async function mountAssistants(root, api, session) {
     } catch (error) {
       if (!disposed) {
         status(/conflict|revision|stale/i.test(error.message) ?
-          'This assistant changed since you opened it. Reopen the view, then apply your changes to the latest version.' :
-          'Could not save this version. Check the fields and try again.', true)
+          t("This assistant changed since you opened it. Reopen the view, then apply your changes to the latest version.") :
+          t("Could not save this version. Check the fields and try again."), true)
       }
     } finally {
       if (!disposed) {
@@ -410,12 +503,13 @@ export async function mountAssistants(root, api, session) {
   }
 
   find('voice').required = true
-  const industryOptions = () => Object.entries(industries).map(([id, name]) => new Option(name, id))
-  find('call-industry').replaceChildren(new Option('General', 'general'), ...industryOptions())
+  const industryOptions = () => Object.entries(industries).map(([id, name]) => new Option(t(name), id))
+  find('call-industry').replaceChildren(new Option(t("General"), 'general'), ...industryOptions())
   find('template-industry').replaceChildren(...industryOptions())
   find('template-language').replaceChildren(
-    ...Object.entries(languages).map(([id, language]) => new Option(language.label, id))
+    ...Object.entries(languages).map(([id, language]) => new Option(t(language.label), id))
   )
+  find('template-language').value = session.locale === 'vi' ? 'vi' : 'en'
   find('voice').replaceChildren(...state.voices.map((voice) => new Option(voice, voice)))
   for (const field of ['name', 'voice', 'greeting', 'fallback']) {
     find(field).oninput = (event) => {
@@ -434,15 +528,15 @@ export async function mountAssistants(root, api, session) {
     const template = selectedTemplate()
     find('use-template').disabled = !template
     find('template-info').textContent = template
-      ? `${template.entries.length} sample questions and answers`
-      : 'No template available for this language.'
+      ? (session.locale === 'vi' ? `${template.entries.length} cặp câu hỏi và câu trả lời mẫu` : `${template.entries.length} sample questions and answers`)
+      : t("No template available for this language.")
   }
   for (const field of ['template-industry', 'template-language']) find(field).onchange = syncTemplate
   find('cancel-template').onclick = () => templateDialog.close()
   find('create').onclick = () => {
     if ((current.id ? drafts.get('') : isEditedDraft(current))) {
       choose(undefined)
-      status('Unsaved draft resumed.')
+      status(t("Unsaved draft resumed."))
       find('name').focus()
       return
     }
@@ -461,7 +555,7 @@ export async function mountAssistants(root, api, session) {
     const {locale, suffix, greeting, fallback} = languages[template.language]
     if (current.id && changed()) drafts.set(current.id, current)
     drafts.set('', {
-      ...empty(), name: industries[template.industry] + ' · ' + suffix,
+      ...empty(), name: studioTranslator(template.language, assistantVi)(industries[template.industry]) + ' · ' + suffix,
       greeting, fallback, entries:cloneEntries(template.entries)
     })
     callSettings.set('', {locale, industry:template.industry})
@@ -488,7 +582,7 @@ export async function mountAssistants(root, api, session) {
       if (disposed || busy || draft !== current) return
       const existing = current.entries.filter((entry) => entry.question.trim() || entry.answer.trim())
       if (existing.length + imported.length > limits.count) {
-        status('An assistant can have up to 60 questions. Remove some before importing.', true)
+        status(t("An assistant can have up to 60 questions. Remove some before importing."), true)
         return
       }
       current.entries = existing.concat(imported)
@@ -496,37 +590,37 @@ export async function mountAssistants(root, api, session) {
       update()
       status('Added ' + imported.length + (imported.length === 1 ? ' question.' : ' questions.'))
     } catch {
-      if (!disposed && draft === current) status('Import a JSON array of question and answer pairs. Questions can have up to 160 characters and answers up to 350.', true)
+      if (!disposed && draft === current) status(t("Import a JSON array of question and answer pairs. Questions can have up to 160 characters and answers up to 350."), true)
     }
   }
   find('save').onclick = () => {
-    if (validDraft()) mutate('/assistants', payload(current), 'Assistant saved.')
+    if (validDraft()) mutate('/assistants', payload(current), t("Assistant saved."))
   }
   find('restore').onclick = () => {
-    mutate('/restore', {id: current.id, revision: current.revision, target: Number(find('history').value)}, 'Version restored and saved.')
+    mutate('/restore', {id: current.id, revision: current.revision, target: Number(find('history').value)}, t("Version restored and saved."))
   }
   find('ask').onclick = async () => {
     const input = find('ask-question')
     const question = input.value.trim()
     if (!question) {
       input.focus()
-      setAnswer(true, 'Enter a question.')
+      setAnswer(true, t("Enter a question."))
       return
     }
     const draft = current
     busy = true
     update()
     renderList()
-    setAnswer(true, 'Checking saved knowledge…')
+    setAnswer(true, t("Checking saved knowledge…"))
     try {
       const response = await api('/ask', {id: current.id, question})
       if (disposed || current !== draft) return
       setAnswer(true, response.answer)
       const source = document.createElement('small')
-      source.textContent = response.matched && response.question ? 'Matched question: ' + response.question : 'Fallback reply'
+      source.textContent = response.matched && response.question ? t("Matched question: ") + response.question : t("Fallback reply")
       find('answer').append(source)
     } catch {
-      if (!disposed) setAnswer(true, 'Could not test this assistant. Try again.')
+      if (!disposed) setAnswer(true, t("Could not test this assistant. Try again."))
     } finally {
       if (!disposed) {
         busy = false

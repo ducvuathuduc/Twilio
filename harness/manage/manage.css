@@ -96,3 +96,23 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
  @keyframes view-in{from{opacity:.4;transform:translateY(3px)}to{opacity:1;transform:none}}
 }
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+.unlock-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.studio-language{background:white;border:1px solid var(--line);border-radius:7px;padding:6px;font-size:12px;min-height:32px}
+.view-loading{padding:20px;color:#5f666a}
+.view-loading:has(+ div:not(:empty)){position:absolute;clip-path:inset(50%);padding:0}
+.rail-footer{display:flex;align-items:center;gap:6px;margin-top:auto}
+.rail-footer #lock{width:auto;flex:1;margin:0;font-size:12px}
+@media(min-width:961px){
+ .compact .rail-footer{flex-direction:column}
+ .compact .rail-footer #lock{width:100%;overflow-wrap:anywhere}
+ .compact .studio-language{max-width:100%;padding:3px}
+}
+@media(max-width:960px){
+ .rail-footer{margin:0}
+ .rail-footer #lock{padding-inline:8px}
+}
+@media(max-width:365px){
+ #rail{gap:5px;padding-inline:7px}
+ #rail .brand{font-size:20px;padding-inline:2px}
+ #rail-toggle{padding-inline:7px}
+}

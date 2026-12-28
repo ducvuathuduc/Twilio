@@ -54,7 +54,7 @@ ${script ? '<script type="module" src="/'+script+'.mjs"></script>' : ''}
 <a class="skip-link" href="#main">Skip to content</a>
 <div class="announcement"><span>What if the call drops after approval?</span><a href="/replay">See the replay</a></div>
 <header class="site-header"><div class="frame">${wordmark}
-<nav id="links" aria-label="Main">${nav}<a class="mobile" href="/ledger">Ledger</a><a class="mobile" href="/handset">Get started</a></nav>
+<nav id="links" aria-label="Main">${nav}<a class="mobile" href="/ledger">Ledger</a><a class="mobile" href="/assistants">Get started</a></nav>
 <div class="header-actions"><a href="/desk">Desk</a><a class="button" href="/studio">Try simulator</a><a class="button soft" href="/assistants">Get started</a></div>
 <button id="menu" aria-label="Menu" aria-controls="links" aria-expanded="false"><i></i></button>
 </div></header>
@@ -95,7 +95,7 @@ function player(transcript = "/calls") {
   return `<div class="player${hero ? ' chapter-player' : ''}">
     ${hero?'<script id="call-waves" type="application/json">'+json(waves)+'</script>':''}
     <audio preload="metadata" src="${hero?'/care-retail.m4a':'/dispatch.m4a'}"></audio>
-    ${hero ? '<select id="chapter" aria-label="Sample call by industry">'+samples+'<option value="0">Dispatch · Reschedule a delivery</option><option value="6.16">Correct the jobsite</option><option value="21.68">Recover a receipt</option></select>' : ''}
+    ${hero ? '<select id="chapter" aria-label="Sample call by industry">'+samples+'<option value="vi">Tiếng Việt · Đổi lịch hẹn</option><option value="0">Dispatch · Reschedule a delivery</option><option value="6.16">Correct the jobsite</option><option value="21.68">Recover a receipt</option></select>' : ''}
     <button id="play" aria-label="Play sample call"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3l15 9L6 21z"/><path d="M5 4h5v16H5zm9 0h5v16h-5z"/></svg></button>
     <div class="track"><div><strong>Hear the call</strong><time id="elapsed">0:00 / 0:37</time></div>
       <div class="seek"><svg viewBox="0 0 480 36" preserveAspectRatio="none" aria-hidden="true">${bars}</svg>
@@ -219,7 +219,7 @@ export function publicPages(snapshot,rows) {
       `yardline-${industry}-${language}.json`, JSON.stringify(entries,null,2)+'\n'
     ])),
     'calls.html':page('calls','Listen to the call',calls()),
-    'assistants.html':page('assistants','Assistants',assistant(),'voices'),
+    'assistants.html':page('assistants','Assistants',assistant(catalog.filter(c=>c.language==='vi'),industryNames),'voices'),
     'voices.html':page('voices','Voice Library',library(),'voices'),
     'studio.html':page('studio','Dispatch simulator',studio(rows),'studio'),
     'integrations.html':page('integrations','Integrations',integrations(event),'integrations'),

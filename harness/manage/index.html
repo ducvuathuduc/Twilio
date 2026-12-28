@@ -9,7 +9,9 @@
 </head>
 <body>
 <section id="unlock">
-  <div><div class="brand"><img src="/mark.svg" width="29" height="29" alt="">yardline</div>
+  <div><div class="unlock-head"><div class="brand"><img src="/mark.svg" width="29" height="29" alt="">yardline</div>
+    <select class="studio-language" aria-label="Display language"><option value="en" lang="en">EN</option><option value="vi" lang="vi">VI</option></select>
+    </div>
     <h1>Open your workspace</h1><p>Choose the management token file from your local studio to manage assistants, phone numbers and keys.</p>
     <label for="access">Management token</label><input type="password" id="access" autocomplete="off" spellcheck="false">
     <button id="login">Unlock workspace</button>
@@ -59,7 +61,10 @@
       <a href="#privacy"><svg viewBox="0 0 24 24"><path d="M12 2l9 4v5q0 7-9 11-9-4-9-11V6zM8 12l3 3 5-6"/></svg>Privacy</a>
       <a href="#members"><svg viewBox="0 0 24 24"><path d="M12 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0zM1 21v-3a7 5 0 0114 0v3M16 4a4 4 0 010 7m2 3q4 1 4 6"/></svg>Members</a>
     </nav>
-    <button id="lock">Lock workspace</button>
+    <div class="rail-footer">
+      <select class="studio-language" aria-label="Display language"><option value="en" lang="en">EN</option><option value="vi" lang="vi">VI</option></select>
+      <button id="lock">Lock workspace</button>
+    </div>
   </aside>
   <main id="view"></main>
 </div>

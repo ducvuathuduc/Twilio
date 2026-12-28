@@ -64,7 +64,7 @@ async function fixture(t) {
   const owner=as(tenant.token)
   const editor=await owner('/members',{role:'editor',label:'Front desk'})
   const viewer=await owner('/members',{role:'viewer',label:'Auditor'})
-  return {root,owner,editor:as(editor.token),editorId:editor.member.id,viewer:as(viewer.token),
+  return {as,root,owner,editor:as(editor.token),editorId:editor.member.id,viewer:as(viewer.token),
     log,socket,transcripts,recognition,speech}
 }
 
@@ -467,4 +467,18 @@ test('privacy settings isolate organizations and suppress new Composer history a
   assert.equal((await editor('/compose',query)).matched,true)
   assert.deepEqual((await viewer('/chats')).items,[])
   assert.equal((await editor('/ask',query)).matched,true)
+})
+
+test('local launch requires the root credential and consumes a single short-lived grant',async t=>{
+  const {root,as,owner}=await fixture(t)
+  await owner('/local-launch',{},403)
+  const {code}=await root('/local-launch',{})
+  await as(code)('/session',undefined,401)
+  const {key}=await as(code)('/local-session',{})
+  await as(code)('/local-session',{},401)
+  const browser=as(key)
+  assert.equal((await browser('/session')).memberId,'root')
+  await browser('/local-launch',{},403)
+  await browser('/local-lock',{})
+  await browser('/session',undefined,401)
 })

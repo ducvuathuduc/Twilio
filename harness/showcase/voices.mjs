@@ -39,6 +39,25 @@ if (filter) filter.oninput = () => {
 const select = document.getElementById('voice-select')
 if (select) {
   const get = id => document.getElementById(id)
+  const catalog=JSON.parse(get('vi-catalog').textContent)
+  const industry=get('vi-industry'),question=get('vi-question')
+  industry.replaceChildren(...catalog.map(({name})=>new Option(name)))
+  function refreshQuestions(){
+    reset()
+    get('vi-reply').textContent=''
+    const entries=catalog[industry.selectedIndex].entries
+    question.replaceChildren(...entries.map(({question})=>new Option(question)))
+  }
+  industry.onchange=refreshQuestions
+  question.onchange=()=>{reset();get('vi-reply').textContent=''}
+  get('vi-play').onclick=async()=>{
+    reset()
+    const {answer,clip}=catalog[industry.selectedIndex].entries[question.selectedIndex]
+    get('vi-reply').textContent=answer
+    audio.src=clip
+    try{await audio.play()}catch(error){if(error.name!=='AbortError')notice.textContent='Unable to play this response.'}
+  }
+  refreshQuestions()
   const profiles = [
     {name:'Dispatch assistant',voice:'Savannah'},
     {name:'East dispatch',voice:'Jameson'},
@@ -67,7 +86,7 @@ if (select) {
       const detail = document.createElement('small')
       const providers = document.createElement('span')
       providers.textContent = ' · Cartesia · OpenAI'
-      detail.append(voice,providers)
+      detail.append(voice==='vi'?'Tiếng Việt':voice,providers)
       button.append(detail)
       button.setAttribute('aria-pressed',String(index===active))
       button.onclick = () => choose(index)
@@ -147,12 +166,21 @@ if (select) {
     reset()
     status.textContent = profiles[active].voice===select.value ? '' : 'Unsaved voice selection'
     const voice = select.value
-    document.getElementById('active-voice').textContent = voice
+    get('vi-test').hidden=voice!=='vi'
+    document.getElementById('active-voice').textContent = select.selectedOptions[0].textContent
     const preview = document.getElementById('preview-voice')
     preview.dataset.voice = voice
     preview.setAttribute('aria-label','Play '+voice)
     const link = document.querySelector('.speak-link')
+    if(!link.dataset.original)link.dataset.original=link.href
+    link.href=link.dataset.original
+    link.onclick=null
     if(link.dataset.live==='true') link.hash='voice='+voice
+    if(voice==='vi'){
+      link.onclick=e=>{e.preventDefault();activate('1');industry.focus()}
+      link.href='#vi-test'
+      link.textContent='Try a question'
+    }else link.textContent=link.dataset.live==='true'?'Talk to assistant':'Guided call'
     history.replaceState(null,'','#voice='+voice)
   }
   choose(0)

@@ -19,9 +19,9 @@ export function workspace(html,route) {
   ).join('')+'</section>').join('')
   const rail = `<aside class="app-rail">
     <a class="app-logo" href="/"><img src="/mark.svg" alt="" width="28" height="28">yardline</a>
-    <div class="app-name">Ready-mix dispatch</div>
+    <div class="app-name">Voice agents</div>
     ${route==='handset'?'':'<label class="search"><input type="search" aria-label="Search navigation" placeholder="Search"><kbd>Ctrl K</kbd></label>'}
-    <details class="mobile-nav"><summary>Workspace</summary><nav aria-label="Workspace">${links}</nav></details>
+    <details class="mobile-nav"><summary>Menu</summary><nav aria-label="Workspace">${links}</nav></details>
     <nav class="desktop-nav" aria-label="Workspace">${links}</nav><p hidden class="no-links">No matches</p>
     <a class="app-foot" href="/safety">Safeguards</a>
   </aside>`

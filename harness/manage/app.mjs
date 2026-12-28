@@ -1,3 +1,5 @@
+import { studioLocale, studioRoutesVi, studioTranslator } from './studio-language.mjs'
+
 // Only registered views may load a module. The URL never supplies an import path.
 const views=new Map([
   ['#analytics',['quality-ui','quality','mountQuality']],
@@ -47,13 +49,22 @@ async function loadView(tab){
 }
 const get = id => document.getElementById(id)
 let token, cleanup, generation = 0, expiry, session
+const languageKey = 'yardline-studio-language'
+let locale = 'en'
+try { locale = studioLocale(localStorage.getItem(languageKey)) } catch { /* Storage can be disabled. */ }
+let t = studioTranslator(locale)
 function clearView() {
   generation++
   cleanup?.()
   cleanup = null
   get('view').replaceChildren()
 }
+let launched=false
 function lock() {
+  if(launched && token){
+    void fetch('/local-lock',{method:'POST',headers:{Authorization:'Bearer '+token},keepalive:true,redirect:'error'}).catch(()=>{})
+    launched=false
+  }
   token = null
   session = null
   clearTimeout(expiry)
@@ -87,10 +98,18 @@ async function render() {
   if (!session) return
   const links=[...document.querySelectorAll('#rail a[href^="#"]')]
   const tab=links.some(link=>!link.hidden && link.hash===location.hash)?location.hash:'#assistants'
+  const localizedView=['#assistants','#calls','#integrations','#voices'].includes(tab)
+  if (locale==='vi' && !localizedView) mount.lang='en'
+  document.title = links.find(link=>link.hash===tab).title + ' · Yardline'
   for (const link of links) {
     if (link.hash===tab) link.setAttribute('aria-current','page')
     else link.removeAttribute('aria-current')
   }
+  const loading=document.createElement('p')
+  loading.setAttribute('role','status')
+  loading.className='view-loading'
+  loading.textContent=t('Loading…')
+  mount.before(loading)
   const scopedApi=(path,body)=>{
     if(version!==generation)throw Error('View closed')
     return api(path,body)
@@ -106,15 +125,25 @@ async function render() {
         refresh:()=>scopedApi('/squad'),tryRoute:text=>scopedApi('/route',{text})})
     } else {
       const current=tab.slice(1)
-      const dispose=await screen(mount,scopedApi,{...session,activityTab:current,memberTab:current,monitorTab:current})
+      const dispose=await screen(mount,scopedApi,{...session,activityTab:current,memberTab:current,monitorTab:current,locale})
       if (generation===version) cleanup=dispose
       else dispose?.()
+    }
+    if (generation===version && locale==='vi') {
+      const heading=mount.querySelector('h1')
+      if (heading && !localizedView) {
+        const text = studioRoutesVi[tab]
+        for (const child of heading.childNodes) if (child.nodeType===Node.TEXT_NODE) child.remove()
+        heading.append(text)
+        heading.lang='vi'
+      }
     }
   } catch {
     if(version!==generation)return
     mount.className='note'
-    mount.textContent='Unable to open this view. Check your connection and unlock the workspace again.'
-  }
+    mount.lang=locale
+    mount.textContent=t('Unable to open this view. Check your connection and unlock the workspace again.')
+  } finally { loading.remove() }
 }
 async function login(value) {
   get('error').textContent=''
@@ -127,7 +156,7 @@ async function login(value) {
     session=await api('/session')
     const root=session.memberId==='root'
     get('org-name').textContent=session.organizationName
-    get('role').textContent=session.role
+    get('role').textContent=t(session.role)
     for(const link of document.querySelectorAll('#rail a[href^="#"]')){
       link.hidden=(!root && ['#numbers','#keys','#integrations'].includes(link.hash))
         ||(!['admin','owner'].includes(session.role) && ['#members','#staff'].includes(link.hash))
@@ -146,7 +175,7 @@ async function login(value) {
     await render()
   } catch {
     lock()
-    get('error').textContent='Unable to unlock. Check the studio token and try again.'
+    get('error').textContent=t('Unable to unlock. Check the studio token and try again.')
   }
 }
 get('rail-toggle').onclick=event=>{
@@ -159,20 +188,57 @@ get('access').onkeydown=e=>{if(e.key==='Enter')login(get('access').value)}
 get('file').onchange=async e=>{
   const file=e.target.files[0]
   if(file && file.size<=256) await login(await file.text())
-  else get('error').textContent='Select the small token file created by this studio.'
+  else get('error').textContent=t('Select the small token file created by this studio.')
 }
 window.addEventListener('hashchange',render)
 window.addEventListener('pagehide',lock)
 
 const query=get('nav-query')
 const links=[...document.querySelectorAll('#rail-nav a')]
+const words=[...document.querySelectorAll('#unlock h1,#unlock p:not(#error),#unlock label,#login,#rail-nav small,#rail-nav a,#rail-toggle,#lock')]
+  .map(element=>({element,text:[...element.childNodes].find(child=>child.nodeType===Node.TEXT_NODE && child.textContent.trim())}))
+  .filter(({text})=>text)
+  .map(({element,text})=>({element,text,english:text.textContent.trim()}))
+const languageSelectors=[...document.querySelectorAll('.studio-language')]
+
+function applyLanguage() {
+  t=studioTranslator(locale)
+  document.documentElement.lang=locale
+  document.title=t('Yardline · Management')
+  for(const {element,text,english} of words){
+    const translated=locale==='vi' && element.hash && studioRoutesVi[element.hash]
+    text.textContent=translated || t(english)
+  }
+  for(const link of links)link.title=link.textContent.trim()
+  for(const select of languageSelectors){
+    select.value=locale
+    select.setAttribute('aria-label',t('Display language'))
+  }
+  get('rail-nav').setAttribute('aria-label',t('Manage'))
+  query.setAttribute('aria-label',t('Search navigation'))
+  query.placeholder=t('Search')
+  get('role').textContent=session ? t(session.role) : ''
+  collapse(get('workspace').classList.contains('compact'))
+  filterRail()
+}
 for(const link of links){
-  link.title=link.textContent.trim()
   link.addEventListener('click',()=>{get('rail-toggle').setAttribute('aria-expanded','false')})
 }
+for(const select of languageSelectors)select.onchange=()=>{
+  if(get('view').querySelector('[data-unsaved="true"]') && !window.confirm(t('Switching language will discard this unsaved assistant draft. Continue?'))){
+    select.value=locale
+    return
+  }
+  locale=studioLocale(select.value)
+  try { localStorage.setItem(languageKey,locale) } catch { /* The current page can still switch. */ }
+  get('error').textContent=''
+  applyLanguage()
+  if(session)void render()
+}
+const searchable=value=>value.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'').replaceAll('đ','d')
 function filterRail(){
-  const search=query.value.toLowerCase().trim()
-  for(const link of links)link.classList.toggle('filtered',!link.title.toLowerCase().includes(search))
+  const search=searchable(query.value.trim())
+  for(const link of links)link.classList.toggle('filtered',!searchable(link.title).includes(search))
 }
 query.oninput=filterRail
 query.onkeydown=e=>{
@@ -181,11 +247,12 @@ query.onkeydown=e=>{
 }
 function collapse(value){
   get('workspace').classList.toggle('compact',value)
-  const label=value?'Expand sidebar':'Collapse sidebar'
+  const label=t(value?'Expand sidebar':'Collapse sidebar')
   get('collapse').setAttribute('aria-label',label)
   get('collapse').title=label
 }
 get('collapse').onclick=()=>collapse(!get('workspace').classList.contains('compact'))
+applyLanguage()
 document.addEventListener('keydown',event=>{
   if(!token || !(event.ctrlKey||event.metaKey)||event.key.toLowerCase()!=='k'||document.querySelector('dialog[open]'))return
   event.preventDefault()
@@ -193,3 +260,17 @@ document.addEventListener('keydown',event=>{
   get('rail-toggle').setAttribute('aria-expanded','true')
   query.focus()
 })
+
+async function openLocalStudio(){
+  const match=/^#open=([a-zA-Z0-9_-]{43})$/.exec(location.hash)
+  if(!match)return
+  history.replaceState(null,'','#assistants')
+  try{
+    const response=await fetch('/local-session',{method:'POST',headers:{Authorization:'Bearer '+match[1]},cache:'no-store',redirect:'error'})
+    if(!response.ok)throw Error('expired')
+    const {key}=await response.json()
+    launched=true
+    await login(key)
+  }catch{lock()}
+}
+void openLocalStudio()
