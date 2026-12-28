@@ -86,4 +86,4 @@ Compared [Assistants](https://mobbin.com/screens/f6b03c24-1c95-4e8f-b8c9-1260b15
 
 ## Call review
 
-[Call detail](https://mobbin.com/screens/007a4823-5c3d-4016-b2d1-8637a49cb015) and [Logs](https://mobbin.com/screens/d7c848ea-9078-46ef-b2b8-444f98b56256) informed the inspector in Call logs. Overview, Timeline and Latency use local browser events. Filters separate session, speech and playback. The timeline keeps at most 100 events per call, including the terminal event. No recordings or transcript text are added. The comparison covered desktop and a 390-pixel Yardline adaptation.
+[Call detail](https://mobbin.com/screens/007a4823-5c3d-4016-b2d1-8637a49cb015) and [Logs](https://mobbin.com/screens/d7c848ea-9078-46ef-b2b8-444f98b56256) informed the inspector in Call logs. Overview, Timeline and Latency use local browser events. Filters separate session, speech and service events. The timeline keeps at most 100 events per call, including the terminal event. No recordings or transcript text are added. The comparison covered desktop and a 390-pixel Yardline adaptation.
