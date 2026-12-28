@@ -25,7 +25,9 @@ const views=new Map([
   ['#notifiers',['monitors-ui','monitors','mountMonitors']],
   ['#calls',['activity-ui','activity','mountActivity']],
   ['#integrations',['activity-ui','activity','mountActivity']],
-  ['#metrics',['activity-ui','activity','mountActivity']]
+  ['#metrics',['metrics-ui','metrics','mountMetrics']],
+  ['#connections',['connections-ui','connections','mountConnections']],
+  ['#privacy',['privacy-ui','privacy','mountPrivacy']]
 ])
 const styles=new Map()
 async function loadView(tab){

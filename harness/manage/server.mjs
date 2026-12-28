@@ -16,6 +16,12 @@ import { numberRoutes } from './number-routes.mjs'
 const local = '127.0.0.1'
 const read = file => readFileSync(new URL(file,import.meta.url))
 const assets = {
+  '/metrics-ui.mjs':['metrics-ui.mjs','text/javascript'],
+  '/metrics.css':['metrics.css','text/css'],
+  '/connections-ui.mjs':['connections-ui.mjs','text/javascript'],
+  '/connections.css':['connections.css','text/css'],
+  '/privacy-ui.mjs':['privacy-ui.mjs','text/javascript'],
+  '/privacy.css':['privacy.css','text/css'],
   '/quality-ui.mjs':['quality-ui.mjs','text/javascript'],
   '/quality.css':['quality.css','text/css'],
   '/workflows-ui.mjs':['workflows-ui.mjs','text/javascript'],
@@ -129,9 +135,15 @@ export function createManagement({token,provider,squad,handsetPort,studioPort,ke
   const staffToken=createStaffTokenIssuer(staffEnv)
   const localAnswer=createLookup({fastPhrasing:true})
   const commands = {
+    'GET /privacy':['read',actor=>access.privacy(actor)],
+    'POST /privacy':['manage',(actor,input)=>{
+      const policy=access.savePrivacy(actor,input)
+      if(!policy.storeChatMetadata)spaces.get(actor).chats=[]
+      return policy
+    }],
     'GET /evals':['read',actor=>spaces.evaluations(actor).list()],
     'POST /evals':['edit',(actor,input)=>Object.keys(input).length?null:spaces.evaluations(actor).run()],
-    'GET /chats':['read',actor=>({items:spaces.get(actor).chats??[]})],
+    'GET /chats':['read',actor=>({items:access.privacy(actor).storeChatMetadata?(spaces.get(actor).chats??[]):[]})],
     'POST /compose':['edit',async(actor,{id,question})=>{
       const workspace=spaces.get(actor)
       const profile=workspace.assistants.get(id)
@@ -142,6 +154,7 @@ export function createManagement({token,provider,squad,handsetPort,studioPort,ke
         ? {matched:false,question:null,answer:guidance.text,intent:guidance.intent}
         : await localAnswer(profile,question)
       if(!access.can(actor,'edit'))return null
+      if(!access.privacy(actor).storeChatMetadata)return result
       const rows=workspace.chats??=[]
       rows.unshift({assistant:profile.name,revision:profile.revision,matched:result.matched,guided:Boolean(result.intent),at:new Date().toISOString()})
       if(rows.length>100)rows.pop()
@@ -186,7 +199,7 @@ export function createManagement({token,provider,squad,handsetPort,studioPort,ke
       const scope=spaces.get(actor)
       const assistant=scope.assistants.get(body.id)
       if (!assistant || typeof body.question!=='string' || !body.question.trim() || body.question.length>320) return null
-      return scope.lookup(assistant,body.question)
+      return spaces.lookupFor(actor)(assistant,body.question)
     }],
     'POST /squad':['edit',(actor,body)=>spaces.get(actor).squad.save(body)],
     'POST /route':['read',(actor,body)=>spaces.get(actor).squad.tryRoute(body.text)]

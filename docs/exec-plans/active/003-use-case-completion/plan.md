@@ -176,3 +176,7 @@ Implemented English speech repairs, bounded Vietnamese FAQ checkpoints and the t
 ## 29 December · English support
 
 Local review caught premature topic confirmation and a fallback displayed while a clarification was playing. Fixed both by separating pending and acknowledged suggestions and sending only the validated reply to the handset. 80 targeted checks passed. The [field audit](../../../research/customer-service-benchmark.md) separates scripted English, live speech recognition, clarification and refusal. Next owner is browser QA for output timing and lost acknowledgments.
+
+## 29 December · Studio and stock speech
+
+Verified 28 routes at desktop and mobile widths, including Privacy saves, service views and Boards. Workspace tests cover role checks, stale revisions and clearing chat summaries. Corrected the English preparation command to select the English speaker and separated prior cache keys. Next owner is voice QA for paired handset timing and listening. Browser checks establish neither PSTN timing nor exact native mobile parity.

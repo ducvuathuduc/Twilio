@@ -79,3 +79,7 @@ The [Vapi Workflows web reference](https://mobbin.com/screens/f7a20299-95b1-49c0
 ## Quality Analytics and Vietnamese voice QA
 
 Quality Analytics combines the current workspace's recent browser calls, offline evaluations and service case summaries. Filters change the sampled population. A passed fixture is independent of a completed service action. The page follows the [Vapi Metrics](https://mobbin.com/screens/fbd362c9-f7fe-46a4-a8cf-bc676e25ffdc) and [Call Logs](https://mobbin.com/screens/fe07a1db-3fb1-45ed-ba5e-54aecdc9aed7) web references, adapted to Yardline's light mint controls. Desktop and mobile navigation were checked on 26 routes.
+
+## Studio comparison on 29 December
+
+Compared [Assistants](https://mobbin.com/screens/f6b03c24-1c95-4e8f-b8c9-1260b1583121) and the Metrics reference above with the private Studio. Adjusted the assistant picker, voice controls and tool detail navigation. Connections and Privacy bring the total to 28 routes. Browser checks at 1512 and 390 pixels cover navigation and overflow. The mobile layout is a Yardline adaptation. No native Vapi iOS capture was available for a pixel comparison.

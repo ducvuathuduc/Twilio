@@ -1,0 +1,22 @@
+.privacy-view{color:#191d1c;font-size:14px}
+.privacy-view header{display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding:15px 24px}
+.privacy-view h1{font-size:18px;letter-spacing:-.04em}
+.privacy-view button{background:#08786a;border-radius:7px;color:white;padding:8px 15px;font-weight:600}
+.privacy-view button:disabled{background:#e3efed;color:#46655e;cursor:default}
+.privacy-view form{margin:44px auto;padding:0 24px;max-width:900px}
+.privacy-view h2{font-size:22px;letter-spacing:-.04em}
+.privacy-view p{color:#5e6664;line-height:1.6;margin:6px 0 12px;max-width:75ch}
+.privacy-rule{display:flex;align-items:center;gap:14px;margin:36px 0 20px;text-transform:uppercase;font:12px ui-monospace,monospace;letter-spacing:.06em;color:#656b6a}
+.privacy-rule:after{content:'';flex:1;height:1px;background:var(--line)}
+.privacy-view details{border:1px solid #dedfe1;border-radius:8px;margin-bottom:18px;overflow:hidden}
+.privacy-view summary{cursor:pointer;font-weight:600;padding:20px;font-size:16px}
+.privacy-view details[open] summary{background:#f7f8f8;border-bottom:1px solid var(--line)}
+.privacy-view details div{padding:22px}
+.privacy-view label{display:flex;align-items:center;justify-content:space-between;font-weight:550;gap:12px}
+.privacy-view input{appearance:none;position:relative;width:38px;height:22px;flex:none;background:#b0b5b4;border-radius:20px;cursor:pointer}
+.privacy-view input:checked{background:#078777}
+.privacy-view input:before{content:'';position:absolute;top:3px;left:3px;border-radius:50%;width:16px;height:16px;background:white;transition:transform .14s}
+.privacy-view input:checked:before{transform:translateX(16px)}
+.privacy-view input:disabled{cursor:default;opacity:.7}
+.privacy-view a{color:#066456;text-underline-offset:3px}
+@media(max-width:680px){.privacy-view form{padding:0 15px;margin:24px auto}.privacy-view header{padding:12px 15px}.privacy-view details div{padding:16px}}

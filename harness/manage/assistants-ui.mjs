@@ -74,9 +74,12 @@ export async function mountAssistants(root, api, session) {
     <div class="as-layout">
       <aside class="as-list" aria-label="Assistants">
         <div class="as-list-head"><h1>Assistants</h1>${button('create', 'Create Assistant ' + icon('add'), 'as-button as-primary')}</div>
+        <button type="button" class="as-picker-toggle" aria-expanded="false" aria-controls="as-picker">Choose assistant</button>
+        <div id="as-picker" class="as-picker">
         <label class="as-search"><span>Search assistants</span><input type="search" data-as="search" placeholder="Search by name"></label>
         <div class="as-items" data-as="items"></div>
         <p class="as-empty" data-as="empty"></p>
+        </div>
       </aside>
       <section class="as-editor" aria-label="Assistant editor">
         <header class="as-editor-head">
@@ -93,22 +96,28 @@ export async function mountAssistants(root, api, session) {
           <button data-section="entries">${icon('knowledge')} Knowledge</button>
           <button data-section="ask-question">${icon('message')} Test</button>
           <button data-section="history-controls">${icon('restore')} History</button>
+          <a class="as-compliance" href="#privacy" hidden>${icon('knowledge')} Compliance</a>
         </nav>
         <div class="as-main">
           <section class="as-panel">
             <div class="as-panel-head"><h3>Call settings</h3></div>
             <div class="as-panel-body as-fields">
               <label>${labels.name}<input data-as="name" maxlength="${limits.name}" required autocomplete="off"></label>
-              <label>English voice<select data-as="voice"></select></label>
-              <label class="as-wide">Private call language<select data-as="call-language">
-                <option value="en-US">English</option>
-                <option value="vi-VN">Tiếng Việt</option>
-                <option value="es-US">Español</option>
-              </select><small>Choose the language of the saved greeting, questions, and replies.</small></label>
-              <label class="as-wide">Service case industry<select data-as="call-industry"></select>
+              <label>Service case industry<select data-as="call-industry"></select>
                 <small>Used to categorize any requests saved during this private call.</small></label>
               <label class="as-wide">${labels.greeting}<textarea data-as="greeting" maxlength="${limits.greeting}" rows="2" required></textarea></label>
               <label class="as-wide">${labels.fallback}<textarea data-as="fallback" maxlength="${limits.fallback}" rows="2" required></textarea></label>
+            </div>
+          </section>
+          <section class="as-panel">
+            <div class="as-panel-head"><div><h3>${icon('voice')} Voice</h3><p>Configure the voice and language for the private handset.</p></div></div>
+            <div class="as-panel-body as-fields">
+              <label>English voice<select data-as="voice"></select></label>
+              <label>Private call language<select data-as="call-language">
+                <option value="en-US">English</option>
+                <option value="vi-VN">Tiếng Việt</option>
+                <option value="es-US">Español</option>
+              </select><small>Choose the language used by the saved greeting and replies.</small></label>
             </div>
           </section>
           <section class="as-panel">
@@ -152,6 +161,14 @@ export async function mountAssistants(root, api, session) {
     root.querySelector('.as-list').append(notice)
   }
   const find = (key) => root.querySelector('[data-as="' + key + '"]')
+  const privacyLink=root.ownerDocument.querySelector('#rail a[href="#privacy"]:not([hidden])')
+  root.querySelector('.as-compliance').hidden=!privacyLink
+  const picker=root.querySelector('.as-picker-toggle')
+  picker.onclick=()=>{
+    const open=picker.getAttribute('aria-expanded')!=='true'
+    picker.setAttribute('aria-expanded',String(open))
+    if(open)find('search').focus()
+  }
   const sections=root.querySelectorAll('[data-section]')
   for(const tab of sections){
     const target=find(tab.dataset.section)
@@ -252,7 +269,15 @@ export async function mountAssistants(root, api, session) {
       row.innerHTML = '<span class="as-item-icon">' + icon('assistant') + '</span><span><strong></strong><small></small></span>' + icon('chevron')
       row.querySelector('strong').textContent = item.name
       row.querySelector('small').textContent = item.voice + ' · v' + item.revision
-      row.onclick = () => choose(item.id)
+      row.onclick = () => {
+        choose(item.id)
+        if(matchMedia('(max-width:710px)').matches){
+          picker.setAttribute('aria-expanded','false')
+          const heading=find('name-display')
+          heading.tabIndex=-1
+          heading.focus({preventScroll:true})
+        }
+      }
       return row
     }))
     find('empty').hidden = items.length > 0
@@ -292,6 +317,7 @@ export async function mountAssistants(root, api, session) {
     const dirty = changed()
     const canTest = Boolean(saved)
     find('name-display').textContent = current.name.trim() || 'New assistant'
+    picker.textContent = current.name.trim() || 'Choose assistant'
     find('revision').textContent = saved ? 'Version ' + saved.revision + (dirty ? ' · Unsaved changes' : '') : 'Draft'
     find('save').disabled = busy || !dirty
     for (const field of ['name', 'voice', 'call-language', 'call-industry', 'greeting', 'fallback', 'import', 'create']) find(field).disabled = busy

@@ -10,17 +10,20 @@ for(const text of ['Tôi muốn gửi khiếu nại','Tôi muốn góp ý','Cho 
   const message=customerCareGuidance(text,'vi-VN','browser')
   if(message)lines.add(message.text)
 }
+const english=new Set(catalog.filter(c=>c.language==='en').flatMap(c=>c.entries.map(e=>e.answer)))
+export const englishLines=Object.freeze([...english])
 export const preparedLines=Object.freeze([...lines])
-export const fileName=text=>createHash('sha256').update(JSON.stringify([SONIC_MODEL,localizedVoices.vi,text,1])).digest('hex')+'.ulaw'
+export const fileName=(text,language='vi')=>createHash('sha256').update(JSON.stringify([SONIC_MODEL,localizedVoices[language],text,1,...(language==='vi'?[]:[language])])).digest('hex')+'.ulaw'
 export function withPreparedVoice(lab,read=name=>readFileSync('.samples/prepared-vi/'+name)){
   return {...lab,openVoice(){
     const channel=lab.openVoice()
     return {...channel,async synthesize(options){
       const {signal,text,voice,speed,language,onChunk}=options
-      if(language!=='vi'||voice!==localizedVoices.vi||speed!==1||!lines.has(text))return channel.synthesize(options)
+      const approved=language==='vi'?lines:language==='en'?english:null
+      if(!approved||voice!==localizedVoices[language]||speed!==1||!approved.has(text))return channel.synthesize(options)
       signal?.throwIfAborted()
       let audio
-      try{audio=read(fileName(text))}catch{return channel.synthesize(options)}
+      try{audio=read(fileName(text,language))}catch{return channel.synthesize(options)}
       if(!Buffer.isBuffer(audio)||!audio.length||audio.length>240000)return channel.synthesize(options)
       for(let i=0;i<audio.length;i+=1600){
         signal?.throwIfAborted()

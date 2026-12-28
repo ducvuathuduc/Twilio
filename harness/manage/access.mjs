@@ -58,6 +58,10 @@ export function createAccess({path, rootToken, clock=Date.now}) {
         CREATE TABLE IF NOT EXISTS access_organizations (
           id TEXT PRIMARY KEY, name TEXT NOT NULL, created INTEGER NOT NULL
         ) STRICT;
+        CREATE TABLE IF NOT EXISTS workspace_privacy (
+          organization TEXT PRIMARY KEY REFERENCES access_organizations(id),
+          revision INTEGER NOT NULL, local_matching INTEGER NOT NULL, chat_metadata INTEGER NOT NULL
+        ) STRICT;
         CREATE TABLE IF NOT EXISTS access_members (
           organization TEXT NOT NULL REFERENCES access_organizations(id),
           id TEXT NOT NULL, label TEXT NOT NULL,
@@ -116,9 +120,27 @@ export function createAccess({path, rootToken, clock=Date.now}) {
     return {member:member(memberById.get(organizationId,id)),token}
   }
 
+  function privacy(actor){
+    requirePermission(actor,'read')
+    const row=db.prepare('SELECT * FROM workspace_privacy WHERE organization=?').get(actor.organizationId)
+    return {revision:row?.revision??0,localMatching:row?.local_matching===1,storeChatMetadata:row?.chat_metadata!==0}
+  }
   return {
     authenticate,
     can,
+    privacy,
+    savePrivacy(actor,input){
+      return transaction(()=>{
+        requirePermission(actor,'manage')
+        const {revision,localMatching,storeChatMetadata}=input
+        if(Object.keys(input).length!==3||typeof localMatching!=='boolean'||typeof storeChatMetadata!=='boolean'||
+          revision!==privacy(actor).revision)fail(409,'invalid_configuration')
+        db.prepare('INSERT OR REPLACE INTO workspace_privacy VALUES(?,?,?,?)')
+          .run(actor.organizationId,revision+1,Number(localMatching),Number(storeChatMetadata))
+        insertAudit.run(actor.organizationId,'privacy_updated',clock(),actor.memberId,null)
+        return privacy(actor)
+      })
+    },
     list(actor) {
       requirePermission(actor,'manage')
       const {organizationId}=actor

@@ -447,3 +447,24 @@ test('Composer returns approved help and stores no caller content across workspa
   assert.deepEqual((await root('/chats')).items,[])
   assert.equal((await viewer('/cases')).items.length,0)
 })
+
+test('privacy settings isolate organizations and suppress new Composer history across editors',async t=>{
+  const {owner,editor,viewer,root}=await fixture(t)
+  const {id:original,history,...draft}=(await root('/assistants')).items[0]
+  const {selected:id}=await owner('/assistants',{...draft,revision:0})
+  const query={id,question:draft.entries[0].question}
+  await editor('/compose',query)
+  assert.equal((await owner('/chats')).items.length,1)
+  const policy=await owner('/privacy')
+  const update={...policy,storeChatMetadata:false,localMatching:true}
+  for(const token of [editor,viewer])await token('/privacy',update,403)
+  await owner('/privacy',{...update,organizationId:'default'},409)
+  const saved=await owner('/privacy',update)
+  assert.equal(saved.revision,policy.revision+1)
+  assert.equal((await viewer('/privacy')).storeChatMetadata,false)
+  assert.equal((await root('/privacy')).storeChatMetadata,true)
+  await owner('/privacy',update,409)
+  assert.equal((await editor('/compose',query)).matched,true)
+  assert.deepEqual((await viewer('/chats')).items,[])
+  assert.equal((await editor('/ask',query)).matched,true)
+})

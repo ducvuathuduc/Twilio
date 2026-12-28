@@ -9,6 +9,7 @@ import {createActivity} from './activity.mjs'
 import {createAssistantStore} from './assistants-store.mjs'
 import {createSquad} from './routing.mjs'
 import {isKnowledgeLocale} from '../../src/knowledge-session.mjs'
+import {createLookup} from '../../src/knowledge.mjs'
 
 // The organization is resolved from a checked credential only, never from an HTTP input.
 export function createWorkspaces({access,directory,primary,clock=Date.now,connectors={},request=fetch}) {
@@ -68,6 +69,11 @@ export function createWorkspaces({access,directory,primary,clock=Date.now,connec
     }
     return scope.cases
   }
+  const localLookup=createLookup({fastPhrasing:true})
+  function lookupFor(actor){
+    const scope=get(actor)
+    return access.privacy(actor).localMatching?localLookup:scope.lookup
+  }
   function launch(actor,{id,revision,locale='en-US',industry='general'}) {
     if(!caseIndustries.includes(industry))return null
     if (!access.can(actor,'edit') || !isKnowledgeLocale(locale))return null
@@ -89,7 +95,8 @@ export function createWorkspaces({access,directory,primary,clock=Date.now,connec
     const record=launches.get(grant)
     launches.delete(grant)
     if(!record||clock()>=record.expiry||!access.can(record.actor,'edit'))return null
-    const {activity,lookup}=get(record.actor)
+    const {activity}=get(record.actor)
+    const lookup=(...args)=>lookupFor(record.actor)(...args)
     const {actor,assistant,challenge,locale}=record
     const requestId=randomUUID()
     function requestService(reason){
@@ -110,5 +117,5 @@ export function createWorkspaces({access,directory,primary,clock=Date.now,connec
     for(const scope of workspaces.values())scope.evals?.close()
     workspaces.clear()
   }
-  return {get,evaluations,cases,service,launch,redeem,close}
+  return {get,evaluations,cases,service,lookupFor,launch,redeem,close}
 }

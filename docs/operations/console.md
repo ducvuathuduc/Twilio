@@ -98,3 +98,9 @@ Staff phone requires a server-side TWILIO_ACCOUNT_SID, YARDLINE_STAFF_API_KEY_SI
 ## Prepared Vietnamese speech
 
 The private handset can reuse fixed stock audio for 29 public Vietnamese sample answers and generic guidance. The opt-in command node --env-file=.env.local harness/prepare-vi.mjs --live makes paid Cartesia requests and requires prior authorization. Audio stays in the ignored .samples/prepared-vi directory. The name binds the model, voice, speed and full text. Unknown text, other voices, slower speech and missing files use normal synthesis. No transcripts, customer-specific data, approval challenges or live account details are eligible. Restart the local handset with VI_STT=cartesia for the streaming path. The optional Deepgram path buffers an entire turn and uses different timing.
+
+## Studio controls and prepared English speech
+
+Owners and admins can enable local FAQ matching under Privacy and disable Composer activity storage for their workspace. Disabling it clears the in-memory chat summaries. Existing case records, call metrics and speech provider configuration are independent. Connections shows configured providers and related actions. Metrics filters recorded workspace samples.
+
+To prepare the English catalog with prior paid inference approval, add `--english` after `--live` in the preparation command above. English uses a separate cache key to exclude earlier files generated with the Vietnamese speaker.

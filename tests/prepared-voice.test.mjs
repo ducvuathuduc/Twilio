@@ -1,6 +1,6 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
-import {preparedLines,withPreparedVoice,fileName} from '../harness/handset/prepared-voice.mjs'
+import {englishLines,preparedLines,withPreparedVoice,fileName} from '../harness/handset/prepared-voice.mjs'
 import {localizedVoices} from '../src/cartesia.mjs'
 
 test('Vietnamese playback uses only stock phrase and exact speed and voice',async()=>{
@@ -25,4 +25,20 @@ test('Vietnamese playback uses only stock phrase and exact speed and voice',asyn
 test('missing prepared files fall back to synthesis',async()=>{
   const voice=withPreparedVoice({openVoice:()=>({synthesize:()=>true})},()=>{throw Error()}).openVoice()
   assert.equal(await voice.synthesize({language:'vi',voice:localizedVoices.vi,speed:1,text:preparedLines[0]}),true)
+})
+
+test('English playback isolates stock audio by language, speaker and speed',async()=>{
+  const text=englishLines[0],reads=[]
+  const voice=withPreparedVoice({openVoice:()=>({synthesize:()=> 'live'})},name=>{
+    reads.push(name)
+    return Buffer.alloc(1600,1)
+  }).openVoice()
+  let bytes=0
+  const input={language:'en',text,voice:localizedVoices.en,speed:1,onChunk:b=>bytes+=b.length}
+  await voice.synthesize(input)
+  assert.equal(bytes,1600)
+  assert.notEqual(fileName(text,'en'),fileName(text,'vi'))
+  for(const variant of [{voice:localizedVoices.vi},{speed:.9},{text:'Please reset my password'}])
+    assert.equal(await voice.synthesize({...input,...variant}),'live')
+  assert.deepEqual(reads,[fileName(text,'en')])
 })

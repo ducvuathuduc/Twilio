@@ -221,3 +221,22 @@
  .as-sections button{font-size:12px;padding:12px 5px}
  .as-sections button svg{display:none}
 }
+
+.as-picker-toggle{display:none}
+.as-sections a{display:flex;align-items:center;gap:7px;padding:11px 9px;color:#44474b;border-bottom:2px solid transparent;font-weight:520;font-size:13px;text-decoration:none;white-space:nowrap}
+.as-sections a:hover{color:#087b70;border-color:#09a694}
+@media(min-width:1131px){
+ .as-editor-head{min-height:73px;padding-block:12px}
+ .as-list-head{gap:11px}
+ .as-item .as-item-icon{width:30px;height:30px}
+ .as-items .as-item{padding:7px 9px}
+}
+@media(max-width:710px){
+ .as-picker-toggle{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:40px;text-align:left;padding:8px 10px;border:1px solid var(--as-line);border-radius:7px;background:white;gap:8px}
+ .as-picker-toggle::after{content:'⌄';font-size:16px;color:var(--as-accent)}
+ .as-picker-toggle[aria-expanded=false]+.as-picker{display:none}
+ .as-picker{margin-top:11px}
+ .as-sections{justify-content:flex-start;scrollbar-width:thin}
+ .as-sections :is(a,button){flex:0 0 auto;min-height:44px;padding-inline:8px;white-space:nowrap}
+ .as-sections a svg{display:none}
+}

@@ -117,7 +117,7 @@ export async function mountTools(target, api) {
   view.setAttribute('aria-label','Tools')
   view.innerHTML = `
     <header class="action-top">
-      <div><h1>Tools</h1><p>Choose a tool to see what it can do and who can use it.</p></div>
+      <div><h1>Tools</h1><p>Configured actions and integrations</p></div>
       <button type="button" data-refresh>Refresh</button>
     </header>
     <p class="action-status" role="status" hidden></p>
@@ -129,7 +129,8 @@ export async function mountTools(target, api) {
         </div>
         <div class="action-results"></div>
       </aside>
-      <div class="action-inspect">
+      <div class="action-inspect" aria-label="Tool details">
+        <button type="button" class="action-back">← All tools</button>
         <div class="action-detail"></div>
         <section class="action-panel action-industries" hidden><h3>Workspace industries</h3><ul></ul></section>
       </div>
@@ -145,6 +146,7 @@ export async function mountTools(target, api) {
   const details = find('.action-detail')
   const industries = find('.action-industries')
   const refresh = find('[data-refresh]')
+  const back = find('.action-back')
   let data
   let selected = ''
   let closed = false
@@ -165,15 +167,33 @@ export async function mountTools(target, api) {
         button.dataset.id = item.id
         button.setAttribute('aria-pressed',String(item.id === selected))
         button.append(toolIcon(item.id),element('span','',item.name),badge(item))
-        button.onclick = () => { selected = item.id; render(item.id) }
+        button.onclick = () => {
+          selected = item.id
+          view.classList.add('action-show-detail')
+          render(item.id)
+        }
         section.append(button)
       }
       results.append(section)
     }
     if (!visible.length) {
-      results.append(element('p','action-empty',data.tools.length ? 'No tools match these filters.' : 'No tools configured.'))
+      const empty = element('div','action-empty')
+      empty.append(element('p','',data.tools.length ? 'No tools match these filters.' : 'No tools configured.'))
+      if(data.tools.length){
+        const reset=element('button','action-reset','Clear filters')
+        reset.type='button'
+        reset.onclick=()=>{
+          search.value=''
+          filter.value=''
+          render()
+          search.focus()
+        }
+        empty.append(reset)
+      }
+      results.append(empty)
     }
     fillDetails(details,tool)
+    view.classList.toggle('action-no-selection',!tool)
     if(focusId && !matchMedia('(prefers-reduced-motion: reduce)').matches)details.animate([{opacity:.45,transform:'translateX(4px)'},{opacity:1,transform:'none'}],{duration:155,easing:'ease-out'})
     if (tool?.path && target.ownerDocument.querySelector(`#rail a[href="${tool.path}"]:not([hidden])`)) {
       const link = element('a','action-destination',destinations[tool.path])
@@ -183,7 +203,12 @@ export async function mountTools(target, api) {
     industries.hidden = data.industries.length === 0
     industries.querySelector('ul').replaceChildren(...data.industries.map(name => element('li','',name)))
     if (focusId) {
-      [...results.querySelectorAll('button')].find(button => button.dataset.id === focusId)?.focus()
+      if(matchMedia('(max-width:670px)').matches){
+        back.focus({preventScroll:true})
+        back.scrollIntoView({block:'nearest'})
+      }else{
+        [...results.querySelectorAll('button')].find(button => button.dataset.id === focusId)?.focus()
+      }
     }
   }
 
@@ -212,7 +237,14 @@ export async function mountTools(target, api) {
     }
   }
 
-  search.oninput = filter.onchange = () => render()
+  back.onclick=()=>{
+    view.classList.remove('action-show-detail')
+    const row=[...results.querySelectorAll('button')].find(button=>button.dataset.id===selected)
+    ;(row??search).focus({preventScroll:true})
+  }
+  search.oninput = filter.onchange = () => {
+    if(data)render()
+  }
   refresh.onclick = load
   await load()
   return () => { closed = true }
