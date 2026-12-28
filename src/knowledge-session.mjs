@@ -1,3 +1,4 @@
+import {englishDisfluency} from './knowledge.mjs'
 import {suggestedTopic} from './topic-clarification.mjs'
 import { timingSafeEqual } from 'node:crypto'
 import {knowledgeTerms} from './recognition-vocabulary.mjs'
@@ -95,7 +96,14 @@ export class KnowledgeSession {
     const guidance=customerCareGuidance(text,this.locale,this.#customerCare)
     // Human-help rules match the entire request. The final handler still
     // decides whether the caller can use the separate transfer flow.
-    if(!guidance)return this.isExactQuestion(text)
+    if(!guidance){
+      if(this.isExactQuestion(text))return true
+      // Only a whole FAQ can qualify after removing a false start. Neither
+      // a suggested topic nor an unfinished clause is a complete request.
+      if(this.locale!=='en-US'||/[,;:]\s*$/u.test(text))return false
+      const repaired=englishDisfluency(text)
+      return Boolean(repaired && this.isExactQuestion(repaired))
+    }
     if(guidance.intent==='human')return true
     // Only short and complete requests. A condition, identifier or second
     // request must leave the normal pause in place.
@@ -197,7 +205,7 @@ export class KnowledgeSession {
     const question = event.voicePrompt
     const fallback = this.#assistant.fallback
     if (typeof question !== 'string' || !question.trim() || question.length > maxQuestionLength) return fallback
-    if(topic && Date.now()<topic.until && /^(?:yes|yes please|that s right|correct)[.!]?$/i.test(question.trim().replace(/[’']/g,' '))){
+    if(topic && Date.now()<topic.until && /^(?:yes|yes(?: *,)? +please|that s right|correct)[.!]?$/i.test(question.trim().replace(/[’']/g,' '))){
       this.#present({event:'answer',matched:true,question:topic.question,answer:topic.answer})
       return topic.answer
     }

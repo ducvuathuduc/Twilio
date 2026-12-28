@@ -180,3 +180,7 @@ Local review caught premature topic confirmation and a fallback displayed while 
 ## 29 December · Studio and stock speech
 
 Verified 28 routes at desktop and mobile widths, including Privacy saves, service views and Boards. Workspace tests cover role checks, stale revisions and clearing chat summaries. Corrected the English preparation command to select the English speaker and separated prior cache keys. Next owner is voice QA for paired handset timing and listening. Browser checks establish neither PSTN timing nor exact native mobile parity.
+
+## 29 December · Follow-up and timing
+
+Replayed all 37 prior misses with synthesized speech. Fifteen first replies were correct and 22 required a second turn. See the [field protocol](../../../research/customer-service-benchmark.md) for full-run failures. Fixed split punctuation and a split HVAC term. Protected incomplete clauses and verified short exact FAQs with delayed and revised checkpoints. The 5-run browser fixture median moved from 380 to 280 ms with mocked providers. Call Review passed desktop and mobile interaction checks. Deployment owner needs an active AWS CLI session. PSTN timing still needs a consenting external caller and a caller-side measurement.

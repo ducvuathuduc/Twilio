@@ -24,6 +24,7 @@ const splitReschedule = new Map(Array.from({length:'reschedule'.length-1}, (_,i)
 // question must still agree with an approved entry before using it locally.
 function repair(input) {
   const phrase=input.normalize('NFKC').toLowerCase().trim()
+    .replace(/\bh[- ]vac(?= (?:technician|service|repair|system)\b)/gu,'hvac')
     .replace(/(?<!\p{L})(\p{L}{1,3})-\s*(?=\1\p{L})/gu,'')
     .replace(/^c ửa hàng(?= )/u,'cửa hàng')
     .replace(/^làm sa o(?= )/u,'làm sao')
@@ -47,14 +48,18 @@ function repair(input) {
 
 // A conversational variant may only select an exact, approved local question.
 // Strip isolated filled pauses and keep every word that can qualify the request.
-function englishDisfluency(input) {
+export function englishDisfluency(input) {
   const text=input.toLowerCase().normalize('NFKC')
-    .replace(/\s+,/gu,',')
-    .replace(/^(?:(?:wait|sorry|actually|i meant|wrong question)[,.!]?\s+){1,3}(?=(?:do|does|can|could|what|how|when|where|is|are)\s)/u,'')
-    .replace(/^\s*(?:(?:uhm+|um+|uh+)(?:,\s*|\s+))+/u,'')
-  if(!/^(?:do|does|can|could|would|will|did|what|when|where|how|is|are)\s/u.test(text))return null
+    .replace(/\s+([,.!?])/gu,'$1')
+    // Streaming transcripts can omit commas around pauses and restarts.
+    .replace(/(?:^|[,\s])(?:uhm+|um+|uh+)(?=[,\s]|$)(?!\s*[, ]\s*(?:huh|uh)\b)\s*,?/gu,' ')
+    .trimStart()
+    .replace(/^(?:(?:wait|sorry|actually|i meant|wrong question)[,.!]?\s+){1,3}/u,'')
+    // A closed sentence withdrawing a subject can precede a new FAQ. The
+    // remaining wording still needs one exact approved match.
+    .replace(/^forget (?:the )?[a-z]+[.!]\s+/u,'')
+  if(!/^(?:do|does|can|could|would|will|did|what|when|where|how|is|are)[,\s]/u.test(text))return null
   return text
-    .replace(/,\s*(?:uhm+|um+|uh+)\s*,/gu,' ')
     .replace(/^((?:do|can|could|would|will|did)\s+)(?:y['’] ?all|ya)(?=[,\s])/u,'$1you')
     .replace(/\s{2,}/gu,' ')
 }

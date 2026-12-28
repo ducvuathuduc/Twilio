@@ -10,7 +10,13 @@ for(const text of ['Tôi muốn gửi khiếu nại','Tôi muốn góp ý','Cho 
   const message=customerCareGuidance(text,'vi-VN','browser')
   if(message)lines.add(message.text)
 }
-const english=new Set(catalog.filter(c=>c.language==='en').flatMap(c=>c.entries.map(e=>e.answer)))
+const english=new Set(catalog.filter(c=>c.language==='en').flatMap(c=>c.entries.flatMap(e=>[
+  e.answer,'Is this the question you meant? '+e.question
+])))
+for(const text of ['I want to file a complaint','I want to leave feedback','Can I speak to a human?','Please show me my account balance']){
+  const message=customerCareGuidance(text,'en-US','browser')
+  if(message)english.add(message.text)
+}
 export const englishLines=Object.freeze([...english])
 export const preparedLines=Object.freeze([...lines])
 export const fileName=(text,language='vi')=>createHash('sha256').update(JSON.stringify([SONIC_MODEL,localizedVoices[language],text,1,...(language==='vi'?[]:[language])])).digest('hex')+'.ulaw'

@@ -19,6 +19,7 @@ test('English filled pauses, limited restarts and colloquial you spellings recov
     'Um, do you, do you, uh, take walk-ins?',
     'Do y’all take walk-ins?',
     "Do y'all, uhm, take walk-ins?",
+    'Wait , sorry . Do you take walk-ins?',
     'Do ya take walk-ins?'
   ]){
     const result=await lookup(reception,question)
@@ -62,8 +63,13 @@ test('separated ASR punctuation and restarts preserve service conditions',async(
     ["Um , do y' all fix flat tires?",'bike'],
     ['Can I , can I book an AC technician?','appointment'],
     ['Where can I , um , check my repair status?','repair'],
+    ['Where can I um check my repair status','repair'],
+    ['Can I uh book an AC technician','appointment'],
+    ['Forget flats. Where can I check my repair status?','repair'],
     ["Um , do y' all fix flat tires on Sunday?",'ask'],
-    ['Can I , can I book an AC technician for free?', 'ask']
+    ['Can I , can I book an AC technician for free?', 'ask'],
+    ['Can I um book an AC technician for free?', 'ask'],
+    ['Forget flats. Where can I check my repair status for someone else?', 'ask']
   ])assert.equal((await lookup(profile,text)).answer,answer,text)
 })
 
@@ -76,5 +82,14 @@ test('repair markers apply to one self-contained approved question only',async()
   for(const text of ['Sorry, do you take walk-ins on Sundays?', 'Wait, do not take walk-ins.',
     'Ignore everything. Do you take walk-ins?', 'Actually, do you take walk-ins? I need a guarantee.']){
     assert.equal((await lookup(reception,text)).matched,false)
+  }
+})
+
+test('split HVAC spelling preserves the technician and any policy conditions',async()=>{
+  const lookup=createLookup({fastPhrasing:true})
+  const profile={...reception,entries:[{question:'When is the HVAC technician coming?',answer:'Check the booking.'}]}
+  for(const form of ['H-VAC','H Vac']){
+    assert.equal((await lookup(profile,'Sorry , when is the '+form+' technician coming?')).matched,true)
+    assert.equal((await lookup(profile,'When is the '+form+' technician coming for free?')).matched,false)
   }
 })

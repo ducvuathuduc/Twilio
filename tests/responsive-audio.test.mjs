@@ -168,6 +168,38 @@ test('speech resuming during hesitation remains one turn and stale interim evide
   assert.equal(f.metrics.at(-1).endpointAudioMs,600)
 })
 
+test('a short exact FAQ uses the confirmed pause after a clean provider checkpoint',async t=>{
+  const question='Do you fix flats?'
+  const answer='Yes, we fix flats.'
+  const makeFaq=()=>new KnowledgeSession({pin:'123456',
+    assistant:{greeting:'Welcome.',fallback:'Please try again.',entries:[{question,answer}]},
+    lookup:async (_profile,text)=>text===question?{matched:true,question,answer}:{matched:false}})
+  for(const scenario of ['complete','resumed','interim','revised']){
+    const f=setup(t,{makeFaq,quickCommands:true})
+    await f.digits('123456')
+    for(let i=0;i<24;i++)await f.media(speech)
+    const [turn]=f.turns
+    turn.text=question
+    await f.quiet(1)
+    turn.onTranscript({text:question,final:scenario!=='interim'})
+    await f.quiet(11)
+    if(scenario==='revised')turn.text='Do you fix flats on trucks?'
+    turn.checkpoint.onFlushed(turn.text,turn.checkpoint.afterBytes)
+    assert.equal(turn.completed,false)
+    if(scenario==='resumed'){
+      await f.media(speech)
+      turn.text='Do you fix flats on trucks?'
+    }
+    const endpointMs={complete:260,resumed:600,interim:360,revised:600}[scenario]
+    await f.quiet(endpointMs/20-1-(scenario==='resumed'?0:12))
+    assert.equal(turn.completed,false)
+    await f.quiet(1)
+    assert.equal(turn.completed,true)
+    assert.equal(f.metrics.at(-1).endpointAudioMs,endpointMs)
+    assert.equal(f.spoken.at(-1),turn.text===question?answer:'Please try again.')
+  }
+})
+
 test('speech after a fast flush cancels its late result before a correction can be approved',async t=>{
   const f=setup(t,{delay:true})
   await f.digits('123456')
@@ -329,5 +361,29 @@ test('quick commands require a completed flush, and a resumed condition cancels 
     assert.equal(f.metrics.at(-1).endpointAudioMs,mode==='clean'?260:600)
     if(mode==='suffix')assert.equal(f.relay.awaitingApproval,false)
     assert.equal(f.engine.db.prepare('SELECT COUNT(*) n FROM receipts').get().n,0)
+  }
+})
+
+test('an unfinished FAQ clause waits for the caller and resets on resumed speech',async t=>{
+  const makeFaq=()=>new KnowledgeSession({pin:'123456',
+    assistant:{greeting:'Hello.',fallback:'Please try again.',entries:[{question:'When do you open?',answer:'At noon.'}]},
+    lookup:async()=>({matched:false})})
+  for(const resume of [false,true]){
+    const f=setup(t,{makeFaq,quickCommands:true})
+    await f.digits('123456')
+    for(let i=0;i<40;i++)await f.media(speech)
+    const [turn]=f.turns
+    turn.text="I won't be home,"
+    await f.quiet(6)
+    turn.checkpoint.onFlushed(turn.text)
+    await f.quiet(28)
+    assert.equal(turn.completed,false)
+    if(resume){
+      await f.media(speech)
+      turn.text+=' how can I move my appointment?'
+    }
+    await f.quiet(resume?30:11)
+    assert.equal(turn.completed,true)
+    assert.equal(f.metrics.at(-1).endpointAudioMs,resume?600:900)
   }
 })

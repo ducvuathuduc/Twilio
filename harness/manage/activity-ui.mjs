@@ -20,6 +20,27 @@ const deliveryOutcomes = {
   unknown: 'Unknown'
 }
 
+const eventLabels = {
+  opened: ['Session', 'Call opened'],
+  authenticated: ['Session', 'Caller authenticated'],
+  rejected: ['Session', 'Request rejected'],
+  locked: ['Session', 'Call access locked'],
+  ended: ['Session', 'Call ended'],
+  error: ['Session', 'Call error'],
+  speech_final: ['Speech', 'Caller turn finalized'],
+  speech_interrupted: ['Speech', 'Caller interrupted'],
+  reply_enqueued: ['Speech', 'First reply audio enqueued'],
+  service_guidance: ['Service', 'Service guidance selected'],
+  awaiting_approval: ['Service', 'Readback requested approval'],
+  invalidated: ['Service', 'Pending approval cleared'],
+  committed: ['Service', 'Change committed'],
+  verified: ['Service', 'Receipt verified'],
+  receipt_playback_ack: ['Service', 'Receipt playback acknowledged'],
+  unknown: ['Service', 'Outcome uncertain'],
+  conflict: ['Service', 'Change conflicted with current state'],
+  failed: ['Service', 'Change failed']
+}
+
 const dateFormat = new Intl.DateTimeFormat(undefined, { dateStyle: 'medium', timeStyle: 'short' })
 const numberFormat = new Intl.NumberFormat()
 const formatTime = value => value === null ? '—' : dateFormat.format(value)
@@ -59,6 +80,9 @@ function records(payload) {
     endedAt: timestamp(call.endedAt),
     turns: quantity(call.turns),
     timings: array(call.timings).filter(turn=>timingFields.every(([key])=>quantity(turn[key])!==null)),
+    events: array(call.events).slice(0,100).flatMap(({kind,offsetMs}) =>
+      Object.hasOwn(eventLabels,kind) && quantity(offsetMs)!==null ? [{kind,offsetMs}] : []),
+    eventsOmitted: quantity(call.eventsOmitted) ?? 0,
     elapsedMs: quantity(call.elapsedMs)
   }))
   calls.sort((left, right) => (right.startedAt ?? -1) - (left.startedAt ?? -1))
@@ -154,6 +178,46 @@ function latencySummary(turns) {
   }
   wrap.append(table)
   return wrap
+}
+
+function eventTimeline(call) {
+  const section = node('section', 'review-timeline')
+  const list = node('ol', 'review-events')
+  const count = node('p', 'review-count')
+  count.setAttribute('role', 'status')
+  const selector = document.createElement('select')
+  const filter = node('label', 'review-filter', 'Event type')
+  filter.append(selector)
+  options(selector, 'All events', ['Session', 'Speech', 'Service'].map(name => [name, name]))
+  function render() {
+    const events = call.events.filter(event => !selector.value || eventLabels[event.kind][0] === selector.value)
+    list.replaceChildren()
+    for (const event of events) {
+      const [group, description] = eventLabels[event.kind]
+      const item = node('li', 'review-event')
+      item.dataset.group = group.toLowerCase()
+      const title = node('div', 'review-event-title')
+      title.append(node('strong', '', description), node('small', '', group))
+      const offset = (event.offsetMs / 1000).toFixed(3)
+      item.append(title, node('span', 'review-offset', '+' + offset + ' s'))
+      list.append(item)
+    }
+    count.textContent = events.length
+      ? events.length + (events.length === 1 ? ' event' : ' events')
+      : 'No events match this filter.'
+  }
+  section.append(node('h3', '', 'Event timeline'))
+  if (!call.events.length) {
+    section.append(node('p', 'activity-empty', 'No call events were collected.'))
+    return section
+  }
+  section.append(filter,count,list)
+  if (call.eventsOmitted) {
+    section.append(node('p', 'review-count', call.eventsOmitted + ' additional events exceeded the session limit.'))
+  }
+  selector.onchange = render
+  render()
+  return section
 }
 
 export async function mountActivity(root, api, session) {
@@ -252,7 +316,7 @@ export async function mountActivity(root, api, session) {
       showDetails(null)
       source?.focus()
     }
-    heading.append(node('h2', '', 'Call details'), close)
+    heading.append(node('h2', '', 'Call review'), close)
     const fields = node('dl', 'activity-fields')
     for (const [name, value] of [
       ['Reference', call.id],
@@ -264,8 +328,27 @@ export async function mountActivity(root, api, session) {
       ['Turns', call.turns ?? '—'],
       ['Duration', formatDuration(call.elapsedMs)]
     ]) fields.append(node('dt', '', name), node('dd', '', value))
-    inspector.append(heading, fields,latencySummary(call.timings))
-    if (window.matchMedia('(max-width: 680px)').matches) inspector.scrollIntoView({ block: 'nearest' })
+    const tabs = node('nav','review-tabs')
+    tabs.setAttribute('aria-label','Call review views')
+    const panel = node('div', 'review-panel')
+    const sections = [
+      ['Overview', () => fields],
+      ['Timeline', () => eventTimeline(call)],
+      ['Latency', () => latencySummary(call.timings)]
+    ]
+    for (const [title,makeSection] of sections) {
+      const button = node('button', 'review-tab', title)
+      button.type = 'button'
+      button.setAttribute('aria-pressed', String(title === 'Overview'))
+      button.onclick = () => {
+        for (const tab of tabs.children) tab.setAttribute('aria-pressed', String(tab === button))
+        panel.replaceChildren(makeSection())
+      }
+      tabs.append(button)
+    }
+    panel.append(fields)
+    inspector.append(heading,tabs,panel)
+    if (window.matchMedia('(max-width: 1240px)').matches) inspector.scrollIntoView({ block: 'start' })
     close.focus({ preventScroll: true })
   }
 

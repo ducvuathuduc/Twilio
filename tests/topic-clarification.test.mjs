@@ -20,7 +20,6 @@ test('slang suggestions stay on topic and require a separate affirmation',async 
     try{
       const answer=profile.entries.find(e=>e.question===row.expected.question).answer
       const first=await ask(row.text)
-      if(first===profile.fallback)continue
       assert.ok(first.startsWith('Is this the question you meant? '),row.id)
       await session.receive({type:'info',name:'tokensPlayed',value:first})
       await session.receive({type:'interrupt'})
@@ -30,7 +29,18 @@ test('slang suggestions stay on topic and require a separate affirmation',async 
     }finally{session.close()}
   }
   t.diagnostic('Correct suggestions: '+suggested+'/22')
-  assert.ok(suggested>0)
+  assert.equal(suggested,22)
+})
+
+test('new slang topics keep privacy and policy qualifiers outside suggestions',async()=>{
+  const {profile,session,ask}=await open('electronics-repair')
+  try{
+    for(const text of [
+      'Where can I check if my busted tablet is ready without the owner?',
+      'Can I pick up the busted tablet only if it is free?',
+      'Before I drop off my phone for service what password do you need?'
+    ])assert.equal(await ask(text),profile.fallback)
+  }finally{session.close()}
 })
 test('a refusal, new request or keypad input invalidates a topic',async()=>{
   const {profile,session,ask}=await open('bike')
@@ -62,5 +72,31 @@ test('an interrupted, partial or failed clarification cannot be confirmed',async
       if(reason==='alternate selection')session.cancelSuggestion()
       assert.equal(await ask('yes'),profile.fallback,reason)
     }
+  }finally{session.close()}
+})
+
+test('spoken confirmation allows a transcribed comma only after complete playback',async()=>{
+  const {profile,session,ask}=await open('bike')
+  try{
+    const first=await ask('Could someone patch a flat tyre?')
+    assert.match(first,/^Is this/)
+    await session.receive({type:'info',name:'tokensPlayed',value:first})
+    const entry=profile.entries.find(e=>first.endsWith(e.question))
+    assert.equal(await ask('Yes , please'),entry.answer)
+    assert.equal(await ask('Yes, please.'),profile.fallback)
+    await ask('Could someone patch a flat tyre?')
+    await session.receive({type:'info',name:'tokensPlayed',value:first})
+    assert.equal(await ask('Yes, please cancel.'),profile.fallback)
+  }finally{session.close()}
+})
+
+test('checkpoint requires one complete approved FAQ after a false start',async()=>{
+  const {profile,session}=await open('bike')
+  try{
+    const question=profile.entries.find(e=>/^(do|does|how|what|can) /i.test(e.question)).question
+    assert.equal(session.isSafeCheckpointQuestion('Um, '+question),true)
+    assert.equal(session.isSafeCheckpointQuestion('Um, '+question+' if it is free'),false)
+    assert.equal(session.isSafeCheckpointQuestion('Um, '+question+','),false)
+    assert.equal(session.isSafeCheckpointQuestion('Could someone patch a flat tyre?'),false)
   }finally{session.close()}
 })

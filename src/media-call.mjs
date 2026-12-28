@@ -231,8 +231,12 @@ export class MediaCall {
           live.checkpoint={onFlushed:(text,offset)=>{
             if(offset!==undefined && offset!==live.checkpoint.afterBytes)return
             live.flushAcknowledged=true
-            if(this.#live===live && !turn.signal.aborted && live.holding)
+            if(this.#live===live && !turn.signal.aborted && live.holding){
               live.complete=faqCheckpoint ? this.relay.isSafeCheckpointQuestion(text) : this.relay.completeRequest(text)
+              // A caller may pause between an explanation and the actual question.
+              live.unfinishedClause=faqCheckpoint && locale==='en-US' && !live.complete && /,\s*$/.test(text)
+              if(live.shortFaq && !this.relay.isExactQuestion(text))live.complete=false
+            }
           }}
         }
         // Give a just-aborted generation the chance to release its provider slot.
@@ -248,6 +252,7 @@ export class MediaCall {
               if(live.checkpoint?.afterBytes)return
               if(faqCheckpoint){
                 live.recognizedQuestion=final===true && this.relay.isSafeCheckpointQuestion(text)
+                live.recognizedExactQuestion=live.recognizedQuestion && this.relay.isExactQuestion(text)
                 endpoint.complete=live.recognizedQuestion
               }else{
                 endpoint.complete=final===true && this.relay.isExactQuestion(text)
@@ -286,6 +291,7 @@ export class MediaCall {
     const receivedBytes=audio.length
     if(this.#live){
       const current=this.#live
+      if(voiced)current.unfinishedClause=false
       const clean=!voiced && audio.every(value=>(value&127)>=0x70)
       if(voiced && this.#quiet>=hesitationMs*samplesPerMs)current.hesitated=true
       if(!clean){
@@ -303,18 +309,24 @@ export class MediaCall {
       else{
         // Require sustained input and a clean tail. An early STT flush
         // cannot by itself end a turn or create a proposal.
-        const quick=this.#quickCommands && this.#bytes-this.#quiet>=700*samplesPerMs
+        const spokenBytes=this.#bytes-this.#quiet
+        const quick=this.#quickCommands && spokenBytes>=700*samplesPerMs
+        // A short FAQ can enter the same confirmed path when a provider-final
+        // exact match precedes the checkpoint. Keep the full clean-tail check
+        // for shorter audio and recheck the provider result before responding.
+        const shortFaq=current.recognizedQuestion && current.recognizedExactQuestion && spokenBytes>=400*samplesPerMs
         const retry=current.allowRetry && !current.retried && current.flushAcknowledged &&
           current.resumedAt!==undefined && this.#bytes-this.#quiet-current.resumedAt>=400*samplesPerMs
         // A complete provider-final question can request a flush sooner.
         // Separate confirmation and quiet gates still determine reply timing.
-        const flushMs=quick?(current.recognizedQuestion?recognizedQuestionFlushMs:120):240
+        const flushMs=quick?(current.recognizedQuestion?recognizedQuestionFlushMs:120):shortFaq?160:240
         if(current.checkpoint && (!current.checkpoint.afterBytes || retry) && !current.hesitated &&
-           this.#bytes-this.#quiet>=400*samplesPerMs && this.#quiet+audio.length>=flushMs*samplesPerMs &&
+           spokenBytes>=400*samplesPerMs && this.#quiet+audio.length>=flushMs*samplesPerMs &&
            current.cleanBytes>=(quick?40:160)*samplesPerMs){
           if(retry)current.retried=true
           current.flushAcknowledged=false
-          current.confirmedPause=quick?confirmedQuestionPauseMs:360
+          current.confirmedPause=quick||shortFaq?confirmedQuestionPauseMs:360
+          current.shortFaq=shortFaq && !quick
           current.holding=true
           current.trailing=[]
           current.checkpoint.afterBytes=this.#bytes+audio.length
@@ -325,11 +337,13 @@ export class MediaCall {
     this.#bytes+=receivedBytes
     this.#quiet=voiced?0:this.#quiet+receivedBytes
     const pause=this.relay.pauseMs??normalPauseMs
-    const responsive=endpoint?.complete && !endpoint.hesitated && endpoint.quiet===this.#quiet &&
+    const responsive=endpoint?.complete && !endpoint.hesitated && !this.#live?.shortFaq && endpoint.quiet===this.#quiet &&
       pause===normalPauseMs && this.relay.locale===endpoint.locale
     const confirmed=this.#live?.complete && this.#live.holding && !this.#live.hesitated &&
       this.relay.locale===this.#live.languageAtStart && pause===normalPauseMs
-    if(this.#quiet<samplesPerMs*(confirmed?this.#live.confirmedPause:responsive?responsivePauseMs:pause))return
+    const waitingForSuffix=this.#live?.unfinishedClause && this.#live.holding && pause===normalPauseMs
+    const waitMs=waitingForSuffix?900:confirmed?this.#live.confirmedPause:responsive?responsivePauseMs:pause
+    if(this.#quiet<samplesPerMs*waitMs)return
     const timing={voice:this.#lastVoiced,end:performance.now(),endpointAudioMs:this.#quiet/samplesPerMs}
     const live=this.#live
     this.#live=undefined

@@ -63,6 +63,7 @@ const conditionalComplaintVi = /(?:^|[ ,])(?:nếu|trừ khi|chỉ khi|thì sao)
 
 export function normalizeCareSpeech(input) {
   return input.normalize('NFKC').toLowerCase().replaceAll('’',"'").trim().replace(/^[¿¡]+|[.!?,]+$/gu, '').trim()
+    .replace(/ *, +please$/u, ' please')
     // Ink Preview can split one accented syllable in the complaint phrase.
     // Repair only the observed split before validation of the full request.
     .replace(/(?<!\p{L})khi +ếu(?= +nại(?:$|[ ,.!?]))/gu, 'khiếu')

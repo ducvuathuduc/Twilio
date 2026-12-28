@@ -173,7 +173,44 @@
 .activity-inspector {
   align-self: start;
   overflow-wrap: anywhere;
+  scroll-margin-top: 60px;
 }
+
+.review-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-block: 16px 0;
+  padding: 4px;
+  border-radius: 8px;
+  background: var(--activity-wash);
+}
+
+.review-tab {
+  flex: 1 1 auto;
+  padding: 8px;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 12px;
+}
+
+.review-tab[aria-pressed="true"] {
+  background: #e3f5ee;
+  color: #075c46;
+}
+
+.review-timeline { margin-top: 14px; }
+.review-timeline h3 { font-size: 14px; }
+.review-filter { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin-top: 12px; font-size: 12px; }
+.review-count { margin: 12px 0 6px; font-size: 12px; color: var(--activity-muted); }
+.review-events { max-height: 22rem; overflow-y: auto; list-style: none; padding: 0 8px 0 0; }
+.review-event { display: flex; justify-content: space-between; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--line); }
+.review-event-title { min-width: 0; border-inline-start: 3px solid #81928e; padding-inline-start: 8px; }
+.review-event[data-group="speech"] .review-event-title { border-color: #1e9874; }
+.review-event[data-group="service"] .review-event-title { border-color: #657add; }
+.review-event-title strong { font-size: 12px; }
+.review-event-title small { display: block; color: var(--activity-muted); font-size: 11px; }
+.review-offset { white-space: nowrap; font: 11px/1.5 monospace; color: var(--activity-muted); }
 
 .activity-fields {
   display: grid;

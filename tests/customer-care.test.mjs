@@ -193,3 +193,8 @@ test('private financial data stays protected with typographic apostrophes and ca
     assert.equal(customerCareGuidance(text,'en-US','browser')?.intent,'private-account')
   }
 })
+
+test('manager requests tolerate a final pause before please without discarding conditions',()=>{
+  assert.equal(customerCareGuidance('Could I speak to a manager, please?', 'en-US','browser')?.intent,'human')
+  assert.equal(customerCareGuidance('Could I speak to a manager, please cancel it?', 'en-US','browser'),null)
+})
