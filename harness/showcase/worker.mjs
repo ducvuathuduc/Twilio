@@ -23,6 +23,10 @@ export function buildHandler(entries,security,hosted) {
       const asset = files.get(new URL(request.url).pathname)
       if (!asset || !['GET','HEAD'].includes(request.method)) return new Response(null,{status:404,headers:security})
       const headers = new Headers(security)
+      if(files.has('/live-recorder.mjs') && ['/','/assistants'].includes(new URL(request.url).pathname)){
+        headers.set('Permissions-Policy','microphone=(self), camera=(), geolocation=()')
+        headers.set('Content-Security-Policy',security['Content-Security-Policy']+"; connect-src 'self'")
+      }
       headers.set('Content-Type',asset.type)
       let body = asset.body
       if (hosted && asset.type.startsWith('text/html')) {

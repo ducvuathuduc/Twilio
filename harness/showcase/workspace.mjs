@@ -17,12 +17,12 @@ export function workspace(html,route) {
   const links = groups.map(([category,items]) => '<section><small>'+category+'</small>'+items.map(([slug,name,d]) =>
     '<a href="/'+slug+'"'+(route===slug?' aria-current="page"':'')+'><svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+d+'"/></svg>'+name+'</a>'
   ).join('')+'</section>').join('')
-  const rail = `<aside class="app-rail">
+  const rail = `<aside class="app-rail" aria-label="Yardline navigation">
     <a class="app-logo" href="/"><img src="/mark.svg" alt="" width="28" height="28">yardline</a>
     <div class="app-name">Voice agents</div>
     ${route==='handset'?'':'<label class="search"><input type="search" aria-label="Search navigation" placeholder="Search"><kbd>Ctrl K</kbd></label>'}
-    <details class="mobile-nav"><summary>Menu</summary><nav aria-label="Workspace">${links}</nav></details>
-    <nav class="desktop-nav" aria-label="Workspace">${links}</nav><p hidden class="no-links">No matches</p>
+    <details class="mobile-nav"><summary>Explore</summary><nav aria-label="Workspace">${links}</nav></details>
+    <nav class="desktop-nav" aria-label="Workspace">${links}</nav><p hidden class="no-links" role="status">No matches</p>
     <a class="app-foot" href="/safety">Safeguards</a>
   </aside>`
   return html.replace('<head>', '<head><link rel="preload" as="font" type="font/woff2" crossorigin href="/inter.woff2">')

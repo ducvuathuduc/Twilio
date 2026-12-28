@@ -80,3 +80,11 @@ Studio nội bộ đang chạy có thể được mở trên Windows bằng `har
 [VNPT Smart Voice](https://vnptai.io/smartvoice/vi/feature/text-to-speech) mô tả giọng đọc theo vùng và từ điển phát âm. [Tài liệu FPT.AI](https://docs.fpt.ai/docs/vi/speech/documentation/speech-to-text/) nêu tính biến thiên của phát âm và phạm vi câu lệnh. Giọng tổng hợp và độ chính xác nhận dạng cần được đo riêng. Yardline áp dụng đối sánh cụm từ có giới hạn. Khi nhiều câu trả lời mâu thuẫn, hệ thống không tự chọn. Xem [kiểm thử](../../tests/vietnamese-regional-phrasing.test.mjs).
 
 Bộ phát hiện giọng nói nhận ra 6/6 đoạn có nguồn Bắc và Nam. Không dùng kết quả này làm điểm chính xác nhận dạng. Whisper tiny cục bộ mắc 37/64 lỗi token với ba câu FLEURS sạch, 40/64 khi có tiếng bếp và 50/64 khi có tiếng nói xen. Chưa xác minh dữ liệu người thật Bình Định, Nam Định hoặc người phát âm lẫn L/N. Không đưa audio của người tham gia vào bản web.
+
+## Cuộc gọi tiếng Việt trên web
+
+Trên [trang chủ](https://100.30.88.177/) hoặc [Assistants](https://100.30.88.177/assistants), chọn **Talk in Vietnamese**, chọn ngành rồi bấm **Bật mic**. Dùng thông tin giả định. Mỗi lượt gửi tối đa 12 giây âm thanh G.711 đến cổng nhận dạng cùng nguồn. Cartesia Ink Preview chuyển tiếng Việt thành chữ. Nếu trình duyệt chỉ có bộ nhận dạng tích hợp, dịch vụ của trình duyệt có thể xử lý giọng nói. Khi từ chối quyền, vẫn có thể nhập câu hỏi.
+
+Trang đối chiếu câu hỏi theo ngành với nội dung đã duyệt và phát giọng Cartesia tổng hợp sẵn. Chưa có đối thoại mở, kết nối nhân viên hay giao dịch từ luồng web này. Nút Ngắt lời dừng phát và mở lại mic. Sau khi phát xong, mic tự mở lại trong phiên tối đa ba phút. Đóng hộp thoại để kết thúc. Giới hạn máy chủ là bốn lượt nhận dạng đồng thời, 40 lượt mỗi phút, 600 lượt hoặc 5.000 đơn vị dự trù mỗi ngày và 120.000 đơn vị dự trù tổng cộng. Cổng lưu bộ đếm theo ngày, không lưu bản ghi hoặc nội dung hội thoại vào bảng này.
+
+Kiểm thử AWS dùng Edge với mic giả lập phát câu tiếng Việt tổng hợp, hai lượt trên trang chủ và một lượt trên Assistants. Cả ba lượt nhận đúng câu hỏi về hạn trả hàng và phát đúng câu trả lời. Thời gian từ lúc gửi audio tới lúc nhận văn bản khoảng 1,8–2,75 giây, chưa gồm thời gian phát hiện hết câu và phát âm thanh. Kiểm tra đủ 51 câu trên 11 ngành bằng cách nhập văn bản. Chưa kiểm thử mic vật lý, Safari trên iPhone hoặc PSTN với người nói thật.

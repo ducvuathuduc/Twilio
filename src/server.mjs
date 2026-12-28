@@ -1,3 +1,4 @@
+import {createWebSpeech} from './web-speech.mjs'
 import {configuration as validateProfile} from './assistant-profile.mjs'
 import {isKnowledgeLocale} from './knowledge-session.mjs'
 import { createServer } from 'node:http'
@@ -185,9 +186,13 @@ export function createGateway(env,request=fetch,record=()=>{},speech,postCall,sd
       ' method="POST" action="'+origin+webhook+'?menu='+call.menu.nonce+'"><Say>'+escapeXml(prompt)+'</Say></Gather><Hangup/></Response>')
   }
 
+  const webSpeech=sandbox && mediaEnabled && env.YARDLINE_WEB_SPEECH==='1'
+    ? createWebSpeech({origin,path:path+'.web-speech',until:Date.parse(env.PUBLIC_VOICE_UNTIL),apiKey:env.CARTESIA_API_KEY})
+    : null
   const server = createServer(async (req,res) => {
     if (req.url === '/health' && req.method === 'GET') return res.end('ok')
     if (stopped) return res.writeHead(503).end()
+    if(webSpeech && req.url==='/speech-turn')return webSpeech.handle(req,res)
     if (req.url === '/ready' && req.method === 'GET') {
       const open=['available','lookup-only'].includes(server.intakeStatus().state)
       return res.writeHead(open && (sandbox || ready(path)) ? 200 : 503).end()
@@ -307,6 +312,7 @@ export function createGateway(env,request=fetch,record=()=>{},speech,postCall,sd
     }
   })
   server.deliveryStatus=()=>({deliveryErrors,queue:postCall?.status()??null})
+  if(webSpeech)server.once('close',webSpeech.close)
   server.intakeStatus=()=>{
     try {
       const status=sandbox?.status()??admit?.status()??{state:'available'}

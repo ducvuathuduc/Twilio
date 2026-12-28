@@ -6,7 +6,8 @@ import { workerSource, assetRoutes, buildHandler } from './worker.mjs'
 
 const publicLine = process.env.YARDLINE_PUBLIC_LINE
   ? {number:process.env.YARDLINE_PUBLIC_LINE, until:process.env.YARDLINE_PUBLIC_UNTIL} : undefined
-const { files, headers } = await buildShowcase({publicLine})
+const liveSpeech=process.argv.includes('--live-speech')
+const { files, headers } = await buildShowcase({publicLine,liveSpeech})
 mkdirSync('artifacts', { recursive: true })
 const directory = mkdtempSync(join('artifacts', 'yardline-'))
 for (const [name, body] of Object.entries(files)) writeFileSync(join(directory, name), body)
@@ -47,7 +48,12 @@ if (!process.argv.includes('--build-only')) {
     }
   }
   const handler = buildHandler(assetRoutes(files),headers,false)
+  const speech=liveSpeech ? (await import('../../src/web-speech.mjs')).createWebSpeech({
+    path:'.samples/local-speech.sqlite',origin:'http://127.0.0.1:'+Number(process.argv[2]),
+    apiKey:process.env.CARTESIA_API_KEY,until:Date.now()+3600000
+  }):null
   const server = createServer(async (req, res) => {
+    if(speech && req.url==='/speech-turn')return speech.handle(req,res)
     if (!['GET','HEAD'].includes(req.method)) return res.writeHead(404).end()
     const request = new Request('http://localhost'+req.url,{method:req.method,headers:req.headers.range?{range:req.headers.range}:{}})
     const response = handler.fetch(request)

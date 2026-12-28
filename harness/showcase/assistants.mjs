@@ -46,6 +46,7 @@ export function assistant(profiles=[],industries={}) {
     <section class="settings">
       <div class="assistant-top"><div><h2 id="assistant-title">Dispatch assistant</h2><small id="profile-key"></small></div>
         <button id="config">Code &lt;/&gt;</button><a href="/studio">Test ▷</a><a href="/chat">Chat</a><a href="/handset" class="speak-link">Guided call</a>
+        <button type="button" class="live-launch live-launch-assistant" data-live-open hidden><span class="live-launch-dot" aria-hidden="true"></span> Talk in Vietnamese</button>
         <button id="save-profile">Save draft</button>
       </div>
       <div class="tabs" role="group" aria-label="Assistant settings">

@@ -32,7 +32,7 @@ function report(html, action, href) {
 }
 
 // Nothing in the workspace is served or published implicitly. Only these in-memory assets leave the build.
-export async function buildShowcase({publicLine}={}) {
+export async function buildShowcase({publicLine,liveSpeech=false}={}) {
   const { snapshot, replay, ledger } = await makeSample()
   const frames = JSON.parse(replay.match(/<script type="application\/json" id="trace">(.+)<\/script>/)[1])
   const hash = replay.match(/script-src '(sha256-[^']+)'/)[1]
@@ -101,6 +101,23 @@ export async function buildShowcase({publicLine}={}) {
     const name = route + '.html'
     files[name] = workspace(files[name],route)
   }
+  if(liveSpeech){
+    const replies=['staff','retry','private','bye',...catalog.filter(c=>c.language==='vi')
+      .flatMap(c=>['hello-'+c.industry,'clarify-'+c.industry])]
+    for(const id of replies){
+      const name='reply-'+id+'.m4a'
+      files[name]=readFileSync(new URL(name,import.meta.url))
+    }
+    files['live.mjs']=load('live.mjs')
+    files['live.css']=load('live.css')
+    files['live-recorder.mjs']=load('live-recorder.mjs')
+    files['live-answers.mjs']=load('live-answers.mjs')
+      .replace("import {catalog} from '../manage/catalog.mjs'",'const catalog='+JSON.stringify(catalog.filter(c=>c.language==='vi')))
+      .replace('../../src/vietnamese-phrasing.mjs','./vietnamese-phrasing.mjs')
+    files['vietnamese-phrasing.mjs']=load('../../src/vietnamese-phrasing.mjs')
+    for(const page of ['index.html','assistants.html'])
+      files[page]=files[page].replace('</head>','<link rel="stylesheet" href="/live.css"><script type="module" src="/live.mjs"></script></head>')
+  }
   // Opt in with an explicitly public project destination only. Never read an account inventory here.
   if (publicLine) {
     const {number,until}=publicLine
@@ -129,7 +146,7 @@ export async function buildShowcase({publicLine}={}) {
   }
   for (const [name, body] of Object.entries(files)) {
     if (typeof body !== 'string') continue
-    if (/Bearer |Authorization:|\/api\/|getUserMedia|WebSocket|access-token|\.env\b|\bPourShift\b/i.test(body)) {
+    if ((body.includes("getUserMedia") && name!=="live-recorder.mjs") || /Bearer |Authorization:|\/api\/|WebSocket|access-token|\.env\b|\bPourShift\b/i.test(body)) {
       throw Error('Unexpected private interface or stale branding in ' + name)
     }
   }

@@ -77,7 +77,7 @@ ${script ? '<script type="module" src="/'+script+'.mjs"></script>' : ''}
   </div>
   <dialog id="choices" aria-labelledby="privacy-title">
     <h2 id="privacy-title">Privacy choices</h2>
-    <p>This sample workspace uses simulated deliveries. It has no microphone access. Voice clips load from this site when you play them.</p>
+    <p>Microphone access is optional. When you enable it in Talk in Vietnamese, Cartesia or your browser’s speech service processes your audio. Use fictional details only. You can type instead.</p>
     <p>Assistant drafts and saved sample chats stay in this browser tab. Clear them by closing the tab or using the button below.</p>
     <button id="clear-drafts">Clear drafts and saved chats</button><span role="status"></span>
     <button class="button" id="done">Done</button>
@@ -169,7 +169,7 @@ function safety() {
     <div><h2>After a change</h2>
     <h3>Save both records</h3><p>The order and its receipt are saved together. A lost reply leaves the desk on hold until the caller signs in and checks the exact reference.</p>
     <h3>Protect the call</h3><p>The operator sees event types and times. Speech, keypad digits and caller numbers stay out of the timeline.</p>
-    <h3>On this site</h3><p>The voices are synthetic. The examples run in your browser with sample orders and never ask for a microphone or a PIN.</p></div></div>
+    <h3>On this site</h3><p>The guided examples use synthetic voices and sample orders. Talk in Vietnamese listens only after you enable the microphone. The call uses approved answers and cannot change real orders.</p></div></div>
     <div class="closing"><h2>Put the rules to the test.</h2><a class="button" href="/studio">Try the simulator</a></div>`
 }
 

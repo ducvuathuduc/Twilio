@@ -188,3 +188,7 @@ Replayed all 37 prior misses with synthesized speech. Fifteen first replies were
 ## 29 December · Voice language in the existing product
 
 Integrated Vietnamese into the homepage player, Voice Library, Assistants and the private voice launch. Removed the standalone Vietnamese route. The public build uses sample audio only. All 150 files matched the Lightsail responses byte for byte. Edge opened 26 public routes at 390 and 1512 px. Studio navigation covered 28 views. The full offline run passed 484 application and 10 harness tests. The [readiness review](../../../operations/vi-readiness.md) records remaining work for speech QA and operations. Next checks are human speech from Central Vietnam, actual handset latency, independent release review and verified recovery on a separate host.
+
+## Web microphone on the existing Yardline site
+
+The opt-in live build adds a three-minute Vietnamese conversation to the homepage and Assistants. The gateway admits same-origin audio only with a dedicated switch and persistent usage limits. Public Twilio callbacks remain signed. After the first proxy header check detected a blocked microphone, the prior site was restored. A second deployment applied distinct microphone policies to the two calling pages and verified the original SSH firewall state. See the [Vietnamese readiness review](../../../operations/vi-readiness.md) for separate speech, typed and device evidence. Next owner is voice QA for physical mobile microphones, regional speakers and end-of-speech latency.
