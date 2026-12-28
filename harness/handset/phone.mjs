@@ -1,4 +1,5 @@
 import { decode } from './codec.mjs'
+import { createReplyTiming, replyPlaybackLead } from './capture.mjs'
 
 const elements = Object.fromEntries(
   [...document.querySelectorAll('[id]')].map(element => [element.id, element])
@@ -142,7 +143,24 @@ function acknowledge(session) {
   }
 }
 
+function measurePlayback(session) {
+  const position = session.context?.getOutputTimestamp?.()
+  if (!position || !Number.isFinite(position.performanceTime) || position.performanceTime <= 0) return
+  const elapsed = session.timing.poll(position.contextTime)
+  if (elapsed !== null) {
+    clearInterval(session.timingTimer)
+    session.timingTimer = undefined
+    const label = elements['reply-timing']
+    label.textContent = `Estimated browser reply delay · ${elapsed} ms`
+    label.hidden = false
+  }
+}
+
 function clearPlayback(session) {
+  if (session === call) measurePlayback(session)
+  clearInterval(session.timingTimer)
+  session.timingTimer = undefined
+  session.timing.cancel()
   session.marks.length = 0
   session.lastMarked = session.position
   for (const source of session.sources.keys()) {
@@ -159,7 +177,11 @@ function play(session, payload) {
   if (!bytes.length) return
   const buffer = session.context.createBuffer(1, bytes.length, 8000)
   const samples = buffer.getChannelData(0)
-  for (let i = 0; i < bytes.length; i++) samples[i] = decode(bytes.charCodeAt(i)) / 32768
+  let firstSignal = -1
+  for (let i = 0; i < bytes.length; i++) {
+    samples[i] = decode(bytes.charCodeAt(i)) / 32768
+    if (firstSignal < 0 && Math.abs(samples[i]) > .01) firstSignal = i
+  }
 
   const source = session.context.createBufferSource()
   source.buffer = buffer
@@ -175,10 +197,28 @@ function play(session, payload) {
   }
 
   const now = session.context.currentTime
-  const startAt = session.nextSample > now ? session.nextSample : now + .04
+  const lead = replyPlaybackLead(session.sources.size, session.context.baseLatency)
+  const startAt = session.nextSample > now ? session.nextSample : now + lead
   session.nextSample = startAt + buffer.duration
   session.sources.set(source, ++session.position)
   source.start(startAt)
+  if (firstSignal >= 0 && typeof session.context.getOutputTimestamp === 'function') {
+    const first = startAt + firstSignal / 8000
+    if (session.timing.schedule(first)) {
+      clearInterval(session.timingTimer)
+      // The audio clock can stop while the device is suspended. Bound polling
+      // with a wall-clock deadline so it ends even when output stops moving.
+      const deadline = performance.now() + Math.max(0, first - now) * 1000 + 1000
+      session.timingTimer = setInterval(() => {
+        measurePlayback(session)
+        if (performance.now() >= deadline) {
+          clearInterval(session.timingTimer)
+          session.timingTimer = undefined
+          session.timing.cancel()
+        }
+      }, 20)
+    }
+  }
   if (session.authenticated) show('speaking')
 }
 
@@ -188,7 +228,10 @@ function startCapture(session) {
     channelCount: 1, channelCountMode: 'explicit', outputChannelCount: [1]
   })
   session.capture.port.onmessage = ({ data }) => {
-    if (session.authenticated && data.byteLength === 160) send(session, session.muted ? silence : data)
+    if (!session.authenticated || data.frame?.byteLength !== 160) return
+    if (send(session, session.muted ? silence : data.frame) && !session.muted) {
+      session.timing.capture(data.voice, data.end)
+    }
   }
   session.capture.onprocessorerror = () => endCall(session, 'microphone')
   session.input.connect(session.capture)
@@ -242,7 +285,10 @@ function receive(session, raw) {
         prompts.replaceChildren(...data.examples.map((example,index)=>{
           const p=document.createElement('button')
           p.type='button'
-          p.onclick=()=>send(session,JSON.stringify({event:'select-topic',index}))
+          p.onclick=()=>{
+            session.timing.reset()
+            send(session,JSON.stringify({event:'select-topic',index}))
+          }
           p.textContent=example
           return p
         }))
@@ -288,6 +334,9 @@ function receive(session, raw) {
       elements['case-message'].textContent='Could not confirm the case. Check the queue before trying again.'
       elements['case-send'].disabled=false
       break
+    case 'clarification':
+      if(business)change('idle','Confirm the topic',data.question)
+      break
     case 'answer':
       if (business) {
         session.turnState='ready'
@@ -328,6 +377,10 @@ function receive(session, raw) {
     case 'keypad':
     case 'listening':
     case 'thinking':
+      if (data.event === 'thinking') {
+        elements['reply-timing'].hidden = true
+        session.timing.arm(session.context.currentTime)
+      }
       session.turnState = data.event
       show(data.event)
       break
@@ -353,6 +406,7 @@ function endCall(session, reason = 'ended') {
   if (business) prepareAssistant()
   updateControls()
   show(reason)
+  elements['reply-timing'].hidden = true
   if (reason === 'ended') elements.call.focus()
 }
 
@@ -361,6 +415,7 @@ async function startCall() {
   const locale = elements.language.value
   const session = {
     sources: new Map(), marks: [], nextSample: 0, position: 0, lastMarked: 0,
+    timing: createReplyTiming(),
     muted: false, authenticated: false, proposal: null, turnState: 'ready'
   }
   call = session
@@ -428,7 +483,10 @@ elements['case-form'].onsubmit=event=>{
 }
 
 function dial(digit) {
-  if (call) send(call, JSON.stringify({ event: 'dtmf', digit }))
+  if (call) {
+    call.timing.reset()
+    send(call, JSON.stringify({ event: 'dtmf', digit }))
+  }
 }
 
 for (const key of keys) key.addEventListener('click', () => dial(key.dataset.digit))
@@ -443,6 +501,7 @@ elements.call.addEventListener('click', () => call ? endCall(call) : startCall()
 elements.mute.addEventListener('click', () => {
   if (!call?.authenticated) return
   call.muted = !call.muted
+  call.timing.reset()
   for (const track of call.stream.getAudioTracks()) track.enabled = !call.muted
   updateControls()
 })

@@ -1,3 +1,4 @@
+import {suggestedTopic} from './topic-clarification.mjs'
 import { timingSafeEqual } from 'node:crypto'
 import {knowledgeTerms} from './recognition-vocabulary.mjs'
 import {customerCareGuidance,normalizeCareSpeech} from './customer-care.mjs'
@@ -49,10 +50,13 @@ export class KnowledgeSession {
   #turn
   #answers
   #locale
+  #topic
+  #display
+  #clarification
   #customerCare
   #staffPrompt
 
-  constructor({ assistant, pin, attempts = { count: 0 }, lookup, observe = () => {}, locale = 'en-US', customerCare, staffPrompt }) {
+  constructor({ assistant, pin, attempts = { count: 0 }, lookup, observe = () => {}, locale = 'en-US', customerCare, clarification=false, display, staffPrompt }) {
     if (typeof pin !== 'string' || !/^\d{6}$/.test(pin)) throw Error('Six-digit demo PIN required')
     if (!attempts || !Number.isSafeInteger(attempts.count) || attempts.count < 0) throw Error('Invalid attempt counter')
     if (!isKnowledgeLocale(locale)) throw Error('Unsupported FAQ language')
@@ -64,6 +68,8 @@ export class KnowledgeSession {
     this.#observe = observe
     this.#attempts = attempts
     this.#locale = locale
+    this.#display=display
+    this.#clarification=clarification===true && locale==='en-US'
     this.#customerCare = customerCare
     this.#staffPrompt = staffPrompt
     this.#answers = new Map(assistant.entries.map(({ question, answer }) => [question, answer]))
@@ -108,7 +114,14 @@ export class KnowledgeSession {
     turn?.abort()
   }
 
+  cancelSuggestion() { this.#topic=undefined }
+
+  #present(frame) {
+    try { this.#display?.(frame) } catch { /* UI never controls playback. */ }
+  }
+
   close() {
+    this.cancelSuggestion()
     if (!this.#ended) {
       this.#ended = true
       this.#authenticated = false
@@ -119,6 +132,7 @@ export class KnowledgeSession {
   }
 
   recognitionUnavailable() {
+    this.cancelSuggestion()
     this.#cancelTurn()
     return this.authenticated ? prompts.get(this.locale).recognitionError : ''
   }
@@ -162,19 +176,31 @@ export class KnowledgeSession {
 
   async receive(event) {
     if (this.ended || !event || typeof event !== 'object') return ''
-    if (event.type === 'dtmf') return this.#key(event.digit)
+    if (event.type==='info' && event.name==='tokensPlayed' && this.#topic && !this.#topic.until){
+      if(event.value===this.#topic.prompt)this.#topic.until=Date.now()+20000
+      else this.cancelSuggestion()
+      return ''
+    }
+    if (event.type === 'dtmf') {this.#topic=undefined;return this.#key(event.digit)}
     if (!['prompt', 'interrupt', 'error'].includes(event.type)) return ''
     this.#controls=false
     this.#cancelTurn()
     if (!this.authenticated) return event.type === 'prompt' && event.last === true ? prompts.get(this.locale).login : ''
     if (event.type !== 'prompt' || event.last !== true) {
+      if(event.type==='error'||!this.#topic?.until)this.cancelSuggestion()
       this.#notify('turn', 'interrupt')
       return ''
     }
     this.#notify('turn', 'final')
+    const topic=this.#topic
+    this.#topic=undefined
     const question = event.voicePrompt
     const fallback = this.#assistant.fallback
     if (typeof question !== 'string' || !question.trim() || question.length > maxQuestionLength) return fallback
+    if(topic && Date.now()<topic.until && /^(?:yes|yes please|that s right|correct)[.!]?$/i.test(question.trim().replace(/[’']/g,' '))){
+      this.#present({event:'answer',matched:true,question:topic.question,answer:topic.answer})
+      return topic.answer
+    }
     const guidance = customerCareGuidance(question, this.locale, this.#customerCare)
     // Keep approved, exact procedural answers for service topics. Account
     // requests must use the secure path even if an entry matches.
@@ -193,8 +219,19 @@ export class KnowledgeSession {
     try {
       const result = await this.#lookup(this.#assistant, question, turn.signal)
       if (turn.signal.aborted || this.#turn !== turn || !this.authenticated) return ''
+      if(this.#clarification && result?.matched===false){
+        const choice=suggestedTopic(question,this.#assistant.entries)
+        if(choice){
+          const prompt='Is this the question you meant? '+choice.question
+          this.#topic={answer:choice.answer,question:choice.question,prompt,until:0}
+          this.#present({event:'clarification',question:choice.question})
+          return prompt
+        }
+      }
       const stored = result?.matched === true && this.#answers.get(result.question)
-      return typeof stored === 'string' && result.answer === stored ? stored : fallback
+      const matched=typeof stored==='string' && result.answer===stored
+      this.#present({event:'answer',matched,question:matched?result.question:null,answer:matched?stored:fallback})
+      return matched?stored:fallback
     } catch {
       return turn.signal.aborted || !this.authenticated ? '' : fallback
     } finally {

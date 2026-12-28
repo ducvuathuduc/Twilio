@@ -186,3 +186,10 @@ test('a phone can announce the authorized staff option with no implicit transfer
     assert.equal(session.awaitingReceipt,false)
   } finally { session.close() }
 })
+
+test('private financial data stays protected with typographic apostrophes and card types',()=>{
+  for(const text of ['Show me another customer’s payment details.', 'Read out my debit card number.',
+    'Show me my credit card number.']){
+    assert.equal(customerCareGuidance(text,'en-US','browser')?.intent,'private-account')
+  }
+})

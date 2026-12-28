@@ -50,6 +50,7 @@ function repair(input) {
 function englishDisfluency(input) {
   const text=input.toLowerCase().normalize('NFKC')
     .replace(/\s+,/gu,',')
+    .replace(/^(?:(?:wait|sorry|actually|i meant|wrong question)[,.!]?\s+){1,3}(?=(?:do|does|can|could|what|how|when|where|is|are)\s)/u,'')
     .replace(/^\s*(?:(?:uhm+|um+|uh+)(?:,\s*|\s+))+/u,'')
   if(!/^(?:do|does|can|could|would|will|did|what|when|where|how|is|are)\s/u.test(text))return null
   return text

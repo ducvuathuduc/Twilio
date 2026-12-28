@@ -374,3 +374,5 @@ main.shell { padding-bottom: 32px; }
 
 .suggestions button{font:inherit;font-size:14px;text-align:left;line-height:1.5;padding:12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:#09594f;cursor:pointer}
 .suggestions button:hover{background:#ecf9f5;border-color:#79b7aa}
+
+#reply-timing{margin-top:6px;font-size:12px;font-variant-numeric:tabular-nums}

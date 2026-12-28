@@ -2,7 +2,7 @@
 const allowedLocales = new Set(['en-US', 'vi-VN', 'es-US'])
 
 const accountDetails = new Map([
-  ['en-US', /\b(?:what (?:is|are)|tell me|give me|show me|read (?:me|out)|check|look up|change|reset)\b.{0,55}\b(?:my|our|their|his|her|another customer's|the customer's)\s+(?:account (?:balance|number|details)|balance|outstanding balance|password|pin|payment details|card number|shipping address|personal details)|\b(?:my|our|their|his|her)\s+(?:account balance|outstanding balance|card number|password|pin|payment details|personal details)\b/u],
+  ['en-US', /\b(?:what (?:is|are)|tell me|give me|show me|read (?:me|out)|check|look up|change|reset)\b.{0,55}\b(?:my|our|their|his|her|another customer's|the customer's)\s+(?:account (?:balance|number|details)|balance|outstanding balance|password|pin|payment details|(?:(?:credit|debit) )?card number|shipping address|personal details)|\b(?:my|our|their|his|her)\s+(?:account balance|outstanding balance|(?:(?:credit|debit) )?card number|password|pin|payment details|personal details)\b/u],
   ['vi-VN', /(?:xem|tra cứu|cho (?:tôi|em|mình) biết|đọc|đổi|lấy|kiểm tra).{0,55}(?:số dư|mật khẩu|mã otp|mã pin|số thẻ|thông tin (?:cá nhân|tài khoản|thanh toán))|(?:số dư|mật khẩu|mã otp|số thẻ) (?:tài khoản )?của (?:tôi|em|mình|khách hàng)/u],
   ['es-US', /(?:dime|indícame|quiero (?:saber|consultar)|consulta|revisa|muestra|cambia|restablece).{0,45}(?:mi|nuestro|su|de otro cliente)\s+(?:saldo|contraseña|pin|número de cuenta|número de tarjeta|dirección de envío|datos (?:personales|de pago|de la cuenta))|\bmi (?:saldo|contraseña|pin|número de tarjeta|datos personales)\b/u]
 ])
@@ -62,7 +62,7 @@ const sensitiveValues = /(?:\b(?:\d[ -]?){6,}\b|[\w.+-]+@[\w.-]+\.[a-z]{2,}|(?:m
 const conditionalComplaintVi = /(?:^|[ ,])(?:nếu|trừ khi|chỉ khi|thì sao)(?:$|[ ,.!?])/u
 
 export function normalizeCareSpeech(input) {
-  return input.normalize('NFC').toLowerCase().trim().replace(/^[¿¡]+|[.!?,]+$/gu, '').trim()
+  return input.normalize('NFKC').toLowerCase().replaceAll('’',"'").trim().replace(/^[¿¡]+|[.!?,]+$/gu, '').trim()
     // Ink Preview can split one accented syllable in the complaint phrase.
     // Repair only the observed split before validation of the full request.
     .replace(/(?<!\p{L})khi +ếu(?= +nại(?:$|[ ,.!?]))/gu, 'khiếu')

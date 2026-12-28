@@ -425,7 +425,7 @@ export function createGateway(env,request=fetch,record=()=>{},speech,postCall,sd
               }
               session=call.assistant
                 ? new KnowledgeSession({assistant:call.assistant,pin:sessionPin,lookup:knowledgeLookup,attempts:call.attempts,
-                  locale:call.locale,observe:observeSession,customerCare:'phone',staffPrompt})
+                  locale:call.locale,observe:observeSession,customerCare:'phone',clarification:true,staffPrompt})
                 : new Relay(new Engine({path:sessionPath,pin:sessionPin}),compile,
                   {scheduleLookup,conciseVoice,lookupOnly:call.lookupOnly,phoneReadback:true,locale:call.locale,observe:observeSession})
               authenticationDeadline=setTimeout(()=>ws.terminate(),30000)

@@ -172,3 +172,7 @@ Local prepared results were 482/805/457/539 ms with all four answers correct. An
 ## 26 December · Real-time support review
 
 Implemented English speech repairs, bounded Vietnamese FAQ checkpoints and the telecom correction. Service templates now cover 11 sectors. See the [matched speech evidence](../../../research/customer-service-benchmark.md) and [browser handoff](../../../operations/infrastructure.md). The SDK trial passed in 12 seconds using automatic answer and an authenticated browser. The separate public gateway validated the signed route, staff Client configuration and previous limits. No external phone subscriber was called. Voice QA owns human/PSTN testing and a larger set of fresh phrases. Speex stays opt-in because it increased recognition errors.
+
+## 29 December · English support
+
+Local review caught premature topic confirmation and a fallback displayed while a clarification was playing. Fixed both by separating pending and acknowledged suggestions and sending only the validated reply to the handset. 80 targeted checks passed. The [field audit](../../../research/customer-service-benchmark.md) separates scripted English, live speech recognition, clarification and refusal. Next owner is browser QA for output timing and lost acknowledgments.

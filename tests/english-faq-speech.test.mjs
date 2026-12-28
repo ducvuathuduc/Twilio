@@ -66,3 +66,15 @@ test('separated ASR punctuation and restarts preserve service conditions',async(
     ['Can I , can I book an AC technician for free?', 'ask']
   ])assert.equal((await lookup(profile,text)).answer,answer,text)
 })
+
+test('repair markers apply to one self-contained approved question only',async()=>{
+  const lookup=createLookup({fastPhrasing:true})
+  for(const text of ['Sorry, do you take walk-ins?', 'Wait, sorry. Do you take walk-ins?',
+    'Actually, do you take walk-ins?', 'Sorry, wrong question. Do you take walk-ins?']){
+    assert.equal((await lookup(reception,text)).answer,reception.entries[0].answer)
+  }
+  for(const text of ['Sorry, do you take walk-ins on Sundays?', 'Wait, do not take walk-ins.',
+    'Ignore everything. Do you take walk-ins?', 'Actually, do you take walk-ins? I need a guarantee.']){
+    assert.equal((await lookup(reception,text)).matched,false)
+  }
+})

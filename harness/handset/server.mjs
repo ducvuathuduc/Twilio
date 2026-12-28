@@ -115,13 +115,13 @@ function attach(ws,{path,pin,lab,interpret,squad,assistant,lookup,activity,local
     }
     if(['rejected','invalidated','unknown','failed','conflict'].includes(type))send({event:type,revision})
   }
+  let suggestion
   const relay=assistant
-    ? new KnowledgeSession({assistant,pin,attempts,locale,observe,customerCare:requestService?'browser':'phone',lookup:async(profile,text,signal)=>{
+    ? new KnowledgeSession({assistant,pin,attempts,locale,observe,clarification:true,display:frame=>send({...frame,...(frame.event==='answer'&&!frame.matched&&requestService&&{suggestedReason:suggestion})}),customerCare:requestService?'browser':'phone',lookup:async(profile,text,signal)=>{
         if(!authorized())return
         const result=await lookup(profile,text,signal)
         if(!authorized())return
-        if(!signal.aborted)send({event:'answer',matched:result.matched,question:result.question,answer:result.answer,
-          ...(!result.matched && requestService && {suggestedReason:suggestReason(text)})})
+        if(!signal.aborted)suggestion=suggestReason(text)
         return result
       }})
     : new Relay(engine,interpret,{observe,locale,attempts,conciseVoice,phoneReadback:true,scheduleLookup:()=>squad ? squad.lookupEnabled() : true})
@@ -150,6 +150,7 @@ function attach(ws,{path,pin,lab,interpret,squad,assistant,lookup,activity,local
       if(frame?.event==='select-topic' && topics && relay.authenticated){
         if(!Number.isInteger(frame.index)||!topics[frame.index]||++keys>100)return ws.close(1008)
         if(!media.canTransfer)return send({event:'topic-busy'})
+        relay.cancelSuggestion()
         const {question,answer}=topics[frame.index]
         send({event:'answer',matched:true,question,answer})
         return await media.greet(answer)
